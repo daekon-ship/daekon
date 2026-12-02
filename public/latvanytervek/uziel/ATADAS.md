@@ -1,0 +1,79 @@
+# UZIEL Kft. / Uziel Ltd. – látványterv átadás
+
+**Állapot:** V1 látványterv, 2026.12.02. – nem végleges, ügyféljóváhagyás nincs. `noindex`.
+**Élő bemutató:** https://daekon-ship.github.io/daekon/latvanytervek/uziel/ (magyar: `?lang=hu`)
+**Forrás:** az ügyfél 16 oldalas prezentációja (*Uziel Ltd – Flexible hose engineering.pdf*, 2026.08.07.) és a DAEKON-brief. Más ügyféladatot nem használtam.
+
+## Kreatív irányok (3 → 1)
+1. **„Qualification Gap” – kiválasztva.** Az oldal az UZIEL valódi értékajánlatára épül: a minősítővizsgálat és a valós üzem közötti különbségre. Sötét, filmes, fotós blokkok váltakoznak világos, mérnöki „adatlap” blokkokkal. Műszaki rajzvonalak, kódolt tételek (C-01, T-01, A-01), annotált keresztmetszet.
+2. „Offshore Logbook” – dokumentarista naplóforma, monó tipó, időrend. Elvetve, mert túl kevés valós projekt-/időrendi adat van hozzá, és könnyen kitaláltnak hatna.
+3. „Cross-section” – minden a tömlő-keresztmetszet köré szervezve. Elvetve teljes koncepcióként (túl szűk a 8 szolgáltatáshoz), de aláírás-elemként beépült a 02-es szekcióba.
+
+## Tipográfia
+- **Archivo** változtatható betűtípus (wght 400–900, wdth 75–125), helyben: `fonts/archivo-var.woff`. Címek: 640–660 vastagság, 86–88% szélesség, svájci, mondatkezdő írásmód.
+- **IBM Plex Mono Medium** (`fonts/plex-mono-medium.woff`): címkék, kódok, annotációk. Legkisebb méret 0,7rem (11,2 px).
+- Skála (mérsékelt, nincs óriás betű): H1 `clamp(2.1rem … 3.5rem)`, H2 `clamp(1.65rem … 2.55rem)`, H3 `clamp(1.12rem … 1.3rem)`, törzsszöveg 17 px (mobilon 16 px).
+- Fraunces nincs használva.
+
+## Színek
+| Token | Érték | Szerep |
+|---|---|---|
+| `--navy` | #071421 | sötét, filmes szakaszok, fejléc |
+| `--midnight` | #102538 | számítási szakasz |
+| `--steel` | #64748B | másodlagos szöveg, címkék |
+| `--silver` | #CBD5E1 | rajzvonalak |
+| `--off` | #F7F9FC | világos szakaszok |
+| `--red` | #D2131B | **a logóból** – elsődleges kiemelőszín, CTA |
+| `--blue` | #0A5EA8 | **a logóból** – másodlagos kiemelés, ikonok |
+
+## Térközök, rács
+8 px alap (8/16/24/32/48/72), szekciók `clamp(80px, 9vw, 136px)`, konténer 1320 px, oldalsó margó `clamp(20px, 4vw, 56px)`. Aszimmetrikus 7/5, 5/7, 4/8 oszloparányok; háromoszlopos kártyarács nincs.
+
+## Szekciók
+Fejléc (logó, 6 menüpont, EN/HU, Kapcsolat) · Hero (3 jelenet áttűnéssel) · 01 Bemutatkozás + „minősítés vs. üzem” diagram + 6 pillér · 02 Terepi teljesítmény + interaktív keresztmetszet (sima / érdes belső felület) · 03 Nyolc szolgáltatás, ragadós tartalomjegyzékkel · 04 Haladó számítások (C-01…S-04) + MBR-vázlat · 05 Végszerelvények (epoxigyantás / préselt rajz) · 06 Alkalmazási területek: fotómozaik + 10 terület · 07 Vizsgálat és minősítés: folyamatábra + vizsgálati mátrix · 08 Minőségirányítás · 09 Kapcsolat + demó űrlap · Lábléc (képforrások, „Website by DAEKON” → daekon.hu).
+
+## Mozgás (Motion 11.18.2, `js/vendor/`)
+| Elem | Hatás | Indító | Csökkentett mozgásnál |
+|---|---|---|---|
+| Hero háttér | 1,8 s áttűnés + 9 s lassú „Ken Burns”, 7,5 s-onként; rejtett lapon szünetel | betöltés után, tétlen időben | nincs automatikus váltás |
+| Hero szöveg | 14 px emelkedés + áttűnés, 0,09 s lépcsőzés | betöltés | statikus |
+| `.reveal` blokkok | 18 px emelkedés, 0,75 s | görgetés (inView) | statikus |
+| Hézag-diagram nyilai | scaleX 0→1, lépcsőzve | inView | statikus |
+| Keresztmetszet A/B/C jelölői | felbukkanás | inView | statikus |
+| Folyamatábra | balról, lépcsőzve | inView | statikus |
+Görgetés-eltérítés és blokkoló betöltőképernyő nincs. A Motion nélkül is minden tartalom látszik (3 s-os biztonsági időzítő).
+
+## Kétnyelvűség
+Az angol szöveg az `index.html`-ben van (elsődleges nyelv), a magyar a `js/i18n-hu.js` fájlban. A nyelvváltás kezeli a szövegeket, a HTML-részleteket, az `alt`/`aria-label` attribútumokat, a title/description/OG metaadatokat és a `lang` attribútumot. A választást a `?lang=hu` paraméter és a localStorage őrzi meg.
+**Élesítéshez:** külön `/en/` és `/hu/` URL, előre renderelt HTML, `hreflang` (a kommentben előkészítve).
+
+## Képek – FONTOS
+A prezentációban **nincs fotó**, csak a logó, ezért az ügyfél kérésére iparági illusztrációs fotók kerültek az oldalra. Ezek a **Wikimedia Commonsról, szabad licenccel** jönnek, a Commons szervereiről töltődnek be közvetlenül (hotlink), mert a fejlesztői környezetből nem lehetett őket letölteni. Hiba esetén a kép eltűnik, és a sötét háttér marad.
+
+| Kép | Szerző | Licenc | Helye |
+|---|---|---|---|
+| [Oil platform P-51 (Brazil)](https://commons.wikimedia.org/wiki/File:Oil_platform_P-51_(Brazil).jpg) | Divulgação Petrobras / Agência Brasil | CC BY 3.0 BR | hero 1, mozaik |
+| [Pumpjacks.JPG](https://commons.wikimedia.org/wiki/File:Pumpjacks.JPG) | Arne Hückelheim | CC BY-SA 3.0 | hero 2, mozaik |
+| [FPSO OSX-1](https://commons.wikimedia.org/wiki/File:FPSO_OSX-1.jpg) | a Commons-oldal szerint – **ellenőrizendő** | CC BY-SA (pontos verzió **ellenőrizendő**) | hero 3, mozaik |
+| [Rig wind river](https://commons.wikimedia.org/wiki/File:Rig_wind_river.jpg) | U.S. Bureau of Land Management | Közkincs | mozaik |
+| [FPSO Sevan Voyageur](https://commons.wikimedia.org/wiki/File:FPSO_Sevan_Voyageur.jpg) | Prillen | CC BY-SA 3.0 (vagy GFDL) | mozaik |
+
+**Élesítés előtt:** a képeket le kell tölteni, AVIF/WebP formátumba konvertálni (960/1280/1920 px), helyben tárolni, és ellenőrizni rajtuk a licencet. Jobb megoldás az ügyfél saját fotója vagy megvásárolt licencű kép. A képek nem UZIEL-projekteket mutatnak, ezt az oldal jelzi is.
+A műszaki rajzok (keresztmetszet, végszerelvények, MBR) saját, szemléltető SVG-k, és nem konkrét terméket ábrázolnak.
+
+## Komponensek
+`.btn` (red/ghost/line) · `.sec-label` · `.sec-head-split` · `.dash-list` / `.tick-list` · `.gap-diagram` · `.pillars` · `.xsec` (fülek + SVG + mobil jelmagyarázat) · `.svc` + `.svc-index` (ragadós menü, aktív szakasz kiemelése) · `.spec` (kódolt adatlap) · `.term-fig` · `.mosaic` / `.tile` · `.app-table` · `.flow` · `.test-matrix` · `.quality` · `.rfq` (demó űrlap).
+Mindegyik sima HTML, CSS és JS. GSAP, Three.js/WebGL, React Bits vagy HorizonX **nincs** benne, és nem is szükséges. Opcionális továbbfejlesztés: WebGL-es, forgatható 3D tömlőmetszet (Three.js) – ez nincs megvalósítva.
+
+## Teszt (2026.12.02., Playwright + Chrome, helyi szerver)
+320 / 360 / 390 / 430 / 768 / 1024 / 1440 / 1920 px: nincs vízszintes görgetés, nincs konzolhiba, nincs 10,5 px alatti szöveg. A mobil menü nyílik, zárul, és navigál. A nyelvváltó minden kulcsot lefed. Az űrlap validál, és csak demó üzenetet ad.
+A tesztkörnyezet nem érte el a Wikimedia szervereit, ezért a fotókat helyettesítő képekkel teszteltem. **Lighthouse-mérés nem készült**, mert a Lighthouse nem futtatható ebben a környezetben.
+
+## Ügyféllel egyeztetendő
+1. **„EN 1756”** szerepel a prezentációban a bunkerolótömlőknél. A bunkerolótömlőkre jellemzően az **EN 1765** vonatkozik, az EN 1756 egy másik szabvány. Elírás lehet – az oldalon egyelőre a prezentáció szerinti szám áll.
+2. Dávid József magyar beosztása: „mérnök tanácsadó (Engineering Consultant)” – megfelelő-e?
+3. Saját vagy engedélyezett fotók (projektek, labor, tömlőbontás) – ezek sokkal erősebbek lennének az illusztrációs képeknél.
+4. Logó vektoros (SVG/AI) változata – most a prezentációba ágyazott JPG-ből kivágott PNG/WebP szerepel.
+5. Végleges domain, impresszum- és adatkezelési adatok (cégjegyzékszám, adószám) – ezek nincsenek meg.
+6. Kell-e mindkét nyelv az élesített oldalon? (A kétnyelvűség egyelőre csak javaslat.)
+7. Tanúsítványok: az oldal kifejezetten jelzi, hogy az API/ISO hivatkozások nem az UZIEL saját tanúsítványai. Ha van saját tanúsítvány, azt igazolással lehet feltüntetni.
