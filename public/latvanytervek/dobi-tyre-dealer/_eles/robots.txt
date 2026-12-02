@@ -1,0 +1,5 @@
+# ÉLES változathoz – a domain egyeztetése után a VEGLEGES-DOMAIN.hu cserélendő.
+# (A látványterv-mappában ez a fájl nem aktív; a bemutató oldalak noindex-esek.)
+User-agent: *
+Allow: /
+Sitemap: https://VEGLEGES-DOMAIN.hu/sitemap.xml
