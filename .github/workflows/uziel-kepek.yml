@@ -1,0 +1,19 @@
+name: Uziel képjelöltek (ideiglenes, csak az uziel-kepek ágon)
+on:
+  push:
+    branches: [uziel-kepek]
+    paths: ["public/latvanytervek/uziel/_forras/kepek_keres.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 public/latvanytervek/uziel/_forras/kepek_lekeres.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add public/latvanytervek/uziel/_forras/jeloltek
+          git commit -m "uziel: Commons képjelöltek" || echo nincs
+          git push
