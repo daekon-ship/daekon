@@ -1,4 +1,7 @@
-# Dobi Tyre Dealer Kft. – látványterv V2.0 (2026.12.02.)
+# Dobi Tyre Dealer Kft. – látványterv V2.1 (2026.12.02.)
+
+**V2.1 – vizuális audit (Roland kérésére: „túl nagy minden”):** az egész méretrendszer visszavéve – törzsszöveg 16 px, H1 max 38 px (mobil 23–30 px), H2 max 30 px, H3 20 px, gombok 48 px magasak (V2.0: 54), fejléc 74/60 px, logó 52/40 px, termékindex-bélyegek 64/52 px, címkék 10–11 px, szekciótávolság 56–96 px, űrlapmezők 44 px, mobil hívássáv 50 px. A gumifotók `nyomot nem hagyó` felirata szakmai „non-marking” megnevezésre cserélve (hős címke: „Fehér tömörgumi · Non-marking kivitel”). **Dáviddal megerősítendő, hogy non-marking gumit forgalmaz** – ez a fotóból következtetett adat.
+
 
 **Bemutató:** https://daekon-ship.github.io/daekon/latvanytervek/dobi-tyre-dealer/
 Aloldalak: `termekek.html` (Kínálat), `impresszum.html`, `adatkezeles.html`.
@@ -26,7 +29,7 @@ Az ügynökség (Roland) a V1-et elutasította: nem volt elég prémium, ipari �
 | Ezüst (névjegy) | `#BCBDC1` |
 | Grafit szöveg (névjegy „KFT”) | `#6D6E71` |
 
-**Tipó:** Archivo (OFL), egyetlen változó fájl helyben (`fonts/archivo-var.woff`, 85 KB; wght 400–900, wdth 75–125). Címek: wdth 75, 850, nagybetűs; H1 max. 49 px, H2 max. 42 px – mérsékelt méret. Kenyérszöveg 17 px. Címkék: 11–12 px, 0,16 em betűköz.
+**Tipó:** Archivo (OFL), egyetlen változó fájl helyben (`fonts/archivo-var.woff`, 85 KB; wght 400–900, wdth 75–125). Címek: wdth 75, 850, nagybetűs; (V2.1-ben csökkentve, lásd fent.) Címkék: 11–12 px, 0,16 em betűköz.
 **Logó:** a névjegyről kivágott változat (V1-ből) – világos háttéren; a láblécben fehér sávon. **Jobb minőségű eredeti logó kell.**
 
 ## Mozgás (Motion 11.18.2, helyben)

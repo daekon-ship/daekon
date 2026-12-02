@@ -6,7 +6,7 @@ Módszer: webes keresés + oldalletöltés (szerkezet, szöveg, CTA-k, navigáci
 |---|---|---|---|
 | 1 | forks.com (VETTER, DE) | targoncavillák | Teljes szélességű villafotó + hármas rövid ígéret („Greater safety. Less damage. Maximum efficiency.”). A kínálat 5 nagy kategória-csempéje, nem cikkszámlista. A kapcsolat el van rejtve – ezt **nem** vesszük át. |
 | 2 | bigtyres.co.uk (UK) | ipari/targoncagumik | Méretkereső, **„hogyan olvassa le a méretet a gumi oldalfaláról”** útmutató, fejlécben telefonszám + „Contact Us”. A legerősebb konverziós minta. |
-| 3 | tvh.com (BE) | alkatrészek, gumik, ülések | A gumikat 3 típusra bontja (tömör, fúvott, préselt), külön kiemeli a fehér, nyomot nem hagyó gumit; „Not sure which tyre you need? Contact our team.” |
+| 3 | tvh.com (BE) | alkatrészek, gumik, ülések | A gumikat 3 típusra bontja (tömör, fúvott, préselt), külön kiemeli a fehér, non-marking gumit; „Not sure which tyre you need? Contact our team.” |
 | 4 | continental-tyres.co.uk – Material Handling | tömörgumik | Rövid, tárgyszerű termékmondatok, letölthető prospektus, a tiszta (non-marking) változat iparági indoklással (élelmiszer, gyógyszer). |
 | 5 | trelleborg.com – Material Handling (SE/HU prospektusok) | targoncagumik | Nagybetűs, tömör állítások, adattáblák, kopásjelző („Pit Stop Line”) – műszaki címke-esztétika. |
 | 6 | grammer.com (DE) | vezetőülések | Ergonómia, állíthatóság, kezelő komfortja a fő érv; termékek adatlapszerűen (szélesség, háttámla, rugózás). |

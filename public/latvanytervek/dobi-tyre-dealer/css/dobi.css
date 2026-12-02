@@ -483,3 +483,138 @@ main section[id] { scroll-margin-top: calc(var(--fej) + 52px); }
   .index__kep { width: 72px; height: 72px; }
   .index__nev { font-size: 1.22rem; }
 }
+
+/* ============================================================
+   VIZUÁLIS AUDIT (V2.1) – visszafogott méretrendszer
+   Kérés: kisebb betűk és elemek mindenhol, asztalon és mobilon is.
+   Skála: törzs 16 px · H1 max 38 px · H2 max 30 px · H3 20 px · gomb 48 px
+   ============================================================ */
+:root { --sec: clamp(56px, 6.5vw, 96px); --fej: 74px; --vagas: 20px; }
+body { font-size: 16px; line-height: 1.62; }
+h1, h2, h3 { font-weight: 800; line-height: 1.04; letter-spacing: .01em; }
+h1, .hos h1 { font-size: clamp(1.6rem, 1.15rem + 1.5vw, 2.4rem); }
+.hos h1 { max-width: 13em; }
+h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
+h3 { font-size: clamp(1.1rem, 1rem + .35vw, 1.25rem); }
+.cimke, .szamfej__nev, .lista-cim { font-size: .7rem; letter-spacing: .14em; }
+.bev, .hos__bev { font-size: 1rem; }
+.hos__bev { margin: 16px 0 24px; }
+
+/* gombok */
+.gomb { min-height: 48px; font-size: .94rem; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+.gomb > span { padding: 0 18px; gap: 9px; }
+.gomb > i { width: 48px; }
+.gomb svg { width: 18px; height: 18px; }
+.gomb--kicsi { min-height: 42px; }
+@media (max-width: 420px) { .gombsor .gomb { width: auto; } .gombsor .gomb > span { flex: initial; } }
+
+/* fejléc */
+.logo img { height: 52px; }
+.nav a { font-size: .78rem; padding: 8px 11px; }
+.nav a::after { left: 11px; right: 11px; }
+.fejlec__tel .ikon { width: 38px; height: 38px; }
+.fejlec__tel strong { font-size: .98rem; }
+.fejlec__tel small { font-size: .62rem; }
+.ikongomb { width: 42px; height: 42px; }
+.ikongomb svg { width: 20px; height: 20px; }
+.fiok__lista a { font-size: 1.25rem; padding: 13px 0; }
+@media (max-width: 1000px) { :root { --fej: 60px; } .logo img { height: 40px; } }
+
+/* hős */
+.hos__racs { min-height: clamp(440px, calc(100svh - var(--fej) - 30px - 110px), 560px); }
+.hos__szoveg { padding-block: clamp(32px, 4vw, 52px); }
+.hos__savok { width: 170px; height: 60px; }
+.hos__savok span:first-child { width: 120px; left: -32px; }
+.hos__savok span:last-child { left: 70px; width: 76px; }
+.tag { padding: 8px 12px 8px 11px; border-left-width: 4px; font-size: .6rem; }
+.tag b { font-size: .84rem; }
+@media (max-width: 1000px) {
+  .hos__szoveg { padding: 26px 0 24px; }
+  .hos h1 { font-size: clamp(1.45rem, 1.1rem + 2vw, 1.85rem); max-width: 18em; }
+  .hos__kep { aspect-ratio: 16 / 9; }
+  .hos__savok { width: 120px; height: 34px; }
+  .hos__savok span:first-child { width: 84px; left: -22px; }
+  .hos__savok span:last-child { left: 50px; width: 54px; }
+}
+
+/* termékindex */
+.index a { min-height: 104px; padding-block: 16px; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; }
+.index__kep { width: 64px; height: 64px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+.index__nev { font-size: 1.08rem; margin: 2px 0; }
+.index__szam { font-size: .66rem; }
+.index__alt { font-size: .8rem; }
+.index__nyil { width: 34px; height: 34px; }
+.index__nyil svg { width: 16px; height: 16px; }
+@media (max-width: 1000px) {
+  .index a, .index li + li a { padding: 11px 0; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; }
+  .index__kep { width: 52px; height: 52px; }
+  .index__nev { font-size: 1rem; }
+  .index__alt { font-size: .78rem; }
+  .index__nyil { width: 32px; height: 32px; }
+}
+
+/* szekció-elemek */
+.szamfej { margin-bottom: 14px; gap: 10px; }
+.szamfej__szam { font-size: .8rem; padding: 5px 9px 4px; }
+.gumi__kep { min-height: 460px; }
+.gumi__szoveg h2, .reszlet h2 { margin-bottom: 14px; }
+.meret { grid-template-columns: 118px minmax(0, 1fr); margin: 24px 0 26px; }
+.meret__szoveg { padding: 13px 15px; }
+.meret__szoveg b { font-size: .95rem; }
+.meret__szoveg p { font-size: .88rem; }
+.lista li { font-size: .92rem; padding: 9px 0; grid-template-columns: 34px 1fr; }
+.lista li::before { font-size: .7rem; }
+.kollazs { padding-bottom: 56px; }
+.kollazs__mellek { border-width: 6px; }
+.kepfelirat, .g figcaption { font-size: .64rem; padding: 6px 10px; }
+.kollazs__sav { height: 10px; }
+.rajzlap__fej, .rajzlap__lab { font-size: .62rem; }
+.lepes-lista b { font-size: 1.08rem; }
+.lepes-lista p { font-size: .9rem; }
+.lepes__szam { font-size: .78rem; }
+.lepes-lista li { padding-top: 20px; }
+.lepesek__also { margin-top: 32px; }
+.vizsga { padding-block: clamp(44px, 5vw, 68px); }
+.vizsga h2 { font-size: clamp(1.25rem, 1.05rem + .7vw, 1.55rem); }
+.vizsga__lista b { font-size: .95rem; }
+.vizsga__lista span { font-size: .85rem; }
+.vizsga__lista svg { width: 24px; height: 24px; margin-bottom: 10px; }
+.vizsga__lista li { padding-block: 18px; }
+.vizsga__bev { font-size: .92rem; }
+.galeria { grid-auto-rows: 112px; gap: 10px; }
+.g--hely b { font-size: .68rem; }
+.g--hely { font-size: .78rem; }
+.g--hely svg { width: 22px; height: 22px; }
+@media (max-width: 900px) { .galeria { grid-auto-rows: 96px; } }
+@media (max-width: 520px) { .galeria { grid-auto-rows: 80px; gap: 8px; } }
+.szuro { min-height: 38px; font-size: .7rem; padding: 0 13px; }
+.fejresz { margin-bottom: clamp(26px, 3.5vw, 44px); }
+
+/* kapcsolat, űrlap */
+.kozvetlen a { grid-template-columns: 40px minmax(0, 1fr); padding: 12px 0; }
+.kozvetlen .ikon { width: 40px; height: 40px; }
+.kozvetlen svg { width: 19px; height: 19px; }
+.kozvetlen strong { font-size: 1rem; }
+.kozvetlen small, .adatlap dt { font-size: .64rem; }
+.adatlap dd { font-size: .93rem; }
+.adatlap div { padding: 10px 0; }
+.urlap h3 { font-size: 1.2rem; }
+.mezo label { font-size: .66rem; }
+.mezo input, .mezo select, .mezo textarea { min-height: 44px; padding: 10px 12px; font-size: .95rem; }
+.urlap__demo { font-size: .8rem; }
+
+/* lábléc, mobil sáv, aloldal */
+.lab__felso img { height: 56px; }
+.lab__felso p { font-size: .88rem; }
+.lab ul { font-size: .87rem; }
+.lab__cim { font-size: .66rem; }
+.lab__racs { padding-block: 38px 26px; }
+.mcta a { min-height: 50px; font-size: .92rem; }
+@media (max-width: 1000px) { body { padding-bottom: calc(50px + env(safe-area-inset-bottom)); } }
+.lapfej__tel a { font-size: 1.25rem; }
+.lapfej__tel .lapfej__mail { font-size: .9rem; }
+.ugro a b { font-size: .98rem; }
+.ugro a { padding-block: 12px 14px; }
+.ugrosav a { font-size: .68rem; padding: 13px 12px 10px; }
+.demo { font-size: .7rem; }
+.jogi h2 { font-size: 1.15rem; }
