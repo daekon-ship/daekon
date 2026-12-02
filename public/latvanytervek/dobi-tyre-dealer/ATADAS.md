@@ -1,83 +1,60 @@
-# Dobi Tyre Dealer Kft. – látványterv, 1. kör (2026.12.02.)
+# Dobi Tyre Dealer Kft. – látványterv V2.0 (2026.12.02.)
 
 **Bemutató:** https://daekon-ship.github.io/daekon/latvanytervek/dobi-tyre-dealer/
-Aloldalak: `termekek.html`, `impresszum.html`, `adatkezeles.html`. Nem indexelhető (`noindex, nofollow`), nem éles, az űrlap nem küld és nem tárol adatot.
+Aloldalak: `termekek.html` (Kínálat), `impresszum.html`, `adatkezeles.html`.
+**V1 mentés:** `v1/` → https://daekon-ship.github.io/daekon/latvanytervek/dobi-tyre-dealer/v1/ (változatlan, csak az archív jelölés került rá).
+Nem indexelhető (`noindex, nofollow`), nem éles, az űrlap nem küld és nem tárol adatot. Webshop, kosár, ár, regisztráció nincs.
 
-## Forrásanyag
-- Ügyfél e-mailje (2026.12.02.): alap, 1–2 oldalas bemutatkozó oldal, **webshop nélkül**, 7–10 kép; targoncagumi, -ülés, -villa értékesítés; biztonságtechnikai, szerkezeti és fővizsgálatok **intézése**; „a design a névjegyem alapján”.
-- Névjegykártya + 3 termékfotó (eredetik: `_forras/`; a beszerelt ülés eredetije a látható rendszám miatt nincs a repóban).
+## Miért teljes újratervezés
+Az ügynökség (Roland) a V1-et elutasította: nem volt elég prémium, ipari és kereskedelmi. A V2 nulláról épült: új tipó, új rács, új szekciórend, új mozgás. A V1-ből csak a valós adatok, a képek és a logó maradtak.
 
-## Három irány (és a választás)
-1. **„Futófelület” – választott.** Fehér alap, a névjegy kék–fekete–ezüst sávjai ferde vágásként; döntött, kondenzált címek a logó dőlésére; a hős alatt futófelület-szalag, ami görgetésre gördül. Legközelebb áll a névjegyhez, iparias, de rendezett.
-2. „Raktárcsarnok” – sötét, grafit alap, kék fénycsíkok. Elvetve: a névjegy fehér alapú, a logó fehér körvonalai sötéten elvesznek.
-3. „Műszaki adatlap” – rácsos, táblázatos, mérethálós. Elvetve fő irányként (túl hideg, ügynökségi), de a villa-rajzban és az ajánlatkérési „mit írjon meg” listákban visszaköszön.
+## Kutatás
+11 európai és hazai oldal (VETTER, bigtyres, TVH, Continental, Trelleborg, Grammer, Watts, Bolzoni, KAUP, Niketrans, Zsolaka) – részletek és a beépített tanulságok: `KUTATAS.md`. Ezekről az oldalakról képernyőképet nem lehetett készíteni (a munkakörnyezet hálózata nem engedi), az elemzés a letöltött szerkezeten, szövegen és prospektusokon alapul.
 
-## Arculat (a névjegyről mérve)
-| Szerep | Szín | Honnan |
-|---|---|---|
-| Fő kék | `#0B5EAC` | névjegy alsó sáv / logó (medián `#0B5EAC`, `#0F5DA6`) |
-| Mély kék (hover, árnyék) | `#08467F` | származtatott |
-| Fekete | `#111110` | logó festékfolt (`#10100E`) |
-| Ezüst | `#BCBDC1` | névjegy szürke sáv |
-| Grafit | `#6D6E71` | „KFT” felirat, ikonkockák |
-| Háttér | `#FFFFFF`, `#F7F7F8`, `#EEEFF1` | – |
+## Koncepció: „raktári címke”
+- **Az első képernyőn minden benne van:** H1 („Targoncagumik és alkatrészek. Az ipari munkavégzés alapjai.”), egymondatos alcím, ajánlatkérés + telefonszám gomb, és alatta a fekete **termékindex** (01 Gumik · 02 Ülések · 03 Villák) fotóval/rajzzal.
+- **Aszimmetrikus, váltakozó szekciók:** 01 Gumik – sötét, kifutó nagy fotó + méretleolvasó blokk; 02 Ülések – fehér, két fotóból álló átfedő kollázs; 03 Villák – műszaki rajzlap (nincs villafotó); kék „Így kér ajánlatot” sáv; grafit, **másodlagos** vizsgálati sáv; aszimmetrikus galéria; kapcsolat + sötét űrlap.
+- **Formavilág a névjegyről:** kék–ezüst ferde sávpár (hős fotó alja, kollázs, lábléc, aloldal fejléc), a fotó ferde bal éle, vágott sarkú gombok nyílblokkal, számozott címkék, hajszálvonalak. Lekerekítés és színátmenet nincs.
 
-Kontraszt (mérve): kék/fehér 6,5:1 · grafit/fehér 5,1:1 · leírások a fekete szekción 9,7:1 · lábléc szöveg ≥ 4,5:1.
+## Arculat
+| Szerep | Szín |
+|---|---|
+| Fő kék (névjegy) | `#0B5EAC` |
+| Mély kék | `#094D8E` |
+| Világos kék (csak sötét alapon) | `#6AA8E6` |
+| Fekete / grafit | `#0E0E0E` / `#18191B` |
+| Ezüst (névjegy) | `#BCBDC1` |
+| Grafit szöveg (névjegy „KFT”) | `#6D6E71` |
 
-**Logó:** a névjegyről vágva, a fehér háttér átlátszóvá alakítva (`img/logo-dobi-tyre-dealer.png`, 785 px széles; fejléc: `-480.webp`). Csak világos háttéren használható (a betűk fehér körvonala sötéten eltűnik). **Az eredeti, jobb minőségű logófájl (vektor / nagy felbontás) kell az élesítéshez.** A bal szélen a festékfolt a névjegy széle miatt egyenesen végződik.
+**Tipó:** Archivo (OFL), egyetlen változó fájl helyben (`fonts/archivo-var.woff`, 85 KB; wght 400–900, wdth 75–125). Címek: wdth 75, 850, nagybetűs; H1 max. 49 px, H2 max. 42 px – mérsékelt méret. Kenyérszöveg 17 px. Címkék: 11–12 px, 0,16 em betűköz.
+**Logó:** a névjegyről kivágott változat (V1-ből) – világos háttéren; a láblécben fehér sávon. **Jobb minőségű eredeti logó kell.**
 
-**Tipó:** Roboto (OFL), saját tárhelyen, változó font (wdth 75–100, wght 400–900), latin + latin-ext részhalmaz, ~110 KB a kettő. Címek: wdth 75, dőlt, 800 – a névjegy logójának karaktere. Kenyérszöveg: 17 px, 400. Méretek mérsékeltek: H1 max 50 px, H2 max 39 px.
-
-**Térközök:** szekció 76–132 px (`--sec`), tartalom max 1200 px, oldalmargó 20–44 px. Gombok: −12°-os ferde paralelogramma (a logó dőlése).
-
-## Szerkezet
-- **Főoldal:** fejléc + hívásgomb · hős (H1, 2 CTA, telefon/e-mail) · futófelület-szalag · termékek (gumi / ülés / villa, mindhez ajánlatkérő gomb) · vizsgálatok (sötét) · bemutatkozás + cégadat-tábla · galéria · ajánlatkérés (demó űrlap + tel + mailto) · lábléc.
-- **Termékek és szolgáltatások:** fejléc fotómozaikkal, ragadós ugrósáv, kategóriánként „mit érdemes megírni az ajánlatkéréshez” lista, előre kitöltött tárgyú **és törzsű** e-mail gombok, vizsgálatok, szűrhető galéria, közvetlen kapcsolat.
-- Mobilon alsó hívássáv (Hívás / Ajánlatkérés), ami az ajánlatkérő szekcióban, a láblécben és nyitott menünél eltűnik, és a body alsó paddingja miatt semmit nem takar.
-
-## Mozgás (Motion 11.18.2, helyben – `js/vendor/`)
-1. **Betöltés:** a hős elemei lépcsőzetesen úsznak be (0,6 s, 80 ms lépcső); a fotó a névjegy ferde vágása mentén nyílik ki (clip-path, 1 s). Aloldalon a fejléc sávjai csúsznak be.
-2. **Görgetés:** a futófelület-szalag mintája a görgetéssel együtt halad – „gördül a gumi”.
-3. **Belépés:** minden `[data-rv]` elem egyszer, finoman felúszik (inView, 15%).
-4. **Termékfotók:** visszafogott parallaxis a kereten belül, csak asztali nézetben.
-5. **Interakció:** mobilmenü, galéria-szűrés, nagyító képváltás, űrlap-visszajelzés.
-`prefers-reduced-motion` vagy Motion nélkül minden azonnal látszik (az `anim` osztályt csak a betöltött Motion tartja meg). Nincs töltőképernyő, nincs görgetés-eltérítés.
+## Mozgás (Motion 11.18.2, helyben)
+1. Betöltés: hős szöveg lépcsőzetesen (70 ms), a fotó a ferde vágás mentén nyílik (1 s), majd a kék–ezüst sávok és a termékindex.
+2. Görgetés: szöveg felúszik; a képek balról jobbra „lehúzódnak” (clip-path); a műszaki rajzok vonalai megrajzolódnak; a gumifotó finom parallaxisa (asztali); az ajánlatkérés-lépések fehér vonala a görgetéssel töltődik.
+3. `prefers-reduced-motion` vagy Motion hiánya esetén minden azonnal látszik. Nincs töltőképernyő, nincs görgetés-eltérítés.
 
 ## Fotók
-| Fájl | Tartalom | Felhasználás |
-|---|---|---|
-| `targoncagumi-feher-*.webp` | fehér tömörgumik ikerkeréken, piros targonca | hős, Termékek 01, galéria, OG-kép |
-| `targoncaules-beszerelve-*.webp` | új fekete ülés zöld targoncában | Termékek 02, galéria (a háttérben látszó rendszám elmosva) |
-| `targoncaules-uj-csomagolt-*.webp` | új ülés gyári fóliában (a telefonos képernyőkép fekete sávjai levágva) | galéria, aloldal |
-WebP, 800/1600 (ill. 600/1080) px, `srcset`, lusta betöltés, valós ALT-szövegek. **Villáról nincs fotó:** helyén vonalas műszaki rajz „Illusztráció” címkével, a galériában szaggatott keretes fotóhelyek (főoldal 1, aloldal 4). Kép bővítése: egy `<figure class="g" data-kat="gumi|ules|villa">` blokk a galériába.
+Csak az ügyfél 3 saját fotója, új vágásokkal: hős (ikerkerék), gumi-közeli (futófelület), ülés a fülkében (rendszám elmosva), csomagolt ülés. Villáról nincs fotó → műszaki rajz „Illusztráció” jelöléssel + fotóhelyek a galériában (főoldal 1, Kínálat 4).
 
-## Egyszerű admin – előkészítve, nem építve
-A galéria egységes `<figure>` blokkokból áll `data-kat` kategóriával, így egy későbbi admin (feltöltés, törlés, csere, sorrend, cím, kategória) ezeket egy JSON-ból generálhatja. Ha kell: PHP + JSON tár, munkamenetes jelszavas belépés, CSRF-token, csak JPEG/PNG/WebP, ≤ 8 MB, szerveroldali átméretezés WebP-re. Jóváhagyásig nincs háttérrendszer.
+## Belső finomítási körök (Playwright, teljes oldalas képek 1440 és 390 px-en, szemrevételezve)
+1. **1. kör:** a H1 hat sorba tört → oszlopszélesség és méret igazítva (4 sor asztalon); a villa-ikon „L” betűnek látszott → valódi villasziluett (horgok, sarokív, elvékonyodó csúcs); a méretjelölés felirata a gumirajzon ütközött → mutatóvonal + címke; a villarajz feliratai kilógtak → nézet bővítve; kék sávon a fekete gomb nyílblokkja beleolvadt → sötét blokk; a gumi-szekció ugyanazt a fotót ismételte → közeli vágás.
+2. **2. kör:** aloldalak V2-re építve; mobil H1 5 sorra; méretblokk mobilon kétoszlopos; kollázsfelirat rövidítve; jogi oldalak fejléce.
+3. **3. kör:** Kínálat fejléc szövegkontraszt, e-mail-link mérete; galéria utolsó sora hézagos volt → 3×4 oszlop; 1024–1260 px között a termékindex nevei rácsúsztak a nyilakra → nyíl elrejtve, kisebb bélyegkép.
 
-## Tesztek (ténylegesen mérve, Playwright/Chromium)
-- 4 oldal × 7 szélesség (320, 360, 390, 768, 1024, 1440, 1920) = 28 nézet: **vízszintes túlcsordulás 0, konzolhiba 0**, minden animált elem láthatóvá válik.
-- Működés (390 px): mobilmenü nyit/zár (Esc is), termék-CTA előválasztja a kategóriát, űrlap-validáció hibaüzenetekkel, sikeres demó-visszajelzés, nagyító (nyilak, Esc, lapozás, érintéses húzás), galériaszűrő, mobil hívássáv megjelenése, 15 `tel:` és 5 `mailto:` link, hibás belső horgony 0, relatív linkek mind elérhetők.
-- Fejléc-hierarchia: oldalanként 1 H1, H2–H3 sorrendben. Minden képnek van ALT-ja.
-- **Lighthouse nem futott** (a munkakörnyezetben nincs telepítve, és nem telepíthető) – pontszámot nem jelentünk. A publikált URL-en Chrome DevToolsból mérhető.
+## Tesztek (ténylegesen mérve, Chromium/Playwright)
+- 5 oldal (4 V2 + V1 mentés) × 7 szélesség (320, 360, 390, 768, 1024, 1440, 1920) = **35 nézet: vízszintes túlcsordulás 0, konzolhiba 0, rejtve maradt animált elem 0.**
+- Működés: mobilmenü (Esc is), termék-CTA előválasztja a kategóriát, űrlap-validáció, demó-visszajelzés, nagyító (nyilak, Esc, lapozás), galériaszűrő, mobil hívássáv, belső horgonyok és relatív linkek – mind rendben.
+- Fejlécek: oldalanként 1 H1; minden képnek ALT. Kontraszt: kék/fehér 6,5:1, szürke szöveg sötéten ≥ 7:1, `#6AA8E6` fekete alapon ≥ 7:1.
+- **Lighthouse nem futott** (nem telepíthető itt) – pontszámot nem jelentünk.
 
 ## SEO
-Title és meta description oldalanként egyedi (főoldal: a briefben javasolt), szemantikus HTML, Organization JSON-LD a valós cégadatokkal, Open Graph + saját OG-kép. Kulcstémák természetes szövegben (targoncagumi, -ülés, -villa, targoncavizsgálat, szerkezeti/fő/biztonságtechnikai vizsgálat, Debrecen) – halmozás nélkül. Országos kiszolgálás nincs feltüntetve. Éleshez: `_eles/robots.txt`, `_eles/sitemap.xml` (domain cserélendő), a canonical tagek a `<head>`-ben kikommentezve várnak.
+Egyedi title/description (főoldal a brief szerint), szemantikus HTML, Organization JSON-LD valós adatokkal, Open Graph. Éleshez: `_eles/robots.txt`, `_eles/sitemap.xml`, kikommentezett canonical.
 
-## Szándékosan kimaradt / ügyféllel egyeztetendő
-- **A névjegyen „Targonca gumik forgalmazása, szerelése, vágása” áll**, az e-mailben csak értékesítés. A szerelés és a gumivágás **nincs** az oldalon – ha az ügyfél megerősíti, beírjuk.
-- Személyes ügyfélfogadás a székhelyen? (Most: csak „bejegyzett székhely”.)
-- Kiszolgált terület (Debrecen és környéke? országos?) – nincs feltüntetve.
-- Targoncavilla-fotók és további gumi/ülés fotók (cél 7–10 kép).
-- Jobb minőségű logófájl.
-- Domain, tárhelyszolgáltató adatai (impresszum), a nyilvántartó cégbíróság megerősítése, az adatkezelés megőrzési ideje.
-- Kér-e űrlapot az élő oldalra, vagy elég a telefon + e-mail?
-- Márkák, árak, készlet, szállítási idő, garancia: **szándékosan nincs** – csak igazolt adat kerülhet fel.
-
-## Élesítés előtti teendők
-1. `noindex` törlése, canonical + `_eles/robots.txt`, `sitemap.xml` a végleges domainnel; a „Látványterv” szalag törlése.
-2. Űrlap: vagy kivétel, vagy szerveroldali küldés (validáció, CSRF, rate limit, spamvédelem) – és az adatkezelési tájékoztató véglegesítése hozzá.
-3. Tárhely, HTTPS, impresszum kitöltése; logó csere jobb minőségűre.
-4. Lighthouse-mérés a végleges tárhelyen.
+## Ügyféllel egyeztetendő (változatlan)
+- A névjegyen „forgalmazása, szerelése, vágása” áll – a szerelés és a gumivágás **nincs** az oldalon, amíg Dávid meg nem erősíti.
+- Személyes ügyfélfogadás a székhelyen? Kiszolgált terület? Villafotók és további képek (cél 7–10). Jobb logófájl. Domain, tárhely, cégbíróság, adatmegőrzési idő. Kell-e űrlap élesben.
+- Márka, ár, készlet, határidő, garancia: szándékosan nincs.
 
 ## Fájlok
-`index.html` (főoldal, a fejléc/lábléc forrása) · `_forras/build.py` + `_forras/test-*.html` → aloldalak (`python3 _forras/build.py`) · `css/dobi.css` · `js/dobi.js` · `fonts/` (Roboto, OFL) · `img/` · `_forras/` (eredeti képek) · `_eles/` (élesítési sablonok) · `v-*.png` (előnézetek).
+`index.html` (főoldal, közös fejléc/lábléc forrása) · `_forras/build.py` + `_forras/test-*.html` → aloldalak · `css/dobi.css` · `js/dobi.js` · `fonts/` · `img/` (`v2-*` az új vágások) · `KUTATAS.md` · `v1/` (mentés) · `v-*.jpg` (előnézetek) · `_eles/`.

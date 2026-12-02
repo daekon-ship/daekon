@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Aloldalak összeállítása: a fejléc, lábléc, ikonkészlet és nagyító az index.html-ből jön,
-így minden oldal ugyanazt használja. Futtatás: python3 _forras/build.py (a mappa gyökeréből)."""
+"""V2.0 aloldalak összeállítása. A fejléc, lábléc, ikonkészlet, mobil hívássáv és nagyító az index.html-ből jön,
+így minden oldal ugyanazt használja. Futtatás a mappa gyökeréből: python3 _forras/build.py"""
 import re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 idx = (root / 'index.html').read_text()
@@ -9,19 +9,23 @@ def cut(a, b):
     i = idx.index(a); j = idx.index(b, i) + len(b); return idx[i:j]
 
 sprite = cut('<svg width="0" height="0"', '</svg>\n')
-header = cut('<div class="demo-szalag">', '</nav>\n\n<main') [:-len('\n\n<main')]
+header = cut('<div class="demo">', '</nav>\n\n<main')[:-len('\n\n<main')]
 footer = cut('<footer class="lab">', '</footer>')
 mcta = cut('<div class="mcta"', '</div>')
 nagy = cut('<div class="nagyito"', '<svg><use href="#i-jobb"/></svg></button></div>\n</div>')
+villa = cut('<svg viewBox="0 -34 580 380"', '</svg>')
 
-def sub_nav(h, aktiv):
-    h = re.sub(r'href="#(termekek|vizsgalatok|rolunk|galeria|ajanlat)"', r'href="./#\1"', h)
-    h = h.replace('href="termekek.html">Részletes kínálat', 'href="termekek.html"' + (' aria-current="page"' if aktiv == 'termekek' else '') + '>Részletes kínálat')
+def sub(h, aktiv, sajat_kapcsolat):
+    h = re.sub(r'href="#(gumik|ulesek|villak|vizsgalatok|kapcsolat|galeria)"', r'href="./#\1"', h)
+    h = h.replace('href="v1/"', 'href="v1/"')
+    if aktiv == 'termekek':
+        h = h.replace('<a href="termekek.html">Kínálat</a>', '<a href="termekek.html" aria-current="page">Kínálat</a>')
     return h
 
-def page(fn, title, desc, body, aktiv='', extra_head=''):
-    h = sub_nav(header, aktiv)
-    m = mcta.replace('href="#ajanlat"', 'href="./#ajanlat"')
+def page(fn, title, desc, body, aktiv=''):
+    h = sub(header, aktiv, False)
+    m = mcta if fn == 'termekek.html' else mcta.replace('href="#kapcsolat"', 'href="./#kapcsolat"')
+    body = body.replace('%%VILLARAJZ%%', villa)
     html = f'''<!doctype html>
 <html lang="hu">
 <head>
@@ -31,7 +35,7 @@ def page(fn, title, desc, body, aktiv='', extra_head=''):
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
 <!-- <link rel="canonical" href="https://VEGLEGES-DOMAIN.hu/{fn}"> -->
-<meta name="theme-color" content="#0B5EAC">
+<meta name="theme-color" content="#0E0E0E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:site_name" content="Dobi Tyre Dealer Kft.">
@@ -39,10 +43,11 @@ def page(fn, title, desc, body, aktiv='', extra_head=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="img/og-dobi-tyre-dealer.jpg">
 <link rel="icon" href="img/logo-dobi-tyre-dealer-480.png">
+<link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/dobi.css">
 <script>
   (function(d){{ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ d.classList.add('anim'); setTimeout(function(){{ if (!window.Motion) d.classList.remove('anim'); }}, 2500); }} }})(document.documentElement);
-</script>{extra_head}
+</script>
 </head>
 <body>
 {sprite}
@@ -71,5 +76,4 @@ for fn, title, desc, aktiv in [
     ('impresszum.html', 'Impresszum | Dobi Tyre Dealer Kft.', 'A Dobi Tyre Dealer Kft. weboldalának impresszuma: cégadatok, elérhetőség, tárhelyszolgáltató.', ''),
     ('adatkezeles.html', 'Adatkezelési tájékoztató | Dobi Tyre Dealer Kft.', 'A Dobi Tyre Dealer Kft. adatkezelési tájékoztatója a telefonos, e-mailes és űrlapos megkeresésekhez.', ''),
 ]:
-    body = (root / '_forras' / ('test-' + fn)).read_text()
-    page(fn, title, desc, body, aktiv)
+    page(fn, title, desc, (root / '_forras' / ('test-' + fn)).read_text(), aktiv)
