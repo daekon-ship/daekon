@@ -101,6 +101,8 @@ window.UZIEL_HU = {
   "xsec.bore": "Furat · szállított közeg",
   "xsec.cap": "Kizárólag szemléltető vázlat – nem egy konkrét UZIEL- vagy gyártói termék. Az A, B és C jelölés a mellette felsorolt megfigyelt jelenségekre utal.",
 
+  "svc.more": "Részletek",
+  "test.matT2": "FAT · típusvizsgálat · API 7K / 16C / 17K (17B) programok · anyagminősítés",
   "svc.label": "Mérnöki szolgáltatások",
   "svc.title": "Nyolc szakterület, egy tömlőrendszer.",
   "svc.intro": "Mérnöki támogatás a termék teljes életciklusában – az első tervezési tanulmánytól a terepről visszaérkezett tömlő szétbontásáig.",

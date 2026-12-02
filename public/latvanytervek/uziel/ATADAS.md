@@ -77,3 +77,6 @@ A tesztkörnyezet nem érte el a Wikimedia szervereit, ezért a fotókat helyett
 5. Végleges domain, impresszum- és adatkezelési adatok (cégjegyzékszám, adószám) – ezek nincsenek meg.
 6. Kell-e mindkét nyelv az élesített oldalon? (A kétnyelvűség egyelőre csak javaslat.)
 7. Tanúsítványok: az oldal kifejezetten jelzi, hogy az API/ISO hivatkozások nem az UZIEL saját tanúsítványai. Ha van saját tanúsítvány, azt igazolással lehet feltüntetni.
+
+## V1.1 – kompaktabb oldal (2026.12.02.)
+Kérésre rövidítve: asztali nézetben kb. 15 400 → 8 500 px, mobilon kb. 22 200 → 14 500 px. Kikerült a 6 pilléres blokk, a „Kiemelt vizsgálati területek” lista, a végszerelvény-rajzok szekció (a tartalma a 08-as szolgáltatásban szerepel) és az MBR-vázlat. A 8 szolgáltatás kétoszlopos rácsba került, a részletek lenyithatók („Scope / Részletek”). A fotómozaik 3 képre szűkült (P-51, OSX-1, himbás kutak), a vizsgálati programok összevonásra kerültek a mátrixszal, a szekcióközök csökkentek.
