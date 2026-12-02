@@ -1,4 +1,17 @@
-# Dobi Tyre Dealer Kft. – látványterv V2.1 (2026.12.02.)
+# Dobi Tyre Dealer Kft. – látványterv V3 (2026.12.02.)
+
+**V3 – letisztult ipari katalógus** (Roland: a V2.1 „nem elég jó, nem elég prémium”; zavarta a fotók hatása, az elrendezés, a tipográfia és a színek – a választott irány: letisztult katalógus).
+- **Mentések:** `v1/`, `v2/` (V2.1) – változatlanok, archív jelöléssel.
+- **Fotók:** a 3 saját fotóból egységes 5:4-es keretek, szoros vágás a termékre (kevesebb parkoló, autó), egységes színkezelés (telítettség −18%, enyhe kontraszt), szürke kerethátter, alatta hajszálvonalas képaláírás. Új fájlok: `img/v3-*`.
+- **Tipó:** Archivo, mondatkezdő (nem csupa nagybetű), 600-as vastagság, enyhén széles (104%), szűk betűköz. H1 max 41 px, H2 max 31 px, törzs 16 px. A második H1-sor szürke („Az ipari munkavégzés alapjai.”).
+- **Színek:** fehér + papír (#F5F5F3), tinta (#141518), a névjegy kékje csak gombokon, számokon, linkeken; a kék–ezüst sávpár egyetlen apró jelként. Nincs fekete szekció, nincs színátmenet, nincs lekerekítés.
+- **Elrendezés:** 12 hasábos rács; hős (szöveg + keretes fotó) → hajszálvonalas termékjegyzék (01–03) → katalógustételek egységes rendben (szám · kép · leírás + „Ajánlatkéréshez” adattábla + gomb) → ajánlatkérés menete → vizsgálatok táblázatos, másodlagos listában → 3 hasábos galéria → kapcsolat világos űrlappal → világos lábléc.
+- **Mozgás (Motion):** finom felúszás, képek lassú beúszása enyhe nagyításból, a rajzok vonalai megrajzolódnak.
+- **Tesztek (mérve):** 6 oldal (4 V3 + V1 + V2 mentés) × 7 szélesség = 42 nézet: túlcsordulás 0, konzolhiba 0, rejtve maradt elem 0; menü, űrlap, nagyító, szűrő, hívássáv, linkek rendben. Lighthouse nem futott.
+- A „non-marking” megnevezés a fotóból következtetett – **Dáviddal megerősítendő.**
+
+---
+## Korábbi kör (V2.1) leírása
 
 **V2.1 – vizuális audit (Roland kérésére: „túl nagy minden”):** az egész méretrendszer visszavéve – törzsszöveg 16 px, H1 max 38 px (mobil 23–30 px), H2 max 30 px, H3 20 px, gombok 48 px magasak (V2.0: 54), fejléc 74/60 px, logó 52/40 px, termékindex-bélyegek 64/52 px, címkék 10–11 px, szekciótávolság 56–96 px, űrlapmezők 44 px, mobil hívássáv 50 px. A gumifotók `nyomot nem hagyó` felirata szakmai „non-marking” megnevezésre cserélve (hős címke: „Fehér tömörgumi · Non-marking kivitel”). **Dáviddal megerősítendő, hogy non-marking gumit forgalmaz** – ez a fotóból következtetett adat.
 

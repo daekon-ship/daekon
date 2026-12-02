@@ -14,7 +14,7 @@
 
   /* ---------- Fejléc + mobil hívássáv ---------- */
   var hdr = $('#fejlec'), mcta = $('#mcta'), fiok = $('#fiok'), lab = $('.lab');
-  var celzona = $('#kapcsolat'), elso = $('.index') || $('.lapfej');
+  var celzona = $('#kapcsolat'), elso = $('.jegyzek') || $('.lapfej');
   function onScroll() {
     hdr.classList.toggle('is-gorgetve', window.scrollY > 8);
     if (!mcta) return;
@@ -164,7 +164,7 @@
   }, { amount: 0.15 });
   M.inView('[data-rv-kep]', function (a) {
     var el = a && a.target ? a.target : a;
-    M.animate(el, { opacity: [0, 1], clipPath: ['inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 0%)'] }, { duration: 0.9, ease: ease }).then(function () { el.style.clipPath = ''; });
+    M.animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 1.0, ease: ease }).then(function () { el.style.transform = ''; }); var im = el.querySelector('img'); if (im) M.animate(im, { scale: [1.06, 1] }, { duration: 1.4, ease: ease });
   }, { amount: 0.12 });
 
   // 3) Műszaki rajzok – a vonalak „megrajzolódnak”, amikor a rajz a képbe ér.
