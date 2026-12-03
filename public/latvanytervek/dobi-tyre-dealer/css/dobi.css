@@ -278,3 +278,59 @@ p { margin: 0 0 1em; }
 .vizsga p.felirat { font-size: .7rem; margin: 0 0 12px; color: var(--szoveg-3); }
 .hos__kep figcaption { right: auto; left: 8%; bottom: -2px; }
 @media (max-width: 860px) { .hos__kep figcaption { left: 0; bottom: 0; } }
+
+/* ============================================================
+   V5.1 – kisebb, egyszerűbb, kézzel tervezett hatás
+   Az ügyfél fotói eredeti, teljes képként (nincs kivágás, nincs körbevágás).
+   ============================================================ */
+h1 { font-size: clamp(1.45rem, 1.15rem + 1vw, 1.9rem); line-height: 1.2; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.25rem, 1.08rem + .6vw, 1.5rem); letter-spacing: -.01em; }
+h3 { font-size: 1.05rem; }
+body { font-size: 15.5px; }
+.gomb { min-height: 42px; font-size: .9rem; padding: 0 18px; }
+.hos { padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 64px); }
+.hos__racs { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 56px; }
+.hos__logo { width: min(100%, 280px); margin: 0 0 24px -4px; }
+.hos h1 { max-width: 24ch; }
+.hos__bev { font-size: .98rem; margin: 12px 0 22px; }
+.hos__kep { display: block; min-height: 0; margin: 0; }
+.hos__kep img { width: 100%; height: auto; filter: none; }
+.hos__kep figcaption { position: static; padding-top: 8px; font-size: .78rem; color: var(--szoveg-3); }
+@media (max-width: 860px) { .hos__logo { width: 220px; margin-bottom: 18px; } .hos__kep img { width: 100%; } }
+
+.szekfej { display: block; margin-bottom: 24px; }
+.szekfej .bev { margin: 6px 0 0; font-size: .93rem; }
+.termekek { margin-inline: 0; gap: 28px; border-top: 0; }
+.termek, .termek:first-child, .termek:last-child { padding: 0; border: 0; }
+.termek__kep { margin: 0 0 14px; aspect-ratio: 16 / 9; background: #E6E6E2; overflow: hidden; }
+.termek__kep img { width: 100%; height: 100%; object-fit: cover; }
+.termek__kep--ures { display: grid; place-items: center; padding: 16px; text-align: center; font-size: .82rem; color: var(--szoveg-3); border: 1px dashed var(--vonal-2); background: transparent; }
+.termek h3 { margin: 0 0 6px; }
+.termek p { font-size: .9rem; margin: 0 0 12px; }
+.szlink { font-size: .88rem; }
+@media (max-width: 900px) { .termekek { gap: 30px; } .termek, .termek:first-child, .termek:last-child { padding: 0; border: 0; } }
+
+.vizsga { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.vizsga h2 { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.4rem); }
+.vizsga li b { font-size: .9rem; }
+
+.galeria { grid-template-columns: 1fr 1fr .62fr; align-items: start; gap: 14px; }
+.g button { aspect-ratio: auto; background: transparent; }
+.g img { height: auto; }
+.g figcaption { font-size: .78rem; color: var(--szoveg-3); }
+@media (max-width: 860px) { .galeria { grid-template-columns: 1fr 1fr; } .g--allo { grid-column: span 1; } }
+@media (max-width: 520px) { .galeria { grid-template-columns: minmax(0, 1fr); } .g--allo img { max-width: 70%; } }
+
+.kapcs h2 { margin-bottom: 0; }
+.urlap h3 { font-size: 1rem; }
+.kozvetlen strong { font-size: .95rem; }
+.lab__logo { height: 44px; }
+.fejlec__logo img { height: 42px; }
+@media (max-width: 860px) { .fejlec__logo img { height: 36px; } }
+@media (max-width: 860px) {
+  .hos__racs, .vizsga { grid-template-columns: minmax(0, 1fr); }
+  .hos h1 { max-width: none; }
+}
+.reszlet .termek__kep { margin: 0; }
+.reszlet { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+@media (max-width: 860px) { .reszlet { grid-template-columns: minmax(0, 1fr); } }

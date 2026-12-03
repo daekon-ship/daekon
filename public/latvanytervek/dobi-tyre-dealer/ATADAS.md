@@ -1,3 +1,13 @@
+# Dobi Tyre Dealer Kft. – látványterv V5.1 (2026.12.03.)
+
+**V5.1** (Roland: „túl AI-os”, „minek vágtad körbe a képeket – direkt azért küldte, hogy ne vágd össze”, „túl nagy”):
+- **Fotók eredeti formában:** Dávid képei teljes képként, kivágás és körbevágás nélkül (a csomagolt ülés képéről csak a telefonos képernyőkép fekete sávjai lettek levágva; a beszerelt ülés képén egy idegen autó rendszáma elmosva). A V4-es kivágott termékképek (`img/v4-*`) a főoldalon már nincsenek használva.
+- **Kisebb méretek:** H1 max 30 px, H2 max 24 px, törzs 15,5 px, logó a nyitóképben 280 px (mobil 220 px), gombok 42 px.
+- **Kevesebb „AI-jel”:** nincs nagybetűs felirat minden cím felett, nincs 01/02/03 számozás, nincs szürke második címsor, nincs árnyék, sávdísz vagy stúdióhatás; egyszerű, tárgyszerű szöveg.
+- Szerkezet maradt (V5): nyitókép → Amit forgalmazunk → Vizsgálatok → Képek → Ajánlatkérés.
+- **Tesztek (mérve):** 8 oldal × 7 szélesség = 56 nézet, túlcsordulás 0, hiba 0; funkciók rendben.
+
+---
 # Dobi Tyre Dealer Kft. – látványterv V5 „Összeszedett” (2026.12.03.)
 
 **V5** (Roland: a V4 „vágós”, mobilmenü pontjai minden egyes képhez külön visznek, a logó nem látszik rendesen, „teljesen tervezd újra”).

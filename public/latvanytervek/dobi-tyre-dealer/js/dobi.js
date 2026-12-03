@@ -156,9 +156,8 @@
   if (sav.length) M.animate(sav, { x: [-80, 0], opacity: [0, 1] }, { duration: 0.7, delay: M.stagger(0.08, { startDelay: 0.6 }), ease: ease });
   var ht = $('[data-hos-termek]');
   if (ht) {
-    M.animate(ht, { opacity: [0, 1], y: [28, 0], scale: [0.97, 1] }, { duration: 1.2, delay: 0.25, ease: ease });
+    M.animate(ht, { opacity: [0, 1], y: [12, 0] }, { duration: 0.8, delay: 0.2, ease: ease });
     var htImg = ht.querySelector('img');
-    if (htImg && M.scroll && !mobil.matches) M.scroll(M.animate(htImg, { rotate: [0, -3], y: [0, 40] }, { ease: 'linear' }), { target: ht.closest('section'), offset: ['start start', 'end start'] });
   }
   var ix = $$('[data-ix]');
   if (ix.length) M.animate(ix, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: M.stagger(0.08, { startDelay: 0.45 }), ease: ease });
@@ -171,7 +170,7 @@
   }, { amount: 0.15 });
   M.inView('[data-rv-kep]', function (a) {
     var el = a && a.target ? a.target : a;
-    M.animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 1.0, ease: ease }).then(function () { el.style.transform = ''; }); var im = el.querySelector('img'); if (im) M.animate(im, { scale: [1.06, 1] }, { duration: 1.4, ease: ease });
+    M.animate(el, { opacity: [0, 1], y: [12, 0] }, { duration: 0.7, ease: ease }).then(function () { el.style.transform = ''; });
   }, { amount: 0.12 });
 
   // 3) Műszaki rajzok – a vonalak „megrajzolódnak”, amikor a rajz a képbe ér.
