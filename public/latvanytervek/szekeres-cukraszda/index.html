@@ -5,21 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Zárt látványterv: amíg az ügyfél nem hagyja jóvá, nem indexelhető. Élesítéskor: lásd SEO-TERV.md -->
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Szekeres Cukrászda Mohács – családi cukrászda 1947 óta, torták, sütemények, fagylalt</title>
+<title>Szekeres Cukrászda Mohács – családi cukrászda, torták, sütemények, fagylalt</title>
 <meta name="description" content="Három generáció cukrászati tudása Mohács szívében: kézműves torták, sütemények, napi mintegy tizenöt fagylaltíz és alkalmi torták rendelésre. Dózsa György u. 2.">
-<meta name="theme-color" content="#2b1a11">
+<meta name="theme-color" content="#1f3a2d">
 <link rel="canonical" href="https://www.szekerescukraszda.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:site_name" content="Szekeres Cukrászda">
 <meta property="og:title" content="Szekeres Cukrászda – édes hagyományok, generációkon át">
 <meta property="og:description" content="Családi cukrászda Mohácson, 1947 óta. Torták, sütemények, fagylalt és alkalmi torták rendelésre.">
-<meta property="og:image" content="https://i.ytimg.com/vi/BLIJmcK_5Ms/maxresdefault.jpg">
+<!-- og:image: az ügyfél saját fotójából készül (1200×630) -->
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/playfair-normal-400_900-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope-normal-200_800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://i.ytimg.com">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")</script>
+<link rel="preload" href="fonts/baskerville-var.woff" as="font" type="font/woff" crossorigin>
+<script>(function(){var v=(new URLSearchParams(location.search).get("v")||"a").toLowerCase();if(!/^[abc]$/.test(v))v="a";document.documentElement.dataset.v=v})();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")</script>
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {
@@ -155,7 +153,6 @@
       <ul>
         <li><a href="#top">Főoldal</a></li>
         <li><a href="#kinalat">Kínálatunk</a></li>
-        <li><a href="#tortarendeles">Tortarendelés</a></li>
         <li><a href="#tortenetunk">Történetünk</a></li>
         <li><a href="#velemenyek">Vendégeink véleménye</a></li>
         <li><a href="#galeria">Galéria</a></li>
@@ -178,31 +175,50 @@
 
 <!-- 1. NYITÓKÉP – a cukrászda saját filmje háttérként -->
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__media" aria-hidden="true">
-    <img class="hero__poster" src="https://i.ytimg.com/vi/BLIJmcK_5Ms/maxresdefault.jpg" alt="" width="1280" height="720" fetchpriority="high" referrerpolicy="no-referrer">
-    <div class="hero__video" id="heroVideo"></div>
-    <div class="hero__scrim"></div>
-  </div>
-  <div class="hero__frame" aria-hidden="true">
-    <span class="hero__corner hero__corner--tl">Mohács</span>
-    <span class="hero__corner hero__corner--tr">Est. 1947</span>
-    <span class="hero__corner hero__corner--bl">Dózsa György u. 2.</span>
-  </div>
-  <div class="hero__content wrap">
-    <p class="eyebrow eyebrow--light" data-hero>Családi cukrászda · három generáció</p>
-    <h1 id="hero-title" data-hero>Édes hagyományok, <em>generációkon át.</em></h1>
-    <p class="hero__lead" data-hero>Három generáció cukrászati tudása, gondosan válogatott alapanyagok és felejthetetlen ízek Mohács szívében.</p>
-    <div class="hero__cta" data-hero>
-      <a class="btn btn--cream" href="#kinalat">Fedezze fel kínálatunkat <svg><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--ghost" href="#tortarendeles">Tortarendelési érdeklődés</a>
+  <div class="wrap hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow" data-hero>Családi cukrászda Mohácson · 1947 óta</p>
+      <h1 id="hero-title" data-hero>Édes hagyományok, <em>generációkon át.</em></h1>
+      <p class="hero__lead" data-hero>Három generáció cukrászati tudása, gondosan válogatott alapanyagok és felejthetetlen ízek Mohács szívében.</p>
+      <div class="hero__cta" data-hero>
+        <a class="btn btn--solid" href="#kinalat">Fedezze fel kínálatunkat <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--line" href="tel:+36205058077"><svg><use href="#i-phone"/></svg>+36 20 505 8077</a>
+      </div>
+      <dl class="hero__facts" data-hero>
+        <div><dt>Cím</dt><dd>Mohács, Dózsa György u. 2.</dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:+36205058077">+36 20 505 8077</a></dd></div>
+        <div><dt>Film</dt><dd><a href="#film">Nézzen be hozzánk</a></dd></div>
+      </dl>
     </div>
-  </div>
-  <div class="hero__foot wrap">
-    <button class="hero__toggle" id="heroToggle" type="button" aria-pressed="false" hidden>
-      <svg class="ic-pause"><use href="#i-pause"/></svg><svg class="ic-play"><use href="#i-play"/></svg>
-      <span>Mozgókép megállítása</span>
-    </button>
-    <a class="hero__film" href="#film">Részlet a „Szekeres Cukrászda 60” filmből · teljes film hanggal <svg><use href="#i-arrow"/></svg></a>
+    <div class="vitrin" aria-hidden="false">
+      <svg class="vitrin__svg" viewBox="0 0 520 600" role="img" aria-label="Rajzolt háromrétegű torta tortatálon – a három generáció jelképe">
+  <path class="v-arch" d="M30 600V250a230 230 0 0 1 460 0v350Z"/>
+  <path class="v-arch-line" d="M46 600V252a214 214 0 0 1 428 0v348"/>
+  <g class="v-stand">
+    <ellipse cx="260" cy="552" rx="74" ry="11"/>
+    <path d="M246 476h28l8 74h-44Z"/>
+    <ellipse cx="260" cy="474" rx="178" ry="22"/>
+  </g>
+  <g class="v-cake">
+    <g class="v-l" data-l="1"><path class="v-l1" d="M120 398V454A140 18 0 0 0 400 454V398A140 18 0 0 1 120 398Z"/></g>
+    <g class="v-l" data-l="1"><path class="v-cream" d="M120 390V398A140 18 0 0 0 400 398V390A140 18 0 0 1 120 390Z"/></g>
+    <g class="v-l" data-l="2"><path class="v-l2" d="M120 334V390A140 18 0 0 0 400 390V334A140 18 0 0 1 120 334Z"/></g>
+    <g class="v-l" data-l="2"><path class="v-cream" d="M120 326V334A140 18 0 0 0 400 334V326A140 18 0 0 1 120 326Z"/></g>
+    <g class="v-l" data-l="3"><path class="v-l3" d="M120 270V326A140 18 0 0 0 400 326V270A140 18 0 0 1 120 270Z"/></g>
+    <g class="v-l v-topg" data-l="4">
+      <path class="v-glaze" d="M120 262V286c0 24 14 24 14 0c0 30 14 30 14 0c0 16 18 16 18 0c0 10 14 10 14 0c0 30 14 30 14 0c0 24 22 24 22 0c0 16 14 16 14 0c0 24 22 24 22 0c0 16 18 16 18 0c0 24 14 24 14 0c0 10 14 10 14 0c0 24 22 24 22 0c0 16 18 16 18 0c0 24 14 24 14 0c0 24 18 24 18 0c0 24 14 24 14 0c0 30 16 30 16 0V262A140 18 0 0 1 120 262Z"/>
+      <ellipse class="v-glaze" cx="260" cy="262" rx="140" ry="18"/>
+      <ellipse class="v-shine" cx="214" cy="258" rx="54" ry="5"/>
+      <g class="v-rose"><circle cx="146" cy="269" r="7"/><circle cx="172" cy="273" r="7"/><circle cx="198" cy="275" r="7"/><circle cx="224" cy="276" r="7"/><circle cx="250" cy="277" r="7"/><circle cx="276" cy="277" r="7"/><circle cx="302" cy="276" r="7"/><circle cx="328" cy="275" r="7"/><circle cx="354" cy="272" r="7"/><circle cx="380" cy="268" r="7"/></g>
+      <g class="v-berry"><path class="v-stem" d="M248 236c2-10 8-16 16-18"/><circle cx="244" cy="246" r="11"/><circle cx="270" cy="244" r="10"/><circle cx="292" cy="250" r="9"/></g>
+    </g>
+  </g>
+  <g class="v-tags">
+    <text x="414" y="432">I.</text><text x="414" y="368">II.</text><text x="414" y="306">III.</text>
+  </g>
+</svg>
+      <p class="vitrin__cap"><span>I. Szekeres Károly, 1947</span><span>II. a második nemzedék</span><span>III. napjaink</span></p>
+    </div>
   </div>
 </section>
 
@@ -212,7 +228,7 @@
     <li><span class="trust__k">1947</span><span class="trust__v">Cukrászati hagyományok 1947 óta</span></li>
     <li><span class="trust__k">III.</span><span class="trust__v">Három generáció szakértelme</span></li>
     <li><span class="trust__k">Kézzel</span><span class="trust__v">Kézműves sütemények és fagylaltok</span></li>
-    <li><span class="trust__k">Mohács</span><span class="trust__v">Mohácsi családi cukrászda</span></li>
+    <li><span class="trust__k">61 év</span><span class="trust__v">Mohácsi családi cukrászda</span></li>
   </ul>
 </section>
 
@@ -262,8 +278,8 @@
         <div class="plate__body">
           <p class="plate__no">03</p>
           <h3>Alkalmi torták</h3>
-          <p>Születésnapra, családi ünnepre, nagyobb összejövetelre – egyedi elképzelés alapján, személyes egyeztetéssel.</p>
-          <a class="btn btn--solid btn--sm" href="#tortarendeles">Tortarendelési érdeklődés</a>
+          <p>Születésnapra, családi ünnepre, nagyobb összejövetelre – egyedi elképzelés alapján. A részleteket telefonon vagy személyesen, a cukrászdában egyeztetjük.</p>
+          <a class="btn btn--solid btn--sm" href="tel:+36205058077"><svg><use href="#i-phone"/></svg>Hívjon minket</a>
         </div>
       </article>
 
@@ -326,7 +342,7 @@
           <p class="chapter__year">1947</p>
           <h3>Szekeres Károly és a kezdet</h3>
           <p>A család cukrászati hagyománya 1947-ben indult, Szekeres Károllyal. Tőle ered a műhely alapelve: kézzel dolgozni, bevált receptek és pontos arányok szerint.</p>
-          <p class="mark-note">Egyeztetendő: 1947 Szekeres Károly szakmai pályájának kezdete vagy az első műhely éve? A jelenlegi weboldal lábléce 1965-öt említ – ez lehet a mai cukrászda megnyitása. Kérjük megerősíteni.</p>
+          <p class="mark-note">Egyeztetendő: 1947 Szekeres Károly szakmai pályájának kezdete? A cukrászda a telefonos egyeztetés szerint 61 éves – így a mai üzlet 1965-ben nyílhatott (a jelenlegi oldal lábléce is 1965-öt említ). Kérjük megerősíteni.</p>
         </li>
         <li class="chapter" data-step="2">
           <p class="chapter__year">A második nemzedék</p>
@@ -372,7 +388,6 @@
     </div>
     <div class="film__player" id="filmPlayer">
       <button class="film__facade" type="button" id="filmPlay" aria-label="A Szekeres Cukrászda bemutatkozó filmjének lejátszása (YouTube)">
-        <img src="https://i.ytimg.com/vi/BLIJmcK_5Ms/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" referrerpolicy="no-referrer">
         <span class="film__fallback" aria-hidden="true"><svg class="art"><use href="#il-bolt"/></svg></span>
         <span class="film__btn"><svg><use href="#i-play"/></svg></span>
         <span class="film__label">Film lejátszása</span>
@@ -416,80 +431,6 @@
   </div>
 </section>
 
-<!-- 7. TORTARENDELÉS -->
-<section class="sec order" id="tortarendeles" aria-labelledby="order-title">
-  <div class="wrap order__grid">
-    <div class="order__intro">
-      <p class="eyebrow">Tortarendelés</p>
-      <h2 id="order-title">Mondja el, milyen tortát <em>képzelt el</em></h2>
-      <p>Írja le az alkalmat, a dátumot és az elképzelését – ha van, csatoljon egy mintafotót is. A részleteket, a választható ízeket és az árat személyesen egyeztetjük Önnel.</p>
-      <ol class="order__steps">
-        <li><b>Érdeklődés</b> – kitölti az űrlapot</li>
-        <li><b>Egyeztetés</b> – keressük Önt telefonon vagy e-mailben</li>
-        <li><b>Elkészítés</b> – a megbeszéltek szerint, kézzel</li>
-      </ol>
-      <div class="order__call">
-        <p>Gyorsabb telefonon?</p>
-        <a href="tel:+36205058077"><svg><use href="#i-phone"/></svg>+36 20 505 8077</a>
-      </div>
-      <p class="mark-note">Egyeztetendő: rendelési határidő, választható ízek, allergénadatok, árak, átvételi feltételek – ezek a látványtervben szándékosan nem szerepelnek.</p>
-    </div>
-
-    <form class="form" id="orderForm" novalidate>
-      <div class="form__demo" role="note"><b>Bemutató űrlap.</b> Kipróbálható, de adatot nem küld el, rendelés nem jön létre.</div>
-      <div class="form__row">
-        <label class="f"><span>Név <i>*</i></span><input name="nev" autocomplete="name" required></label>
-        <label class="f"><span>Telefonszám <i>*</i></span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+ ()/-]{7,}"></label>
-      </div>
-      <div class="form__row">
-        <label class="f"><span>E-mail-cím</span><input name="email" type="email" autocomplete="email"></label>
-        <label class="f"><span>Alkalom típusa <i>*</i></span>
-          <select name="alkalom" required>
-            <option value="">Válasszon…</option>
-            <option>Születésnap</option><option>Névnap</option><option>Esküvő</option><option>Keresztelő</option>
-            <option>Évforduló</option><option>Ballagás</option><option>Céges rendezvény</option><option>Egyéb</option>
-          </select>
-        </label>
-      </div>
-      <div class="form__row">
-        <label class="f"><span>Kívánt dátum <i>*</i></span><input name="datum" type="date" required></label>
-        <label class="f"><span>Szeletek száma</span><input name="szelet" type="number" min="1" max="500" inputmode="numeric" placeholder="pl. 16"></label>
-      </div>
-      <fieldset class="f f--chips">
-        <legend>Ízvilág</legend>
-        <div class="chips">
-          <label><input type="checkbox" name="iz" value="Csokoládés"><span>Csokoládés</span></label>
-          <label><input type="checkbox" name="iz" value="Gyümölcsös"><span>Gyümölcsös</span></label>
-          <label><input type="checkbox" name="iz" value="Krémes, vaníliás"><span>Krémes, vaníliás</span></label>
-          <label><input type="checkbox" name="iz" value="Diós, mogyorós"><span>Diós, mogyorós</span></label>
-          <label><input type="checkbox" name="iz" value="Még nem tudom"><span>Még nem tudom</span></label>
-        </div>
-      </fieldset>
-      <label class="f"><span>Egyedi elképzelés</span><textarea name="elkepzeles" rows="3" placeholder="Forma, díszítés, felirat, színek…"></textarea></label>
-      <div class="f f--file">
-        <span>Referenciafotó</span>
-        <label class="drop" id="drop">
-          <input type="file" name="foto" accept="image/*" id="fileIn">
-          <span class="drop__txt">Kép kiválasztása vagy ide húzása</span>
-          <span class="drop__hint">JPG, PNG vagy HEIC – csak az Ön böngészőjében jelenik meg</span>
-          <img class="drop__prev" id="filePrev" alt="A kiválasztott referenciafotó előnézete" hidden>
-        </label>
-      </div>
-      <label class="f"><span>Egyéb megjegyzés</span><textarea name="megjegyzes" rows="2"></textarea></label>
-      <label class="consent"><input type="checkbox" name="adatkezeles" required><span>Elolvastam az adatkezelési tájékoztatót. <i>*</i> <em class="mark-inline">(a tájékoztató az ügyféllel készül el)</em></span></label>
-      <div class="form__err" id="formErr" role="alert" hidden></div>
-      <button class="btn btn--solid btn--wide" type="submit">Érdeklődés elküldése (bemutató)</button>
-    </form>
-
-    <div class="done" id="orderDone" hidden tabindex="-1">
-      <p class="eyebrow">Bemutató – nem történt adatküldés</p>
-      <h3>Így nézne ki a visszaigazolás</h3>
-      <p>Élesítés után ezen a ponton a cukrászda megkapná az érdeklődést, Ön pedig egy rövid visszaigazolást.</p>
-      <dl class="done__sum" id="doneSum"></dl>
-      <button class="btn btn--line" type="button" id="orderReset">Új érdeklődés kitöltése</button>
-    </div>
-  </div>
-</section>
 
 <!-- 8. GALÉRIA -->
 <section class="sec gallery" id="galeria" aria-labelledby="gal-title">
@@ -586,7 +527,7 @@
       <p>Hagyomány, minőség és emberség – három generáció tapasztalata 1947 óta.</p>
     </div>
     <nav class="ftr__nav" aria-label="Lábléc menü">
-      <a href="#kinalat">Kínálatunk</a><a href="#tortarendeles">Tortarendelés</a><a href="#tortenetunk">Történetünk</a>
+      <a href="#kinalat">Kínálatunk</a><a href="#tortenetunk">Történetünk</a>
       <a href="#velemenyek">Vendégeink véleménye</a><a href="#galeria">Galéria</a><a href="#kapcsolat">Kapcsolat</a>
     </nav>
     <div class="ftr__contact">
@@ -610,9 +551,15 @@
 
 <div class="mbar" id="mbar">
   <a href="tel:+36205058077"><svg><use href="#i-phone"/></svg>Hívás</a>
-  <a href="#tortarendeles" class="mbar__main">Tortarendelés</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Szekeres%20Cukr%C3%A1szda%2C%20Moh%C3%A1cs%2C%20D%C3%B3zsa%20Gy%C3%B6rgy%20u.%202" class="mbar__main" target="_blank" rel="noopener"><svg><use href="#i-route"/></svg>Útvonal</a>
 </div>
 
+<div class="variants" role="group" aria-label="Betűváltozat">
+  <span>Betű</span>
+  <a href="?v=a" data-v="a" title="Libre Baskerville + DM Sans">A</a>
+  <a href="?v=b" data-v="b" title="Young Serif + Figtree">B</a>
+  <a href="?v=c" data-v="c" title="Brygada 1918 + Hanken Grotesk">C</a>
+</div>
 <button class="marks" id="marksToggle" type="button" aria-pressed="true" title="A látványterv jelöléseinek (fotóhelyek, egyeztetendő adatok) ki- és bekapcsolása">
   <span class="marks__dot"></span><span class="marks__t">Jelölések: be</span>
 </button>

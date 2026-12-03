@@ -1,4 +1,18 @@
-# Szekeres Cukrászda – látványterv, 1. kör (2026.12.03.)
+# Szekeres Cukrászda – látványterv
+
+## 2. kör (2026.12.03.) – visszajelzés alapján
+- **Kép:** a YouTube-borítókép (gyermek látható rajta) mindenhonnan kikerült: hero, film-előkép, galéria, og:image. A nyitóképen nincs háttérvideó. A film a saját szekciójában, kattintásra indul.
+- **Színek:** az ügyfél arculati színei (telefonos egyeztetés): **bézs kavicsszürke** (≈ RAL 7032, `#b5b0a1`) és **sötét méregzöld** (`#1f3a2d`), krémfehér alappal (≈ RAL 9001). A pontos RAL-kódok megerősítendők.
+- **Betű:** a Playfair és a Manrope kikerült. Három olvasható változat közül lehet választani a jobb alsó „Betű A/B/C” kapcsolóval vagy a `?v=a|b|c` paraméterrel: A = Libre Baskerville + DM Sans (alap), B = Young Serif + Figtree, C = Brygada 1918 + Hanken Grotesk.
+- **Nyitókép:** világos osztott elrendezés. Jobbra egy boltíves „kirakatban” rajzolt háromrétegű torta épül fel rétegenként (Motion), a rétegek a három generációt jelölik.
+- **Tortarendelés kivéve:** egyszerű bemutatkozó oldal lett. Ahol tortarendelés gomb volt, ott most hívás, illetve mobilon a „Hívás / Útvonal” sáv.
+- **Új tény:** az ügyfél szerint a cukrászda 61 éves (ez összhangban van az 1965-ös láblécévvel), és háromgenerációs.
+- **Kért anyag:** az ügyfél szerint fotókból kell építkezni (a film és a cukrászda belső tere). A film képkockáihoz és fotóihoz hozzáférés kell: a videófájl vagy a fotók.
+- Teszt: 7 szélességen 0 túlcsordulás, 0 JS-hiba, funkcionális teszt 26/26.
+
+---
+
+# 1. kör (2026.12.03.)
 
 **Élő előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/szekeres-cukraszda/
 **Ügyfél:** Szekeres Cukrászda (Szekeres Finomságok Kft.), 7700 Mohács, Dózsa György u. 2., +36 20 505 8077
