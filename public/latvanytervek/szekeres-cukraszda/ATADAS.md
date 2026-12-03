@@ -1,5 +1,12 @@
 # Szekeres Cukrászda – látványterv
 
+## 3. kör (2026.12.03.)
+- **Betű:** egyetlen család, a **Jost** (helyben). Nincs változatválasztó. A dőlt kiemelések helyett álló, méregzöld kiemelés van.
+- A „saját fotó helye” feliratok, az „egyeztetendő” jelölések és a jelöléskapcsoló kikerültek az oldalról. A nyitott kérdések csak ebben a dokumentumban vannak.
+- **Galéria:** rejtve (`hidden`), a menüből is kikerült. Valódi fotók érkezésekor kapcsolható vissza (`GALLERY` tömb a `js/main.js`-ben).
+- A nyitvatartás helyén most semleges szöveg áll („érdeklődjön telefonon / Facebookon”), amíg az ügyfél meg nem adja a pontos időpontokat.
+- **Vélemények:** a 8 kártya semleges, szöveg nélküli előkészített hely. Kitalált vélemény nincs benne. A valódi, jóváhagyott Facebook-ajánlások még kellenek.
+
 ## 2. kör (2026.12.03.) – visszajelzés alapján
 - **Kép:** a YouTube-borítókép (gyermek látható rajta) mindenhonnan kikerült: hero, film-előkép, galéria, og:image. A nyitóképen nincs háttérvideó. A film a saját szekciójában, kattintásra indul.
 - **Színek:** az ügyfél arculati színei (telefonos egyeztetés): **bézs kavicsszürke** (≈ RAL 7032, `#b5b0a1`) és **sötét méregzöld** (`#1f3a2d`), krémfehér alappal (≈ RAL 9001). A pontos RAL-kódok megerősítendők.

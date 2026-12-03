@@ -61,13 +61,6 @@
     secs.forEach((s) => io.observe(s));
   }
 
-  /* ---------- Betűváltozat-választó (?v=a|b|c) ---------- */
-  const v = root.dataset.v || "a";
-  $$(".variants a").forEach((a) => {
-    a.classList.toggle("is-on", a.dataset.v === v);
-    a.setAttribute("aria-current", a.dataset.v === v ? "true" : "false");
-  });
-
   /* ---------- Bemutatkozó film: kattintásra töltődik (hanggal, vezérlőkkel) ---------- */
   const filmBtn = $("#filmPlay");
   filmBtn && filmBtn.addEventListener("click", () => {
@@ -90,11 +83,10 @@
       <div class="rcard__q" aria-hidden="true">“</div>
       <p class="rcard__theme">${card.dataset.theme}</p>
       <div class="rcard__lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <p class="rcard__txt">Ide a cukrászda Facebook-oldalán megjelent, az ügyfél által jóváhagyott vendégvélemény kerül.</p>
       <div class="rcard__foot">
         <span class="rcard__av" aria-hidden="true"></span>
-        <p class="rcard__who"><b>Vendég neve – jóváhagyás után</b>
-          <span><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook · ajánlás ellenőrzésre vár</span></p>
+        <p class="rcard__who"><b>Facebook-ajánlás</b>
+          <span><svg aria-hidden="true"><use href="#i-fb"/></svg>Szekeres Cukrászda</span></p>
       </div>`;
   });
   const dots = $("#revDots");
@@ -216,19 +208,6 @@
     f.referrerPolicy = "no-referrer-when-downgrade";
     $("#map").replaceChildren(f);
   });
-
-  /* ---------- Látványterv-jelölések kapcsolója ---------- */
-  const mt = $("#marksToggle");
-  const setMarks = (on) => {
-    document.body.classList.toggle("no-marks", !on);
-    mt.setAttribute("aria-pressed", String(on));
-    $(".marks__t", mt).textContent = on ? "Jelölések: be" : "Jelölések: ki";
-    try { localStorage.setItem("szekeres-marks", on ? "1" : "0"); } catch (_) {}
-  };
-  let marksOn = true;
-  try { marksOn = localStorage.getItem("szekeres-marks") !== "0"; } catch (_) {}
-  setMarks(marksOn);
-  mt.addEventListener("click", () => setMarks(mt.getAttribute("aria-pressed") !== "true"));
 
   /* ---------- Motion: visszafogott belépések ---------- */
   if (M && !reduce) {
