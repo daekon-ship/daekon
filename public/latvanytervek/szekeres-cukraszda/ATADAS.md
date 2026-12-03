@@ -1,5 +1,10 @@
 # Szekeres Cukrászda – látványterv
 
+## 4. kör (2026.12.03.) – szövegek
+- Minden szöveget átírtam egyszerű, konkrét magyarra. A „három generáció, három réteg” koncepciószöveg, a rétegfeliratok és a történet melletti tortás grafika kikerült.
+- A nyitókép címe: „Szekeres Cukrászda 1947 óta”. A bizalmi sávban: 1947, 61 éve, ~15 féle fagylalt, saját műhely.
+- Csak ellenőrzött tény szerepel. A „61 év” és a „harmadik generáció” az ügyfél telefonos közléséből származik.
+
 ## 3. kör (2026.12.03.)
 - **Betű:** egyetlen család, a **Jost** (helyben). Nincs változatválasztó. A dőlt kiemelések helyett álló, méregzöld kiemelés van.
 - A „saját fotó helye” feliratok, az „egyeztetendő” jelölések és a jelöléskapcsoló kikerültek az oldalról. A nyitott kérdések csak ebben a dokumentumban vannak.

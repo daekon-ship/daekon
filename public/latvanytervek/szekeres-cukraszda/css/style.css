@@ -538,3 +538,6 @@ body.no-marks .variants{display:none}
 /* 3. kör: a képhelyek nem „üres keretek”, hanem nyugodt illusztrációs mezők */
 .photo-slot::before{display:none}
 .plate--a .plate__img{aspect-ratio:16/9}
+
+/* 4. kör: a történet egyoszlopos, a tortás „réteg”-vizuál kikerült */
+.story__grid{grid-template-columns:minmax(0,760px);justify-content:center}

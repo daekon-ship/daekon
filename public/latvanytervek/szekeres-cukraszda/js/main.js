@@ -183,21 +183,13 @@
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
   });
 
-  /* ---------- Történet: a rétegek a fejezetekkel együtt telnek meg ---------- */
-  const layers = $$(".t-layer");
-  const cap = $("#torteCap");
-  const CAPS = ["Első réteg · 1947", "Második réteg · a tudás továbbadása", "Harmadik réteg · napjaink", "A tetején · a filozófia"];
-  const setStep = (n) => {
-    layers.forEach((l) => l.classList.toggle("is-on", +l.dataset.layer <= n));
-    $$(".chapter").forEach((c) => c.classList.toggle("is-on", +c.dataset.step <= n));
-    if (cap) cap.textContent = CAPS[n - 1] || "Három generáció – három réteg";
-  };
+  /* ---------- Történet: idővonal-pontok kitöltése görgetésre ---------- */
   if ("IntersectionObserver" in window) {
     const cio = new IntersectionObserver((ents) => {
-      ents.forEach((en) => { if (en.isIntersecting) setStep(+en.target.dataset.step); });
+      ents.forEach((en) => { if (en.isIntersecting) en.target.classList.add("is-on"); });
     }, { rootMargin: "-40% 0px -45% 0px" });
     $$(".chapter").forEach((c) => cio.observe(c));
-  } else setStep(4);
+  } else $$(".chapter").forEach((c) => c.classList.add("is-on"));
 
   /* ---------- Térkép: csak kattintásra (adatvédelem) ---------- */
   $("#mapLoad").addEventListener("click", () => {
@@ -213,7 +205,7 @@
   if (M && !reduce) {
     const ease = [0.22, 0.61, 0.36, 1];
     M.animate($$("[data-hero]"), { opacity: [0, 1], y: [18, 0] }, { duration: 0.9, delay: M.stagger(0.12, { startDelay: 0.15 }), ease });
-    // A rétegtorta rétegenként „épül fel”: tál → I. → II. → III. → máz és gyümölcs
+    // A rajzolt torta lentről felfelé épül fel
     M.animate(".v-stand", { opacity: [0, 1], transform: ["translateY(10px)", "translateY(0px)"] }, { duration: 0.7, ease, delay: 0.2 });
     [1, 2, 3, 4].forEach((n, k) => {
       M.animate(`.v-l[data-l="${n}"]`, { opacity: [0, 1], transform: ["translateY(-26px)", "translateY(0px)"] }, { duration: 0.75, delay: 0.45 + k * 0.28, ease: [0.34, 1.4, 0.64, 1] });
