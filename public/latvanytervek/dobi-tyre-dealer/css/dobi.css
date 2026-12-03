@@ -325,9 +325,112 @@ main section[id] { scroll-margin-top: calc(var(--fej) + 50px); }
 .ell { display: inline-block; background: #FFF3D1; color: #5E4300; font-size: .72rem; font-weight: 600; padding: 1px 7px; margin-left: 4px; }
 
 /* ---------- Mozgás: csak ha a Motion betöltött ---------- */
-.anim [data-rv], .anim [data-rv-kep], .anim [data-ix] { opacity: 0; }
+.anim [data-rv], .anim [data-rv-kep], .anim [data-ix], .anim [data-hos-termek] { opacity: 0; }
 .kapcs__racs > .kapcs__jobb { grid-column: 7 / 13; margin-top: 0; }
 @media (max-width: 960px) { .kapcs__racs > .kapcs__jobb { grid-column: 1 / -1; } }
 .lapfej__egyszeru .felirat { margin-bottom: 12px; }
 .tetel__szoveg > .adatok-cim { font-size: .7rem; color: var(--szoveg-3); margin: 24px 0 0; }
 .lab__also { border-top: 0; background: linear-gradient(var(--vonal), var(--vonal)) content-box top / 100% 1px no-repeat; }
+
+/* ============================================================
+   V4 – TERMÉKSTÚDIÓ
+   A saját fotókból kivágott termékek semleges stúdióháttér előtt, lágy talajárnyékkal.
+   Ritmus: sötét színpad (hős) → világos stúdió (termékek) → sötét zárás (kapcsolat).
+   ============================================================ */
+:root { --grafit: #17181A; --grafit-2: #202124; --grafit-vonal: #2E3034; --studio: #ECECE9; --studio-2: #E4E4E0; --vkek: #7DB3EA; }
+
+/* sötét színpad */
+.szinpad { position: relative; background: var(--grafit); color: #D9DADD; overflow: hidden; isolation: isolate; }
+.szinpad::before { content: ""; position: absolute; z-index: -1; right: -6%; top: -10%; width: 70%; height: 120%; background: radial-gradient(closest-side, rgba(255,255,255,.10), rgba(255,255,255,.035) 55%, transparent 100%); }
+.szinpad h1, .szinpad h2 { color: #fff; }
+.szinpad .halvany { color: #8D9096; }
+.szinpad .felirat { color: #8D9096; }
+.szinpad .felirat b { color: var(--vkek); }
+.szinpad .bev, .szinpad p { color: #AEB0B5; }
+.szinpad .szlink { color: #fff; border-color: #4A4D52; }
+.szinpad .szlink:hover { color: var(--vkek); border-color: var(--vkek); }
+.szinpad .gomb--vonal { color: #fff; border-color: #4A4D52; }
+.szinpad .gomb--vonal:hover { background: #fff; color: var(--grafit); border-color: #fff; }
+.szinpad :focus-visible { outline-color: var(--vkek); }
+
+.hos4 { padding-top: clamp(40px, 5vw, 72px); }
+.hos4__racs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; align-items: center; min-height: clamp(460px, 62vh, 600px); }
+.hos4__szoveg { grid-column: 1 / 6; position: relative; z-index: 2; }
+.hos4__szoveg .hos__bev { color: #AEB0B5; }
+.hos4__termek { grid-column: 6 / 13; position: relative; margin: 0; padding: 10px 0 34px; }
+.hos4__termek img { width: min(100%, 640px); margin-left: auto; position: relative; z-index: 1; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+.hos4__termek::after { content: ""; position: absolute; left: 22%; right: 4%; bottom: 22px; height: 34px; background: radial-gradient(closest-side, rgba(0,0,0,.65), transparent); z-index: 0; }
+.hos4__felirat { position: absolute; left: 6%; bottom: 0; display: flex; gap: 18px; font-size: .74rem; color: #8D9096; }
+.hos4__felirat b { color: #fff; font-weight: 600; }
+.hos4__felirat span::before { content: ""; display: inline-block; width: 18px; height: 1px; background: #5A5D63; vertical-align: middle; margin-right: 10px; }
+
+/* választó a hős alján */
+.valaszto { border-top: 1px solid var(--grafit-vonal); margin-top: clamp(28px, 4vw, 48px); }
+.valaszto ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.valaszto li + li { border-left: 1px solid var(--grafit-vonal); }
+.valaszto a { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 20px 20px 22px 0; text-decoration: none; color: #fff; }
+.valaszto li + li a { padding-left: 20px; }
+.valaszto__kep { width: 64px; height: 52px; display: grid; place-items: center; }
+.valaszto__kep img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .4s var(--ease); }
+.valaszto__kep svg { width: 52px; height: 44px; }
+.valaszto__szam { display: block; font-size: .7rem; color: var(--vkek); font-weight: 600; letter-spacing: .06em; }
+.valaszto__nev { display: block; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+.valaszto__alt { display: block; font-size: .78rem; color: #8D9096; }
+.valaszto a > svg { width: 16px; height: 16px; color: #6B6E74; transition: transform .25s var(--ease), color .2s; }
+.valaszto a:hover > svg { transform: translateX(4px); color: var(--vkek); }
+.valaszto a:hover .valaszto__kep img { transform: translateY(-3px) scale(1.04); }
+.valaszto a:hover .valaszto__nev { color: var(--vkek); }
+
+@media (max-width: 960px) {
+  .hos4__szoveg, .hos4__termek { grid-column: 1 / -1; }
+  .hos4__racs { min-height: 0; }
+  .hos4__termek { margin-top: 18px; padding-bottom: 30px; }
+  .hos4__termek img { width: min(92%, 460px); margin: 0 auto; }
+  .hos4__felirat { left: 0; }
+  .szinpad::before { right: -30%; top: 30%; width: 130%; height: 80%; }
+  .valaszto ul { grid-template-columns: minmax(0, 1fr); }
+  .valaszto li + li { border-left: 0; border-top: 1px solid var(--grafit-vonal); }
+  .valaszto a, .valaszto li + li a { padding: 14px 0; grid-template-columns: 52px minmax(0, 1fr) auto; }
+  .valaszto__kep { width: 52px; height: 42px; }
+}
+
+/* stúdió-színpad a termékszekciókban */
+.studio { position: relative; background: var(--studio); aspect-ratio: 6 / 5; display: grid; place-items: center; overflow: hidden; margin: 0; isolation: isolate; }
+.studio::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 50% 38%, rgba(255,255,255,.75), transparent 70%); }
+.studio::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 13%; height: 26px; background: radial-gradient(closest-side, rgba(20,21,24,.30), transparent); z-index: -1; }
+.studio__fo { width: 74%; filter: drop-shadow(0 18px 22px rgba(20,21,24,.18)); }
+.studio__mellek { position: absolute; right: 6%; bottom: 8%; width: 24%; filter: drop-shadow(0 10px 14px rgba(20,21,24,.18)); }
+.studio__cimke { position: absolute; left: 16px; top: 14px; font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--szoveg-3); }
+.studio__cimke b { color: var(--kek); margin-right: 8px; }
+.studio--sotet { background: var(--grafit); }
+.studio--sotet::before { background: radial-gradient(60% 50% at 50% 38%, rgba(255,255,255,.12), transparent 70%); }
+.studio--sotet::after { background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
+.studio--sotet .studio__cimke { color: #8D9096; }
+.studio--sotet .studio__cimke b { color: var(--vkek); }
+.studio--sotet .studio__fo { filter: drop-shadow(0 24px 30px rgba(0,0,0,.5)); }
+.tetel__kontextus { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 14px; font-size: .8rem; color: var(--szoveg-3); }
+.tetel__kontextus img { width: 96px; aspect-ratio: 5 / 4; object-fit: cover; }
+.tetel__kontextus b { display: block; color: var(--tinta); font-weight: 600; }
+
+/* sötét zárás – kapcsolat */
+.zaras { padding-block: var(--sec); }
+.zaras .kozvetlen { border-color: var(--grafit-vonal); }
+.zaras .kozvetlen a { border-color: var(--grafit-vonal); color: #fff; }
+.zaras .kozvetlen small { color: #8D9096; }
+.zaras .kozvetlen svg { color: #6B6E74; }
+.zaras .kozvetlen a:hover strong { color: var(--vkek); }
+.zaras .cegadat dt { color: #8D9096; }
+.zaras .cegadat dd { color: #C9CBCF; }
+.zaras .urlap { border: 0; }
+.zaras .urlap h3 { color: var(--tinta); }
+.zaras .urlap p { color: inherit; }
+.zaras .urlap .urlap__alja p { color: var(--szoveg-3); }
+.lapfej.szinpad { border-bottom: 0; }
+.lapfej.szinpad .lapfej__kapcs { color: #8D9096; }
+.lapfej.szinpad .lapfej__kapcs a { color: #fff; }
+.lapfej.szinpad .lapfej__kapcs a:hover { color: var(--vkek); }
+.zaras .urlap { color: var(--szoveg); }
+.zaras .urlap .urlap__demo, .zaras .urlap .urlap__demo span { color: var(--szoveg-2); }
+.zaras .urlap .urlap__kesz p { color: var(--szoveg); }
+.zaras .urlap select, .zaras .urlap input, .zaras .urlap textarea { color: var(--tinta); }
+.zaras .urlap .urlap__alja a { color: var(--szoveg-2); }

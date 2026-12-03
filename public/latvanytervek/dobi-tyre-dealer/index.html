@@ -8,7 +8,7 @@
 <!-- LÁTVÁNYTERV: nem indexelhető. Élesítéskor a robots metát törölni, a canonical-t a végleges domainre állítani. -->
 <meta name="robots" content="noindex, nofollow">
 <!-- <link rel="canonical" href="https://VEGLEGES-DOMAIN.hu/"> -->
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#17181A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:site_name" content="Dobi Tyre Dealer Kft.">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="img/og-dobi-tyre-dealer.jpg">
 <link rel="icon" href="img/logo-dobi-tyre-dealer-480.png">
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" as="image" href="img/v3-gumi-1400.webp" imagesrcset="img/v3-gumi-800.webp 800w, img/v3-gumi-1400.webp 1400w" imagesizes="(max-width: 960px) 100vw, 50vw">
+<link rel="preload" as="image" href="img/v4-gumi-1200.webp" imagesrcset="img/v4-gumi-700.webp 700w, img/v4-gumi-1200.webp 1200w" imagesizes="(max-width: 960px) 92vw, 640px">
 <link rel="stylesheet" href="css/dobi.css">
 <script>
   // Az elemek csak akkor indulnak rejtve, ha a Motion valóban betölt (különben minden azonnal látszik).
@@ -56,7 +56,7 @@
 </svg>
 
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
-<div class="demo"><div class="wrap"><span><b>Látványterv V3</b> – bemutató változat, az űrlap nem küld üzenetet.</span><span class="demo__jobb">Korábbi változatok: <a href="v2/">V2.1</a> · <a href="v1/">V1</a> · DAEKON</span></div></div>
+<div class="demo"><div class="wrap"><span><b>Látványterv V4</b> – bemutató változat, az űrlap nem küld üzenetet.</span><span class="demo__jobb">Korábbi változatok: <a href="v3/">V3</a> · <a href="v2/">V2.1</a> · <a href="v1/">V1</a> · DAEKON</span></div></div>
 
 <header class="fejlec" id="fejlec">
   <div class="wrap fejlec__sor">
@@ -95,36 +95,34 @@
 </nav>
 
 <main id="tartalom">
-  <!-- HŐS -->
-  <section class="hos" aria-labelledby="hos-cim">
-    <div class="wrap hos__racs">
-      <div class="hos__szoveg">
-        <div class="savpar" aria-hidden="true" data-hos><span></span><span></span></div>
-        <p class="felirat" data-hos>Dobi Tyre Dealer Kft. · Debrecen</p>
-        <h1 id="hos-cim" data-hos>Targoncagumik és alkatrészek. <span class="halvany">Az ipari munkavégzés alapjai.</span></h1>
-        <p class="hos__bev" data-hos>Gumi, ülés és villa targoncához. Írja meg a gép típusát vagy a gumi méretét, és ajánlatot adunk.</p>
-        <div class="gombsor" data-hos>
-          <a class="gomb" href="#kapcsolat">Ajánlatot kérek <svg class="nyil"><use href="#i-nyil"/></svg></a>
-          <a class="szlink" href="tel:+36303303772"><svg><use href="#i-tel"/></svg>+36 30 330 3772</a>
+  <!-- HŐS – sötét színpad, kivágott saját termékfotóval -->
+  <section class="szinpad hos4" aria-labelledby="hos-cim">
+    <div class="wrap">
+      <div class="hos4__racs">
+        <div class="hos4__szoveg">
+          <div class="savpar" aria-hidden="true" data-hos style="margin:0 0 22px"><span></span><span></span></div>
+          <p class="felirat" data-hos>Dobi Tyre Dealer Kft. · <b>Debrecen</b></p>
+          <h1 id="hos-cim" data-hos>Targoncagumik és alkatrészek. <span class="halvany">Az ipari munkavégzés alapjai.</span></h1>
+          <p class="hos__bev" data-hos>Gumi, ülés és villa targoncához. Írja meg a gép típusát vagy a gumi méretét, és ajánlatot adunk.</p>
+          <div class="gombsor" data-hos>
+            <a class="gomb" href="#kapcsolat">Ajánlatot kérek <svg class="nyil"><use href="#i-nyil"/></svg></a>
+            <a class="szlink" href="tel:+36303303772"><svg><use href="#i-tel"/></svg>+36 30 330 3772</a>
+          </div>
         </div>
+        <figure class="hos4__termek" data-hos-termek>
+          <img src="img/v4-gumi-1200.webp" srcset="img/v4-gumi-700.webp 700w, img/v4-gumi-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 640px" width="1200" height="1087" alt="Két fehér, non-marking tömör targoncagumi ikerkerékként, kivágott termékfotó" fetchpriority="high">
+          <figcaption class="hos4__felirat"><b>Fehér tömörgumi</b><span>Non-marking kivitel</span></figcaption>
+        </figure>
       </div>
-      <figure class="hos__kep" data-rv-kep>
-        <div class="keret keret--54"><img src="img/v3-gumi-1400.webp" srcset="img/v3-gumi-800.webp 800w, img/v3-gumi-1400.webp 1400w" sizes="(max-width: 960px) 100vw, 50vw" width="1400" height="1120" alt="Két fehér, non-marking tömör targoncagumi ikerkerékként egy targoncán" fetchpriority="high"></div>
-        <figcaption class="kepalap"><b>Fehér tömörgumi</b><span>Non-marking kivitel · saját fotó</span></figcaption>
-      </figure>
+      <nav class="valaszto" aria-label="Termékek">
+        <ul>
+          <li data-ix><a href="#gumik"><span class="valaszto__kep"><img src="img/v4-gumi-700.webp" width="700" height="634" alt=""></span><span><span class="valaszto__szam">01</span><span class="valaszto__nev">Targoncagumik</span><span class="valaszto__alt">Méret és típus a géphez igazítva</span></span><svg><use href="#i-nyil"/></svg></a></li>
+          <li data-ix><a href="#ulesek"><span class="valaszto__kep"><img src="img/v4-ules-600.webp" width="600" height="445" alt=""></span><span><span class="valaszto__szam">02</span><span class="valaszto__nev">Targoncaülések</span><span class="valaszto__alt">Csere és pótlás vezetőülésre</span></span><svg><use href="#i-nyil"/></svg></a></li>
+          <li data-ix><a href="#villak"><span class="valaszto__kep"><svg viewBox="0 0 52 44" fill="none" aria-hidden="true"><path d="M8 3h6v28q0 5 5 5h24l5 5H14q-6 0-6-6z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7h4v6H4zM4 21h4v6H4z" stroke="#fff" stroke-width="1.5"/></svg></span><span><span class="valaszto__szam">03</span><span class="valaszto__nev">Targoncavillák</span><span class="valaszto__alt">Hossz és keresztmetszet szerint</span></span><svg><use href="#i-nyil"/></svg></a></li>
+        </ul>
+      </nav>
     </div>
   </section>
-
-  <!-- TERMÉKJEGYZÉK -->
-  <nav class="jegyzek" aria-label="Termékek">
-    <div class="wrap">
-      <ul class="jegyzek__lista">
-        <li data-ix><a href="#gumik"><span class="jegyzek__szam">01</span><span class="jegyzek__nev">Targoncagumik<small>Méret és típus a géphez igazítva</small></span><svg><use href="#i-nyil"/></svg></a></li>
-        <li data-ix><a href="#ulesek"><span class="jegyzek__szam">02</span><span class="jegyzek__nev">Targoncaülések<small>Csere és pótlás vezetőülésre</small></span><svg><use href="#i-nyil"/></svg></a></li>
-        <li data-ix><a href="#villak"><span class="jegyzek__szam">03</span><span class="jegyzek__nev">Targoncavillák<small>Hossz és keresztmetszet szerint</small></span><svg><use href="#i-nyil"/></svg></a></li>
-      </ul>
-    </div>
-  </nav>
 
   <!-- KÍNÁLAT -->
   <section class="szek" id="kinalat" aria-labelledby="kinalat-cim">
@@ -137,8 +135,8 @@
       <article class="tetel" id="gumik" aria-labelledby="gumi-cim">
         <span class="tetel__szam" data-rv>01</span>
         <figure class="tetel__kep" data-rv-kep>
-          <div class="keret keret--54"><img src="img/v3-gumi-reszlet-1160.webp" srcset="img/v3-gumi-reszlet-700.webp 700w, img/v3-gumi-reszlet-1160.webp 1160w" sizes="(max-width: 960px) 100vw, 46vw" width="1160" height="950" loading="lazy" alt="Fehér tömör targoncagumi futófelülete közelről"></div>
-          <figcaption class="kepalap"><b>Tömörgumi</b><span>Futófelület közelről</span></figcaption>
+          <div class="keret keret--54"><img src="img/v3-gumi-1400.webp" srcset="img/v3-gumi-800.webp 800w, img/v3-gumi-1400.webp 1400w" sizes="(max-width: 960px) 100vw, 46vw" width="1400" height="1120" loading="lazy" alt="Fehér tömör targoncagumik ikerkerékként egy targoncán, munka közben"></div>
+          <figcaption class="kepalap"><b>A gépen</b><span>Fehér tömörgumik ikerkeréken · saját fotó</span></figcaption>
         </figure>
         <div class="tetel__szoveg">
           <h3 id="gumi-cim" data-rv>Targoncagumik</h3>
@@ -165,8 +163,11 @@
       <article class="tetel" id="ulesek" aria-labelledby="ules-cim">
         <span class="tetel__szam" data-rv>02</span>
         <figure class="tetel__kep" data-rv-kep>
-          <div class="keret keret--54"><img src="img/v3-ules-1200.webp" srcset="img/v3-ules-800.webp 800w, img/v3-ules-1200.webp 1200w" sizes="(max-width: 960px) 100vw, 46vw" width="1200" height="960" loading="lazy" alt="Új fekete műbőr targoncaülés beszerelve egy targonca vezetőfülkéjébe"></div>
-          <figcaption class="kepalap"><b>Vezetőülés</b><span>Beszerelve · saját fotó</span></figcaption>
+          <div class="studio">
+            <span class="studio__cimke"><b>02</b>Vezetőülés</span>
+            <img class="studio__fo" data-emel src="img/v4-ules-1100.webp" srcset="img/v4-ules-600.webp 600w, img/v4-ules-1100.webp 1100w" sizes="(max-width: 960px) 74vw, 34vw" width="1100" height="816" loading="lazy" alt="Fekete műbőr targoncaülés állítható háttámlával, kivágott termékfotó">
+          </div>
+          <figcaption class="kepalap"><b>Targoncaülés</b><span>Saját fotóból kivágva</span></figcaption>
         </figure>
         <div class="tetel__szoveg">
           <h3 id="ules-cim" data-rv>Targoncaülések</h3>
@@ -308,10 +309,10 @@
   </section>
 
   <!-- KAPCSOLAT -->
-  <section class="szek" id="kapcsolat" aria-labelledby="kapcs-cim">
+  <section class="szinpad zaras" id="kapcsolat" aria-labelledby="kapcs-cim">
     <div class="wrap kapcs__racs">
       <div>
-        <p class="felirat" data-rv>Ajánlatkérés</p>
+        <p class="felirat" data-rv><b>Ajánlatkérés</b></p>
         <h2 id="kapcs-cim" data-rv>Targoncagumira vagy alkatrészre van szüksége?</h2>
         <p class="bev" data-rv style="margin-top:16px">Mondja el, milyen targoncához keres alkatrészt, és egyeztessünk a lehetőségekről.</p>
         <div class="kozvetlen" data-rv>

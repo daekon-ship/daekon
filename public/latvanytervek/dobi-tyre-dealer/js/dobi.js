@@ -14,7 +14,7 @@
 
   /* ---------- Fejléc + mobil hívássáv ---------- */
   var hdr = $('#fejlec'), mcta = $('#mcta'), fiok = $('#fiok'), lab = $('.lab');
-  var celzona = $('#kapcsolat'), elso = $('.jegyzek') || $('.lapfej');
+  var celzona = $('#kapcsolat'), elso = $('.valaszto') || $('.lapfej');
   function onScroll() {
     hdr.classList.toggle('is-gorgetve', window.scrollY > 8);
     if (!mcta) return;
@@ -153,6 +153,12 @@
   }
   var sav = $$('.hos__savok span, .lapfej__savok span');
   if (sav.length) M.animate(sav, { x: [-80, 0], opacity: [0, 1] }, { duration: 0.7, delay: M.stagger(0.08, { startDelay: 0.6 }), ease: ease });
+  var ht = $('[data-hos-termek]');
+  if (ht) {
+    M.animate(ht, { opacity: [0, 1], y: [28, 0], scale: [0.97, 1] }, { duration: 1.2, delay: 0.25, ease: ease });
+    var htImg = ht.querySelector('img');
+    if (htImg && M.scroll && !mobil.matches) M.scroll(M.animate(htImg, { rotate: [0, -3], y: [0, 40] }, { ease: 'linear' }), { target: ht.closest('section'), offset: ['start start', 'end start'] });
+  }
   var ix = $$('[data-ix]');
   if (ix.length) M.animate(ix, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: M.stagger(0.08, { startDelay: 0.45 }), ease: ease });
 

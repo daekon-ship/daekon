@@ -1,3 +1,15 @@
+# Dobi Tyre Dealer Kft. – látványterv V4 „Termékstúdió” (2026.12.03.)
+
+**V4** (Roland: a V3 „nagyon gyenge, sokkal prémiumabb kell”). A legnagyobb ugrás a **fotókezelés**: a saját fotókból OpenCV GrabCut-tal, kézi előtér/háttér jelöléssel **kivágtam a termékeket** (gumipár, beszerelt ülés, csomagolt ülés), és semleges stúdióháttér elé, lágy talajárnyékkal kerültek – úgy, mint egy gyártói termékoldalon. Nem AI-kép: az ügyfél eredeti fotói, csak háttér nélkül (`img/v4-*`, átlátszó WebP).
+- **Hős:** sötét grafit „színpad” (#17181A), a fehér gumipár kivágva, lágy fénnyel és árnyékkal; a gumi görgetésre finoman elfordul (Motion). Alatta termékválasztó (01–03) kivágott bélyegképekkel.
+- **Ritmus:** sötét nyitás → világos katalógus → sötét zárás (kapcsolat, fehér űrlapkártyával) → világos lábléc.
+- **Termékek:** gumi – valódi helyszíni fotó + méretleolvasó; ülés – kivágott termék stúdióháttér előtt; villa – műszaki rajz. Aloldalon a gumi sötét stúdióban.
+- **Mentések:** `v1/`, `v2/` (V2.1), `v3/`.
+- **Tesztek (mérve):** 6 oldal × 7 szélesség = 42 nézet, túlcsordulás 0, hiba 0; funkciók rendben.
+- **Korlát:** a kivágások telefonfotókból készültek (porosak, a gumik teteje a targonca alatt volt, ezért elhalványítva). Igazi stúdiófotó (fehér háttér, 3–4 kép/termék) még sokat emelne.
+- „Non-marking” – Dáviddal megerősítendő.
+
+---
 # Dobi Tyre Dealer Kft. – látványterv V3 (2026.12.02.)
 
 **V3 – letisztult ipari katalógus** (Roland: a V2.1 „nem elég jó, nem elég prémium”; zavarta a fotók hatása, az elrendezés, a tipográfia és a színek – a választott irány: letisztult katalógus).
