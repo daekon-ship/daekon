@@ -1,5 +1,13 @@
 # Szekeres Cukrászda – látványterv
 
+## 5. kör (2026.12.03. este) – letisztultabb, prémiumabb újraterv
+- **Koncepció:** a cukrászda kirakata. A fejléc alatt méregzöld–kavicsszürke csíkos napellenző fut, csipkés éllel. Alatta középre zárt cégtábla („Szekeres Cukrászda”, „Mohács, 1947 óta”). Ez alatt egy keretes kirakatablak áll, benne a cukrászda saját filmje, ami csak kattintásra indul, előkép nélkül.
+- **Kínálat:** méregzöld pultkártya kettős sárgaréz vonallal, négy tétellel, rajzok nélkül.
+- **Kivettem:** minden rajzolt illusztrációt, a 01–04 számozást, a nyilakat, a nagybetűs címkéket, a szóra szabott színkiemeléseket és a 8 üres véleménykártyát. A vélemények helyén egyetlen Facebook-sáv áll, amíg nincsenek jóváhagyott vélemények.
+- **Mozgás (Motion):** egyetlen összehangolt nyitómozdulat: lehúzzák a napellenzőt, megjelenik a cégtábla, feltűnik a kirakat. Görgetésre nincs effekt.
+- **Ellenőrzés:** 320–1920 px, túlcsordulás nincs, JS-hiba 0, funkcionális teszt 18/18.
+
+
 ## 4. kör (2026.12.03.) – szövegek
 - Minden szöveget átírtam egyszerű, konkrét magyarra. A „három generáció, három réteg” koncepciószöveg, a rétegfeliratok és a történet melletti tortás grafika kikerült.
 - A nyitókép címe: „Szekeres Cukrászda 1947 óta”. A bizalmi sávban: 1947, 61 éve, ~15 féle fagylalt, saját műhely.
