@@ -91,7 +91,7 @@
   $$("img[data-fallback]").forEach(guard);
 
   /* ---------- hero: slow crossfade between three scenes ---------- */
-  var slides = $$(".hero-slide"), dots = $$(".scene-index li"), credit = $(".hero-credit-text");
+  var slides = $$(".hero-slide"), dots = $$(".scenes li"), credit = $(".hero-credit-text");
   var cur = 0, timer = null, loaded = false;
   function loadRest() {
     if (loaded) return; loaded = true;
@@ -102,14 +102,32 @@
   function show(i) {
     cur = (i + slides.length) % slides.length;
     slides.forEach(function (s, k) { s.classList.toggle("is-active", k === cur); });
-    dots.forEach(function (d, k) { d.classList.toggle("is-active", k === cur); });
+    dots.forEach(function (d, k) { d.classList.remove("is-active"); if (k === cur) { void d.offsetWidth; d.classList.add("is-active"); } });
     credit.textContent = slides[cur].getAttribute("data-credit");
   }
-  function schedule() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!doc.hidden) show(cur + 1); }, 7500); }
+  function schedule() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!doc.hidden) show(cur + 1); }, 8000); }
   dots.forEach(function (d, k) { $("button", d).addEventListener("click", function () { loadRest(); show(k); schedule(); }); });
   window.addEventListener("load", function () {
     var go = function () { loadRest(); schedule(); };
     if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200);
+  });
+
+
+  /* ---------- services accordion ---------- */
+  $$(".acc-item").forEach(function (item) {
+    var btn = $("button", item), panel = $(".acc-panel", item);
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      item.classList.toggle("is-open", open);
+      var M = window.Motion;
+      if (open) {
+        panel.hidden = false;
+        if (M && !reduce) M.animate(panel, { height: [0, panel.scrollHeight + "px"], opacity: [0, 1] }, { duration: 0.45, ease: [0.22, 0.7, 0.12, 1] }).finished.then(function () { panel.style.height = ""; });
+      } else if (M && !reduce) {
+        M.animate(panel, { height: [panel.scrollHeight + "px", 0], opacity: [1, 0] }, { duration: 0.35, ease: [0.22, 0.7, 0.12, 1] }).finished.then(function () { panel.hidden = true; panel.style.height = ""; });
+      } else panel.hidden = true;
+    });
   });
 
   /* ---------- cross-section tabs ---------- */
@@ -135,7 +153,7 @@
     var ns = "http://www.w3.org/2000/svg", n = 36, d = "";
     for (var i = 0; i < n; i++) {
       var a0 = (i / n) * Math.PI * 2, a1 = ((i + 0.5) / n) * Math.PI * 2;
-      var r0 = 70, r1 = 82;
+      var r0 = 66, r1 = 80;
       d += "M" + (Math.cos(a0) * r0).toFixed(1) + " " + (Math.sin(a0) * r0).toFixed(1) +
         " L" + (Math.cos(a0) * r1).toFixed(1) + " " + (Math.sin(a0) * r1).toFixed(1) +
         " A" + r1 + " " + r1 + " 0 0 1 " + (Math.cos(a1) * r1).toFixed(1) + " " + (Math.sin(a1) * r1).toFixed(1) +
@@ -150,20 +168,13 @@
     var secIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var id = e.target.id === "field" ? "about" : (e.target.id === "calculations" || e.target.id === "terminations") ? "services" : e.target.id;
+        var map = { gap: "about", field: "services", home: "" }; var id = (e.target.id in map) ? map[e.target.id] : e.target.id;
         navLinks.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     $$("main > section[id]").forEach(function (s) { secIO.observe(s); });
 
-    var svcLinks = $$(".svc-index a");
-    var svcIO = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        svcLinks.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + e.target.id); });
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    $$(".svc").forEach(function (s) { svcIO.observe(s); });
+
   }
 
   /* ---------- reveal + hero intro with Motion ---------- */
@@ -172,14 +183,12 @@
     if (!M || reduce) { root.classList.add("motion-off"); return; }
     M.animate(".hero-inner > *", { opacity: [0, 1], y: [14, 0] }, { duration: 0.9, delay: M.stagger(0.09), ease: [0.2, 0.7, 0.1, 1] });
     M.inView(".reveal", function (info) { var el = info.target || info;
-      M.animate(el, { opacity: [0, 1], y: [18, 0] }, { duration: 0.75, ease: [0.2, 0.7, 0.1, 1] });
+      M.animate(el, { opacity: [0, 1], y: [14, 0] }, { duration: 0.8, ease: [0.2, 0.7, 0.1, 1] });
     }, { margin: "0px 0px -8% 0px" });
     M.inView(".flow", function (info) { var el = info.target || info;
       M.animate($$("li", el), { opacity: [0, 1], x: [-10, 0] }, { duration: 0.6, delay: M.stagger(0.08) });
     }, { amount: 0.3 });
-    M.inView(".gap-rows", function (info) { var el = info.target || info;
-      M.animate($$("i", el), { scaleX: [0, 1] }, { duration: 0.7, delay: M.stagger(0.12, { startDelay: 0.2 }), ease: "easeOut" });
-    }, { amount: 0.4 });
+
     M.inView(".xsec", function (info) { var el = info.target || info;
       M.animate($$(".mk", el), { opacity: [0, 1], scale: [0.6, 1] }, { duration: 0.5, delay: M.stagger(0.18, { startDelay: 0.3 }) });
     }, { amount: 0.3 });

@@ -80,3 +80,19 @@ A tesztkörnyezet nem érte el a Wikimedia szervereit, ezért a fotókat helyett
 
 ## V1.1 – kompaktabb oldal (2026.12.02.)
 Kérésre rövidítve: asztali nézetben kb. 15 400 → 8 500 px, mobilon kb. 22 200 → 14 500 px. Kikerült a 6 pilléres blokk, a „Kiemelt vizsgálati területek” lista, a végszerelvény-rajzok szekció (a tartalma a 08-as szolgáltatásban szerepel) és az MBR-vázlat. A 8 szolgáltatás kétoszlopos rácsba került, a részletek lenyithatók („Scope / Részletek”). A fotómozaik 3 képre szűkült (P-51, OSX-1, himbás kutak), a vizsgálati programok összevonásra kerültek a mátrixszal, a szekcióközök csökkentek.
+
+## V2 – teljes újratervezés: „Editorial Engineering” (2026.12.03.)
+Visszajelzés: „túl AI, nem elég prémium, a képek sem jók”. A V1 mentése: `v1/`.
+- **Kikerült minden „AI-jel”:** mono betűs nagybetűs címkék, rácsos háttér, kódszámozás (C-01, T-01, A-01), kötőjeles listák, gradiens sávok, kártyák.
+- **Új arculati alap:** fehér fejléc, ahol a logó az eredeti fehér hátterén áll; sok fehér tér; navy, és csak pontszerűen a logó pirosa.
+- **Tipográfia:** Hanken Grotesk (helyben, `fonts/hanken-var.woff`), 450–600-as vastagság, mérsékelt méretek (H1 legfeljebb 48 px, H2 legfeljebb 32 px). Az Archivo és a Plex Mono kimaradt.
+- **Hero:** a fotó sokkal kevésbé van letakarva (csak alul és balra sötétedik), alul üveges sávval: szabványsor és jelenetválasztó haladásjelző csíkkal. A fotó forrása a jobb felső sarokban.
+- **Szekciók:**
+  - bevezető állítás és 3 tény (fókusz, terület, székhely)
+  - osztott blokk: fotó + „minősítés kontra üzem” táblázat
+  - 8 szolgáltatás lenyitható listában (Motion-animációval)
+  - sötét „szerkezet” blokk: keresztmetszet, A/B/C jelölés és a számítási kör
+  - alkalmazások: 2 nagy fotó + 8 terület négyoszlopos rácsban
+  - vizsgálat: folyamatvonal, programok, anyagvizsgálatok, minőségirányítás
+  - kapcsolat: kétpaneles kártya
+- **Képek:** ugyanazok a szabad licencű Commons-fotók (P-51, himbás kutak, OSX-1, BLM fúrótorony). A Sevan Voyageur kikerült. A fotók minőségét a fejlesztői környezetből nem lehetett közvetlenül megnézni (a Wikimedia nem érhető el innen), ezért a végső képválasztást böngészőben kell jóváhagyni. Ügyfélfotó vagy licencelt kép javasolt.
