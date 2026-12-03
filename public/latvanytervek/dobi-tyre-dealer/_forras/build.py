@@ -9,14 +9,15 @@ def cut(a, b):
     i = idx.index(a); j = idx.index(b, i) + len(b); return idx[i:j]
 
 sprite = cut('<svg width="0" height="0"', '</svg>\n')
-header = cut('<div class="demo">', '</nav>\n\n<main')[:-len('\n\n<main')]
+header = cut('<div class="demo">', '</header>')
 footer = cut('<footer class="lab">', '</footer>')
 mcta = cut('<div class="mcta"', '</div>')
 nagy = cut('<div class="nagyito"', '<svg><use href="#i-jobb"/></svg></button></div>\n</div>')
-villa = cut('<svg viewBox="0 -34 580 380"', '</svg>')
+villa = ''
 
 def sub(h, aktiv, sajat_kapcsolat):
-    h = re.sub(r'href="#(gumik|ulesek|villak|vizsgalatok|kapcsolat|galeria)"', r'href="./#\1"', h)
+    h = re.sub(r'href="#(termekek|vizsgalatok|kapcsolat|galeria)"', r'href="./#\1"', h)
+    h = h.replace('fejlec fejlec--hos', 'fejlec')
     h = h.replace('href="v1/"', 'href="v1/"')
     if aktiv == 'termekek':
         h = h.replace('<a href="termekek.html">Kínálat</a>', '<a href="termekek.html" aria-current="page">Kínálat</a>')
@@ -24,7 +25,7 @@ def sub(h, aktiv, sajat_kapcsolat):
 
 def page(fn, title, desc, body, aktiv=''):
     h = sub(header, aktiv, False)
-    m = mcta if fn == 'termekek.html' else mcta.replace('href="#kapcsolat"', 'href="./#kapcsolat"')
+    m = mcta.replace('href="#kapcsolat"', 'href="./#kapcsolat"')
     body = body.replace('%%VILLARAJZ%%', villa)
     html = f'''<!doctype html>
 <html lang="hu">

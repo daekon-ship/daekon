@@ -14,16 +14,17 @@
 
   /* ---------- Fejléc + mobil hívássáv ---------- */
   var hdr = $('#fejlec'), mcta = $('#mcta'), fiok = $('#fiok'), lab = $('.lab');
-  var celzona = $('#kapcsolat'), elso = $('.valaszto') || $('.lapfej');
+  var celzona = $('#kapcsolat'), elso = $('.hos') || $('.lapfej'), hosLogo = $('#hos-logo');
   function onScroll() {
     hdr.classList.toggle('is-gorgetve', window.scrollY > 8);
+    if (hosLogo) hdr.classList.toggle('logo-be', hosLogo.getBoundingClientRect().bottom < hdr.getBoundingClientRect().bottom + 8);
     if (!mcta) return;
     var vh = window.innerHeight;
     var tul = elso ? elso.getBoundingClientRect().bottom < 0 : window.scrollY > 400;
     var k = celzona ? celzona.getBoundingClientRect() : null;
     var bent = k ? (k.top < vh * 0.75 && k.bottom > 0) : false;
     var labNal = lab && lab.getBoundingClientRect().top < vh - 20;
-    var be = tul && !bent && !labNal && fiok.hidden;
+    var be = tul && !bent && !labNal && (!fiok || fiok.hidden);
     mcta.classList.toggle('is-be', be);
     mcta.setAttribute('aria-hidden', be ? 'false' : 'true');
     $$('a', mcta).forEach(function (a) { a.tabIndex = be ? 0 : -1; });
@@ -115,7 +116,7 @@
     nImg.src = b.getAttribute('data-nagy'); nImg.alt = img.alt;
     var kat = cap && cap.querySelector('b') ? cap.querySelector('b').textContent : '';
     var cim = cap ? cap.textContent.replace(kat, '').trim() : img.alt;
-    nCim.textContent = (kat ? kat + ' · ' : '') + cim + '  (' + (aktiv + 1) + '/' + l.length + ')';
+    nCim.textContent = [kat, cim].filter(Boolean).join(' · ') + '  (' + (aktiv + 1) + '/' + l.length + ')';
     if (canAnim) M.animate(nImg, { opacity: [0, 1], scale: [0.97, 1] }, { duration: 0.3, ease: ease });
   }
   function nyit(i) { elozo = document.activeElement; nagy.hidden = false; document.body.style.overflow = 'hidden'; mutat(i); $('[data-zar]', nagy).focus(); }
@@ -151,7 +152,7 @@
     var cel = mobil.matches ? 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' : 'polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%)';
     M.animate(fig, { clipPath: cel }, { duration: 1.0, delay: 0.15, ease: ease }).then(function () { fig.style.clipPath = ''; });
   }
-  var sav = $$('.hos__savok span, .lapfej__savok span');
+  var sav = $$('.savok span');
   if (sav.length) M.animate(sav, { x: [-80, 0], opacity: [0, 1] }, { duration: 0.7, delay: M.stagger(0.08, { startDelay: 0.6 }), ease: ease });
   var ht = $('[data-hos-termek]');
   if (ht) {

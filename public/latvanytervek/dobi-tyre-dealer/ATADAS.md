@@ -1,3 +1,16 @@
+# Dobi Tyre Dealer Kft. – látványterv V5 „Összeszedett” (2026.12.03.)
+
+**V5** (Roland: a V4 „vágós”, mobilmenü pontjai minden egyes képhez külön visznek, a logó nem látszik rendesen, „teljesen tervezd újra”).
+- **Egyoldalas, rövid főoldal:** nyitókép → Termékek (gumi · ülés · villa egy sorban, mindegyik saját kivágott képpel, 2 soros ajánlatkérési tipp, link) → Vizsgálatok (egy sáv) → Galéria (egy sor, 4 saját fotó) → Ajánlatkérés (3 lépés + telefon/e-mail + űrlap) → lábléc. Oldalmagasság asztalon ~3400 px (V4: ~6500).
+- **Navigáció:** 3 menüpont (Termékek, Vizsgálatok, Kapcsolat) + telefon + Ajánlatkérés. **Mobilon nincs hamburgermenü**: logó, „Ajánlat” gomb, hívás gomb; alul hívássáv. A V4 mobilmenü-hibája (első pont a fejléc alá csúszott) ezzel megszűnt.
+- **Logó:** a nyitóképben nagyban (430 px széles, mobilon 330 px), élesített, kétszeres felbontású változat (`img/v5-logo-*.webp`); a bal szélén a névjegy levágott festékfoltja elhalványítva. A fejlécben a kis logó görgetéskor jelenik meg (egyszerre csak egy logó látszik).
+- **Névjegy-motívum:** a kék–ezüst ferde sávpár a nyitókép gumija mögött, mint a névjegy alján; lábléc tetején ugyanez a sávpár.
+- Részletes kínálat oldal (`termekek.html`) ugyanebben a rendszerben, a láblécből és a Termékek szekcióból érhető el.
+- **Mentések:** `v1/` · `v2/` · `v3/` · `v4/`.
+- **Tesztek (mérve):** 8 oldal (4 V5 + 4 mentés) × 7 szélesség = 56 nézet: túlcsordulás 0, konzolhiba 0; űrlap, nagyító, szűrő, hívássáv, linkek rendben.
+- Nyitott: „non-marking” megerősítése, villafotók, eredeti (vektoros) logófájl.
+
+---
 # Dobi Tyre Dealer Kft. – látványterv V4 „Termékstúdió” (2026.12.03.)
 
 **V4** (Roland: a V3 „nagyon gyenge, sokkal prémiumabb kell”). A legnagyobb ugrás a **fotókezelés**: a saját fotókból OpenCV GrabCut-tal, kézi előtér/háttér jelöléssel **kivágtam a termékeket** (gumipár, beszerelt ülés, csomagolt ülés), és semleges stúdióháttér elé, lágy talajárnyékkal kerültek – úgy, mint egy gyártói termékoldalon. Nem AI-kép: az ügyfél eredeti fotói, csak háttér nélkül (`img/v4-*`, átlátszó WebP).
