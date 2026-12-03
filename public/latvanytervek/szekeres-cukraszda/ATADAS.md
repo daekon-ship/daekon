@@ -62,7 +62,7 @@ Mobilon alul rögzített „Hívás / Tortarendelés” sáv látszik a hero ut�
 
 - A háttérvideó a `youtube-nocookie.com` címről jön, némítva, ismétlődve, vezérlők nélkül, és megállítható. A bemutatkozó film és a Google Térkép csak kattintásra töltődik be.
 - Az űrlap semmit nem küld el (`preventDefault`). A feltöltött kép csak helyi előnézet.
-- Az egész JavaScript egyetlen `main.js` (kb. 15 kB) plusz a Motion. Nincs keretrendszer.
+- Az egész JavaScript egyetlen `main.js` (kb. 19 kB, tömörítetlenül) plusz a Motion. Nincs keretrendszer.
 - Strukturált adat: `Bakery` JSON-LD valós adatokkal (cím, telefon, koordináták, alapítás, sameAs). OG-címkék is vannak.
 - Hozzáférés-védelem: a GitHub Pages valódi jelszavas védelmet nem ad. Ezért `noindex` van rajta, a link nincs sehol közzétéve, és a gyűjtőlista is noindex. Ha szigorúbb védelem kell, a VPS-en külön, Basic Auth-os aldomainre tehető.
 
