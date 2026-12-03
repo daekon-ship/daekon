@@ -1,0 +1,90 @@
+# Szekeres Cukrászda – látványterv, 1. kör (2026.12.03.)
+
+**Élő előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/szekeres-cukraszda/
+**Ügyfél:** Szekeres Cukrászda (Szekeres Finomságok Kft.), 7700 Mohács, Dózsa György u. 2., +36 20 505 8077
+**Állapot:** zárt bemutató, `noindex, nofollow`, az ügyfél jelenlegi oldala és domainje érintetlen. Az ügyfél nem kapott automatikus üzenetet.
+
+## 1. Elemzés
+
+- **Iparág, közönség:** helyi családok (ünnepi torták), visszatérő mohácsi vendégek (sütemény, kávé), nyári fagylaltozók és a Mohácsra látogató turisták (Busójárás, Mohács 500). A közönség mobilról keres: „cukrászda Mohács”, „tortarendelés Mohács”.
+- **Erősségek:** 1947-ig visszanyúló családi hagyomány, három generáció, saját 4K-s film, aktív Facebook/Instagram.
+- **A jelenlegi oldal gyengéi:** egyetlen termékfotó sincs rajta, nem jelenik meg rajta nyitvatartás, nincs tortarendelés, és a vélemények sem látszanak. A videó automatikusan, vezérlőkkel indul.
+
+### Ellenőrzött tények (forrás)
+| Tény | Forrás |
+|---|---|
+| 1947, alapító: Szekeres Károly, három generáció | szekerescukraszda.com főoldal, /cukraszat |
+| A fagylaltból naponta átlagosan ~15 íz van, a gyümölcsösök szezonálisak | /cukraszat |
+| Torták és sütemények egész évben, egyedi torták családi eseményekre és nagyobb összejövetelekre, kávékülönlegességek | /cukraszat |
+| Értékek: hagyomány, minőség, fejlődés, emberség; „a múlt tisztelete” | /cukraszat |
+| Tervek: helyi alapanyagok, műhelyfelújítás, ifjúsági foglalkozások | /tortenelem |
+| Pályázat: 3301385621, 15 847 372 Ft (50%), VP3-4.2.1-4.2.2-1-21, tervezett befejezés 2023.08.31. | /pályázat |
+| Cím, telefon, Facebook, Instagram, térképbeágyazás | /kapcsolat |
+| Videó: „Szekeres Cukrászda 60 Aftermovie 4K” (BLIJmcK_5Ms), a cukrászda saját csatornáján, beágyazható | YouTube oEmbed |
+| Cégnév, tulajdonosok: Szekeres Attila János, Szekeres Attila Jánosné, Szekeres Dániel Viktor | companywall.hu (cégadat) |
+
+### Nem ellenőrizhető / bekérendő
+Lásd lent a 8. pontot.
+
+## 2. Három kreatív irány és a választás
+
+1. **„Cukrászkönyv”**: krémszínű papír, csokoládébarna tinta, számozott fejezetek, mint egy régi cukrász receptfüzetében. *Kritika:* elegáns, de sok szöveggel könnyen „múzeumi” lesz, és a videónak nem ad szerepet.
+2. **„Kirakat”**: sötét, filmszerű éjszakai kirakat, megvilágított vitrin. *Kritika:* erős első benyomást kelt, de fotók nélkül üres, a sötét felület pedig nem családias.
+3. **„Rétegek”** (*ezt választottam*): a három generációt egy torta három rétege jeleníti meg. A nyitóképen a film fut egy aranyszegélyes „tortadoboz-keretben”, az oldal többi része világos papír- és csokoládétónusú. A Történet szekcióban görgetésre rétegről rétegre telik meg a rajzolt tortametszet. *Miért:* a koncepció a cukrászat saját nyelvén mondja el a családi történetet, a filmre épít (ez a legerősebb valódi anyag), és fotók nélkül is méltósággal kezeli a hiányzó képeket.
+
+## 3. Felépítés
+
+Fejléc (függő krémcímkében a logó, menü, Facebook, telefon) → **Hero** (némított háttérfilm, leállítható) → Bizalmi sáv → **Kínálat** (4 tétel, aszimmetrikus elrendezésben) → **Történet** („Rétegek”, idővonallal) → **Bemutatkozó film** (kattintásra hanggal) → **Vélemények** (8 kártya) → **Tortarendelés** (demó) → **Galéria** (szűrő, nagyítás) + Facebook-követés → **Kapcsolat** (útvonaltervezés, nyitvatartás, kattintásra betöltődő térkép) → Lábléc (pályázati blokk).
+Mobilon alul rögzített „Hívás / Tortarendelés” sáv látszik a hero után, a test alján hagyott hellyel, hogy semmit ne takarjon. A **Jelölések** kapcsolóval (jobbra lent) bemutatáskor elrejthetők a „saját fotó helye” és „egyeztetendő” jelölések.
+
+## 4. Arculat
+
+- **Színek:** krém `#f8f2e8`, papír `#f0e6d6`, bézs `#e3d3ba`, csokoládé `#2b1a11` / `#43291c`, kakaó `#6e4b37`. Az arany `#a8834a` csak vonalra kerül; arany szövegnek krém alapon `#7d5f2f`, sötét alapon `#d9bd8a` (AA). Kiemelésnek meggy `#8a2e28`, takarékosan.
+  ⚠ Az eredeti logó színeit nem tudtam mintavételezni (a logó csak az ügyfél szerveréről hivatkozott, letöltése nem volt elérhető). A paletta a brief szerinti krém–csokoládé–bézs–arany irány. A logó vektoros változata alapján finomítandó.
+- **Betűk:** Playfair Display (címek, dőlt kiemelésekkel) és Manrope (szöveg), helyben, woff2-ben. Fraunces nincs. A méretek mérsékeltek: a H1 legfeljebb 3,6 rem, a H2 legfeljebb 2,6 rem.
+- **Térközök:** a szekciók között `clamp(84px, 10vw, 148px)`, a konténer 1240 px, oldalt `clamp(20px, 5vw, 56px)`.
+- **Komponensek:** címkelogó, „plate” kínálatkártyák (négyféle elrendezés), rétegtorta-SVG, idővonal-fejezet, értéktábla, véleménykártya, chip-választó, fájlfeltöltő előnézettel, lightbox, térképhomlokzat.
+
+## 5. Mozgás (Motion 11.18.2, helyben: `js/vendor/`)
+
+| Mi | Kiváltó | Átadás |
+|---|---|---|
+| A hero szövegei 0,12 s-os lépcsővel úsznak be, a keret finoman ráközelít, a borítókép lassan zoomol | betöltés | – |
+| Hero-tartalom parallaxis (−60 px, halványul) | görgetés | a bizalmi sáv tiszta lapként érkezik |
+| A háttérvideó áttűnése | 1,2 s-mal a betöltés után, a YouTube-feliratok eltűnésekor | képernyőn kívül szünetel |
+| Kínálati kártyák, szekciófejek, vélemények, galéria | beúszás nézetbe kerüléskor (inView) | – |
+| A torta rétegei fejezetenként telnek meg, a felirat cserélődik | görgetés (IntersectionObserver) | – |
+| Galériaszűrés, lightbox, demó-visszaigazolás | kattintás | – |
+
+`prefers-reduced-motion` esetén nincs animáció és nincs háttérvideó (csak borítókép). Takarékos adatforgalmi módban (Save-Data) sincs háttérvideó. Nincs töltőképernyő, és a görgetést sem téríti el semmi.
+
+## 6. Adatvédelem, technika
+
+- A háttérvideó a `youtube-nocookie.com` címről jön, némítva, ismétlődve, vezérlők nélkül, és megállítható. A bemutatkozó film és a Google Térkép csak kattintásra töltődik be.
+- Az űrlap semmit nem küld el (`preventDefault`). A feltöltött kép csak helyi előnézet.
+- Az egész JavaScript egyetlen `main.js` (kb. 15 kB) plusz a Motion. Nincs keretrendszer.
+- Strukturált adat: `Bakery` JSON-LD valós adatokkal (cím, telefon, koordináták, alapítás, sameAs). OG-címkék is vannak.
+- Hozzáférés-védelem: a GitHub Pages valódi jelszavas védelmet nem ad. Ezért `noindex` van rajta, a link nincs sehol közzétéve, és a gyűjtőlista is noindex. Ha szigorúbb védelem kell, a VPS-en külön, Basic Auth-os aldomainre tehető.
+
+## 7. Tesztelés (Playwright, Chromium)
+
+- Szélességek: 320, 360, 390, 768, 1024, 1440, 1920 px. **Vízszintes túlcsordulás: 0, JS-hiba: 0** minden méreten.
+- Funkcionális teszt: **32/32 OK** (390 és 1440 px). Ellenőrzött elemek: belső hivatkozások, 7 Facebook-link, 8 véleménykártya, mobilmenü nyitás/zárás, galériaszűrő, lightbox (nyilak, Esc, érintéses lapozás), az űrlap hibajelzése és demó-visszaigazolása, térkép- és filmbetöltés, jelöléskapcsoló, telefonlinkek, noindex.
+- Két vizuális javítási kör készült. Javítva: rejtett előnézeti kép, átfedő idézőjel a véleménykártyán, galéria-hézag (10 elem), mobilos jelölésfeliratok, a jelöléskapcsoló helye, Motion `inView` hiba.
+- **Korlát:** a tesztkörnyezetből külső szerver nem érhető el, ezért a logó, a videó és a YouTube-borítókép a képernyőképeken a beépített tartalékkal (szöveges logó, rajzolt kép) jelent meg. Élőben, böngészőben ezek betöltődnek. Lighthouse-mérést itt nem tudtam futtatni. Élesítés előtt a publikált oldalon kell mérni (cél: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, CLS ≤ 0,1, LCP ≤ 2,5 s).
+
+## 8. Az ügyféltől bekérendő
+
+1. **Logó** vektorosan (SVG/PDF) vagy legalább 1000 px-es PNG-ben, átlátszó háttérrel.
+2. **Fotók:** torták, sütemények, fagylalt, kávé, belső és külső tér, a műhely, családi és archív képek. A galéria és a kínálat képhelyei a `GALLERY` tömbben (`js/main.js`) és a `.photo-slot` elemekben egy `src` megadásával cserélhetők.
+3. **Történet:** 1947 Szekeres Károly pályakezdése vagy az első műhely éve? Mit jelöl az oldal láblécében szereplő 1965 (a mai üzlet megnyitását)? A második és harmadik generáció nevei, évszámai, szerepei.
+4. **Nyitvatartás** (szezonális bontással, ha van) és nyilvános **e-mail-cím**.
+5. **Facebook-vélemények:** 8 kiválasztott ajánlás szövege, a szerzők hozzájárulása a név megjelenítéséhez, valamint az aktuális ajánlási arány és értékelésszám, amit közösen ellenőrzünk. Addig a kártyák „Nem publikált” jelöléssel szerepelnek, kitalált tartalom nélkül.
+6. **Termékkör:** készítenek-e esküvői tortát és rendezvényi süteménycsomagot, és mi a pontos kávékínálat?
+7. **Tortarendelés:** rendelési határidő, választható ízek, allergénadatok, árak, átvétel, hova érkezzen az érdeklődés (e-mail, telefon), adatkezelési tájékoztató.
+8. Hozzájárulás a „Szekeres Cukrászda 60” film háttérvideóként való használatához (a csatorna a cukrászdáé).
+
+## 9. Fejlesztői átadás
+
+- Nincs szükség GSAP-re, Three.js-re vagy WebGL-re. A Motion elég. React Bits/HorizonX-komponens nincs benne, és nem is kell hozzá.
+- Élesítéskor: a képek WebP és AVIF formátumban, `srcset`-tel. A logó helyi fájlként. Az EMVA-infoblokk és a pályázati aloldal változatlan tartalommal kerül át. Az űrlaphoz szerveroldali végpont kell (PHP vagy e-mail-továbbítás), spamvédelemmel. SEO-migráció: `SEO-TERV.md`.
