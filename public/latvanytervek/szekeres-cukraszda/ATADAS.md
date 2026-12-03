@@ -1,5 +1,13 @@
 # Szekeres Cukrászda – látványterv
 
+## 6. kör (2026.12.03. este) – a film végig az oldalon
+- A cukrászda saját filmje („Szekeres Cukrászda 60 Aftermovie 4K”, YouTube BLIJmcK_5Ms) öt helyen fut, némítva, mindenhol más részlettel. A részlet a film hosszának arányában indul (6%, 32%, 44%, 55%, 78%), 14 másodpercig megy, aztán elölről kezdődik (YouTube IFrame API, youtube-nocookie). Helyek: teljes képernyős nyitókép, a pultkártya melletti kocka, a teljes szélességű műhely-sáv, a történet alatti csík és a teljes film előnézete.
+- A lejátszók csak akkor töltődnek be, ha a blokk a képernyő közelébe ér, és képernyőn kívül szünetelnek. Van „Videók megállítása” gomb. Csökkentett mozgás vagy adatkímélő mód esetén nincs háttérvideó. Borítóképet sehol nem használunk, ezért a gyerekes YouTube-borítókép sem jelenik meg.
+- „A teljes film hanggal” gomb a nyitóképen és a film szekcióban is ott van, és teljes képernyős ablakban nyitja meg a filmet.
+- A napellenző és a rajzolt kirakat kikerült. A fejléc világos, hogy a logó látsszon.
+- Javítandó, ha meglesz a film: a részletek időpontjait érdemes kézzel kiválasztani a legszebb jelenetekre. Erre a `data-yt` értéke (arány) vagy másodpercre átírt kód szolgál.
+
+
 ## 5. kör (2026.12.03. este) – letisztultabb, prémiumabb újraterv
 - **Koncepció:** a cukrászda kirakata. A fejléc alatt méregzöld–kavicsszürke csíkos napellenző fut, csipkés éllel. Alatta középre zárt cégtábla („Szekeres Cukrászda”, „Mohács, 1947 óta”). Ez alatt egy keretes kirakatablak áll, benne a cukrászda saját filmje, ami csak kattintásra indul, előkép nélkül.
 - **Kínálat:** méregzöld pultkártya kettős sárgaréz vonallal, négy tétellel, rajzok nélkül.

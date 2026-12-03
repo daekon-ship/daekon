@@ -1,12 +1,16 @@
-/* Szekeres Cukrászda – látványterv | DAEKON (5. kör). Adatot nem küld sehová. */
+/* Szekeres Cukrászda – látványterv | DAEKON (6. kör)
+   A cukrászda saját filmje végig az oldalon: minden blokkban más részlet fut némítva, ismétlődve.
+   Adatot nem küld sehová. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
   const M = window.Motion;
   const VIDEO_ID = "BLIJmcK_5Ms";
+  const SEG = 14; // másodperc: ennyi ideig fut egy részlet, utána elölről
   if (!M || reduce) root.classList.remove("js-motion");
 
   /* Logó: ha a külső kép nem tölt be, szöveges név jelenik meg */
@@ -17,10 +21,7 @@
 
   /* Fejléc, mobil sáv */
   const hdr = $("#hdr"), mbar = $("#mbar");
-  const onScroll = () => {
-    hdr.classList.toggle("is-solid", scrollY > 10);
-    mbar.classList.toggle("is-on", scrollY > innerHeight * 0.5);
-  };
+  const onScroll = () => { hdr.classList.toggle("is-solid", scrollY > 10); mbar.classList.toggle("is-on", scrollY > innerHeight * 0.6); };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* Mobilmenü */
@@ -33,7 +34,6 @@
   };
   burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); burger.focus(); } });
   matchMedia("(min-width: 821px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
   /* Aktív menüpont */
@@ -45,16 +45,100 @@
     links.forEach((a) => { const s = $(a.getAttribute("href")); s && io.observe(s); });
   }
 
-  /* Kirakatablak: kattintásra a cukrászda saját filmje (youtube-nocookie) */
-  $("#filmPlay").addEventListener("click", () => {
+  /* ---------- Film-hátterek: YouTube IFrame API, részletismétlés ---------- */
+  const players = [];
+  let paused = false, apiReq = null;
+  const loadAPI = () => apiReq || (apiReq = new Promise((res) => {
+    if (window.YT && YT.Player) return res();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev && prev(); res(); };
+    const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.async = true;
+    document.head.appendChild(s);
+  }));
+
+  const makePlayer = (box) => {
+    if (box.dataset.ready) return; box.dataset.ready = "1";
+    const frac = parseFloat(box.dataset.yt) || 0;
+    const el = document.createElement("div"); box.appendChild(el);
+    const rec = { box, start: 0, p: null, visible: true };
+    const startAt = () => {
+      const d = rec.p.getDuration() || 0;
+      rec.start = d ? Math.max(0, Math.min(d - SEG - 1, d * frac)) : 0;
+      rec.p.seekTo(rec.start, true);
+    };
+    rec.p = new YT.Player(el, {
+      host: "https://www.youtube-nocookie.com",
+      videoId: VIDEO_ID,
+      playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0, origin: location.origin },
+      events: {
+        onReady: (e) => { e.target.mute(); startAt(); if (!paused && rec.visible) e.target.playVideo(); },
+        onStateChange: (e) => {
+          if (e.data === YT.PlayerState.PLAYING) {
+            if (!rec.start && frac) startAt();
+            setTimeout(() => box.classList.add("is-on"), 400);
+            $("#vToggle").hidden = false;
+          }
+          if (e.data === YT.PlayerState.ENDED) { rec.p.seekTo(rec.start, true); rec.p.playVideo(); }
+        }
+      }
+    });
+    rec.p.getIframe && setTimeout(() => { const f = rec.p.getIframe(); f && f.setAttribute("tabindex", "-1"); f && (f.title = "Szekeres Cukrászda – filmrészlet (némítva)"); }, 0);
+    players.push(rec);
+  };
+  // Részletismétlés: ha a lejátszás túlmegy a részleten, vissza az elejére
+  setInterval(() => players.forEach((r) => {
+    try { if (r.p.getPlayerState && r.p.getPlayerState() === 1 && r.p.getCurrentTime() > r.start + SEG) r.p.seekTo(r.start, true); } catch (_) {}
+  }), 500);
+
+  if (!reduce && !saveData && "IntersectionObserver" in window) {
+    const vio = new IntersectionObserver((ents) => ents.forEach((en) => {
+      const box = en.target;
+      if (en.isIntersecting && !box.dataset.ready) loadAPI().then(() => makePlayer(box));
+      const r = players.find((x) => x.box === box);
+      if (r) {
+        r.visible = en.isIntersecting;
+        try { if (en.isIntersecting && !paused) r.p.playVideo(); else r.p.pauseVideo(); } catch (_) {}
+      }
+    }), { rootMargin: "200px 0px" });
+    $$(".vbg[data-yt]").forEach((b) => vio.observe(b));
+  }
+
+  const vt = $("#vToggle");
+  vt.addEventListener("click", () => {
+    paused = !paused;
+    vt.setAttribute("aria-pressed", String(paused));
+    vt.textContent = paused ? "Videók indítása" : "Videók megállítása";
+    players.forEach((r) => { try { paused ? r.p.pauseVideo() : r.visible && r.p.playVideo(); } catch (_) {} });
+  });
+
+  /* ---------- Teljes film hanggal, teljes képernyős ablakban ---------- */
+  const modal = $("#filmModal"), box = $("#filmBox");
+  let lastFocus = null;
+  const openFilm = () => {
+    lastFocus = document.activeElement;
+    players.forEach((r) => { try { r.p.pauseVideo(); } catch (_) {} });
     const f = document.createElement("iframe");
     f.src = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-    f.title = "Film a Szekeres Cukrászdáról";
+    f.title = "Szekeres Cukrászda – a teljes film";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
-    f.referrerPolicy = "strict-origin-when-cross-origin";
-    $("#filmPlayer").replaceChildren(f);
-    f.focus();
+    box.replaceChildren(f);
+    modal.hidden = false; document.body.style.overflow = "hidden";
+    $("#filmClose").focus();
+    if (M && !reduce) M.animate(modal, { opacity: [0, 1] }, { duration: 0.35 });
+  };
+  const closeFilm = () => {
+    box.replaceChildren(); modal.hidden = true; document.body.style.overflow = "";
+    if (!paused) players.forEach((r) => { try { r.visible && r.p.playVideo(); } catch (_) {} });
+    lastFocus && lastFocus.focus();
+  };
+  $$("[data-film]").forEach((b) => b.addEventListener("click", openFilm));
+  $("#filmClose").addEventListener("click", closeFilm);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeFilm(); });
+  addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!modal.hidden) closeFilm();
+    else if (nav.classList.contains("is-open")) { setMenu(false); burger.focus(); }
   });
 
   /* Térkép csak kattintásra (adatvédelem) */
@@ -66,12 +150,9 @@
     $("#map").replaceChildren(f);
   });
 
-  /* Egyetlen, összehangolt nyitómozdulat: lehúzzák a napellenzőt, kiírják a cégtáblát, megjelenik a kirakat */
+  /* Nyitómozdulat: a felirat a film fölött úszik be */
   if (M && !reduce) {
-    const ease = [0.22, 0.61, 0.36, 1];
-    M.animate(".front .awning", { transform: ["scaleY(0)", "scaleY(1)"] }, { duration: 0.9, ease: [0.34, 1.25, 0.64, 1], delay: 0.1 });
-    M.animate($$(".sign [data-hero]"), { opacity: [0, 1], transform: ["translateY(10px)", "translateY(0px)"] }, { duration: 0.8, delay: M.stagger(0.1, { startDelay: 0.55 }), ease });
-    M.animate(".window[data-hero]", { opacity: [0, 1], transform: ["translateY(24px)", "translateY(0px)"] }, { duration: 1, delay: 1, ease });
+    M.animate($$(".hero [data-hero]"), { opacity: [0, 1], transform: ["translateY(12px)", "translateY(0px)"] }, { duration: 0.9, delay: M.stagger(0.12, { startDelay: 0.3 }), ease: [0.22, 0.61, 0.36, 1] });
     setTimeout(() => $$("[data-hero]").forEach((el) => { if (getComputedStyle(el).opacity === "0") el.style.opacity = 1; }), 3000);
   }
 })();

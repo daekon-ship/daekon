@@ -15,6 +15,7 @@
 <meta property="og:title" content="Szekeres Cukrászda – Mohács">
 <meta property="og:description" content="Sütemények, torták, fagylalt és kávé a Dózsa György utcában.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preload" href="fonts/jost-var.woff" as="font" type="font/woff" crossorigin>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")</script>
 <link rel="stylesheet" href="css/style.css">
@@ -59,6 +60,7 @@
       <ul>
         <li><a href="#kinalat">Kínálat</a></li>
         <li><a href="#tortenet">Történetünk</a></li>
+        <li><a href="#film">Film</a></li>
         <li><a href="#velemenyek">Vélemények</a></li>
         <li><a href="#kapcsolat">Kapcsolat</a></li>
       </ul>
@@ -77,33 +79,20 @@
 
 <main id="tartalom">
 
-<!-- NYITÓKÉP: napellenző, cégtábla, kirakatablak (benne a cukrászda saját filmje) -->
-<section class="front" id="top" aria-labelledby="hero-title">
-  <div class="awning" aria-hidden="true"><div class="awning__stripes"></div><svg class="awning__edge" preserveAspectRatio="none" viewBox="0 0 80 14"><path d="M0 0h80v1c-5 0-10 13-20 13S45 1 40 1 25 14 20 14 5 1 0 1Z"/></svg></div>
-
-  <div class="sign wrap">
-    <h1 id="hero-title" class="sign__name" data-hero>Szekeres Cukrászda</h1>
-    <p class="sign__since" data-hero>Mohács, 1947 óta</p>
-    <p class="sign__lead" data-hero>Sütemény, torta, fagylalt és kávé a Dózsa György utcában. Mindent a saját műhelyünkben készítünk, a család receptjei szerint.</p>
-    <div class="sign__cta" data-hero>
-      <a class="btn btn--dark" href="#kinalat">Mit talál nálunk</a>
-      <a class="btn btn--line" href="tel:+36205058077"><svg><use href="#i-phone"/></svg>+36 20 505 8077</a>
+<!-- NYITÓKÉP: a cukrászda saját filmje teljes képernyőn, némítva -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="vbg" data-yt="0.06" aria-hidden="true"></div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__in wrap">
+    <h1 id="hero-title" class="hero__name" data-hero>Szekeres Cukrászda</h1>
+    <p class="hero__since" data-hero>Mohács, 1947 óta</p>
+    <p class="hero__lead" data-hero>Sütemény, torta, fagylalt és kávé a Dózsa György utcában. Mindent a saját műhelyünkben készítünk, a család receptjei szerint.</p>
+    <div class="hero__cta" data-hero>
+      <button class="btn btn--light" type="button" data-film><svg><use href="#i-play"/></svg>A teljes film hanggal</button>
+      <a class="btn btn--ghost" href="tel:+36205058077"><svg><use href="#i-phone"/></svg>+36 20 505 8077</a>
     </div>
   </div>
-
-  <div class="window wrap" data-hero>
-    <div class="window__frame">
-      <div class="window__glass" id="filmPlayer">
-        <button class="window__play" type="button" id="filmPlay" aria-label="Film a cukrászdáról – lejátszás a YouTube-on keresztül">
-          <span class="window__shine" aria-hidden="true"></span>
-          <span class="window__letter" aria-hidden="true">Szekeres</span>
-          <span class="window__btn"><svg><use href="#i-play"/></svg></span>
-          <span class="window__txt">Nézzen be hozzánk<small>Film a cukrászdáról és a műhelyről</small></span>
-        </button>
-      </div>
-    </div>
-    <div class="window__sill" aria-hidden="true"></div>
-  </div>
+  <button class="vtoggle" type="button" id="vToggle" aria-pressed="false" hidden>Videók megállítása</button>
 </section>
 
 <!-- RÖVIDEN -->
@@ -118,35 +107,31 @@
   </div>
 </section>
 
-<!-- KÍNÁLAT: pultkártya -->
+<!-- KÍNÁLAT: film-részlet + pultkártya -->
 <section class="menu" id="kinalat" aria-labelledby="menu-title">
-  <div class="wrap">
-    <div class="board" data-reveal>
+  <div class="wrap menu__grid">
+    <div class="clip" aria-hidden="true"><div class="vbg" data-yt="0.32"></div></div>
+    <div class="board">
       <div class="board__head">
         <h2 id="menu-title">A pultban</h2>
         <p>Süteményt és tortát egész évben, fagylaltot a szezonban.</p>
       </div>
       <ul class="board__list">
-        <li>
-          <h3>Sütemények és torták</h3>
-          <p>Klasszikus sütemények és torták egész évben. A receptek többsége a családé. Néha könnyebbre igazítjuk őket, az ízükön nem változtatunk.</p>
-        </li>
-        <li>
-          <h3>Fagylalt</h3>
-          <p>Naponta átlagosan tizenöt féle. A gyümölcsöset abból a gyümölcsből készítjük, ami éppen érik.</p>
-        </li>
-        <li>
-          <h3>Alkalmi torta</h3>
-          <p>Születésnapra, családi ünnepre, nagyobb összejövetelre. Hívjon minket, és megbeszéljük, milyen legyen.</p>
-        </li>
-        <li>
-          <h3>Kávé</h3>
-          <p>Kávét is főzünk, ha helyben szeretné elfogyasztani a süteményt.</p>
-        </li>
+        <li><h3>Sütemények és torták</h3><p>Klasszikus sütemények és torták egész évben. A receptek többsége a családé. Néha könnyebbre igazítjuk őket, az ízükön nem változtatunk.</p></li>
+        <li><h3>Fagylalt</h3><p>Naponta átlagosan tizenöt féle. A gyümölcsöset abból a gyümölcsből készítjük, ami éppen érik.</p></li>
+        <li><h3>Alkalmi torta</h3><p>Születésnapra, családi ünnepre, nagyobb összejövetelre. Hívjon minket, és megbeszéljük, milyen legyen.</p></li>
+        <li><h3>Kávé</h3><p>Kávét is főzünk, ha helyben szeretné elfogyasztani a süteményt.</p></li>
       </ul>
       <p class="board__foot">Tortát rendelne? Hívjon minket: <a href="tel:+36205058077">+36 20 505 8077</a></p>
     </div>
   </div>
+</section>
+
+<!-- MŰHELY: teljes szélességű film-részlet -->
+<section class="band" aria-label="A műhely">
+  <div class="vbg" data-yt="0.44" aria-hidden="true"></div>
+  <div class="band__shade" aria-hidden="true"></div>
+  <p class="band__line wrap">Minden süteményt itt, a saját műhelyünkben készítünk.</p>
 </section>
 
 <!-- TÖRTÉNET -->
@@ -181,11 +166,25 @@
     </ol>
   </div>
   <div class="wrap">
+    <div class="strip" aria-hidden="true"><div class="vbg" data-yt="0.55"></div></div>
     <ul class="ways">
       <li><h3>Kézzel</h3><p>Minden süteményt kézzel készítünk, bevált receptek szerint.</p></li>
       <li><h3>Jó alapanyagból</h3><p>Odafigyelünk arra, miből sütünk. A tejet, vajat, tojást és gyümölcsöt egyre inkább környékbeli termelőktől szeretnénk venni.</p></li>
       <li><h3>Régi ízek</h3><p>A módszereken javítunk, az ízeken nem.</p></li>
     </ul>
+  </div>
+</section>
+
+<!-- TELJES FILM -->
+<section class="film" id="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <div class="film__player" id="filmPlayer">
+      <div class="vbg" data-yt="0.78" aria-hidden="true"></div>
+      <button class="film__play" type="button" data-film aria-label="A teljes film lejátszása hanggal">
+        <span class="film__btn"><svg><use href="#i-play"/></svg></span>
+        <span class="film__txt" id="film-title">A teljes film hanggal</span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -242,7 +241,6 @@
 </main>
 
 <footer class="ftr">
-  <div class="awning awning--foot" aria-hidden="true"><div class="awning__stripes"></div><svg class="awning__edge" preserveAspectRatio="none" viewBox="0 0 80 14"><path d="M0 0h80v1c-5 0-10 13-20 13S45 1 40 1 25 14 20 14 5 1 0 1Z"/></svg></div>
   <div class="wrap ftr__grid">
     <div>
       <p class="ftr__name">Szekeres Cukrászda</p>
@@ -265,6 +263,11 @@
     <p>Látványterv, DAEKON. Zárt bemutató.</p>
   </div>
 </footer>
+
+<div class="modal" id="filmModal" role="dialog" aria-modal="true" aria-label="A Szekeres Cukrászda filmje" hidden>
+  <button class="modal__x" type="button" id="filmClose" aria-label="Film bezárása">Bezárás</button>
+  <div class="modal__box" id="filmBox"></div>
+</div>
 
 <div class="mbar" id="mbar">
   <a href="tel:+36205058077"><svg><use href="#i-phone"/></svg>Hívás</a>

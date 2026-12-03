@@ -51,10 +51,10 @@ p{margin:0 0 1em}
 .btn--dark:hover{background:var(--green-2)}
 .btn--line{border-color:rgba(31,58,45,.5);color:var(--green)}
 .btn--line:hover{border-color:var(--green);background:rgba(31,58,45,.05)}
-.btn--light{background:var(--on-green);color:var(--green)}
+.btn--light{background:#fff;color:var(--green)}
 .btn--light:hover{background:#fff}
-.btn--ghost{border-color:rgba(236,232,221,.45);color:var(--on-green)}
-.btn--ghost:hover{border-color:var(--on-green)}
+.btn--ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn--ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 
 /* ---------- Fejléc ---------- */
 .hdr{position:fixed;inset:0 0 auto;z-index:50;height:var(--hdr);background:var(--paper);color:var(--green);transition:box-shadow .3s}
@@ -97,44 +97,54 @@ p{margin:0 0 1em}
   .hdr__icon{display:none}
 }
 
-/* ---------- Napellenző ---------- */
-.awning{position:relative;height:clamp(18px,2vw,26px);background:repeating-linear-gradient(90deg,var(--green) 0 40px,var(--pebble) 40px 80px);transform-origin:top}
-.awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:
-  radial-gradient(circle 20px at 20px 0,var(--green) 19.5px,transparent 20px) 0 0/80px 10px repeat-x,
-  radial-gradient(circle 20px at 60px 0,var(--pebble) 19.5px,transparent 20px) 0 0/80px 10px repeat-x;
-  filter:drop-shadow(0 4px 4px rgba(27,35,30,.12))}
-.awning__stripes,.awning__edge{display:none}
+/* ---------- Film-háttér (YouTube, némítva, részletismétlés) ---------- */
+.vbg{position:absolute;inset:0;overflow:hidden;background:var(--green-2);container-type:size}
+.vbg > div,.vbg iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%) scale(1.18);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+.vbg.is-on > div,.vbg.is-on iframe{opacity:1}
 
 /* ---------- Nyitókép ---------- */
-.front{padding-top:var(--hdr);background:var(--stone)}
-.sign{text-align:center;padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(28px,3.5vw,40px)}
-.sign__name{font-size:clamp(1.6rem,1.35rem + 1vw,2.1rem);font-weight:400;letter-spacing:.045em;color:var(--green)}
-.sign__since{margin:8px 0 0;font-size:.9375rem;letter-spacing:.12em;color:var(--ink-soft)}
-.sign__since::before,.sign__since::after{content:"";display:inline-block;vertical-align:middle;width:24px;height:1px;background:var(--pebble);margin:0 12px}
-.sign__lead{max-width:52ch;margin:14px auto 20px;color:var(--ink-soft)}
-.sign__cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.hero{position:relative;height:100svh;min-height:540px;max-height:1080px;display:flex;align-items:flex-end;color:#fff;background:var(--green-2);overflow:hidden;isolation:isolate}
+.hero .vbg{z-index:-2}
+.hero__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(15,32,24,.86) 0%,rgba(15,32,24,.45) 38%,rgba(15,32,24,.12) 70%,rgba(15,32,24,.3) 100%)}
+.hero__in{width:100%;padding-bottom:clamp(40px,7vh,72px)}
+.hero__name{font-size:clamp(1.7rem,1.4rem + 1.1vw,2.3rem);font-weight:400;letter-spacing:.04em}
+.hero__since{margin:6px 0 0;font-size:.9375rem;letter-spacing:.12em;color:rgba(255,255,255,.82)}
+.hero__lead{max-width:46ch;margin:14px 0 22px;color:rgba(255,255,255,.88)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px}
+.vtoggle{position:absolute;right:var(--pad);bottom:clamp(40px,7vh,72px);border:1px solid rgba(255,255,255,.4);background:rgba(15,32,24,.35);color:#fff;font-size:.75rem;padding:7px 12px;border-radius:999px}
+.vtoggle:hover{border-color:#fff}
+@media (max-width:560px){.hero__cta .btn{flex:1 1 100%}.vtoggle{top:calc(var(--hdr) + 12px);bottom:auto}}
 
-.window{padding-bottom:0;max-width:860px}
-.window__frame{position:relative;padding:clamp(8px,1vw,12px);background:var(--green);border-radius:var(--r) var(--r) 0 0}
-.window__frame::before{content:"";position:absolute;inset:clamp(5px,.7vw,8px);border:1px solid rgba(201,178,124,.45);pointer-events:none;border-radius:2px}
-.window__glass{position:relative;aspect-ratio:16/9;background:var(--green-2);overflow:hidden}
-.window__glass iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.window__play{position:absolute;inset:0;width:100%;border:0;padding:0;gap:12px!important;background:radial-gradient(120% 90% at 50% 40%,#244435 0%,var(--green-2) 70%);color:var(--on-green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-.window__shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.025) 30% 38%,transparent 38% 44%,rgba(255,255,255,.018) 44% 47%,transparent 47%);pointer-events:none}
-.window__letter{position:absolute;top:12%;left:0;right:0;text-align:center;font-size:clamp(.875rem,.75rem + .5vw,1.125rem);font-weight:300;letter-spacing:.5em;padding-left:.5em;color:var(--brass);opacity:.85}
-.window__btn{display:grid;place-items:center;width:clamp(48px,5vw,60px);height:clamp(48px,5vw,60px);border-radius:50%;background:var(--on-green);color:var(--green);transition:transform .5s var(--ease)}
-.window__btn svg{width:20px;height:20px;margin-left:3px}
-.window__play:hover .window__btn{transform:scale(1.06)}
-.window__txt{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.9375rem;font-weight:500;letter-spacing:.02em}
-.window__txt small{font-size:.8125rem;font-weight:400;color:var(--on-green-soft)}
-.window__sill{height:10px;margin:0 calc(var(--pad) * -.4);background:var(--pebble);box-shadow:0 10px 24px -12px rgba(27,35,30,.45)}
-@media (max-width:560px){
-  .sign__since::before,.sign__since::after{width:18px;margin:0 10px}
-  .sign__cta .btn{flex:1 1 100%}
-  .window__letter{display:none}
-  .window__txt{font-size:1rem}
-  .window__txt small{display:none}
-}
+/* ---------- Műhely-sáv ---------- */
+.band{position:relative;height:clamp(320px,62svh,620px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate;background:var(--green-2)}
+.band .vbg{z-index:-2}
+.band__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(15,32,24,.75),rgba(15,32,24,0) 55%)}
+.band__line{width:100%;margin:0 auto;padding-bottom:clamp(28px,4vw,48px);font-size:clamp(1.125rem,1rem + .5vw,1.4rem);max-width:var(--wrap)}
+
+/* ---------- Teljes film ---------- */
+.film{padding-block:var(--sec) 0}
+.film__player{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:var(--green-2)}
+.film__play{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(15,32,24,.38);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:background .4s var(--ease)}
+.film__play:hover{background:rgba(15,32,24,.25)}
+.film__btn{display:grid;place-items:center;width:clamp(52px,5vw,64px);height:clamp(52px,5vw,64px);border-radius:50%;background:#fff;color:var(--green);transition:transform .4s var(--ease)}
+.film__btn svg{width:22px;height:22px;margin-left:3px}
+.film__play:hover .film__btn{transform:scale(1.06)}
+.film__txt{font-weight:500;font-size:.9375rem;letter-spacing:.02em}
+.modal{position:fixed;inset:0;z-index:150;background:rgba(10,20,15,.94);display:flex;align-items:center;justify-content:center;padding:56px 16px 16px}
+.modal__box{width:min(100%,calc((100svh - 90px) * 16 / 9),1400px);aspect-ratio:16/9;background:#000}
+.modal__box iframe{width:100%;height:100%;border:0}
+.modal__x{position:absolute;top:12px;right:16px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:.8125rem;padding:7px 14px;border-radius:999px}
+
+/* ---------- Kínálat: film-részlet + pultkártya ---------- */
+.menu{padding-block:0 var(--sec)}
+.menu__grid{display:grid;grid-template-columns:5fr 7fr;gap:0}
+.clip{position:relative;min-height:360px;border-radius:var(--r) 0 0 var(--r);overflow:hidden}
+.menu .board{border-radius:0 var(--r) var(--r) 0}
+@media (max-width:860px){.menu__grid{grid-template-columns:1fr}.clip{aspect-ratio:4/3;min-height:0;border-radius:var(--r) var(--r) 0 0}.menu .board{border-radius:0 0 var(--r) var(--r)}}
+
+/* Történet film-csík */
+.strip{position:relative;aspect-ratio:21/8;margin-top:clamp(32px,4vw,48px);border-radius:var(--r);overflow:hidden}
+@media (max-width:560px){.strip{aspect-ratio:16/9}}
 
 /* ---------- Röviden ---------- */
 .intro{padding-block:clamp(40px,5vw,64px)}
@@ -216,7 +226,6 @@ p{margin:0 0 1em}
 
 /* ---------- Lábléc ---------- */
 .ftr{background:var(--green-2);color:var(--on-green-soft);font-size:.8125rem}
-.awning--foot{height:14px}
 .ftr__grid{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:clamp(28px,4vw,64px);padding-top:clamp(32px,4vw,48px)}
 .ftr__name{color:var(--on-green);font-size:.9375rem;font-weight:500;letter-spacing:.04em;margin-bottom:8px}
 .ftr p{margin:0 0 6px}
@@ -242,6 +251,5 @@ p{margin:0 0 1em}
 
 /* ---------- Mozgás ---------- */
 .js-motion [data-hero]{opacity:0}
-.js-motion .front .awning{transform:scaleY(0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 @media (max-width:380px){.hdr__in{gap:10px}.hdr__aside{gap:6px}.brand__word{font-size:1.0625rem;letter-spacing:.03em}}
