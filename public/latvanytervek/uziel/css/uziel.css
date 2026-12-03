@@ -392,7 +392,7 @@ p{margin:0 0 1em}
 }
 .lbl-no circle{fill:#0b1c2d;stroke:#cbd5e1;stroke-width:1.5}
 .lbl-no text{fill:#fff;font:600 22px var(--m);text-anchor:middle}
-.main-nav a.nav-cta-mobile{display:flex;justify-content:center;font-size:1rem;padding:0 24px;color:#fff}
+@media (max-width:1024px){.main-nav a.nav-cta-mobile{display:flex;justify-content:center;font-size:1rem;padding:0 24px;color:#fff}}
 
 /* V1.1 kompakt */
 .sec-head{margin-bottom:var(--s5)}
@@ -427,3 +427,54 @@ p{margin:0 0 1em}
 @media (max-width:900px){.svc-grid{grid-template-columns:1fr}.svc-grid .svc:nth-child(n){padding:var(--s3) 0;border-left:0}.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(180px,40vw,280px)}.mosaic .tile-a{grid-column:1/-1}.mosaic .tile-b{grid-column:1/2}.mosaic .tile-c{grid-column:2/3}}
 @media (max-width:640px){.test-matrix{grid-template-columns:1fr}.test-matrix li:nth-child(n){padding:12px 0;border-left:0}.mosaic{grid-template-columns:1fr;grid-auto-rows:clamp(190px,56vw,260px)}.mosaic .tile-b,.mosaic .tile-c{grid-column:1/-1}}
 .svc-grid .svc-list{display:contents}
+
+/* V1.2 – kisebb betűk, tömörebb ritmus */
+:root{
+  --h1:clamp(1.7rem,1.3rem + 1.5vw,2.5rem);
+  --h2:clamp(1.35rem,1.15rem + .8vw,1.85rem);
+  --h3:clamp(1rem,.97rem + .15vw,1.08rem);
+  --s7:clamp(48px,5vw,80px);
+}
+body{font-size:.95rem;line-height:1.55}
+.hero{min-height:min(calc(100svh - 102px),760px)}
+.hero-inner{padding-top:clamp(48px,8vh,96px);padding-bottom:var(--s4)}
+.hero-sub{font-size:1rem;margin:16px 0 24px}
+.hero-refs{margin-top:var(--s4);font-size:.88rem}
+.btn{min-height:44px;padding:0 20px;font-size:.88rem}
+.header-inner{height:64px}
+.brand img{width:112px}
+.main-nav a{font-size:.85rem}
+.lead{font-size:1.02rem}
+.sec-head{margin-bottom:var(--s4)}
+.sec-label{margin-bottom:14px}
+.mono{font-size:.7rem}
+.gap-diagram{padding:var(--s3)}
+.gap-rows li{padding:10px 0}
+.gap-eff{font-size:.88rem}
+.observed li{padding:10px 0;font-size:.92rem}
+.svc-grid .svc,.svc-grid .svc:nth-child(even){padding-top:var(--s3);padding-bottom:var(--s3)}
+.svc-grid .svc>p{font-size:.9rem}
+.spec div{padding:9px 0}
+.spec dd{font-size:.92rem}
+.mosaic{grid-auto-rows:clamp(180px,18vw,260px)}
+.tile figcaption{padding:16px}
+.tile figcaption b{font-size:1rem}
+.app-row{padding:10px 0}
+.app-row p{font-size:.88rem}
+.flow li{padding:16px 16px 16px 0}
+.flow b{font-size:.95rem}
+.flow small{font-size:.82rem}
+.test-matrix li:nth-child(n){padding-top:10px;padding-bottom:10px;font-size:.9rem}
+.quality h3{font-size:clamp(1.15rem,1rem + .6vw,1.5rem)}
+.quality{margin-top:var(--s5)}
+.contact-info>p{margin-bottom:var(--s4)}
+.person-name{font-size:1.15rem}
+.contact-list li{padding:10px 0}
+.contact-list a{font-size:.95rem}
+.f{margin-bottom:16px}
+.f input,.f select,.f textarea{min-height:44px;padding:10px 12px;font-size:.95rem}
+.site-footer{padding:var(--s5) 0 var(--s3);font-size:.88rem}
+.foot-grid{padding-bottom:var(--s4)}
+@media (max-width:1024px){.main-nav{inset:calc(64px + 26px) 0 0 0}.site-header.scrolled .main-nav{inset:64px 0 0 0}.main-nav a{font-size:1.05rem;padding:14px 0}}
+@media (max-width:640px){body{font-size:.94rem}.brand img{width:96px}.hero{min-height:auto}.hero-inner{padding-top:40px}}
+.hero-title{max-width:20ch}@media (max-width:640px){.hero-ctas .btn{min-height:44px}.eyebrow{font-size:.66rem}}
