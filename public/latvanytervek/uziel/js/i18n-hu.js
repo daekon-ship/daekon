@@ -1,5 +1,6 @@
 /* Uziel látványterv – magyar szöveg. Az angol változat az index.html-ben van (elsődleges nyelv). */
 window.UZIEL_HU = {
+  "ft.artNote": "Az illusztrációk erre a weboldalra készült vázlatos rajzok, nem konkrét UZIEL-projekteket vagy -termékeket ábrázolnak.",
   "hero.kicker": "Flexibilis tömlők mérnöki tanácsadása",
   "about.statement": "Az UZIEL Kft. flexibilis tömlőrendszerekre szakosodott mérnöki tanácsadó vállalkozás. Ott kezdünk, ahol a szabványos minősítés véget ér: annál, hogyan viselkedik a tömlő valós üzemben.",
   "about.p2b": "Az UZIEL tervezéssel, számítással, minősítési programokkal és teljesítményértékeléssel támogatja az API 7K, API 16C és API 17K tömlőrendszereket. Anyag- és szerkezeti szempontból egyaránt tapasztalattal rendelkezik a minősítővizsgálat és a terepi teljesítmény közötti eltérésekről.",

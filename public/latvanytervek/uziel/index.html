@@ -26,12 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <link rel="preload" href="fonts/hanken-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" as="image" fetchpriority="high"
-  href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/1280px-Oil_platform_P-51_(Brazil).jpg"
-  imagesrcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/960px-Oil_platform_P-51_(Brazil).jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/1280px-Oil_platform_P-51_(Brazil).jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/1920px-Oil_platform_P-51_(Brazil).jpg 1920w"
-  imagesizes="100vw">
 <link rel="stylesheet" href="css/uziel.css">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <script type="application/ld+json">
@@ -50,6 +45,78 @@
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<!-- OFFSHORE semi-submersible platform with flexible riser -->
+<symbol id="sc-offshore" viewBox="0 0 800 500">
+  <g class="d-sea"><path d="M0 362H800"/><path d="M0 386H800" opacity=".5"/><path d="M0 414H800" opacity=".3"/><path d="M0 448H800" opacity=".18"/></g>
+  <g class="d-line">
+    <path d="M170 392H360V410H170Z" class="d-sub"/><path d="M440 392H630V410H440Z" class="d-sub"/>
+    <path d="M200 392V250M250 392V250M550 392V250M600 392V250"/>
+    <path d="M200 340L250 300M250 340L200 300M550 340L600 300M600 340L550 300"/>
+    <path d="M160 250H640V226H160Z"/>
+    <path d="M170 226V196H300V226M310 226V180H420V226M430 226V200H520V226"/>
+    <path d="M180 196V210M200 196V210M220 196V210M240 196V210M260 196V210M280 196V210"/>
+    <path d="M330 180V190H400V180M340 190V226M390 190V226"/>
+    <path d="M350 180L370 52L390 180M356 140H384M361 100H379M366 70H374M354 160L382 120M358 120L380 90M386 160L358 120"/>
+    <path d="M364 52H376V44H364Z"/>
+    <path d="M530 226L560 120L572 122L546 226"/><path d="M566 121L640 170"/>
+    <path d="M620 226L700 150"/>
+    <path d="M150 250L130 262L170 262"/>
+    <path d="M460 200H510V188H460Z"/>
+  </g>
+  <circle cx="702" cy="146" r="5" class="d-flare"/>
+  <path d="M640 246C700 260 690 330 705 362C722 400 760 430 800 452" class="d-hose" pathLength="1"/>
+  <path d="M640 246C700 260 690 330 705 362" class="d-hose-in" pathLength="1"/>
+</symbol>
+
+<!-- FPSO with offloading hose to shuttle tanker -->
+<symbol id="sc-fpso" viewBox="0 0 800 500">
+  <g class="d-sea"><path d="M0 362H800"/><path d="M0 386H800" opacity=".5"/><path d="M0 414H800" opacity=".3"/><path d="M0 448H800" opacity=".18"/></g>
+  <g class="d-line">
+    <path d="M40 330H520L548 300H560L540 372H70L40 330Z"/>
+    <path d="M60 330V318H530"/>
+    <path d="M80 318V290H150V318M160 318V280H250V318M260 318V292H330V318M340 318V276H420V318M430 318V294H490V318"/>
+    <path d="M90 290V280M100 290V280M110 290V280M120 290V280M130 290V280"/>
+    <path d="M170 280L190 270H230L240 280M350 276V262H410V276"/>
+    <path d="M60 318V180L72 178V318M60 220H72M60 260H72M60 200L72 240M60 240L72 280"/>
+    <path d="M72 178L120 150"/>
+    <path d="M500 318V250H526V318M500 270H526M500 290H526"/>
+    <path d="M510 250V232H520V250"/>
+    <path d="M45 372L44 392M68 372V400M100 372V392"/>
+    <path d="M660 352H780L790 336H676Z"/><path d="M752 336V318H772V336"/><path d="M690 336V326H740V336"/>
+  </g>
+  <circle cx="122" cy="148" r="5" class="d-flare"/>
+  <path d="M548 304C580 320 600 360 620 362C640 364 660 358 676 344" class="d-hose" pathLength="1"/>
+  <g class="d-float"><circle cx="590" cy="350" r="3"/><circle cx="608" cy="360" r="3"/><circle cx="626" cy="362" r="3"/><circle cx="644" cy="360" r="3"/><circle cx="660" cy="354" r="3"/></g>
+</symbol>
+
+<!-- ONSHORE drilling rig with rotary hose + pumpjack -->
+<symbol id="sc-onshore" viewBox="0 0 800 500">
+  <g class="d-sea"><path d="M0 392H800"/><path d="M40 408H760" opacity=".35"/></g>
+  <g class="d-line">
+    <path d="M380 392V330H560V392M380 330L560 392M560 330L380 392"/>
+    <path d="M370 330H570V318H370Z"/>
+    <path d="M420 318L455 40L470 40L520 318"/>
+    <path d="M430 270H509M438 210H500M445 150H492M451 100H484M456 62H476"/>
+    <path d="M430 270L500 210M438 210L492 150M445 150L484 100M451 100L476 62M509 270L438 210M500 210L445 150M492 150L451 100"/>
+    <path d="M452 40H474V30H452Z"/>
+    <path d="M463 40V128"/><path d="M455 128H471V146H455Z"/><path d="M463 146V176"/><path d="M457 176H469V196H457Z"/><path d="M463 196V318"/>
+    <path d="M530 318V120"/>
+    <path d="M580 392V346H700V392M590 346V334H690V346"/>
+    <path d="M600 370H620M640 370H660M680 370H690"/>
+    <path d="M90 392V360H130V392M100 360L148 250L196 360"/>
+    <path d="M60 250H240"/><path d="M240 238C262 238 268 262 256 276L240 262"/>
+    <path d="M60 250L50 300H74L70 250"/>
+    <path d="M250 270V392"/><path d="M244 392H256"/>
+    <path d="M140 300H160V330H140Z"/>
+  </g>
+  <path d="M530 122C508 110 486 112 474 138" class="d-hose" pathLength="1"/>
+  
+</symbol>
+</defs>
+</svg>
+
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="site-header" id="top">
@@ -85,29 +152,13 @@
 
 <!-- HERO -->
 <section class="hero" id="home" aria-labelledby="hero-title">
-  <div class="hero-media">
-    <figure class="hero-slide is-active" data-credit="Divulgação Petrobras / ABr · CC BY 3.0 BR">
-      <img fetchpriority="high" decoding="async" width="1920" height="1280"
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/1280px-Oil_platform_P-51_(Brazil).jpg"
-        srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/960px-Oil_platform_P-51_(Brazil).jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/1280px-Oil_platform_P-51_(Brazil).jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/1920px-Oil_platform_P-51_(Brazil).jpg 1920w"
-        sizes="100vw" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Oil_platform_P-51_(Brazil).jpg?width=1280"
-        alt="Semi-submersible offshore oil platform at sea, positioned by tugboats (illustrative photo)" data-i18n-attr="alt:img.p51">
-    </figure>
-    <figure class="hero-slide" data-credit="Arne Hückelheim · CC BY-SA 3.0">
-      <img decoding="async" width="1920" height="893" data-lazy-hero
-        data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Pumpjacks.JPG/1280px-Pumpjacks.JPG"
-        data-srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Pumpjacks.JPG/960px-Pumpjacks.JPG 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Pumpjacks.JPG/1280px-Pumpjacks.JPG 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Pumpjacks.JPG/1920px-Pumpjacks.JPG 1920w"
-        sizes="100vw" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Pumpjacks.JPG?width=1280"
-        alt="Pumpjacks at sunset in the Lost Hills oil field, California (illustrative photo)" data-i18n-attr="alt:img.pump">
-    </figure>
-    <figure class="hero-slide" data-credit="FPSO OSX-1 · Wikimedia Commons · CC BY-SA">
-      <img decoding="async" width="1280" height="853" data-lazy-hero
-        data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/FPSO_OSX-1.jpg/1280px-FPSO_OSX-1.jpg"
-        data-srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/FPSO_OSX-1.jpg/960px-FPSO_OSX-1.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/FPSO_OSX-1.jpg/1280px-FPSO_OSX-1.jpg 1280w"
-        sizes="100vw" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/FPSO_OSX-1.jpg?width=1280"
-        alt="FPSO vessel OSX-1 arriving off the coast of Rio de Janeiro (illustrative photo)" data-i18n-attr="alt:img.osx">
-    </figure>
-    <div class="hero-shade"></div>
+  <div class="hero-media" aria-hidden="true">
+    <div class="hero-glow"></div>
+    <div class="hero-art">
+      <svg class="hero-slide is-active" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax meet"><use href="#sc-offshore"/></svg>
+      <svg class="hero-slide" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax meet"><use href="#sc-onshore"/></svg>
+      <svg class="hero-slide" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax meet"><use href="#sc-fpso"/></svg>
+    </div>
   </div>
 
   <div class="wrap hero-inner">
@@ -130,7 +181,6 @@
       </ol>
     </div>
   </div>
-  <p class="hero-credit"><span data-i18n="credit.illustrative">Illustrative photo</span> · <span class="hero-credit-text">Divulgação Petrobras / ABr · CC BY 3.0 BR</span></p>
 </section>
 
 <!-- INTRO -->
@@ -154,13 +204,20 @@
 
 <!-- THE GAP -->
 <section class="gap" id="gap" aria-labelledby="gap-title">
-  <figure class="gap-photo">
-    <img loading="lazy" decoding="async" width="960" height="907"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Rig_wind_river.jpg/960px-Rig_wind_river.jpg"
-      srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Rig_wind_river.jpg/500px-Rig_wind_river.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Rig_wind_river.jpg/960px-Rig_wind_river.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Rig_wind_river.jpg/1280px-Rig_wind_river.jpg 1280w"
-      sizes="(max-width: 900px) 100vw, 50vw" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Rig_wind_river.jpg?width=960"
-      alt="Land drilling rig in front of the Wind River Range, Wyoming (illustrative photo)" data-i18n-attr="alt:img.rig">
-    <figcaption>U.S. Bureau of Land Management · <span data-i18n="ft.pd">Public domain</span></figcaption>
+  <figure class="gap-art" aria-hidden="true">
+    <svg viewBox="0 0 600 520">
+      <g class="d-sea"><path d="M40 470H560"/></g>
+      <path d="M90 470V300A170 170 0 0 1 260 130H520" class="g-hose-o"/>
+      <path d="M130 470V300A130 130 0 0 1 260 170H520" class="g-hose-o"/>
+      <path d="M110 470V300A150 150 0 0 1 260 150H520" class="g-hose-c"/>
+      <path d="M260 300L154 194" class="g-dim"/><circle cx="260" cy="300" r="3" class="g-dot"/>
+      <text x="200" y="262" class="g-t">MBR</text>
+      <g class="g-p"><path d="M330 150V112M322 120L330 112L338 120"/><path d="M420 150V112M412 120L420 112L428 120"/><path d="M110 380H72M80 372L72 380L80 388"/></g>
+      <text x="344" y="104" class="g-t">P</text><text x="52" y="372" class="g-t">P</text>
+      <path d="M300 330C320 330 320 290 340 290S360 330 380 330S400 290 420 290S440 330 460 330S480 290 500 290S520 330 540 330" class="g-wave" pathLength="1"/>
+      <path d="M300 360H540" class="g-axis"/><text x="300" y="384" class="g-t">P(t)</text>
+      <g class="g-temp"><path d="M500 400V440"/><circle cx="500" cy="448" r="8"/><text x="516" y="430" class="g-t">T ↑</text></g>
+    </svg>
   </figure>
   <div class="gap-body">
     <p class="kicker" data-i18n="gap.kicker">Qualification and service</p>
@@ -343,27 +400,16 @@
       <h2 id="apps-title" class="reveal" data-i18n="apps.title">Where flexible hose systems operate.</h2>
       <p class="head-intro reveal" data-i18n="apps.intro">High-pressure hose systems in offshore, onshore, marine and industrial service, and the standards their designs are qualified to.</p>
     </div>
-    <div class="photos">
-      <figure class="ph ph-wide reveal">
-        <div class="ph-img"><img loading="lazy" decoding="async" width="1280" height="854"
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/1280px-Oil_platform_P-51_(Brazil).jpg"
-          srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/960px-Oil_platform_P-51_(Brazil).jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_(Brazil).jpg/1280px-Oil_platform_P-51_(Brazil).jpg 1280w"
-          sizes="(max-width: 900px) 100vw, 60vw" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Oil_platform_P-51_(Brazil).jpg?width=1280"
-          alt="Semi-submersible offshore oil platform at sea (illustrative photo)" data-i18n-attr="alt:img.p51b"></div>
-        <figcaption><b data-i18n="app.offshore">Offshore Oil &amp; Gas</b><span data-i18n="appd.offshore">High-pressure flexible hose systems for offshore service, with engineering support for API 17K constructions.</span><small>Divulgação Petrobras / ABr · CC BY 3.0 BR</small></figcaption>
-      </figure>
-      <figure class="ph reveal">
-        <div class="ph-img"><img loading="lazy" decoding="async" width="1280" height="853"
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/FPSO_OSX-1.jpg/1280px-FPSO_OSX-1.jpg"
-          srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/FPSO_OSX-1.jpg/960px-FPSO_OSX-1.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/FPSO_OSX-1.jpg/1280px-FPSO_OSX-1.jpg 1280w"
-          sizes="(max-width: 900px) 100vw, 40vw" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/FPSO_OSX-1.jpg?width=1280"
-          alt="FPSO vessel at sea (illustrative photo)" data-i18n-attr="alt:img.osxb"></div>
-        <figcaption><b data-i18n="app.fpso">FPSO Applications</b><span data-i18n="appd.fpso">Hose systems on floating production, storage and offloading units, based on experience with offshore hose systems.</span><small>FPSO OSX-1 · Wikimedia Commons · CC BY-SA</small></figcaption>
-      </figure>
+    <div class="tri">
+      <figure class="tri-item reveal"><div class="tri-art"><svg viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-offshore"/></svg></div>
+        <figcaption><b data-i18n="app.offshore">Offshore Oil &amp; Gas</b><span data-i18n="appd.offshore">High-pressure flexible hose systems for offshore service, with engineering support for API 17K constructions.</span></figcaption></figure>
+      <figure class="tri-item reveal"><div class="tri-art"><svg viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-fpso"/></svg></div>
+        <figcaption><b data-i18n="app.fpso">FPSO Applications</b><span data-i18n="appd.fpso">Hose systems on floating production, storage and offloading units, based on experience with offshore hose systems.</span></figcaption></figure>
+      <figure class="tri-item reveal"><div class="tri-art"><svg viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-onshore"/></svg></div>
+        <figcaption><b data-i18n="app.onshore">Onshore Oil &amp; Gas</b><span data-i18n="appd.onshore">Drilling and well-service hoses, with engineering support for API 7K and API 16C applications.</span></figcaption></figure>
     </div>
 
     <div class="app-list">
-      <div class="app reveal"><h3 data-i18n="app.onshore">Onshore Oil &amp; Gas</h3><p data-i18n="appd.onshore">Drilling and well-service hoses, with engineering support for API 7K and API 16C applications.</p></div>
       <div class="app reveal"><h3 data-i18n="app.marine">Marine Hose Systems</h3><p data-i18n="appd.marine">GMPHOM 2009 marine hoses: design, manufacturing and qualification support, backed by experience with offshore hose systems.</p></div>
       <div class="app reveal"><h3 data-i18n="app.bunker">Bunkering Systems</h3><p data-i18n="appd.bunker">EN 1756 bunkering hoses: design and development of hose assemblies, with manufacturing and qualification support.</p></div>
       <div class="app reveal"><h3 data-i18n="app.swi">Seawater Intake Systems</h3><p data-i18n="appd.swi">GMPHOM 2009 marine and seawater intake (SWI) hoses, including experience with API 17K-certified seawater intake hoses.</p></div>
@@ -484,16 +530,7 @@
     </div>
   </div>
   <div class="wrap">
-    <details class="credits" id="credits">
-      <summary data-i18n="ft.credits">Photo sources and licences</summary>
-      <ul>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Oil_platform_P-51_(Brazil).jpg" rel="noopener" target="_blank">Oil platform P-51 (Brazil)</a> — Divulgação Petrobras / Agência Brasil — <a href="https://creativecommons.org/licenses/by/3.0/br/deed.en" rel="noopener license" target="_blank">CC BY 3.0 BR</a></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Pumpjacks.JPG" rel="noopener" target="_blank">Pumpjacks, Lost Hills Oil Field</a> — Arne Hückelheim — <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en" rel="noopener license" target="_blank">CC BY-SA 3.0</a></li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:FPSO_OSX-1.jpg" rel="noopener" target="_blank">FPSO OSX-1</a> — <span data-i18n="ft.creditOsx">author as stated on the Commons file page</span> — CC BY-SA</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Rig_wind_river.jpg" rel="noopener" target="_blank">Natural gas drilling rig, Pinedale Anticline</a> — U.S. Bureau of Land Management — <span data-i18n="ft.pd">Public domain</span></li>
-      </ul>
-      <p data-i18n="ft.creditNote">Illustrative photos, used without changes apart from cropping and a colour overlay. They do not show Uziel projects or products.</p>
-    </details>
+    <p class="art-note" data-i18n="ft.artNote">Illustrations are schematic drawings made for this website. They do not show specific Uziel projects or products.</p>
     <div class="foot-bottom">
       <p>© 2026 Uziel Ltd. · <span data-i18n="ft.preview">Design preview, not for publication</span></p>
       <p class="daekon"><span data-i18n="ft.by">Website by</span> <a href="https://daekon.hu" rel="noopener" target="_blank">DAEKON</a></p>

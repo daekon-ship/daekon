@@ -96,3 +96,11 @@ Visszajelzés: „túl AI, nem elég prémium, a képek sem jók”. A V1 menté
   - vizsgálat: folyamatvonal, programok, anyagvizsgálatok, minőségirányítás
   - kapcsolat: kétpaneles kártya
 - **Képek:** ugyanazok a szabad licencű Commons-fotók (P-51, himbás kutak, OSX-1, BLM fúrótorony). A Sevan Voyageur kikerült. A fotók minőségét a fejlesztői környezetből nem lehetett közvetlenül megnézni (a Wikimedia nem érhető el innen), ezért a végső képválasztást böngészőben kell jóváhagyni. Ügyfélfotó vagy licencelt kép javasolt.
+
+## V2.2 – fotók helyett saját műszaki illusztrációk (2026.12.03.)
+Visszajelzés: a Commons-fotók véletlenszerűek és amatőrök, egy prémium ipari céghez nem illenek. **Mind a 4 fotó kikerült**, a Wikimediára mutató hivatkozások is.
+- Saját, erre az oldalra rajzolt SVG vonalas illusztrációk (`index.html` elején, `<symbol>`): `sc-offshore` (félig merülő platform flexibilis riserrel), `sc-fpso` (FPSO lefejtőtömlővel és tankerrel), `sc-onshore` (szárazföldi fúrótorony rotary tömlővel és himbás kúttal). A tömlő mindenhol piros.
+- A heróban a három jelenet áttűnéssel vált, a tömlő „kirajzolódik” (stroke-animáció, csökkentett mozgásnál kikapcsol).
+- A „minősítés kontra üzem” blokkban fotó helyett műszaki rajz van: hajlított tömlő MBR-rel, belső nyomással, nyomáslüktetéssel és hőmérséklettel.
+- Az alkalmazásoknál a három illusztráció hármas sorban szerepel.
+- Ha az ügyfél küld saját fotót, a hero és a hármas sor képhelyei egyszerűen cserélhetők.

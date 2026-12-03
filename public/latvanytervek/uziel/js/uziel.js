@@ -103,7 +103,7 @@
     cur = (i + slides.length) % slides.length;
     slides.forEach(function (s, k) { s.classList.toggle("is-active", k === cur); });
     dots.forEach(function (d, k) { d.classList.remove("is-active"); if (k === cur) { void d.offsetWidth; d.classList.add("is-active"); } });
-    credit.textContent = slides[cur].getAttribute("data-credit");
+    if (credit) credit.textContent = slides[cur].getAttribute("data-credit");
   }
   function schedule() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!doc.hidden) show(cur + 1); }, 8000); }
   dots.forEach(function (d, k) { $("button", d).addEventListener("click", function () { loadRest(); show(k); schedule(); }); });
