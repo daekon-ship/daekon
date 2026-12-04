@@ -187,6 +187,10 @@
     M.inView(".reveal", function (info) { var el = info.target || info;
       M.animate(el, { opacity: [0, 1], y: [14, 0] }, { duration: 0.8, ease: [0.2, 0.7, 0.1, 1] });
     }, { margin: "0px 0px -8% 0px" });
+    if (M.scroll) {
+      var bimg = $(".band-media img"), band = $(".band");
+      if (bimg && band) M.scroll(M.animate(bimg, { y: ["-8%", "8%"] }, { ease: "linear" }), { target: band, offset: ["start end", "end start"] });
+    }
     M.inView(".flow", function (info) { var el = info.target || info;
       M.animate($$("li", el), { opacity: [0, 1], x: [-10, 0] }, { duration: 0.6, delay: M.stagger(0.08) });
     }, { amount: 0.3 });

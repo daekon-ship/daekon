@@ -127,3 +127,7 @@ Visszajelzés: a Commons-fotók véletlenszerűek és amatőrök, egy prémium i
 - **Fejléc (1181 px felett):** „Call / Hívás” gomb telefonikonnal (`tel:+36303997873`, 1500 px felett a teljes számmal) és „Request a Quote / Ajánlatkérés” gomb, amely a demó űrlapra visz.
 - **Mobil és tablet (1180 px alatt):** alul rögzített sáv a két gombbal. Nem takar ki tartalmat (a body alsó margót kap), a menü nyitásakor és az űrlap láthatóságakor eltűnik. A mobilmenü alján is ott van a két gomb.
 - A hero két gombja („Explore Our Expertise”, „Discuss Your Project”) az ügyfél kérése szerint változatlan.
+
+## V4.2 – prémium finomítás (2026.12.04.)
+- **Teljes szélességű, filmszerű fotósáv** a Bemutatkozás és a Szolgáltatások között („Fókuszunk / Our focus”): a SeaRose FPSO fotó sötétkék színátmenettel, lassú, görgetésre mozgó (parallax) képpel (Motion `scroll`, csökkentett mozgásnál kikapcsol). Az üzenet a PDF 5. és 16. diájára épül.
+- **Kapcsolat:** halvány (22%-os), sötétkékkel letakart offshore fotóháttér.

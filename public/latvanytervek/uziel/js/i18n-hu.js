@@ -1,5 +1,8 @@
 /* Uziel látványterv – magyar szöveg. Az angol változat az index.html-ben van (elsődleges nyelv). */
 window.UZIEL_HU = {
+  "band.kicker": "Fókuszunk",
+  "band.quote": "A minősítés a megfelelőséget igazolja. A terepi tapasztalat megmutatja, hogyan teljesít valójában a tömlő.",
+  "band.sub": "Mérnöki támogatás API 7K, API 16C és API 17K flexibilis tömlőrendszerekhez, a tervezési tanulmánytól a meghibásodás-vizsgálatig.",
   "cta.call": "Hívás",
   "cta.quote": "Ajánlatkérés",
   "cta.callAria": "Dávid József hívása: +36 30 399 7873",
