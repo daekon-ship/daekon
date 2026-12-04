@@ -73,7 +73,7 @@ def page(fn, title, desc, body, aktiv=''):
 
 for fn, title, desc, aktiv in [
     ('termekek.html', 'Targoncagumi, targoncaülés, targoncavilla, vizsgálatok | Dobi Tyre Dealer Kft.',
-     'Targoncagumik, targoncaülések és targoncavillák értékesítése, biztonságtechnikai, szerkezeti és fővizsgálatok intézése Debrecenből. Írja meg, milyen targoncához keres alkatrészt.', 'termekek'),
+     'Targoncagumik forgalmazása, szerelése és vágása, targoncaülések és targoncavillák értékesítése, biztonságtechnikai, szerkezeti és fővizsgálatok intézése Debrecenből. Írja meg, milyen targoncához keres alkatrészt.', 'termekek'),
     ('impresszum.html', 'Impresszum | Dobi Tyre Dealer Kft.', 'A Dobi Tyre Dealer Kft. weboldalának impresszuma: cégadatok, elérhetőség, tárhelyszolgáltató.', ''),
     ('adatkezeles.html', 'Adatkezelési tájékoztató | Dobi Tyre Dealer Kft.', 'A Dobi Tyre Dealer Kft. adatkezelési tájékoztatója a telefonos, e-mailes és űrlapos megkeresésekhez.', ''),
 ]:

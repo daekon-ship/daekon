@@ -1,3 +1,8 @@
+# V6.0 javítás – nyitóblokk fotó nélkül
+Roland: a kék csík a gumin rossz, a lenti (közeli) gumikép alig látszik – a nyitóképet tegyem a lenti kép helyére, a nyitóblokkba ne kerüljön kép.
+- A nyitóblokk csak szöveg (kék–ezüst vonalpár, cím, alcím, gombok) + a sötét szalag; ferde sávok sehol.
+- A gumi kártyán a teljes jelenet (két gumi a gépen) látszik 4:3-ban; a homályos futófelület-kivágás törölve. Így minden fotó egyszer szerepel a főoldalon.
+
 # V6.0 (2026.12.04.) – ügyfélnek küldhető változat
 Roland briefje: karakteresebb ipari nyitóblokk, eredeti fotók megfelelő kivágással, a névjegy színei és motívumai következetesen, egységes három termékkategória, igényes megoldás a hiányzó villafotóra, verziólinkek nélkül, teljes szövegezés (megadott címek és termékszövegek), rövidebb GYIK és tanácsok, webshop említése sehol.
 A V5.3 mentése: `v5/`.
@@ -38,9 +43,12 @@ A V5.3 mentése: `v5/`.
 - 4 oldal × 6 szélesség (320, 390, 768, 1024, 1440, 1920): vízszintes túlcsordulás 0, kilógó elem 0, konzolhiba 0, sikertelen kérés 0, minden kép betöltött, nem maradt rejtett elem.
 - Funkció: kategória-előválasztás a kártyákról, űrlap-validáció, kész üzenet, GYIK nyitás, mobil hívássáv, nagyító (nyíl, Esc), minden belső link és kereszthorgony él, noindex minden oldalon, elérhetőségek és cégadatok minden oldalon egyeznek.
 
+## V6.0 kiegészítés – a névjegy teljes tartalma
+- Dávid kérése: minden, ami a névjegyen van, kerüljön fel. Bekerült a **gumiszerelés és -vágás**: a gumi kártyán, a nyitóblokk szalagján, a bemutatkozásban (a megadott szöveg ezzel bővült), a Termékek oldalon (új „Szolgáltatás” sor), a láblécben és a meta leírásokban.
+
 ## Ügyféllel egyeztetendő
-- Hiányzó fotók: lásd **HIANYZO-KEPEK.md**.
-- Vektoros logó; a névjegyen szereplő „szerelés, vágás” megjelenjen-e; domain/tárhely; nyilvántartó bíróság az impresszumban.
+- Minden bekérendő anyag (fotók, kérdések a szerelésről/vágásról, logó, domain): **HIANYZO-KEPEK.md**.
+- Nyilvántartó bíróság az impresszumban.
 
 # V5.3 kiegészítés – Kínálat oldal
 - Új rész: **Így megy az ajánlatkérés** (4 lépés: hív/ír → adatok, fotók → ajánlat → átvétel egyeztetése). Szállítási időt, garanciát nem ígér.

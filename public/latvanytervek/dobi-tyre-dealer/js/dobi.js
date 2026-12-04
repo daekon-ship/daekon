@@ -114,13 +114,9 @@
   if (!canAnim) return;
   window.dobiKesz = true; // a fejléc-szkript csak ennek megléte esetén tartja meg a belépő animációkat
 
-  // 1) Betöltés – a nyitóblokk szövege lépcsőzetesen, a fotó lassan beúszik, a névjegy ferde sávjai becsúsznak, végül a sötét szalag.
+  // 1) Betöltés – a nyitóblokk szövege lépcsőzetesen, utána a sötét szalag elemei.
   var hos = $$('[data-hos]');
   if (hos.length) M.animate(hos, { opacity: [0, 1], y: [16, 0] }, { duration: 0.6, delay: M.stagger(0.08, { startDelay: 0.05 }), ease: ease });
-  var hImg = $('.hos__kep img');
-  if (hImg) M.animate(hImg, { opacity: [0, 1], scale: [1.06, 1] }, { duration: 1.1, delay: 0.1, ease: ease });
-  var sav = $$('.savok span');
-  if (sav.length) M.animate(sav, { x: ['-110%', '0%'] }, { duration: 0.8, delay: M.stagger(0.1, { startDelay: 0.45 }), ease: ease });
   var ix = $$('[data-ix]');
   if (ix.length) M.animate(ix, { opacity: [0, 1], y: [10, 0] }, { duration: 0.5, delay: M.stagger(0.06, { startDelay: 0.6 }), ease: ease });
 
