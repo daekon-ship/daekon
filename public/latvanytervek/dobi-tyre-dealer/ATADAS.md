@@ -1,3 +1,8 @@
+# V5.3 kiegészítés – Kínálat oldal
+- Új rész: **Így megy az ajánlatkérés** (4 lépés: hív/ír → adatok, fotók → ajánlat → átvétel egyeztetése). Szállítási időt, garanciát nem ígér.
+- Új rész: **Mit érdemes lefotózni?** (gumi oldalfal, ülés + rögzítés, villa jelölése, a gép adattáblája).
+- Tesztek újra: 56 nézet, túlcsordulás 0, hiba 0.
+
 # V5.3 (2026.12.04.)
 Roland: „túl kompakt, brutálisan rövid – találj ki tartalmat, de ne legyen AI-szöveg”.
 - Új főoldali részek, csak valós, ellenőrizhető tartalommal (nincs kitalált ár, márka, készlet, vélemény):
