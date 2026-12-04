@@ -13,14 +13,14 @@ header = cut('<div class="demo">', '</header>')
 footer = cut('<footer class="lab">', '</footer>')
 mcta = cut('<div class="mcta"', '</div>')
 nagy = cut('<div class="nagyito"', '<svg><use href="#i-jobb"/></svg></button></div>\n</div>')
-villa = ''
+villa = cut('<!--villarajz-->', '<!--/villarajz-->').replace('villarajz-cim', 'villarajz-cim-2')
 
 def sub(h, aktiv, sajat_kapcsolat):
     h = re.sub(r'href="#(termekek|vizsgalatok|rolunk|csere|gyik|kapcsolat|galeria)"', r'href="./#\1"', h)
     h = h.replace('fejlec fejlec--hos', 'fejlec')
     h = h.replace('href="v1/"', 'href="v1/"')
     if aktiv == 'termekek':
-        h = h.replace('<a href="termekek.html">Kínálat</a>', '<a href="termekek.html" aria-current="page">Kínálat</a>')
+        h = h.replace('<a href="./#termekek">Termékek</a>', '<a href="termekek.html" aria-current="page">Termékek</a>')
     return h
 
 def page(fn, title, desc, body, aktiv=''):
@@ -47,7 +47,7 @@ def page(fn, title, desc, body, aktiv=''):
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/dobi.css">
 <script>
-  (function(d){{ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ d.classList.add('anim'); setTimeout(function(){{ if (!window.Motion) d.classList.remove('anim'); }}, 2500); }} }})(document.documentElement);
+  (function(d){{ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ d.classList.add('anim'); setTimeout(function(){{ if (!window.Motion || !window.dobiKesz) d.classList.remove('anim'); }}, 2500); }} }})(document.documentElement);
 </script>
 </head>
 <body>

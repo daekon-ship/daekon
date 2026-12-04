@@ -18,7 +18,7 @@
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/dobi.css">
 <script>
-  (function(d){ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('anim'); setTimeout(function(){ if (!window.Motion) d.classList.remove('anim'); }, 2500); } })(document.documentElement);
+  (function(d){ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('anim'); setTimeout(function(){ if (!window.Motion || !window.dobiKesz) d.classList.remove('anim'); }, 2500); } })(document.documentElement);
 </script>
 </head>
 <body>
@@ -34,11 +34,10 @@
   <symbol id="i-szerk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 21V3h3v18M6 8h12M6 14h9"/><path d="M3 21h18"/></g></symbol>
   <symbol id="i-lista" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18"/><path d="M9 8h6M9 12h6M9 16h4"/></g></symbol>
   <symbol id="i-foto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></g></symbol>
-  <symbol id="i-villa" viewBox="0 0 200 150"><g fill="none" stroke="#121316" stroke-width="3" stroke-linejoin="round"><path d="M46 14h18v88q0 14 14 14h96l8 10H64q-18 0-18-18z" fill="#fff"/><path d="M46 26H36v16h10M46 70H36v16h10" fill="#fff"/></g><path d="M64 136h118M64 131v10M182 131v10" stroke="#0B5EAC" stroke-width="1.5"/></symbol>
 </svg>
 
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
-<div class="demo"><div class="wrap"><span><b>Látványterv V5.3</b> – bemutató változat, az űrlap nem küld üzenetet.</span><span class="demo__jobb">Korábbi változatok: <a href="v4/">V4</a> · <a href="v3/">V3</a> · <a href="v2/">V2.1</a> · <a href="v1/">V1</a></span></div></div>
+<div class="demo"><div class="wrap"><span><b>Látványterv</b> – bemutató változat. Az űrlap nem küld és nem tárol adatot.</span></div></div>
 
 <header class="fejlec" id="fejlec">
   <div class="wrap fejlec__sor">
@@ -46,7 +45,7 @@
     <nav class="nav" aria-label="Fő navigáció">
       <a href="./#termekek">Termékek</a>
       <a href="./#vizsgalatok">Vizsgálatok</a>
-      <a href="./#rolunk">Rólunk</a>
+      <a href="./#rolunk">Bemutatkozás</a>
       <a href="./#kapcsolat">Kapcsolat</a>
     </nav>
     <a class="fejlec__tel" href="tel:+36303303772"><svg><use href="#i-tel"/></svg>+36 30 330 3772</a>
@@ -60,8 +59,7 @@
 
 <main id="tartalom">
   <section class="lapfej" aria-labelledby="lap-cim">
-    <div class="wrap lapfej__egyszeru">
-      <p class="felirat">Jogi információk</p>
+    <div class="wrap">
       <h1 id="lap-cim">Adatkezelési tájékoztató</h1>
       <p class="bev">Tervezet – élesítés előtt a ténylegesen alkalmazott adatkezeléshez kell igazítani és az ügyfélnek jóváhagynia.</p>
     </div>
@@ -90,7 +88,7 @@
 
       <h2>5. Az Ön jogai</h2>
       <p>Kérhet tájékoztatást a kezelt adatairól, kérheti azok helyesbítését, törlését vagy kezelésük korlátozását, tiltakozhat a kezelés ellen, és hozzájárulását bármikor visszavonhatja a fenti elérhetőségeken.</p>
-      <p>Panaszával a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca 9–11., ugyfelszolgalat@naih.hu) fordulhat, vagy bírósághoz is fordulhat.</p>
+      <p>Panasz esetén a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca 9–11., ugyfelszolgalat@naih.hu) vagy bírósághoz fordulhat.</p>
     </div>
   </section>
 </main>
@@ -101,20 +99,20 @@
   <div class="wrap lab__racs">
     <div>
       <img class="lab__logo" src="img/v5-logo-520.webp" width="520" height="182" alt="Dobi Tyre Dealer Kft." loading="lazy">
-      <p style="margin:0">Targoncagumik, targoncaülések és targoncavillák értékesítése, targoncavizsgálatok intézése.</p>
+      <p>Targoncagumik, targoncaülések és targoncavillák értékesítése, targoncavizsgálatok intézése.</p>
     </div>
     <div>
       <p class="lab__cim">Kapcsolat</p>
       <ul>
+        <li>Dobi Dávid, ügyvezető</li>
         <li><a href="tel:+36303303772">+36 30 330 3772</a></li>
         <li><a href="mailto:dobidavid.dd@gmail.com">dobidavid.dd@gmail.com</a></li>
-        <li>Dobi Dávid, ügyvezető</li>
       </ul>
     </div>
     <div>
       <p class="lab__cim">Cégadatok</p>
       <ul>
-        <li>Dobi Tyre Dealer Kft., alapítva 2019</li>
+        <li>Dobi Tyre Dealer Kft.</li>
         <li>Székhely: 4028 Debrecen, Hadházi út 38. A. ép. II. em. 4.</li>
         <li>Adószám: 27077230-2-09</li>
         <li>Cégjegyzékszám: 09-09-031094</li>
@@ -123,7 +121,7 @@
   </div>
   <div class="wrap lab__also">
     <span>© 2026 Dobi Tyre Dealer Kft.</span>
-    <span><a href="termekek.html">Részletes kínálat</a> · <a href="impresszum.html">Impresszum</a> · <a href="adatkezeles.html">Adatkezelés</a> · Látványterv: <a href="https://daekon.hu" rel="noopener">DAEKON</a></span>
+    <span><a href="termekek.html">Termékek</a> · <a href="impresszum.html">Impresszum</a> · <a href="adatkezeles.html">Adatkezelés</a> · Látványterv: <a href="https://daekon.hu" rel="noopener">DAEKON</a></span>
   </div>
 </footer>
 

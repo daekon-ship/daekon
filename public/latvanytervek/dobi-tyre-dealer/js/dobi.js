@@ -1,4 +1,4 @@
-/* Dobi Tyre Dealer Kft. – látványterv V2.0 (DAEKON)
+/* Dobi Tyre Dealer Kft. – látványterv V6.0 (DAEKON)
    Interakciók + Motion (motion.dev) animációk. Csökkentett mozgásnál vagy Motion nélkül minden azonnal látszik. */
 (function () {
   'use strict';
@@ -10,21 +10,20 @@
   var ease = [0.2, 0.7, 0.15, 1];
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var mobil = window.matchMedia('(max-width: 1000px)');
+  var mobil = window.matchMedia('(max-width: 860px)');
 
   /* ---------- Fejléc + mobil hívássáv ---------- */
-  var hdr = $('#fejlec'), mcta = $('#mcta'), fiok = $('#fiok'), lab = $('.lab');
-  var celzona = $('#kapcsolat'), elso = $('.hos') || $('.lapfej'), hosLogo = $('#hos-logo');
+  var hdr = $('#fejlec'), mcta = $('#mcta'), lab = $('.lab');
+  var celzona = $('#kapcsolat'), elso = $('.hos') || $('.lapfej');
   function onScroll() {
     hdr.classList.toggle('is-gorgetve', window.scrollY > 8);
-    if (hosLogo) hdr.classList.toggle('logo-be', hosLogo.getBoundingClientRect().bottom < hdr.getBoundingClientRect().bottom + 8);
     if (!mcta) return;
     var vh = window.innerHeight;
     var tul = elso ? elso.getBoundingClientRect().bottom < 0 : window.scrollY > 400;
     var k = celzona ? celzona.getBoundingClientRect() : null;
     var bent = k ? (k.top < vh * 0.75 && k.bottom > 0) : false;
     var labNal = lab && lab.getBoundingClientRect().top < vh - 20;
-    var be = tul && !bent && !labNal && (!fiok || fiok.hidden);
+    var be = tul && !bent && !labNal;
     mcta.classList.toggle('is-be', be);
     mcta.setAttribute('aria-hidden', be ? 'false' : 'true');
     $$('a', mcta).forEach(function (a) { a.tabIndex = be ? 0 : -1; });
@@ -33,26 +32,8 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---------- Mobil menü ---------- */
-  var mg = $('#menugomb');
-  function menu(nyit) {
-    fiok.hidden = !nyit;
-    mg.setAttribute('aria-expanded', nyit ? 'true' : 'false');
-    mg.setAttribute('aria-label', nyit ? 'Menü bezárása' : 'Menü megnyitása');
-    mg.querySelector('use').setAttribute('href', nyit ? '#i-x' : '#i-menu');
-    document.body.style.overflow = nyit ? 'hidden' : '';
-    if (nyit && canAnim) M.animate($$('.fiok__lista li, .fiok__alja', fiok), { opacity: [0, 1], x: [-16, 0] }, { duration: 0.35, delay: M.stagger(0.04), ease: ease });
-    onScroll();
-  }
-  if (mg && fiok) {
-    mg.addEventListener('click', function () { menu(fiok.hidden); });
-    $$('a', fiok).forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fiok.hidden) { menu(false); mg.focus(); } });
-    if (mobil.addEventListener) mobil.addEventListener('change', function (e) { if (!e.matches && !fiok.hidden) menu(false); });
-  }
-
   /* ---------- Aktív menüpont ---------- */
-  var navLinks = $$('.nav a[href^="#"], .ugrosav a[href^="#"]');
+  var navLinks = $$('.nav a[href^="#"]');
   if ('IntersectionObserver' in window && navLinks.length) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -94,21 +75,9 @@
     });
   }
 
-  /* ---------- Galéria: szűrők + nagyító ---------- */
-  var gal = $('[data-galeria]');
-  $$('.szuro').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.getAttribute('data-szuro');
-      $$('.szuro').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      $$('.g', gal).forEach(function (g) {
-        var lat = k === 'mind' || g.getAttribute('data-kat') === k;
-        g.hidden = !lat;
-        if (lat && canAnim) M.animate(g, { opacity: [0, 1] }, { duration: 0.35, ease: ease });
-      });
-    });
-  });
+  /* ---------- Képnagyító (Kínálat oldal) ---------- */
   var nagy = $('#nagyito'), nImg = $('#nagyito-img'), nCim = $('#nagyito-cim'), aktiv = 0, elozo = null;
-  function kepek() { return $$('.g:not([hidden]) button[data-nagy], .kepgomb[data-nagy]'); }
+  function kepek() { return $$('.kepgomb[data-nagy]'); }
   function mutat(i) {
     var l = kepek(); if (!l.length) return;
     aktiv = (i + l.length) % l.length;
@@ -143,24 +112,17 @@
 
   /* ---------- Mozgás (Motion) ---------- */
   if (!canAnim) return;
+  window.dobiKesz = true; // a fejléc-szkript csak ennek megléte esetén tartja meg a belépő animációkat
 
-  // 1) Betöltés – a hős szövege lépcsőzetesen; a fotó a névjegy ferde vágása mentén nyílik; utána a termékindex.
+  // 1) Betöltés – a nyitóblokk szövege lépcsőzetesen, a fotó lassan beúszik, a névjegy ferde sávjai becsúsznak, végül a sötét szalag.
   var hos = $$('[data-hos]');
-  if (hos.length) M.animate(hos, { opacity: [0, 1], y: [18, 0] }, { duration: 0.6, delay: M.stagger(0.07, { startDelay: 0.05 }), ease: ease });
-  var fig = $('.hos__kep figure');
-  if (fig) {
-    var cel = mobil.matches ? 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' : 'polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%)';
-    M.animate(fig, { clipPath: cel }, { duration: 1.0, delay: 0.15, ease: ease }).then(function () { fig.style.clipPath = ''; });
-  }
+  if (hos.length) M.animate(hos, { opacity: [0, 1], y: [16, 0] }, { duration: 0.6, delay: M.stagger(0.08, { startDelay: 0.05 }), ease: ease });
+  var hImg = $('.hos__kep img');
+  if (hImg) M.animate(hImg, { opacity: [0, 1], scale: [1.06, 1] }, { duration: 1.1, delay: 0.1, ease: ease });
   var sav = $$('.savok span');
-  if (sav.length) M.animate(sav, { x: [-80, 0], opacity: [0, 1] }, { duration: 0.7, delay: M.stagger(0.08, { startDelay: 0.6 }), ease: ease });
-  var ht = $('[data-hos-termek]');
-  if (ht) {
-    M.animate(ht, { opacity: [0, 1], y: [12, 0] }, { duration: 0.8, delay: 0.2, ease: ease });
-    var htImg = ht.querySelector('img');
-  }
+  if (sav.length) M.animate(sav, { x: ['-110%', '0%'] }, { duration: 0.8, delay: M.stagger(0.1, { startDelay: 0.45 }), ease: ease });
   var ix = $$('[data-ix]');
-  if (ix.length) M.animate(ix, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: M.stagger(0.08, { startDelay: 0.45 }), ease: ease });
+  if (ix.length) M.animate(ix, { opacity: [0, 1], y: [10, 0] }, { duration: 0.5, delay: M.stagger(0.06, { startDelay: 0.6 }), ease: ease });
 
   // 2) Belépés görgetéskor – szöveg felúszik, képek balról jobbra „lehúzódnak”, egyszer.
   M.inView('[data-rv]', function (a) {
@@ -183,13 +145,4 @@
     });
   }, { amount: 0.3 });
 
-  // 4) Görgetés – a gumifotó visszafogott parallaxisa (asztali), és az ajánlatkérés lépéssávja kitöltődik.
-  if (M.scroll) {
-    if (!mobil.matches) $$('[data-parallax]').forEach(function (img) {
-      img.style.height = '112%'; img.style.top = '-6%';
-      M.scroll(M.animate(img, { y: ['-4%', '4%'] }, { ease: 'linear' }), { target: img.parentNode, offset: ['start end', 'end start'] });
-    });
-    var lep = $('#lepesek');
-    if (lep) M.scroll(function (p) { lep.style.setProperty('--halad', Math.min(1, Math.max(0.04, p * 1.6)).toFixed(3)); }, { target: lep, offset: ['start end', 'end center'] });
-  }
 })();

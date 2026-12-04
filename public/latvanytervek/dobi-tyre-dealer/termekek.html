@@ -18,7 +18,7 @@
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/dobi.css">
 <script>
-  (function(d){ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('anim'); setTimeout(function(){ if (!window.Motion) d.classList.remove('anim'); }, 2500); } })(document.documentElement);
+  (function(d){ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('anim'); setTimeout(function(){ if (!window.Motion || !window.dobiKesz) d.classList.remove('anim'); }, 2500); } })(document.documentElement);
 </script>
 </head>
 <body>
@@ -34,19 +34,18 @@
   <symbol id="i-szerk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 21V3h3v18M6 8h12M6 14h9"/><path d="M3 21h18"/></g></symbol>
   <symbol id="i-lista" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18"/><path d="M9 8h6M9 12h6M9 16h4"/></g></symbol>
   <symbol id="i-foto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></g></symbol>
-  <symbol id="i-villa" viewBox="0 0 200 150"><g fill="none" stroke="#121316" stroke-width="3" stroke-linejoin="round"><path d="M46 14h18v88q0 14 14 14h96l8 10H64q-18 0-18-18z" fill="#fff"/><path d="M46 26H36v16h10M46 70H36v16h10" fill="#fff"/></g><path d="M64 136h118M64 131v10M182 131v10" stroke="#0B5EAC" stroke-width="1.5"/></symbol>
 </svg>
 
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
-<div class="demo"><div class="wrap"><span><b>Látványterv V5.3</b> – bemutató változat, az űrlap nem küld üzenetet.</span><span class="demo__jobb">Korábbi változatok: <a href="v4/">V4</a> · <a href="v3/">V3</a> · <a href="v2/">V2.1</a> · <a href="v1/">V1</a></span></div></div>
+<div class="demo"><div class="wrap"><span><b>Látványterv</b> – bemutató változat. Az űrlap nem küld és nem tárol adatot.</span></div></div>
 
 <header class="fejlec" id="fejlec">
   <div class="wrap fejlec__sor">
     <a class="fejlec__logo" href="./" aria-label="Dobi Tyre Dealer Kft. – főoldal"><img src="img/v5-logo-520.webp" width="520" height="182" alt="Dobi Tyre Dealer Kft."></a>
     <nav class="nav" aria-label="Fő navigáció">
-      <a href="./#termekek">Termékek</a>
+      <a href="termekek.html" aria-current="page">Termékek</a>
       <a href="./#vizsgalatok">Vizsgálatok</a>
-      <a href="./#rolunk">Rólunk</a>
+      <a href="./#rolunk">Bemutatkozás</a>
       <a href="./#kapcsolat">Kapcsolat</a>
     </nav>
     <a class="fejlec__tel" href="tel:+36303303772"><svg><use href="#i-tel"/></svg>+36 30 330 3772</a>
@@ -61,26 +60,24 @@
 <main id="tartalom">
   <section class="lapfej" aria-labelledby="lap-cim">
     <div class="wrap">
-      <h1 id="lap-cim" data-hos>Részletes kínálat</h1>
-      <p class="bev" data-hos>Termékenként leírtuk, milyen adatokkal tudunk a leggyorsabban ajánlatot adni. Telefon: <a href="tel:+36303303772">+36 30 330 3772</a></p>
+      <h1 id="lap-cim" data-hos>Termékek és vizsgálatok</h1>
+      <p class="bev" data-hos>Az alábbi adatok alapján pontos ajánlatot tudunk adni. Ha valamelyik hiányzik, egy fotó is segít.</p>
     </div>
   </section>
 
   <div class="wrap">
     <section class="reszlet" id="targoncagumik" aria-labelledby="gumi-cim">
-      <figure class="termek__kep" data-rv-kep><img src="img/targoncagumi-feher-800.webp" srcset="img/targoncagumi-feher-800.webp 800w, img/targoncagumi-feher-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 440px" width="1600" height="901" loading="lazy" alt="Fehér tömör targoncagumik ikerkerékként egy piros targoncán"></figure>
+      <figure class="kat__kep" data-rv-kep><button type="button" class="kepgomb" data-nagy="img/targoncagumi-feher-1600.webp" aria-label="Kép nagyítása: fehér tömör targoncagumik"><img src="img/v6-gumi-43-700.webp" srcset="img/v6-gumi-43-700.webp 700w, img/v6-gumi-43-1300.webp 1300w" sizes="(max-width: 860px) 100vw, 500px" width="1300" height="975" loading="lazy" alt="Fehér tömör targoncagumik ikerkerékként egy targoncán"></button></figure>
       <div>
         <h2 id="gumi-cim" data-rv>Targoncagumik</h2>
-        <p class="reszlet__alcim" data-rv>A biztos tapadás és a megbízható anyagmozgatás alapja.</p>
-        <p data-rv>A gumi állapota közvetlenül hat a targonca stabilitására és arra, hogyan bírja a gép a napi terhelést. Írja meg, milyen gépre keres gumit, és egyeztetjük a szükséges méretet és típust.</p>
+        <p data-rv>Targoncagumik beszerzése a gép típusához, méretéhez és felhasználási területéhez igazodva.</p>
         <dl class="adatok" data-rv>
-          <div><dt>Méret</dt><dd>A gumi oldalfalán olvasható jelölés (pl. 18×7-8 vagy 6.50-10)</dd></div>
-          <div><dt>Gép</dt><dd>A targonca gyártója és típusa</dd></div>
-          <div><dt>Darab</dt><dd>Első vagy hátsó kerék, darabszám</dd></div>
-          <div><dt>Jelenlegi</dt><dd>Milyen gumi van most a gépen (pl. tömör, levegős, fehér)</dd></div>
+          <div><dt>Méret</dt><dd>A gumi oldalfalán lévő jelölés, pl. 18×7-8 vagy 6.50-10</dd></div>
+          <div><dt>Targonca</dt><dd>Gyártó és típus</dd></div>
+          <div><dt>Mennyiség</dt><dd>Első vagy hátsó kerék, darabszám</dd></div>
         </dl>
         <div class="gombsor" data-rv>
-          <a class="gomb" href="mailto:dobidavid.dd@gmail.com?subject=Targoncagumi%20%E2%80%93%20aj%C3%A1nlatk%C3%A9r%C3%A9s&amp;body=M%C3%A9retjel%C3%B6l%C3%A9s%3A%0ATargonca%20gy%C3%A1rt%C3%B3ja%2C%20t%C3%ADpusa%3A%0AEls%C5%91%20%2F%20h%C3%A1ts%C3%B3%2C%20darabsz%C3%A1m%3A%0AN%C3%A9v%2C%20telefonsz%C3%A1m%3A%0A"><svg><use href="#i-mail"/></svg>Ajánlatkérés e-mailben</a>
+          <a class="gomb" href="mailto:dobidavid.dd@gmail.com?subject=Targoncagumi%20%E2%80%93%20aj%C3%A1nlatk%C3%A9r%C3%A9s&amp;body=M%C3%A9retjel%C3%B6l%C3%A9s%3A%0ATargonca%20gy%C3%A1rt%C3%B3ja%2C%20t%C3%ADpusa%3A%0AEls%C5%91%20vagy%20h%C3%A1ts%C3%B3%20ker%C3%A9k%2C%20darabsz%C3%A1m%3A%0AN%C3%A9v%2C%20telefonsz%C3%A1m%3A%0A"><svg><use href="#i-mail"/></svg>Ajánlatkérés e-mailben</a>
           <a class="szlink" href="tel:+36303303772"><svg><use href="#i-tel"/></svg>+36 30 330 3772</a>
         </div>
       </div>
@@ -88,90 +85,87 @@
 
     <section class="reszlet" id="targoncaulesek" aria-labelledby="ules-cim">
       <div class="ules-kepek" data-rv-kep>
-        <figure class="termek__kep"><button type="button" class="kepgomb" data-nagy="img/targoncaules-beszerelve-1600.webp" aria-label="Kép nagyítása: beszerelt targoncaülés"><img src="img/targoncaules-beszerelve-800.webp" width="800" height="450" loading="lazy" alt="Új fekete targoncaülés beszerelve egy zöld targoncába"></button></figure>
-        <figure class="ules-kepek__allo"><button type="button" class="kepgomb" data-nagy="img/targoncaules-uj-csomagolt-1080.webp" aria-label="Kép nagyítása: új targoncaülés csomagolásban"><img src="img/targoncaules-uj-csomagolt-600.webp" width="600" height="1064" loading="lazy" alt="Új, gyári fóliába csomagolt fekete targoncaülés"></button><figcaption>Új ülés, gyári csomagolásban</figcaption></figure>
+        <figure class="kat__kep"><button type="button" class="kepgomb" data-nagy="img/targoncaules-beszerelve-1600.webp" aria-label="Kép nagyítása: beszerelt targoncaülés"><img src="img/v6-kat-ules-600.webp" srcset="img/v6-kat-ules-600.webp 600w, img/v6-kat-ules-1100.webp 1100w" sizes="(max-width: 860px) 70vw, 340px" width="1100" height="825" loading="lazy" alt="Új fekete targoncaülés beszerelve egy targoncába"></button></figure>
+        <figure class="ules-kepek__allo"><button type="button" class="kepgomb" data-nagy="img/targoncaules-uj-csomagolt-1080.webp" aria-label="Kép nagyítása: új targoncaülés gyári csomagolásban"><img src="img/targoncaules-uj-csomagolt-600.webp" width="600" height="1064" loading="lazy" alt="Új, fóliába csomagolt fekete targoncaülés"></button></figure>
       </div>
       <div>
         <h2 id="ules-cim" data-rv>Targoncaülések</h2>
-        <p class="reszlet__alcim" data-rv>Kényelem a kezelőnek, megfelelő munkakörnyezet a mindennapokra.</p>
-        <p data-rv>Egy szakadt, kilazult vagy rosszul állítható ülés egész műszakon át terheli a kezelőt. Segítünk a cserére vagy pótlásra szoruló ülések beszerzésében.</p>
+        <p data-rv>Targoncaülések cseréhez és pótláshoz, a gép kialakításának és a kezelő igényeinek megfelelően.</p>
         <dl class="adatok" data-rv>
-          <div><dt>Gép</dt><dd>A targonca gyártója és típusa</dd></div>
-          <div><dt>Fotó</dt><dd>A régi ülésről és a rögzítéséről</dd></div>
-          <div><dt>Érzékelő</dt><dd>Van-e ülésérzékelő (kábel a régi ülésben)</dd></div>
+          <div><dt>Targonca</dt><dd>Gyártó és típus</dd></div>
+          <div><dt>Fotó</dt><dd>A régi ülés és a rögzítése</dd></div>
+          <div><dt>Érzékelő</dt><dd>Van-e ülésérzékelő a régi ülésben</dd></div>
         </dl>
         <div class="gombsor" data-rv>
-          <a class="gomb" href="mailto:dobidavid.dd@gmail.com?subject=Targonca%C3%BCl%C3%A9s%20%E2%80%93%20%C3%A9rdekl%C5%91d%C3%A9s&amp;body=Targonca%20gy%C3%A1rt%C3%B3ja%2C%20t%C3%ADpusa%3A%0A%C3%9Cl%C3%A9s%C3%A9rz%C3%A9kel%C5%91%20van-e%3A%0ADarabsz%C3%A1m%3A%0AN%C3%A9v%2C%20telefonsz%C3%A1m%3A%0A"><svg><use href="#i-mail"/></svg>Érdeklődés e-mailben</a>
+          <a class="gomb" href="mailto:dobidavid.dd@gmail.com?subject=Targonca%C3%BCl%C3%A9s%20%E2%80%93%20aj%C3%A1nlatk%C3%A9r%C3%A9s&amp;body=Targonca%20gy%C3%A1rt%C3%B3ja%2C%20t%C3%ADpusa%3A%0A%C3%9Cl%C3%A9s%C3%A9rz%C3%A9kel%C5%91%20van-e%3A%0ADarabsz%C3%A1m%3A%0AN%C3%A9v%2C%20telefonsz%C3%A1m%3A%0A"><svg><use href="#i-mail"/></svg>Ajánlatkérés e-mailben</a>
           <a class="szlink" href="tel:+36303303772"><svg><use href="#i-tel"/></svg>+36 30 330 3772</a>
         </div>
       </div>
     </section>
 
     <section class="reszlet" id="targoncavillak" aria-labelledby="villa-cim">
-      <figure class="termek__kep termek__kep--ures" data-rv-kep><span>A villákról hamarosan saját fotó kerül ide.</span></figure>
+      <figure class="kat__kep kat__kep--rajz" data-rv-kep>
+<!--villarajz-->
+            <svg class="villarajz" viewBox="0 36 400 262" role="img" aria-labelledby="villarajz-cim-2" data-rajz><title id="villarajz-cim-2">Targoncavilla oldalnézeti méretrajza: hossz, vastagság és rögzítés</title>
+              <g fill="none" stroke="#E9EAEC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M132 52H154V190Q154 204 168 204H306L350 222V230H164Q132 230 132 198Z"/>
+                <path d="M132 62H114V82H132M132 150H114V170H132"/>
+              </g>
+              <g fill="none" stroke="#6F9FD0" stroke-width="1.2">
+                <path d="M132 262H350M132 254V270M350 254V270"/>
+                <path d="M366 204V230M358 204H374M358 230H374"/>
+                <path d="M104 72H70M104 160H70M70 72V160"/>
+              </g>
+              <g fill="#BCBDC1" font-size="13" letter-spacing=".04em" font-family="inherit">
+                <text x="241" y="285" text-anchor="middle">hossz</text>
+                <text x="382" y="196" text-anchor="end">vastagság</text>
+                <text x="62" y="120" text-anchor="end">rögzítés</text>
+              </g>
+            </svg>
+<!--/villarajz-->
+      </figure>
       <div>
         <h2 id="villa-cim" data-rv>Targoncavillák</h2>
-        <p class="reszlet__alcim" data-rv>Megbízható alap az anyagmozgatáshoz.</p>
-        <p data-rv>A kopott vagy nem a géphez illő villa a rakomány és a kezelő biztonságát is érinti. Egyeztessünk az Ön targoncájához szükséges villákról.</p>
+        <p data-rv>Targoncavillák értékesítése a szükséges méret, teherbírás és rögzítési mód alapján.</p>
         <dl class="adatok" data-rv>
           <div><dt>Méret</dt><dd>Villahossz, szélesség × vastagság</dd></div>
-          <div><dt>Rögzítés</dt><dd>Villatartó osztály vagy a rögzítés módja</dd></div>
-          <div><dt>Gép</dt><dd>A targonca típusa és teherbírása</dd></div>
+          <div><dt>Rögzítés</dt><dd>Villatartó osztálya vagy a rögzítés módja</dd></div>
+          <div><dt>Targonca</dt><dd>Típus és teherbírás</dd></div>
         </dl>
         <div class="gombsor" data-rv>
-          <a class="gomb" href="mailto:dobidavid.dd@gmail.com?subject=Targoncavilla%20%E2%80%93%20aj%C3%A1nlatk%C3%A9r%C3%A9s&amp;body=Villahossz%2C%20keresztmetszet%3A%0AVillatart%C3%B3%20oszt%C3%A1ly%20%2F%20r%C3%B6gz%C3%ADt%C3%A9s%3A%0ATargonca%20t%C3%ADpusa%2C%20teherb%C3%ADr%C3%A1sa%3A%0AN%C3%A9v%2C%20telefonsz%C3%A1m%3A%0A"><svg><use href="#i-mail"/></svg>Ajánlatkérés e-mailben</a>
+          <a class="gomb" href="mailto:dobidavid.dd@gmail.com?subject=Targoncavilla%20%E2%80%93%20aj%C3%A1nlatk%C3%A9r%C3%A9s&amp;body=Villahossz%2C%20sz%C3%A9less%C3%A9g%20%C3%97%20vastags%C3%A1g%3A%0AR%C3%B6gz%C3%ADt%C3%A9s%20m%C3%B3dja%3A%0ATargonca%20t%C3%ADpusa%2C%20teherb%C3%ADr%C3%A1sa%3A%0AN%C3%A9v%2C%20telefonsz%C3%A1m%3A%0A"><svg><use href="#i-mail"/></svg>Ajánlatkérés e-mailben</a>
           <a class="szlink" href="tel:+36303303772"><svg><use href="#i-tel"/></svg>+36 30 330 3772</a>
         </div>
       </div>
     </section>
 
-    <section class="reszlet" id="vizsgalatok" aria-labelledby="vizsga-cim" style="border-bottom:0">
+    <section class="reszlet" id="vizsgalatok" aria-labelledby="vizsga-cim">
       <div>
         <h2 id="vizsga-cim" data-rv>Vizsgálatok intézése</h2>
       </div>
       <div>
-        <p data-rv>A targonca emelőgép, ezért időszakos vizsgálatokra van szüksége. Hogy mikor és milyen vizsgálat esedékes, az a gép kategóriájától és használatától függ – ezt telefonon tisztázzuk, az intézésben pedig segítünk.</p>
-        <dl class="adatok" data-rv>
-          <div><dt>Intézés</dt><dd>Biztonságtechnikai vizsgálat</dd></div>
-          <div><dt>Intézés</dt><dd>Szerkezeti vizsgálat</dd></div>
-          <div><dt>Intézés</dt><dd>Fővizsgálat</dd></div>
-        </dl>
-        <a class="szlink" data-rv href="tel:+36303303772"><svg><use href="#i-tel"/></svg>Érdeklődés telefonon</a>
+        <p data-rv>Segítünk a targoncák biztonságtechnikai, szerkezeti és fővizsgálatainak intézésében. Telefonon egyeztetjük, melyik vizsgálatra van szüksége a gépnek.</p>
+        <a class="szlink" data-rv href="tel:+36303303772"><svg><use href="#i-tel"/></svg>Egyeztetés telefonon: +36 30 330 3772</a>
       </div>
     </section>
   </div>
 
-  <section class="szek" id="menete" aria-labelledby="menet-cim">
+  <section class="szek szek--papir" id="menete" aria-labelledby="menet-cim">
     <div class="wrap rolunk">
-      <div>
-        <h2 id="menet-cim" data-rv>Így megy az ajánlatkérés</h2>
-        <p class="bev" data-rv>Nem kell pontosan tudnia a típusszámot. Ha valami hiányzik, rákérdezünk.</p>
-      </div>
+      <h2 id="menet-cim" data-rv>Az ajánlatkérés menete</h2>
       <ol class="menet">
-        <li data-rv data-n="01"><b>Hív vagy ír</b><span>Telefonon, e-mailben vagy az űrlapon. Mondja el, milyen géphez mi kell.</span></li>
-        <li data-rv data-n="02"><b>Adatok, fotók</b><span>Elkérjük a méretet vagy a géptípust. Ha nem olvasható, egy-két telefonos fotó is elég.</span></li>
-        <li data-rv data-n="03"><b>Ajánlat</b><span>A kapott adatok alapján összeállítjuk az ajánlatot, és ha több megoldás is szóba jöhet, elmondjuk a különbséget.</span></li>
-        <li data-rv data-n="04"><b>Egyeztetés</b><span>Ha minden rendben, megbeszéljük az átvétel módját és időpontját.</span></li>
+        <li data-rv data-n="01"><b>Hívjon vagy írjon</b><span>Telefonon, e-mailben vagy az ajánlatkérő űrlapon.</span></li>
+        <li data-rv data-n="02"><b>Adatok egyeztetése</b><span>Méret, géptípus, szükség esetén fotó.</span></li>
+        <li data-rv data-n="03"><b>Ajánlat</b><span>Az ajánlatot a kapott adatok alapján állítjuk össze.</span></li>
       </ol>
     </div>
   </section>
 
-  <section class="szek szek--vekony" aria-labelledby="foto-cim">
-    <div class="wrap rolunk">
-      <div><h2 id="foto-cim" data-rv>Mit érdemes lefotózni?</h2></div>
-      <ul class="fototipp">
-        <li data-rv><b>Gumi</b>Az oldalfalat, közelről, hogy a jelölés olvasható legyen. Mellé egy képet az egész kerékről.</li>
-        <li data-rv><b>Ülés</b>A régi ülést elölről, és alulról a rögzítést, a csavarok helyével együtt.</li>
-        <li data-rv><b>Villa</b>A villát oldalról, és a villa hátulján lévő beütött jelölést, ha van.</li>
-        <li data-rv><b>Gép</b>A targonca adattábláját. Ezen szerepel a gyártó, a típus és a teherbírás.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="szek szek--papir" aria-label="Ajánlatkérés">
+  <section class="szek" aria-label="Ajánlatkérés">
     <div class="wrap gombsor">
-      <a class="gomb" href="./#kapcsolat">Ajánlatkérő űrlap</a>
+      <a class="gomb" href="./#kapcsolat">Ajánlatkérő űrlap <svg class="nyil"><use href="#i-nyil"/></svg></a>
       <a class="szlink" href="tel:+36303303772"><svg><use href="#i-tel"/></svg>+36 30 330 3772</a>
+      <a class="szlink" href="mailto:dobidavid.dd@gmail.com"><svg><use href="#i-mail"/></svg>dobidavid.dd@gmail.com</a>
     </div>
   </section>
 </main>
@@ -182,20 +176,20 @@
   <div class="wrap lab__racs">
     <div>
       <img class="lab__logo" src="img/v5-logo-520.webp" width="520" height="182" alt="Dobi Tyre Dealer Kft." loading="lazy">
-      <p style="margin:0">Targoncagumik, targoncaülések és targoncavillák értékesítése, targoncavizsgálatok intézése.</p>
+      <p>Targoncagumik, targoncaülések és targoncavillák értékesítése, targoncavizsgálatok intézése.</p>
     </div>
     <div>
       <p class="lab__cim">Kapcsolat</p>
       <ul>
+        <li>Dobi Dávid, ügyvezető</li>
         <li><a href="tel:+36303303772">+36 30 330 3772</a></li>
         <li><a href="mailto:dobidavid.dd@gmail.com">dobidavid.dd@gmail.com</a></li>
-        <li>Dobi Dávid, ügyvezető</li>
       </ul>
     </div>
     <div>
       <p class="lab__cim">Cégadatok</p>
       <ul>
-        <li>Dobi Tyre Dealer Kft., alapítva 2019</li>
+        <li>Dobi Tyre Dealer Kft.</li>
         <li>Székhely: 4028 Debrecen, Hadházi út 38. A. ép. II. em. 4.</li>
         <li>Adószám: 27077230-2-09</li>
         <li>Cégjegyzékszám: 09-09-031094</li>
@@ -204,7 +198,7 @@
   </div>
   <div class="wrap lab__also">
     <span>© 2026 Dobi Tyre Dealer Kft.</span>
-    <span><a href="termekek.html">Részletes kínálat</a> · <a href="impresszum.html">Impresszum</a> · <a href="adatkezeles.html">Adatkezelés</a> · Látványterv: <a href="https://daekon.hu" rel="noopener">DAEKON</a></span>
+    <span><a href="termekek.html">Termékek</a> · <a href="impresszum.html">Impresszum</a> · <a href="adatkezeles.html">Adatkezelés</a> · Látványterv: <a href="https://daekon.hu" rel="noopener">DAEKON</a></span>
   </div>
 </footer>
 

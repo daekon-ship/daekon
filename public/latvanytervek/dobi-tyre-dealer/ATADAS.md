@@ -1,3 +1,47 @@
+# V6.0 (2026.12.04.) – ügyfélnek küldhető változat
+Roland briefje: karakteresebb ipari nyitóblokk, eredeti fotók megfelelő kivágással, a névjegy színei és motívumai következetesen, egységes három termékkategória, igényes megoldás a hiányzó villafotóra, verziólinkek nélkül, teljes szövegezés (megadott címek és termékszövegek), rövidebb GYIK és tanácsok, webshop említése sehol.
+A V5.3 mentése: `v5/`.
+
+## Mi változott
+- **Nyitóblokk:** bal oldalt a megadott főcím és alcím, jobb oldalt a gumis fotó kivágva (a két gumi és a váz), a névjegy ferde vágásával; a kép sarkában a névjegy kék–ezüst ferde sávjai. Alatta sötét szalag (a névjegy szövegsávja) a 4 tevékenységgel, horgonylinkként. Cégadat nincs a nyitóblokkban (csak a láblécben).
+- **Termékek:** három egyforma kártya (4:3 kép, alul kék–ezüst sáv, sorszám, cím, megadott szöveg, „Ajánlatkéréshez:” egy sor, két link). Gumi: futófelület-részlet; ülés: beszerelt ülés kivágva. **Villa:** nincs hamis fotó és nincs üres doboz – grafit alapon vonalas méretrajz (hossz, vastagság, rögzítés), ami a szöveget is alátámasztja. Valódi villafotó érkezése után egyszerűen cserélhető `<img>`-re.
+- **Vizsgálatok:** sötét grafit sáv, a megadott mondattal és a három vizsgálattal.
+- **Csere jelei:** termékenként 2 rövid pont. **Bemutatkozás:** a megadott szöveg + Dobi Dávid névvel és telefonnal. **GYIK:** 4 rövid kérdés.
+- **Ajánlatkérés:** telefon és e-mail nagy, kattintható csempén, mellette a bemutató űrlap.
+- **Termékek oldal:** a megadott termékszövegek, rövid adatlisták, e-mail-sablonos ajánlatkérő gombok, 3 lépéses menet.
+- Verziólinkek eltávolítva (a mentések elérhetők maradnak a mappákban, de semmi nem hivatkozik rájuk).
+- Minden webshop-/kosár-említés törölve (főoldal, GYIK, impresszum).
+- A CSS-t egy fájlba újraírtam (a V5 javítórétegei nélkül); a JS-ből kikerült a menü- és galéria-kód.
+
+## Arculat (tokenek)
+- Kék `#0B5EAC` (hover `#094D8E`), tinta `#121316`, grafit `#1C1E22`, ezüst `#BCBDC1`, papír `#F4F4F2`.
+- Motívumok: kék + ezüst vonalpár a címek felett, ferde sávok a nyitófotón, kék–ezüst sáv a kártyaképek alján és a lábléc tetején, sötét szalag.
+- Betű: Archivo (változó, helyben). H1 1,6–2,25 rem, 88% szélesség; H2 1,3–1,6 rem; törzs 15,5 px. Nincs óriás betű.
+- Térközök: szekció 56–96 px, tartalomszélesség 1160 px, oldalmargó 20–48 px.
+
+## Reszponzív
+- ≤860 px: egyoszlopos nyitóblokk (szöveg → fotó ferde felső vágással → 2×2 szalag), fejléc logó + „Ajánlat” + hívás ikon, alsó hívássáv (az ajánlatkérő résznél és a láblécnél elrejtve).
+- 600–900 px: termékkártyák 2 oszlopban. ≥900 px: 3 oszlop.
+
+## Mozgás (Motion 11.18.2, helyben)
+- Betöltés: nyitószöveg lépcsőzetesen (0,6 s), a fotó halványan beúszik enyhe nagyításból, a ferde sávok becsúsznak, majd a szalag elemei.
+- Görgetés: szakaszok egyszeri felúszása (16 px), a villarajz vonalai „megrajzolódnak”.
+- Csökkentett mozgásnál, Motion nélkül vagy ha a `dobi.js` hibás/nem tölt be, minden azonnal látszik (a fejléc-szkript 2,5 s után leveszi az `anim` osztályt, ha a `window.dobiKesz` jelzés nincs meg).
+
+## Bemutató űrlap – biztonság
+- A mezőknek nincs `name` attribútuma, így a böngésző semmilyen adatot nem tud továbbítani.
+- Inline `onsubmit="return false;"`: a beküldést akkor is megállítja, ha a `dobi.js` hibás vagy blokkolt (tesztelve: 0 kérés).
+- Teljesen kikapcsolt JS mellett a gomb az oldalt újratölti (`?#kapcsolat`), adat nélkül (tesztelve).
+- Élesítéskor: `name` attribútumok vissza, valódi küldés (pl. PHP mail / űrlapszolgáltatás), spamvédelem, adatkezelési szöveg véglegesítése.
+
+## Tesztek (Playwright, Chromium, 2026.12.04.)
+- 4 oldal × 6 szélesség (320, 390, 768, 1024, 1440, 1920): vízszintes túlcsordulás 0, kilógó elem 0, konzolhiba 0, sikertelen kérés 0, minden kép betöltött, nem maradt rejtett elem.
+- Funkció: kategória-előválasztás a kártyákról, űrlap-validáció, kész üzenet, GYIK nyitás, mobil hívássáv, nagyító (nyíl, Esc), minden belső link és kereszthorgony él, noindex minden oldalon, elérhetőségek és cégadatok minden oldalon egyeznek.
+
+## Ügyféllel egyeztetendő
+- Hiányzó fotók: lásd **HIANYZO-KEPEK.md**.
+- Vektoros logó; a névjegyen szereplő „szerelés, vágás” megjelenjen-e; domain/tárhely; nyilvántartó bíróság az impresszumban.
+
 # V5.3 kiegészítés – Kínálat oldal
 - Új rész: **Így megy az ajánlatkérés** (4 lépés: hív/ír → adatok, fotók → ajánlat → átvétel egyeztetése). Szállítási időt, garanciát nem ígér.
 - Új rész: **Mit érdemes lefotózni?** (gumi oldalfal, ülés + rögzítés, villa jelölése, a gép adattáblája).
