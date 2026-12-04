@@ -122,3 +122,8 @@ Visszajelzés: a Commons-fotók véletlenszerűek és amatőrök, egy prémium i
 - **Képek:** helyben tárolva, `img/photo/`, AVIF + WebP, 768/1280/1920 px (az alkalmazásoknál 768/1280), összesen kb. 2,1 MB minden méretre és formátumra együtt. A hero első képe elsőbbségi betöltésű (preload + fetchpriority), a többi a betöltés után, tétlen időben töltődik.
 - **Licencek:** lásd `IMAGE-LICENSES.md`.
 - **Teszt:** 320/360/390/430/768/1024/1440/1920 px, EN és HU – minden kép betöltődik (9/9), nincs vízszintes túlcsordulás, nincs konzolhiba és 4xx/5xx kérés. A noindex megvan, a menü, a jelenetváltás, a nyelvváltó, a lenyitható lista, a metszet-fülek és a demó űrlap működik (0 POST kérés). Képernyőképek: `_qa/`.
+
+## V4.1 – hívás és ajánlatkérés gombok (2026.12.04.)
+- **Fejléc (1181 px felett):** „Call / Hívás” gomb telefonikonnal (`tel:+36303997873`, 1500 px felett a teljes számmal) és „Request a Quote / Ajánlatkérés” gomb, amely a demó űrlapra visz.
+- **Mobil és tablet (1180 px alatt):** alul rögzített sáv a két gombbal. Nem takar ki tartalmat (a body alsó margót kap), a menü nyitásakor és az űrlap láthatóságakor eltűnik. A mobilmenü alján is ott van a két gomb.
+- A hero két gombja („Explore Our Expertise”, „Discuss Your Project”) az ügyfél kérése szerint változatlan.

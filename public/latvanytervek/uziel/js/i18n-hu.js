@@ -1,5 +1,9 @@
 /* Uziel látványterv – magyar szöveg. Az angol változat az index.html-ben van (elsődleges nyelv). */
 window.UZIEL_HU = {
+  "cta.call": "Hívás",
+  "cta.quote": "Ajánlatkérés",
+  "cta.callAria": "Dávid József hívása: +36 30 399 7873",
+  "cta.barAria": "Gyors kapcsolatfelvétel",
   "hero.scene2b": "Szárazföldi fúrás",
   "hero.scene4": "Himbás kutak",
   "img.h1": "Tengeri olajplatform, mellette ellátóhajó (illusztrációs fotó)",

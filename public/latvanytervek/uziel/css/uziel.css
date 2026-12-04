@@ -523,3 +523,39 @@ p{margin:0 0 1em}
   .scenes{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px;flex-wrap:nowrap}
 }
 @media (max-width:360px){.scenes button{font-size:.7rem}.scenes{gap:8px}}
+
+/* V4.1 – hívás + ajánlatkérés gombok */
+.i-ph{width:16px;height:16px;fill:currentColor;flex:none}
+.btn-line{background:#fff;color:var(--navy);border:1px solid var(--line-2)}
+.btn-line:hover{border-color:var(--navy)}
+.btn-call{gap:8px}
+.btn-call .call-word{display:none}
+.header-tools{gap:12px}
+@media (max-width:1320px){.btn-call .call-num{display:none}.btn-call .call-word{display:inline}}
+@media (max-width:1180px){.header-cta{display:none}}
+.nav-cta-mobile{display:none}
+.action-bar{display:none}
+@media (max-width:1180px){
+  .action-bar{display:grid;grid-template-columns:1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line-2);box-shadow:0 -8px 24px -16px rgba(7,20,33,.45);padding:8px var(--gut) calc(8px + env(safe-area-inset-bottom));gap:8px;transition:transform .3s var(--ease)}
+  .action-bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font:600 .92rem/1 var(--f);text-decoration:none;border-radius:2px}
+  .ab-call{border:1px solid var(--navy);color:var(--navy)}
+  .ab-quote{background:var(--red);color:#fff}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  body.menu-open .action-bar,body.form-visible .action-bar{transform:translateY(110%)}
+}
+@media (max-width:1024px){
+  .main-nav .nav-cta-mobile{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:24px}
+  .main-nav .nav-cta-mobile .btn{width:100%;font-size:.95rem;padding:0 12px}
+  .main-nav .nav-cta-mobile .btn-call{display:flex}
+}
+@media print{.action-bar{display:none}}
+@media (max-width:1024px){
+  .main-nav .nav-cta-mobile .btn{display:flex;align-items:center;justify-content:center;min-height:48px}
+  .main-nav .nav-cta-mobile .btn-dark{color:#fff;background:var(--red)}
+  .main-nav .nav-cta-mobile .btn-call{color:var(--navy)}
+}
+.btn{white-space:nowrap}
+@media (max-width:1500px){.btn-call .call-num{display:none}.btn-call .call-word{display:inline}}
+@media (min-width:1501px){.btn-call .call-num{display:inline}.btn-call .call-word{display:none}}
+@media (max-width:1180px){.hero{min-height:calc(100svh - 76px - 62px)}}
+@media (max-width:640px){.hero{min-height:calc(100svh - 64px - 62px)}}

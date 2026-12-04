@@ -136,14 +136,15 @@
         <li><a href="#testing" data-i18n="nav.testing">Testing &amp; Qualification</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
-      <a class="btn btn-dark nav-cta-mobile" href="#contact" data-i18n="cta.discuss">Discuss Your Project</a>
+      <div class="nav-cta-mobile"><a class="btn btn-line btn-call" href="tel:+36303997873"><svg class="i-ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.4 6c.5.6.5 1.4 0 2L8 9.6c1.2 2.5 3.9 5.2 6.4 6.4l1.6-1.4c.6-.5 1.4-.5 2 0l3.2 2.8c.6.5.7 1.5.1 2.1l-1.6 1.8c-.8.9-2.1 1.2-3.2.8C9.9 19.6 4.4 14.1 1.9 7.5c-.4-1.1-.1-2.4.8-3.2l1.8-1.6c.6-.6 1.6-.5 2.1.1Z"/></svg><span data-i18n="cta.call">Call</span></a><a class="btn btn-dark" href="#rfq" data-i18n="cta.quote">Request a Quote</a></div>
     </nav>
     <div class="header-tools">
       <div class="lang" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
         <button type="button" data-lang="hu" aria-pressed="false" lang="hu">HU</button>
       </div>
-      <a class="btn btn-dark header-cta" href="#contact" data-i18n="cta.discuss">Discuss Your Project</a>
+      <a class="btn btn-line btn-call header-cta" href="tel:+36303997873" data-i18n-attr="aria-label:cta.callAria" aria-label="Call Jozsef David: +36 30 399 7873"><svg class="i-ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.4 6c.5.6.5 1.4 0 2L8 9.6c1.2 2.5 3.9 5.2 6.4 6.4l1.6-1.4c.6-.5 1.4-.5 2 0l3.2 2.8c.6.5.7 1.5.1 2.1l-1.6 1.8c-.8.9-2.1 1.2-3.2.8C9.9 19.6 4.4 14.1 1.9 7.5c-.4-1.1-.1-2.4.8-3.2l1.8-1.6c.6-.6 1.6-.5 2.1.1Z"/></svg><span class="call-num">+36 30 399 7873</span><span class="call-word" data-i18n="cta.call">Call</span></a>
+      <a class="btn btn-dark header-cta" href="#rfq" data-i18n="cta.quote">Request a Quote</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n-attr="aria-label:menu.open" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
@@ -534,6 +535,12 @@
     </div>
   </div>
 </footer>
+
+
+<div class="action-bar" role="region" data-i18n-attr="aria-label:cta.barAria" aria-label="Quick contact">
+  <a class="ab-call" href="tel:+36303997873" data-i18n-attr="aria-label:cta.callAria" aria-label="Call Jozsef David: +36 30 399 7873"><svg class="i-ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.4 6c.5.6.5 1.4 0 2L8 9.6c1.2 2.5 3.9 5.2 6.4 6.4l1.6-1.4c.6-.5 1.4-.5 2 0l3.2 2.8c.6.5.7 1.5.1 2.1l-1.6 1.8c-.8.9-2.1 1.2-3.2.8C9.9 19.6 4.4 14.1 1.9 7.5c-.4-1.1-.1-2.4.8-3.2l1.8-1.6c.6-.6 1.6-.5 2.1.1Z"/></svg><span data-i18n="cta.call">Call</span></a>
+  <a class="ab-quote" href="#rfq" data-i18n="cta.quote">Request a Quote</a>
+</div>
 
 <script src="js/i18n-hu.js" defer></script>
 <script src="js/vendor/motion-11.18.2.min.js" defer></script>

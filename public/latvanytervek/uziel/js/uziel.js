@@ -71,6 +71,7 @@
     toggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("open", open);
     doc.body.style.overflow = open ? "hidden" : "";
+    doc.body.classList.toggle("menu-open", open);
     syncMenuLabel();
   }
   toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
@@ -196,6 +197,11 @@
   }
   if (window.Motion) motionReady(); else window.addEventListener("load", motionReady);
   setTimeout(function () { if (!window.Motion) root.classList.add("motion-off"); }, 3000);
+
+  /* ---------- hide mobile action bar while the enquiry form is on screen ---------- */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { doc.body.classList.toggle("form-visible", es[0].isIntersecting); }, { threshold: 0.15 }).observe($("#rfq"));
+  }
 
   /* ---------- demo form ---------- */
   var form = $("#rfq"), status = $(".f-status", form);
