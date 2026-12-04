@@ -1,5 +1,11 @@
 # Szekeres Cukrászda – látványterv
 
+## 8. kör (2026.12.04. este)
+- A film hangja halkabb: 35%-os hangerőn szól (`VOL` a `js/main.js`-ben). A nagy hanggomb és a „Koppintson…” felirat kikerült. Helyettük két kis, kerek ikongomb van a film jobb alsó sarkában (mobilon a jobb felsőben): hang be/ki és szünet/lejátszás. A hang továbbra is az első koppintásra vagy kattintásra indul.
+- A nyitókép gombjai: „Mit talál nálunk” és a telefonszám.
+- Telefonon és gépen is tömörebb lett: kisebb térközök a szekciók között, tömörebb pultkártya, évszámos lista és véleménysáv.
+
+
 ## 7. kör (2026.12.04.) – a film csak a kezdőlapon, hanggal
 - A film csak a nyitóképen van, teljes képernyőn. (2026.12.04. délután: visszaállítva az előző változatra, a film 6%-ánál kezdődő, 40 mp-es részlet ismétlődik, benne a film vágásaival.) A többi filmes blokk (kínálat melletti kocka, műhely-sáv, történet-csík, külön film szekció és ablak) kikerült.
 - **Hang:** a böngészők nem engedik a hangos automatikus indítást, ezért a film némítva indul. A látogató első koppintására, kattintására vagy billentyűjére bekapcsol a hang, és amíg szól, görgetés közben is szól tovább. A „Hang be/ki” gomb és a „Film megállítása” gomb a nyitóképen van. Felül egy rövid jelzés látszik: „Koppintson bárhová, és szól a film hangja”.

@@ -49,7 +49,8 @@
      A böngészők nem engedik a hangos automatikus lejátszást: a film némítva indul,
      és a látogató első érintésére / kattintására / billentyűjére bekapcsol a hang. */
   const heroBox = $(".hero .vbg");
-  const soundBtn = $("#soundBtn"), hint = $("#soundHint"), vt = $("#vToggle");
+  const soundBtn = $("#soundBtn"), vt = $("#vToggle"), hctl = $("#hctl");
+  const VOL = 35; // halk háttérhang (0–100)
   let player = null, ready = false, userMuted = false, paused = false, soundOn = false;
   // Az előző verzió szerint: a film 6%-ánál kezdődő, 40 mp-es részlet ismétlődik (benne a film vágásaival)
   const FRAC = parseFloat(heroBox && heroBox.dataset.yt) || 0, SEGLEN = parseFloat(heroBox && heroBox.dataset.seg) || 40;
@@ -63,14 +64,13 @@
 
   const setSoundUI = () => {
     soundBtn.setAttribute("aria-pressed", String(soundOn));
-    $("span", soundBtn).textContent = soundOn ? "Hang kikapcsolása" : "Hang bekapcsolása";
-    hint.classList.toggle("is-gone", soundOn || userMuted);
+    soundBtn.setAttribute("aria-label", soundOn ? "Hang kikapcsolása" : "Hang bekapcsolása");
   };
-  // Hang bekapcsolása 100%-ra. Csak valódi felhasználói mozdulatból (kattintás, érintés felengedése, billentyű) működik.
+  // Hang bekapcsolása halkan (VOL). Csak valódi felhasználói mozdulatból (kattintás, érintés felengedése, billentyű) működik.
   // Utána ellenőrizzük, hogy tényleg szól-e; ha a böngésző nem engedte, a következő mozdulatnál újrapróbáljuk.
   const unmute = () => {
     if (!ready) return;
-    try { player.unMute(); player.setVolume(100); if (!paused) player.playVideo(); } catch (_) {}
+    try { player.unMute(); player.setVolume(VOL); if (!paused) player.playVideo(); } catch (_) {}
     setTimeout(() => {
       let muted = true, state = -1;
       try { muted = player.isMuted(); state = player.getPlayerState(); } catch (_) {}
@@ -104,8 +104,8 @@
             const f = e.target.getIframe(); f.setAttribute("tabindex", "-1"); f.title = "Szekeres Cukrászda – film";
             e.target.mute();
             if (calcStart()) toStart();
-            if (reduce) { paused = true; heroBox.classList.add("is-on"); } else { e.target.playVideo(); hint.hidden = false; }
-            vt.hidden = false; setSoundUI();
+            if (reduce) { paused = true; heroBox.classList.add("is-on"); vt.setAttribute("aria-pressed", "true"); } else e.target.playVideo();
+            hctl.hidden = false; setSoundUI();
           },
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.PLAYING && !heroBox.classList.contains("is-on")) {
@@ -139,14 +139,14 @@
     ["click", "touchend", "keydown"].forEach((t) => addEventListener(t, firstGesture, { passive: true, capture: true }));
 
     soundBtn.addEventListener("click", () => {
-      if (soundOn) { userMuted = true; mute(); } else { userMuted = false; paused = false; vt.setAttribute("aria-pressed", "false"); vt.textContent = "Film megállítása"; unmute(); }
+      if (soundOn) { userMuted = true; mute(); } else { userMuted = false; paused = false; vt.setAttribute("aria-pressed", "false"); vt.setAttribute("aria-label", "Film megállítása"); unmute(); }
     });
     vt.addEventListener("click", () => {
       if (!ready) return;
       paused = !paused;
       try { paused ? player.pauseVideo() : player.playVideo(); } catch (_) {}
       vt.setAttribute("aria-pressed", String(paused));
-      vt.textContent = paused ? "Film indítása" : "Film megállítása";
+      vt.setAttribute("aria-label", paused ? "Film indítása" : "Film megállítása");
     });
     // Ha némítva fut és kiment a képből: szünet (hanggal tovább szól görgetés közben is)
     if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => {
@@ -156,7 +156,7 @@
   } else if (soundBtn) {
     // Adatkímélő mód: nincs háttérfilm, a gomb a YouTube-on nyitja meg
     soundBtn.addEventListener("click", () => open(`https://www.youtube.com/watch?v=${VIDEO_ID}`, "_blank", "noopener"));
-    $("span", soundBtn).textContent = "A film megnézése";
+    hctl.hidden = false; vt.hidden = true;
   }
 
   /* Térkép csak kattintásra (adatvédelem) */

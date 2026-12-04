@@ -263,5 +263,33 @@ p{margin:0 0 1em}
 #soundBtn .ic-off{display:none}
 #soundBtn[aria-pressed="false"] .ic-on{display:none}
 #soundBtn[aria-pressed="false"] .ic-off{display:block}
-.sound-hint{position:absolute;left:50%;top:calc(var(--hdr) + 16px);transform:translateX(-50%);z-index:3;padding:7px 14px;border-radius:999px;background:rgba(15,32,24,.55);color:#fff;font-size:.8125rem;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.sound-hint-old{position:absolute;left:50%;top:calc(var(--hdr) + 16px);transform:translateX(-50%);z-index:3;padding:7px 14px;border-radius:999px;background:rgba(15,32,24,.55);color:#fff;font-size:.8125rem;white-space:nowrap;pointer-events:none;transition:opacity .5s}
 .sound-hint.is-gone{opacity:0}
+
+/* 8. kör: diszkrét hang- és szünetgomb, tömörebb oldal */
+.hctl{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,48px);display:flex;gap:8px;z-index:2}
+.hctl__b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(15,32,24,.25);color:rgba(255,255,255,.85);transition:background .3s,border-color .3s,color .3s}
+.hctl__b:hover{background:rgba(15,32,24,.5);border-color:rgba(255,255,255,.7);color:#fff}
+.hctl__b svg{width:16px;height:16px}
+#soundBtn .ic-on,#vToggle .ic-play{display:none}
+#soundBtn[aria-pressed="true"] .ic-on{display:block}
+#soundBtn[aria-pressed="true"] .ic-off{display:none}
+#vToggle[aria-pressed="true"] .ic-play{display:block}
+#vToggle[aria-pressed="true"] .ic-pause{display:none}
+@media (max-width:560px){.hctl{bottom:auto;top:calc(var(--hdr) + 12px);right:12px}.hctl__b{width:32px;height:32px}}
+:root{--sec:clamp(40px,5vw,64px)}
+.intro{padding-block:clamp(32px,4vw,48px)}
+.intro__say{font-size:clamp(1rem,.95rem + .25vw,1.15rem)}
+.board{padding:clamp(22px,3vw,36px) clamp(18px,3.5vw,44px)}
+.board__list li{padding:12px 0}
+.story{padding-block:var(--sec)}
+.years li{padding:12px 0}
+.ways{margin-top:clamp(24px,3vw,36px)}
+.reviews{padding-block:clamp(28px,3.5vw,44px)}
+.map{min-height:260px}
+@media (max-width:560px){
+  .hero__lead{font-size:.875rem;margin:10px 0 16px}
+  .hero__cta .btn{flex:1 1 calc(50% - 5px);min-height:40px;padding:8px 10px;font-size:.8125rem}
+  .intro__facts dt{font-size:1rem}
+  .board__head{margin-bottom:12px}
+}
