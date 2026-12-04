@@ -293,3 +293,33 @@ p{margin:0 0 1em}
   .intro__facts dt{font-size:1rem}
   .board__head{margin-bottom:12px}
 }
+
+/* 9. kör: bővebb történet, levegősebb oldal */
+:root{--sec:clamp(64px,8vw,112px)}
+.intro{padding-block:clamp(48px,6vw,80px)}
+.intro__say{font-size:clamp(1.0625rem,1rem + .35vw,1.25rem)}
+.board{padding:clamp(32px,4.5vw,60px) clamp(22px,5vw,72px)}
+.board__list li{padding:18px 0}
+.story{padding-block:var(--sec)}
+.story__intro{max-width:640px;margin-bottom:clamp(36px,5vw,56px)}
+.story__intro h2{color:var(--green);margin-bottom:14px}
+.story__intro p{color:var(--ink-soft);margin:0}
+.gens{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.gen{display:grid;grid-template-columns:220px 1fr;gap:clamp(20px,4vw,56px);padding:clamp(26px,3.5vw,40px) 0;border-bottom:1px solid var(--line)}
+.gen__n{margin:0;font-weight:500;color:var(--green)}
+.gen__y{margin:2px 0 0;font-size:.875rem;color:var(--ink-soft)}
+.gen__body h3{font-size:1.125rem;color:var(--ink);margin-bottom:10px}
+.gen__body p{color:var(--ink-soft);max-width:64ch}
+.gen__body p:last-child{margin-bottom:0}
+.then{display:grid;grid-template-columns:220px 1fr;gap:clamp(20px,4vw,56px);margin-top:clamp(40px,5vw,64px);padding:clamp(28px,4vw,48px);background:var(--green);color:var(--on-green);border-radius:var(--r)}
+.then__k{margin:0;color:var(--brass);font-weight:500}
+.then h3{font-size:1.125rem;color:var(--on-green);margin-bottom:10px}
+.then p{margin:0;color:var(--on-green-soft);max-width:64ch}
+.today{margin-top:clamp(40px,5vw,64px)}
+.today > h3{font-size:1.125rem;color:var(--green);margin-bottom:18px}
+.ways{margin-top:0}
+.ways h4{margin:0 0 6px;font-size:1rem;font-weight:500;color:var(--green)}
+.ways p{font-size:.9375rem}
+.reviews{padding-block:clamp(40px,5vw,64px)}
+.map{min-height:320px}
+@media (max-width:760px){.gen,.then{grid-template-columns:1fr;gap:8px}}

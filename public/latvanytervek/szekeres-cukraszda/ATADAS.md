@@ -1,5 +1,15 @@
 # Szekeres Cukrászda – látványterv
 
+## 9. kör (2026.12.04. este) – a család története, levegősebb oldal
+- A Történet szekció most három nemzedéken vezet végig, és megvan benne a „Régen” blokk (50 filléres gombóc, 15 féle fagylalt) és az „Ahogy ma dolgozunk” rész is. A térközök újra nagyobbak.
+- Források (ügyféllel ellenőrizendő):
+  - BAMA, 2022.02. „Már a harmadik generáció keveri a krémest…”: id. Szekeres Károly (1929–2011), negyedik kérelemre kapott iparengedélyt; 1968 Zalka Máté (ma Bakács) utcai cukrászda, ma műhely; fiai ifj. Károly és Attila; unokák Attila és Dániel; 15 fagylaltíz, 50 filléres gombóc, kézzel írt receptek.
+  - PBKIK, 2020.03. „Már az unoka vezeti a céget”: a cukrászdát 1965-ben nyitotta meg id. Szekeres Károly; Dániel vezeti; az édesanyja kb. 40 éve dolgozik a napi munkában; tanulmányai, svájci és ausztriai munka; közeli tehenészetből hozott nyers tej, saját tejszínhab, csak vaj, friss tojás, főzött gyümölcsfagylalt; vendégek Pécsről, Bajáról és Horvátországból.
+  - utazzitthon.hu: 1947 óta cukrász; ifj. Károly 1965-től, Attila 1971-től cukrász; ifj. Károly fia, Gábor szintén cukrász.
+  - Mohácsi Újság, 2025.09.: 60. évforduló, ünneplés 2025. szeptember 19–21.; „az egykor gyerekként vásárlók ma unokáikkal járnak vissza”.
+  - Cégnyilvántartás: Szekeres Finomságok Kft., alapítva 2020.01.15.
+
+
 ## 8. kör (2026.12.04. este)
 - A film hangja halkabb: 35%-os hangerőn szól (`VOL` a `js/main.js`-ben). A nagy hanggomb és a „Koppintson…” felirat kikerült. Helyettük két kis, kerek ikongomb van a film jobb alsó sarkában (mobilon a jobb felsőben): hang be/ki és szünet/lejátszás. A hang továbbra is az első koppintásra vagy kattintásra indul.
 - A nyitókép gombjai: „Mit talál nálunk” és a telefonszám.
