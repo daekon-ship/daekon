@@ -168,7 +168,7 @@
     var secIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var map = { gap: "about", field: "services", home: "" }; var id = (e.target.id in map) ? map[e.target.id] : e.target.id;
+        var map = { field: "services", home: "" }; var id = (e.target.id in map) ? map[e.target.id] : e.target.id;
         navLinks.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });

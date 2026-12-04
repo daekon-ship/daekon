@@ -104,3 +104,13 @@ Visszajelzés: a Commons-fotók véletlenszerűek és amatőrök, egy prémium i
 - A „minősítés kontra üzem” blokkban fotó helyett műszaki rajz van: hajlított tömlő MBR-rel, belső nyomással, nyomáslüktetéssel és hőmérséklettel.
 - Az alkalmazásoknál a három illusztráció hármas sorban szerepel.
 - Ha az ügyfél küld saját fotót, a hero és a hármas sor képhelyei egyszerűen cserélhetők.
+
+## V3 – összeszedett szerkezet (2026.12.04.)
+- **Egységes svájci rács minden szekcióban:** bal oldalt keskeny oszlop (sorszám 01–06 és címke, görgetéskor helyben marad), jobb oldalt egyetlen fő tartalomoszlop. Minden cím, bevezető, lista és ábra ugyanahhoz a bal élhez igazodik.
+- **Hat szekció, kiszámítható ritmussal:** Bemutatkozás (fehér) · Szolgáltatások (világosszürke) · Terepi viselkedés és számítások (sötét) · Alkalmazások (fehér) · Vizsgálat és minősítés (világosszürke) · Kapcsolat (sötét).
+- **Összevonások:**
+  - A „minősítés kontra üzem” blokk a Bemutatkozás része lett, az ügyfél által javasolt címmel („Bridging the Gap…”).
+  - A keresztmetszet teljes szélességben jelenik meg, alatta az A/B/C megfigyelések három oszlopban.
+  - Az alkalmazási területek kétoszlopos sorlistába kerültek (a 4+3-as egyenetlen rács helyett).
+  - A vizsgálati rész három egyforma listát kapott (programok, anyagvizsgálatok, minőségirányítás), a fehér doboz megszűnt.
+  - A kapcsolatfelvétel teljes sötét szekció lett névjeggyel és űrlappal.

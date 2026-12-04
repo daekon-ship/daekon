@@ -183,28 +183,19 @@
   </div>
 </section>
 
-<!-- INTRO -->
-<section class="sec intro" id="about" aria-labelledby="about-title">
-  <div class="wrap intro-grid">
-    <p class="kicker" data-i18n="about.label">About Uziel</p>
-    <div class="intro-main">
-      <h2 id="about-title" class="statement reveal" data-i18n="about.statement">Uziel Ltd. is an engineering consultancy for flexible hose systems. Our work starts where standard qualification ends: with how a hose behaves in real service.</h2>
-      <div class="intro-cols reveal">
+<!-- ABOUT -->
+<section class="sec about" id="about" aria-labelledby="about-title">
+  <div class="wrap layout">
+    <div class="side"><span class="sec-no">01</span><p class="kicker" data-i18n="about.label">About Uziel</p></div>
+    <div class="main">
+      <h2 id="about-title" class="reveal" data-i18n="about.title">Bridging the Gap Between Qualification and Real Service Conditions.</h2>
+      <p class="lead reveal" data-i18n="about.statement">Uziel Ltd. is an engineering consultancy for flexible hose systems. Our work starts where standard qualification ends: with how a hose behaves in real service.</p>
+      <div class="cols2 reveal">
         <p data-i18n="about.p1">Standard qualification demonstrates compliance. In the field, conditions such as elevated temperature, hot conveyed fluids, pressure pulsation and combined loading can introduce performance mechanisms that qualification testing does not fully capture.</p>
         <p data-i18n="about.p2b">Uziel supports API 7K, API 16C and API 17K hose systems through design, calculation, qualification programmes and performance evaluation. This work draws on direct experience of the differences between qualification testing and field performance, in terms of both materials and construction.</p>
       </div>
-      <dl class="facts reveal">
-        <div><dt data-i18n="fact.focusT">Focus</dt><dd data-i18n="fact.focus">Rubber and thermoplastic composite hoses for high-pressure service</dd></div>
-        <div><dt data-i18n="fact.scopeT">Scope</dt><dd data-i18n="fact.scope">Design, calculations, end terminations, testing, failure investigation and quality systems</dd></div>
-        <div><dt data-i18n="fact.baseT">Based in</dt><dd data-i18n="fact.base">Szeged, Hungary</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<!-- THE GAP -->
-<section class="gap" id="gap" aria-labelledby="gap-title">
-  <figure class="gap-art" aria-hidden="true">
+      <div class="gap-block reveal">
+        <figure class="gap-art" aria-hidden="true">
     <svg viewBox="0 0 600 520">
       <g class="d-sea"><path d="M40 470H560"/></g>
       <path d="M90 470V300A170 170 0 0 1 260 130H520" class="g-hose-o"/>
@@ -218,10 +209,8 @@
       <path d="M300 360H540" class="g-axis"/><text x="300" y="384" class="g-t">P(t)</text>
       <g class="g-temp"><path d="M500 400V440"/><circle cx="500" cy="448" r="8"/><text x="516" y="430" class="g-t">T ↑</text></g>
     </svg>
-  </figure>
-  <div class="gap-body">
-    <p class="kicker" data-i18n="gap.kicker">Qualification and service</p>
-    <h2 id="gap-title" class="reveal" data-i18n="about.title">Bridging the Gap Between Qualification and Real Service Conditions.</h2>
+        </figure>
+        <div class="gap-body">
     <table class="gap-table reveal">
       <caption class="sr" data-i18n="gap.capLabel">Amplifying conditions</caption>
       <thead><tr><th scope="col" data-i18n="gap.colA2">Service condition</th><th scope="col" data-i18n="gap.colB2">Engineering implication</th></tr></thead>
@@ -232,19 +221,25 @@
         <tr><th scope="row" data-i18n="gap.r4a">Combined loading</th><td data-i18n="gap.r4b">Non-linear structural response</td></tr>
       </tbody>
     </table>
-    <p class="gap-note" data-i18n="gap.note">Uziel looks beyond the qualification result and evaluates these mechanisms through calculation, testing, hose dissection and field experience studies.</p>
+          <p class="gap-note" data-i18n="gap.note">Uziel looks beyond the qualification result and evaluates these mechanisms through calculation, testing, hose dissection and field experience studies.</p>
+        </div>
+      </div>
+      <dl class="facts reveal">
+        <div><dt data-i18n="fact.focusT">Focus</dt><dd data-i18n="fact.focus">Rubber and thermoplastic composite hoses for high-pressure service</dd></div>
+        <div><dt data-i18n="fact.scopeT">Scope</dt><dd data-i18n="fact.scope">Design, calculations, end terminations, testing, failure investigation and quality systems</dd></div>
+        <div><dt data-i18n="fact.baseT">Based in</dt><dd data-i18n="fact.base">Szeged, Hungary</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
 <!-- SERVICES -->
-<section class="sec services" id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker" data-i18n="svc.label">Engineering services</p>
+<section class="sec services tint" id="services" aria-labelledby="services-title">
+  <div class="wrap layout">
+    <div class="side"><span class="sec-no">02</span><p class="kicker" data-i18n="svc.label">Engineering services</p></div>
+    <div class="main">
       <h2 id="services-title" class="reveal" data-i18n="svc.title">Support across the full hose lifecycle</h2>
-      <p class="head-intro reveal" data-i18n="svc.intro">From the first design study to the dissection of a hose returned from service.</p>
-    </div>
-
+      <p class="intro reveal" data-i18n="svc.intro">From the first design study to the dissection of a hose returned from service.</p>
     <div class="acc" id="svc-acc">
       <div class="acc-item is-open">
         <h3><button type="button" aria-expanded="true" aria-controls="s1"><span class="acc-no">01</span><span class="acc-t" data-i18n="s1.t">Flexible Hose Design &amp; Development</span><i aria-hidden="true"></i></button></h3>
@@ -303,24 +298,23 @@
         </div></div>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
-<!-- INSIDE THE STRUCTURE (dark) -->
+<!-- FIELD (dark) -->
 <section class="sec inside" id="field" aria-labelledby="field-title">
-  <div class="wrap">
-    <div class="inside-grid">
-      <div class="inside-copy">
-        <p class="kicker kicker-light" data-i18n="field.label">Field performance perspective</p>
-        <h2 id="field-title" class="reveal" data-i18n="field.title">How the hose structure behaves in service</h2>
-        <p class="reveal" data-i18n="field.p">Field observations show where qualification results and service performance can diverge. This happens most often in the termination zone and in the interaction between structural layers.</p>
+  <div class="wrap layout">
+    <div class="side"><span class="sec-no">03</span><p class="kicker kicker-light" data-i18n="field.label">Field performance perspective</p></div>
+    <div class="main">
+      <h2 id="field-title" class="reveal" data-i18n="field.title">How the hose structure behaves in service</h2>
+      <p class="intro reveal" data-i18n="field.p">Field observations show where qualification results and service performance can diverge. This happens most often in the termination zone and in the interaction between structural layers.</p>
+      <div class="inside-grid">
         <ol class="observed">
           <li class="reveal"><b>A</b><span data-i18n="field.a">Localised deformation of reinforcement layers in termination zones</span></li>
           <li class="reveal"><b>B</b><span data-i18n="field.b">Residual stresses introduced during assembly</span></li>
           <li class="reveal"><b>C</b><span data-i18n="field.c">Load redistribution between structural elements under pressure</span></li>
         </ol>
-      </div>
-
       <figure class="xsec reveal">
         <div class="xsec-tabs" role="tablist" data-i18n-attr="aria-label:xsec.aria" aria-label="Hose construction">
           <button role="tab" type="button" id="tab-smooth" aria-controls="xs-smooth" aria-selected="true" data-i18n="xsec.smooth">Smooth bore</button>
@@ -371,13 +365,10 @@
         </div>
         <figcaption data-i18n="xsec.cap">Illustrative schematic for explanation only. It does not show a specific Uziel or manufacturer product. A, B and C refer to the observations listed alongside.</figcaption>
       </figure>
-    </div>
-
-    <div class="calc" id="calculations">
-      <div class="calc-head">
-        <h3 class="reveal" data-i18n="calc.title">Engineering calculations</h3>
-        <p class="reveal" data-i18n="calc.intro">Calculations that take a hose construction from design study to a sound engineering basis.</p>
       </div>
+      <div class="calc" id="calculations">
+        <h3 class="reveal" data-i18n="calc.title">Engineering calculations</h3>
+        <p class="calc-intro reveal" data-i18n="calc.intro">Calculations that take a hose construction from design study to a sound engineering basis.</p>
       <div class="calc-cols reveal">
         <div>
           <h4 data-i18n="calc.g1">Performance calculations</h4>
@@ -388,18 +379,18 @@
           <ul><li data-i18n="calc.s1">Helix geometry optimisation</li><li data-i18n="calc.s2">Hydrostatic collapse resistance</li><li data-i18n="calc.s3">Heat tracing and thermal behaviour, including evaluation of electrical and thermal parameters</li><li data-i18n="calc.s4">Buoyancy calculations</li></ul>
         </div>
       </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- APPLICATIONS -->
 <section class="sec apps" id="applications" aria-labelledby="apps-title">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker" data-i18n="apps.label">Applications</p>
+  <div class="wrap layout">
+    <div class="side"><span class="sec-no">04</span><p class="kicker" data-i18n="apps.label">Applications</p></div>
+    <div class="main">
       <h2 id="apps-title" class="reveal" data-i18n="apps.title">Where flexible hose systems operate</h2>
-      <p class="head-intro reveal" data-i18n="apps.intro">High-pressure hose systems in offshore, onshore, marine and industrial service, and the standards their designs are qualified to.</p>
-    </div>
+      <p class="intro reveal" data-i18n="apps.intro">High-pressure hose systems in offshore, onshore, marine and industrial service, and the standards their designs are qualified to.</p>
     <div class="tri">
       <figure class="tri-item reveal"><div class="tri-art"><svg viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-offshore"/></svg></div>
         <figcaption><b data-i18n="app.offshore">Offshore Oil &amp; Gas</b><span data-i18n="appd.offshore">High-pressure flexible hose systems for offshore service, with engineering support for API 17K constructions.</span></figcaption></figure>
@@ -408,8 +399,7 @@
       <figure class="tri-item reveal"><div class="tri-art"><svg viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-onshore"/></svg></div>
         <figcaption><b data-i18n="app.onshore">Onshore Oil &amp; Gas</b><span data-i18n="appd.onshore">Drilling and well-service hoses, with engineering support for API 7K and API 16C applications.</span></figcaption></figure>
     </div>
-
-    <div class="app-list">
+      <div class="rows">
       <div class="app reveal"><h3 data-i18n="app.marine">Marine Hose Systems</h3><p data-i18n="appd.marine">GMPHOM 2009 marine hoses: design, manufacturing and qualification support, backed by experience with offshore hose systems.</p></div>
       <div class="app reveal"><h3 data-i18n="app.bunker">Bunkering Systems</h3><p data-i18n="appd.bunker">EN 1756 bunkering hoses: design and development of hose assemblies, with manufacturing and qualification support.</p></div>
       <div class="app reveal"><h3 data-i18n="app.swi">Seawater Intake Systems</h3><p data-i18n="appd.swi">GMPHOM 2009 marine and seawater intake (SWI) hoses, including experience with API 17K-certified seawater intake hoses.</p></div>
@@ -417,20 +407,19 @@
       <div class="app reveal"><h3 data-i18n="app.drag">Drag-Chain Operations</h3><p data-i18n="appd.drag">Hoses running in drag chains, where bending, cyclic movement and fatigue drive the design.</p></div>
       <div class="app reveal"><h3 data-i18n="app.heat">Heat-Traced Hose Systems</h3><p data-i18n="appd.heat">Heat tracing and thermal behaviour, including evaluation of electrical and thermal parameters.</p></div>
       <div class="app reveal"><h3 data-i18n="app.hpi">High-Pressure Industrial Applications</h3><p data-i18n="appd.hpi">API 7K, 16C and 17K high-pressure applications and other demanding industrial service.</p></div>
+      </div>
+      <p class="fine" data-i18n="apps.stdNote">The standards listed are the design and qualification basis of the hose systems concerned. Uziel Ltd. provides engineering support and does not claim to hold these certifications itself.</p>
     </div>
-    <p class="fine" data-i18n="apps.stdNote">The standards listed are the design and qualification basis of the hose systems concerned. Uziel Ltd. provides engineering support and does not claim to hold these certifications itself.</p>
   </div>
 </section>
 
 <!-- TESTING -->
-<section class="sec testing" id="testing" aria-labelledby="test-title">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker" data-i18n="test.label">Testing &amp; qualification</p>
+<section class="sec testing tint" id="testing" aria-labelledby="test-title">
+  <div class="wrap layout">
+    <div class="side"><span class="sec-no">05</span><p class="kicker" data-i18n="test.label">Testing &amp; qualification</p></div>
+    <div class="main">
       <h2 id="test-title" class="reveal" data-i18n="test.title">Testing and qualification support</h2>
-      <p class="head-intro reveal" data-i18n="test.intro">Support for qualification and material testing covers test design, sample preparation, evaluation of results and lifetime estimation.</p>
-    </div>
-
+      <p class="intro reveal" data-i18n="test.intro">Support for qualification and material testing covers test design, sample preparation, evaluation of results and lifetime estimation.</p>
     <ol class="flow" data-i18n-attr="aria-label:flow.aria" aria-label="Design, test and evaluation process">
       <li><span>01</span><b data-i18n="flow.1">Design study</b><small data-i18n="flow.1d">Requirements, construction, materials</small></li>
       <li><span>02</span><b data-i18n="flow.2">Calculation</b><small data-i18n="flow.2d">Burst pressure, stiffness, MBR, utilisation</small></li>
@@ -439,32 +428,24 @@
       <li><span>05</span><b data-i18n="flow.5">Evaluation</b><small data-i18n="flow.5d">Results, dissection, deviations from expected behaviour</small></li>
       <li><span>06</span><b data-i18n="flow.6">Lifetime estimation</b><small data-i18n="flow.6d">Based on ageing and fatigue data</small></li>
     </ol>
-
-    <div class="test-grid">
-      <div class="reveal">
-        <h3 data-i18n="test.progT">Qualification programmes</h3>
-        <ul class="plain"><li data-i18n="test.p1">FAT and type testing support</li><li data-i18n="test.p2">API 7K / 16C / 17K qualification programmes</li><li data-i18n="test.p3">API 17B-related support</li><li data-i18n="test.p4">Hose dissection and evaluation</li></ul>
-      </div>
-      <div class="reveal">
-        <h3 data-i18n="test.matT">Material qualification testing</h3>
-        <ul class="plain two"><li data-i18n-html="test.m1">H<sub>2</sub>S gas testing</li><li data-i18n="test.m2">Rapid gas decompression (RGD)</li><li data-i18n="test.m3">Fluid compatibility at elevated temperature</li><li data-i18n="test.m4">Fluid permeability tests</li><li data-i18n="test.m5">Accelerated ageing</li><li data-i18n="test.m6">S-N curve of steel reinforcement</li><li data-i18n="test.m7">Dynamic fatigue testing</li><li data-i18n="test.m8">Lifetime estimation</li></ul>
-      </div>
-      <div class="quality reveal">
-        <h3 data-i18n="q.label">Quality systems</h3>
-        <ul class="plain"><li data-i18n="q.1">Development and implementation of QMS aligned with ISO 9001 and API Spec Q1</li><li data-i18n="q.2">Preparation of manufacturing and qualification procedures</li><li data-i18n="q.3">Preparation of material specifications for production and processing</li><li data-i18n="q.4">Engineering methodologies, calculation frameworks and FEA support</li></ul>
+      <div class="cols3">
+        <div class="reveal"><h3 data-i18n="test.progT">Qualification programmes</h3><ul class="plain"><li data-i18n="test.p1">FAT and type testing support</li><li data-i18n="test.p2">API 7K / 16C / 17K qualification programmes</li><li data-i18n="test.p3">API 17B-related support</li><li data-i18n="test.p4">Hose dissection and evaluation</li></ul></div>
+        <div class="reveal"><h3 data-i18n="test.matT">Material qualification testing</h3><ul class="plain"><li data-i18n-html="test.m1">H<sub>2</sub>S gas testing</li><li data-i18n="test.m2">Rapid gas decompression (RGD)</li><li data-i18n="test.m3">Fluid compatibility at elevated temperature</li><li data-i18n="test.m4">Fluid permeability tests</li><li data-i18n="test.m5">Accelerated ageing</li><li data-i18n="test.m6">S-N curve of steel reinforcement</li><li data-i18n="test.m7">Dynamic fatigue testing</li><li data-i18n="test.m8">Lifetime estimation</li></ul></div>
+        <div class="reveal"><h3 data-i18n="q.label">Quality systems</h3><ul class="plain"><li data-i18n="q.1">Development and implementation of QMS aligned with ISO 9001 and API Spec Q1</li><li data-i18n="q.2">Preparation of manufacturing and qualification procedures</li><li data-i18n="q.3">Preparation of material specifications for production and processing</li><li data-i18n="q.4">Engineering methodologies, calculation frameworks and FEA support</li></ul></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT (dark) -->
 <section class="sec contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap contact-grid">
-    <div class="contact-card">
-      <p class="kicker kicker-light" data-i18n="ct.label">Contact</p>
-      <h2 id="contact-title" data-i18n="ct.title">Let's Discuss Your Engineering Challenge.</h2>
-      <p data-i18n="ct.p">Tell us about the application, the governing standard and the question you need answered, whether it concerns design, calculation, qualification or a problem in the field.</p>
-      <div class="person">
+  <div class="wrap layout">
+    <div class="side"><span class="sec-no">06</span><p class="kicker kicker-light" data-i18n="ct.label">Contact</p></div>
+    <div class="main">
+      <h2 id="contact-title" class="reveal" data-i18n="ct.title">Let's Discuss Your Engineering Challenge.</h2>
+      <p class="intro reveal" data-i18n="ct.p">Tell us about the application, the governing standard and the question you need answered, whether it concerns design, calculation, qualification or a problem in the field.</p>
+      <div class="contact-grid">
+  <div class="person">
         <p class="person-name" data-i18n="ct.name">Jozsef David</p>
         <p class="person-role" data-i18n="ct.role">Engineering Consultant · Uziel Ltd.</p>
         <ul class="contact-list">
@@ -473,8 +454,6 @@
           <li><span data-i18n="ct.addrL">Office</span><address data-i18n-html="ct.addr">Majális utca 15.<br>6791 Szeged, Hungary</address></li>
         </ul>
       </div>
-    </div>
-
     <form class="rfq reveal" id="rfq" novalidate>
       <p class="demo-flag" data-i18n="form.demo">Demo mode: this preview does not send any data or email.</p>
       <div class="f-row">
@@ -505,6 +484,8 @@
         <p class="f-status" role="status" aria-live="polite"></p>
       </div>
     </form>
+      </div>
+    </div>
   </div>
 </section>
 
