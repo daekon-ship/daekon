@@ -10,10 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: pip install pillow
       - run: python3 public/latvanytervek/uziel/_forras/kepek_lekeres.py
-      - run: |
+      - if: always()
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add public/latvanytervek/uziel/_forras/jeloltek
-          git commit -m "uziel: Commons képjelöltek" || echo nincs
+          git add public/latvanytervek/uziel/_forras/jeloltek || true
+          git commit -m "uziel: képjelöltek" || echo nincs
           git push
