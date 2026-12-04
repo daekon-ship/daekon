@@ -1,7 +1,7 @@
 # Szekeres Cukrászda – látványterv
 
 ## 7. kör (2026.12.04.) – a film csak a kezdőlapon, hanggal
-- A film csak a nyitóképen van: teljes képernyőn, az elejétől a végéig fut, aztán elölről kezdi. A többi filmes blokk (kínálat melletti kocka, műhely-sáv, történet-csík, külön film szekció és ablak) kikerült.
+- A film csak a nyitóképen van, teljes képernyőn. (2026.12.04. délután: visszaállítva az előző változatra, a film 6%-ánál kezdődő, 40 mp-es részlet ismétlődik, benne a film vágásaival.) A többi filmes blokk (kínálat melletti kocka, műhely-sáv, történet-csík, külön film szekció és ablak) kikerült.
 - **Hang:** a böngészők nem engedik a hangos automatikus indítást, ezért a film némítva indul. A látogató első koppintására, kattintására vagy billentyűjére bekapcsol a hang, és amíg szól, görgetés közben is szól tovább. A „Hang be/ki” gomb és a „Film megállítása” gomb a nyitóképen van. Felül egy rövid jelzés látszik: „Koppintson bárhová, és szól a film hangja”.
 - Csökkentett mozgás beállításnál a film nem indul magától, csak a gombra. Adatkímélő módban a gomb a YouTube-on nyitja meg a filmet.
 

@@ -51,6 +51,15 @@
   const heroBox = $(".hero .vbg");
   const soundBtn = $("#soundBtn"), hint = $("#soundHint"), vt = $("#vToggle");
   let player = null, ready = false, userMuted = false, paused = false, soundOn = false;
+  // Az előző verzió szerint: a film 6%-ánál kezdődő, 40 mp-es részlet ismétlődik (benne a film vágásaival)
+  const FRAC = parseFloat(heroBox && heroBox.dataset.yt) || 0, SEGLEN = parseFloat(heroBox && heroBox.dataset.seg) || 40;
+  let segStart = 0;
+  const toStart = () => { try { player.seekTo(segStart, true); } catch (_) {} };
+  const calcStart = () => {
+    let d = 0; try { d = player.getDuration() || 0; } catch (_) {}
+    if (d) segStart = Math.max(0, Math.min(d - SEGLEN - 1, d * FRAC));
+    return d;
+  };
 
   const setSoundUI = () => {
     soundBtn.setAttribute("aria-pressed", String(soundOn));
@@ -94,6 +103,7 @@
             ready = true;
             const f = e.target.getIframe(); f.setAttribute("tabindex", "-1"); f.title = "Szekeres Cukrászda – film";
             e.target.mute();
+            if (calcStart()) toStart();
             if (reduce) { paused = true; heroBox.classList.add("is-on"); } else { e.target.playVideo(); hint.hidden = false; }
             vt.hidden = false; setSoundUI();
           },
@@ -107,11 +117,17 @@
               };
               wait();
             }
-            if (e.data === YT.PlayerState.ENDED) { player.seekTo(0, true); player.playVideo(); }
+            if (e.data === YT.PlayerState.PLAYING && !segStart && FRAC && calcStart()) toStart();
+            if (e.data === YT.PlayerState.ENDED) { toStart(); player.playVideo(); }
           }
         }
       });
     });
+
+    setInterval(() => {
+      if (!ready) return;
+      try { if (player.getPlayerState() === 1 && player.getCurrentTime() > segStart + SEGLEN) toStart(); } catch (_) {}
+    }, 400);
 
     // Első felhasználói mozdulatra bekapcsol a hang (ha nem némította le saját maga)
     const firstGesture = (e) => {
