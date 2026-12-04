@@ -1,5 +1,11 @@
 # Szekeres Cukrászda – látványterv
 
+## 7. kör (2026.12.04.) – a film csak a kezdőlapon, hanggal
+- A film csak a nyitóképen van: teljes képernyőn, az elejétől a végéig fut, aztán elölről kezdi. A többi filmes blokk (kínálat melletti kocka, műhely-sáv, történet-csík, külön film szekció és ablak) kikerült.
+- **Hang:** a böngészők nem engedik a hangos automatikus indítást, ezért a film némítva indul. A látogató első koppintására, kattintására vagy billentyűjére bekapcsol a hang, és amíg szól, görgetés közben is szól tovább. A „Hang be/ki” gomb és a „Film megállítása” gomb a nyitóképen van. Felül egy rövid jelzés látszik: „Koppintson bárhová, és szól a film hangja”.
+- Csökkentett mozgás beállításnál a film nem indul magától, csak a gombra. Adatkímélő módban a gomb a YouTube-on nyitja meg a filmet.
+
+
 ## 6. kör (2026.12.03. este) – a film végig az oldalon
 - A cukrászda saját filmje („Szekeres Cukrászda 60 Aftermovie 4K”, YouTube BLIJmcK_5Ms) öt helyen fut, némítva, mindenhol más részlettel. A részlet a film hosszának arányában indul (6%, 32%, 44%, 55%, 78%), 14 másodpercig megy, aztán elölről kezdődik (YouTube IFrame API, youtube-nocookie). Helyek: teljes képernyős nyitókép, a pultkártya melletti kocka, a teljes szélességű műhely-sáv, a történet alatti csík és a teljes film előnézete.
 - A lejátszók csak akkor töltődnek be, ha a blokk a képernyő közelébe ér, és képernyőn kívül szünetelnek. Van „Videók megállítása” gomb. Csökkentett mozgás vagy adatkímélő mód esetén nincs háttérvideó. Borítóképet sehol nem használunk, ezért a gyerekes YouTube-borítókép sem jelenik meg.

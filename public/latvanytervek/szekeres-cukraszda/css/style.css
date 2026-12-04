@@ -256,3 +256,12 @@ p{margin:0 0 1em}
 
 /* Nyitókép: a lejátszó kétszeres méretben renderel (a YouTube így nagyobb, akár 4K felbontást ad), majd vissza van kicsinyítve */
 .vbg--hq > div,.vbg--hq iframe{width:calc(max(100cqw,177.78cqh) * 2);height:calc(max(100cqh,56.25cqw) * 2);transform:translate(-50%,-50%) scale(.56)}
+
+/* 7. kör: a film csak a kezdőlapon, hanggal */
+.menu{padding-top:0}
+.menu .board{border-radius:var(--r)}
+#soundBtn .ic-off{display:none}
+#soundBtn[aria-pressed="false"] .ic-on{display:none}
+#soundBtn[aria-pressed="false"] .ic-off{display:block}
+.sound-hint{position:absolute;left:50%;top:calc(var(--hdr) + 16px);transform:translateX(-50%);z-index:3;padding:7px 14px;border-radius:999px;background:rgba(15,32,24,.55);color:#fff;font-size:.8125rem;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.sound-hint.is-gone{opacity:0}

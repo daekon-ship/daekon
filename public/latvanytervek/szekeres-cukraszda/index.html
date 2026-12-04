@@ -46,6 +46,8 @@
     <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.3" cy="6.8" r="1.1" fill="currentColor"/></symbol>
     <symbol id="i-route" viewBox="0 0 24 24"><path d="M6 19a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm12-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM8.5 16.5h6a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11Z" fill="currentColor"/><circle cx="12" cy="10" r="2.3" fill="#fff"/></symbol>
   </defs>
 </svg>
@@ -60,7 +62,6 @@
       <ul>
         <li><a href="#kinalat">Kínálat</a></li>
         <li><a href="#tortenet">Történetünk</a></li>
-        <li><a href="#film">Film</a></li>
         <li><a href="#velemenyek">Vélemények</a></li>
         <li><a href="#kapcsolat">Kapcsolat</a></li>
       </ul>
@@ -81,18 +82,19 @@
 
 <!-- NYITÓKÉP: a cukrászda saját filmje teljes képernyőn, némítva -->
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="vbg vbg--hq" data-yt="0.06" data-seg="40" aria-hidden="true"></div>
+  <div class="vbg vbg--hq" data-yt="0" data-full aria-hidden="true"></div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__in wrap">
     <h1 id="hero-title" class="hero__name" data-hero>Szekeres Cukrászda</h1>
     <p class="hero__since" data-hero>Mohács, 1947 óta</p>
     <p class="hero__lead" data-hero>Sütemény, torta, fagylalt és kávé a Dózsa György utcában. Mindent a saját műhelyünkben készítünk, a család receptjei szerint.</p>
     <div class="hero__cta" data-hero>
-      <button class="btn btn--light" type="button" data-film><svg><use href="#i-play"/></svg>A teljes film hanggal</button>
+      <button class="btn btn--light" type="button" id="soundBtn" aria-pressed="false"><svg class="ic-on"><use href="#i-sound"/></svg><svg class="ic-off"><use href="#i-mute"/></svg><span>Hang bekapcsolása</span></button>
       <a class="btn btn--ghost" href="tel:+36205058077"><svg><use href="#i-phone"/></svg>+36 20 505 8077</a>
     </div>
   </div>
-  <button class="vtoggle" type="button" id="vToggle" aria-pressed="false" hidden>Videók megállítása</button>
+  <p class="sound-hint" id="soundHint" hidden>Koppintson bárhová, és szól a film hangja</p>
+  <button class="vtoggle" type="button" id="vToggle" aria-pressed="false" hidden>Film megállítása</button>
 </section>
 
 <!-- RÖVIDEN -->
@@ -107,10 +109,9 @@
   </div>
 </section>
 
-<!-- KÍNÁLAT: film-részlet + pultkártya -->
+<!-- KÍNÁLAT: pultkártya -->
 <section class="menu" id="kinalat" aria-labelledby="menu-title">
-  <div class="wrap menu__grid">
-    <div class="clip" aria-hidden="true"><div class="vbg" data-yt="0.32"></div></div>
+  <div class="wrap">
     <div class="board">
       <div class="board__head">
         <h2 id="menu-title">A pultban</h2>
@@ -125,13 +126,6 @@
       <p class="board__foot">Tortát rendelne? Hívjon minket: <a href="tel:+36205058077">+36 20 505 8077</a></p>
     </div>
   </div>
-</section>
-
-<!-- MŰHELY: teljes szélességű film-részlet -->
-<section class="band" aria-label="A műhely">
-  <div class="vbg" data-yt="0.44" aria-hidden="true"></div>
-  <div class="band__shade" aria-hidden="true"></div>
-  <p class="band__line wrap">Minden süteményt itt, a saját műhelyünkben készítünk.</p>
 </section>
 
 <!-- TÖRTÉNET -->
@@ -166,25 +160,11 @@
     </ol>
   </div>
   <div class="wrap">
-    <div class="strip" aria-hidden="true"><div class="vbg" data-yt="0.55"></div></div>
     <ul class="ways">
       <li><h3>Kézzel</h3><p>Minden süteményt kézzel készítünk, bevált receptek szerint.</p></li>
       <li><h3>Jó alapanyagból</h3><p>Odafigyelünk arra, miből sütünk. A tejet, vajat, tojást és gyümölcsöt egyre inkább környékbeli termelőktől szeretnénk venni.</p></li>
       <li><h3>Régi ízek</h3><p>A módszereken javítunk, az ízeken nem.</p></li>
     </ul>
-  </div>
-</section>
-
-<!-- TELJES FILM -->
-<section class="film" id="film" aria-labelledby="film-title">
-  <div class="wrap">
-    <div class="film__player" id="filmPlayer">
-      <div class="vbg" data-yt="0.78" aria-hidden="true"></div>
-      <button class="film__play" type="button" data-film aria-label="A teljes film lejátszása hanggal">
-        <span class="film__btn"><svg><use href="#i-play"/></svg></span>
-        <span class="film__txt" id="film-title">A teljes film hanggal</span>
-      </button>
-    </div>
   </div>
 </section>
 
@@ -263,11 +243,6 @@
     <p>Látványterv, DAEKON. Zárt bemutató.</p>
   </div>
 </footer>
-
-<div class="modal" id="filmModal" role="dialog" aria-modal="true" aria-label="A Szekeres Cukrászda filmje" hidden>
-  <button class="modal__x" type="button" id="filmClose" aria-label="Film bezárása">Bezárás</button>
-  <div class="modal__box" id="filmBox"></div>
-</div>
 
 <div class="mbar" id="mbar">
   <a href="tel:+36205058077"><svg><use href="#i-phone"/></svg>Hívás</a>
