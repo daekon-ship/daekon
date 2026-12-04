@@ -1,3 +1,13 @@
+# V5.3 (2026.12.04.)
+Roland: „túl kompakt, brutálisan rövid – találj ki tartalmat, de ne legyen AI-szöveg”.
+- Új főoldali részek, csak valós, ellenőrizhető tartalommal (nincs kitalált ár, márka, készlet, vélemény):
+  - **Mikor van itt a csere ideje?** (#csere): gumi / ülés / villa, oszloponként 4 gyakorlati jel.
+  - **Röviden rólunk** (#rolunk): 2019 óta Debrecen, nincs webáruház, Dobi Dávid egyeztet közvetlenül, kiknek dolgoznak.
+  - **Gyakori kérdések** (#gyik): 6 natív `<details>` kérdés (online rendelés, gumiméret, ülés- és villaadatok, vizsgálatok, ajánlatkérés).
+- Menü: új „Rólunk” pont; az aloldalakon a #rolunk/#csere/#gyik horgonyok a főoldalra mutatnak (build.py).
+- Ügyféllel egyeztetendő: a „Kiknek dolgozunk” lista és a csere-jelek szövege (Dávid nézze át).
+- Tesztek: 8 oldal × 7 szélesség, túlcsordulás 0, hiba 0; űrlap, nagyító, horgonyok OK.
+
 # V5.2 (2026.12.04.)
 Roland: „a logó jobb volt a fejlécben”, „egymás után kétszer szerepel ugyanaz a kép – elég egyszer”.
 - Logó vissza a fejlécbe, mindig látszik (asztal 46 px, mobil 40 px magas); a nyitóképből kikerült.

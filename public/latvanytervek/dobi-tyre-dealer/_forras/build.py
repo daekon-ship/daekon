@@ -16,7 +16,7 @@ nagy = cut('<div class="nagyito"', '<svg><use href="#i-jobb"/></svg></button></d
 villa = ''
 
 def sub(h, aktiv, sajat_kapcsolat):
-    h = re.sub(r'href="#(termekek|vizsgalatok|kapcsolat|galeria)"', r'href="./#\1"', h)
+    h = re.sub(r'href="#(termekek|vizsgalatok|rolunk|csere|gyik|kapcsolat|galeria)"', r'href="./#\1"', h)
     h = h.replace('fejlec fejlec--hos', 'fejlec')
     h = h.replace('href="v1/"', 'href="v1/"')
     if aktiv == 'termekek':
