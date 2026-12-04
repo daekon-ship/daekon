@@ -57,13 +57,24 @@
     $("span", soundBtn).textContent = soundOn ? "Hang kikapcsolása" : "Hang bekapcsolása";
     hint.classList.toggle("is-gone", soundOn || userMuted);
   };
+  // Hang bekapcsolása 100%-ra. Csak valódi felhasználói mozdulatból (kattintás, érintés felengedése, billentyű) működik.
+  // Utána ellenőrizzük, hogy tényleg szól-e; ha a böngésző nem engedte, a következő mozdulatnál újrapróbáljuk.
   const unmute = () => {
     if (!ready) return;
-    try { player.unMute(); player.setVolume(100); if (!paused) player.playVideo(); soundOn = true; } catch (_) {}
-    setSoundUI();
+    try { player.unMute(); player.setVolume(100); if (!paused) player.playVideo(); } catch (_) {}
+    setTimeout(() => {
+      let muted = true, state = -1;
+      try { muted = player.isMuted(); state = player.getPlayerState(); } catch (_) {}
+      if (!muted && state === 1) { soundOn = true; }
+      else {
+        soundOn = false;
+        // Ha a böngésző a hangos lejátszás miatt megállította, némítva fusson tovább
+        try { if (state !== 1 && !paused) { player.mute(); player.playVideo(); } } catch (_) {}
+      }
+      setSoundUI();
+    }, 700);
   };
   const mute = () => { if (!ready) return; try { player.mute(); } catch (_) {} soundOn = false; setSoundUI(); };
-
   const loadAPI = () => new Promise((res) => {
     if (window.YT && YT.Player) return res();
     window.onYouTubeIframeAPIReady = res;
@@ -105,12 +116,14 @@
     // Első felhasználói mozdulatra bekapcsol a hang (ha nem némította le saját maga)
     const firstGesture = (e) => {
       if (e.target.closest && (e.target.closest("#soundBtn") || e.target.closest("#vToggle"))) return;
+      if (e.type === "keydown" && e.key === "Escape") return;
       if (!reduce && !userMuted && !soundOn) unmute();
     };
-    ["pointerdown", "keydown", "touchend"].forEach((t) => addEventListener(t, firstGesture, { passive: true }));
+    // Csak a böngésző által „engedélynek” számító események: kattintás, érintés vége, billentyű
+    ["click", "touchend", "keydown"].forEach((t) => addEventListener(t, firstGesture, { passive: true, capture: true }));
 
     soundBtn.addEventListener("click", () => {
-      if (soundOn) { userMuted = true; mute(); } else { userMuted = false; paused = false; unmute(); }
+      if (soundOn) { userMuted = true; mute(); } else { userMuted = false; paused = false; vt.setAttribute("aria-pressed", "false"); vt.textContent = "Film megállítása"; unmute(); }
     });
     vt.addEventListener("click", () => {
       if (!ready) return;
