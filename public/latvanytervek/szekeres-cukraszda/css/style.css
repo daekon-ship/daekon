@@ -253,3 +253,6 @@ p{margin:0 0 1em}
 .js-motion [data-hero]{opacity:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 @media (max-width:380px){.hdr__in{gap:10px}.hdr__aside{gap:6px}.brand__word{font-size:1.0625rem;letter-spacing:.03em}}
+
+/* Nyitókép: a lejátszó kétszeres méretben renderel (a YouTube így nagyobb, akár 4K felbontást ad), majd vissza van kicsinyítve */
+.vbg--hq > div,.vbg--hq iframe{width:calc(max(100cqw,177.78cqh) * 2);height:calc(max(100cqh,56.25cqw) * 2);transform:translate(-50%,-50%) scale(.56)}

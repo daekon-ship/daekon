@@ -60,22 +60,31 @@
     if (box.dataset.ready) return; box.dataset.ready = "1";
     const frac = parseFloat(box.dataset.yt) || 0;
     const el = document.createElement("div"); box.appendChild(el);
-    const rec = { box, start: 0, p: null, visible: true };
+    const rec = { box, start: 0, p: null, visible: true, seg: parseFloat(box.dataset.seg) || SEG, hq: box.classList.contains("vbg--hq") };
     const startAt = () => {
       const d = rec.p.getDuration() || 0;
-      rec.start = d ? Math.max(0, Math.min(d - SEG - 1, d * frac)) : 0;
+      rec.start = d ? Math.max(0, Math.min(d - rec.seg - 1, d * frac)) : 0;
       rec.p.seekTo(rec.start, true);
     };
     rec.p = new YT.Player(el, {
       host: "https://www.youtube-nocookie.com",
       videoId: VIDEO_ID,
-      playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0, origin: location.origin },
+      playerVars: { vq: "hd2160", autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0, origin: location.origin },
       events: {
         onReady: (e) => { e.target.mute(); startAt(); if (!paused && rec.visible) e.target.playVideo(); },
         onStateChange: (e) => {
           if (e.data === YT.PlayerState.PLAYING) {
             if (!rec.start && frac) startAt();
-            setTimeout(() => box.classList.add("is-on"), 400);
+            // Nyitókép: csak akkor tűnik fel, ha már legalább HD minőségben fut (vagy 3,5 mp után)
+            if (rec.hq && !rec.shown) {
+              const t0 = Date.now();
+              const wait = () => {
+                let q = ""; try { q = rec.p.getPlaybackQuality(); } catch (_) {}
+                if (/hd1080|hd1440|hd2160|highres/.test(q) || Date.now() - t0 > 3500) { rec.shown = true; box.classList.add("is-on"); }
+                else setTimeout(wait, 250);
+              };
+              wait();
+            } else setTimeout(() => box.classList.add("is-on"), 400);
             $("#vToggle").hidden = false;
           }
           if (e.data === YT.PlayerState.ENDED) { rec.p.seekTo(rec.start, true); rec.p.playVideo(); }
@@ -87,7 +96,7 @@
   };
   // Részletismétlés: ha a lejátszás túlmegy a részleten, vissza az elejére
   setInterval(() => players.forEach((r) => {
-    try { if (r.p.getPlayerState && r.p.getPlayerState() === 1 && r.p.getCurrentTime() > r.start + SEG) r.p.seekTo(r.start, true); } catch (_) {}
+    try { if (r.p.getPlayerState && r.p.getPlayerState() === 1 && r.p.getCurrentTime() > r.start + r.seg) r.p.seekTo(r.start, true); } catch (_) {}
   }), 500);
 
   if (!reduce && !saveData && "IntersectionObserver" in window) {
