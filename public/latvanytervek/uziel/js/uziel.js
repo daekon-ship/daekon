@@ -96,7 +96,8 @@
   function loadRest() {
     if (loaded) return; loaded = true;
     $$("img[data-lazy-hero]").forEach(function (img) {
-      img.srcset = img.getAttribute("data-srcset"); img.src = img.getAttribute("data-src");
+      $$("source[data-srcset]", img.parentNode).forEach(function (so) { so.srcset = so.getAttribute("data-srcset"); });
+      img.src = img.getAttribute("data-src");
     });
   }
   function show(i) {
@@ -105,7 +106,7 @@
     dots.forEach(function (d, k) { d.classList.remove("is-active"); if (k === cur) { void d.offsetWidth; d.classList.add("is-active"); } });
     if (credit) credit.textContent = slides[cur].getAttribute("data-credit");
   }
-  function schedule() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!doc.hidden) show(cur + 1); }, 8000); }
+  function schedule() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!doc.hidden) show(cur + 1); }, 7000); }
   dots.forEach(function (d, k) { $("button", d).addEventListener("click", function () { loadRest(); show(k); schedule(); }); });
   window.addEventListener("load", function () {
     var go = function () { loadRest(); schedule(); };

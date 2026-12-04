@@ -27,6 +27,7 @@
 <link rel="icon" type="image/png" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/hanken-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="img/photo/hero-offshore-768.avif 768w, img/photo/hero-offshore-1280.avif 1280w, img/photo/hero-offshore-1920.avif 1920w" imagesizes="100vw">
 <link rel="stylesheet" href="css/uziel.css">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <script type="application/ld+json">
@@ -152,13 +153,12 @@
 
 <!-- HERO -->
 <section class="hero" id="home" aria-labelledby="hero-title">
-  <div class="hero-media" aria-hidden="true">
-    <div class="hero-glow"></div>
-    <div class="hero-art">
-      <svg class="hero-slide is-active" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax meet"><use href="#sc-offshore"/></svg>
-      <svg class="hero-slide" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax meet"><use href="#sc-onshore"/></svg>
-      <svg class="hero-slide" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax meet"><use href="#sc-fpso"/></svg>
-    </div>
+  <div class="hero-media">
+    <figure class="hero-slide is-active" data-credit="GuavaTrain · CC0"><picture><source type="image/avif" srcset="img/photo/hero-offshore-768.avif 768w, img/photo/hero-offshore-1280.avif 1280w, img/photo/hero-offshore-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="img/photo/hero-offshore-768.webp 768w, img/photo/hero-offshore-1280.webp 1280w, img/photo/hero-offshore-1920.webp 1920w" sizes="100vw"><img fetchpriority="high" decoding="async" src="img/photo/hero-offshore-1280.webp" width="1920" height="1280" alt="Offshore oil platform with a supply vessel alongside (illustrative photo)" data-i18n-attr="alt:img.h1"></picture></figure>
+    <figure class="hero-slide" data-credit="BLM Nevada · Public domain"><picture><source type="image/avif" data-srcset="img/photo/hero-onshore-768.avif 768w, img/photo/hero-onshore-1280.avif 1280w, img/photo/hero-onshore-1920.avif 1920w" sizes="100vw"><source type="image/webp" data-srcset="img/photo/hero-onshore-768.webp 768w, img/photo/hero-onshore-1280.webp 1280w, img/photo/hero-onshore-1920.webp 1920w" sizes="100vw"><img decoding="async" data-src="img/photo/hero-onshore-1280.webp" width="1920" height="1280" alt="Land drilling rig at night (illustrative photo)" data-i18n-attr="alt:img.h2" data-lazy-hero></picture></figure>
+    <figure class="hero-slide hs-pump" data-credit="Arne Hückelheim · CC BY-SA 3.0"><picture><source type="image/avif" data-srcset="img/photo/hero-pumpjack-768.avif 768w, img/photo/hero-pumpjack-1280.avif 1280w, img/photo/hero-pumpjack-1920.avif 1920w" sizes="100vw"><source type="image/webp" data-srcset="img/photo/hero-pumpjack-768.webp 768w, img/photo/hero-pumpjack-1280.webp 1280w, img/photo/hero-pumpjack-1920.webp 1920w" sizes="100vw"><img decoding="async" data-src="img/photo/hero-pumpjack-1280.webp" width="1920" height="1280" alt="Pumpjacks at sunset in the Lost Hills oil field, California (illustrative photo)" data-i18n-attr="alt:img.h3" data-lazy-hero></picture></figure>
+    <figure class="hero-slide" data-credit="Berardo62 · CC BY-SA 2.0"><picture><source type="image/avif" data-srcset="img/photo/hero-fpso-768.avif 768w, img/photo/hero-fpso-1280.avif 1280w, img/photo/hero-fpso-1920.avif 1920w" sizes="100vw"><source type="image/webp" data-srcset="img/photo/hero-fpso-768.webp 768w, img/photo/hero-fpso-1280.webp 1280w, img/photo/hero-fpso-1920.webp 1920w" sizes="100vw"><img decoding="async" data-src="img/photo/hero-fpso-1280.webp" width="1920" height="1280" alt="FPSO vessel with offshore support vessels at dusk (illustrative photo)" data-i18n-attr="alt:img.h4" data-lazy-hero></picture></figure>
+    <div class="hero-shade"></div>
   </div>
 
   <div class="wrap hero-inner">
@@ -176,11 +176,13 @@
       <p class="hero-refs"><span data-i18n="hero.refsLabel">Engineering support for</span> API 7K · API 16C · API 17K · <span data-i18n="hero.refsMarine">Marine &amp; Industrial Systems</span></p>
       <ol class="scenes" data-i18n-attr="aria-label:hero.scenesAria" aria-label="Background scenes">
         <li class="is-active"><button type="button" data-go="0"><i></i><span data-i18n="hero.scene1">Offshore platform</span></button></li>
-        <li><button type="button" data-go="1"><i></i><span data-i18n="hero.scene2">Onshore production</span></button></li>
-        <li><button type="button" data-go="2"><i></i><span data-i18n="hero.scene3">FPSO</span></button></li>
+        <li><button type="button" data-go="1"><i></i><span data-i18n="hero.scene2b">Onshore drilling</span></button></li>
+        <li><button type="button" data-go="2"><i></i><span data-i18n="hero.scene4">Pumpjacks</span></button></li>
+        <li><button type="button" data-go="3"><i></i><span data-i18n="hero.scene3">FPSO</span></button></li>
       </ol>
     </div>
   </div>
+  <p class="hero-credit"><span data-i18n="credit.illustrative">Illustrative photo</span>: <span class="hero-credit-text">GuavaTrain · CC0</span></p>
 </section>
 
 <!-- ABOUT -->
@@ -400,16 +402,17 @@
     <div class="main">
       <h2 id="apps-title" class="reveal" data-i18n="apps.title">Where flexible hose systems operate</h2>
       <p class="intro reveal" data-i18n="apps.intro">High-pressure hose systems in offshore, onshore, marine and industrial service, and the standards their designs are qualified to.</p>
-    <div class="tri">
-      <figure class="tri-item reveal"><div class="tri-art"><svg viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-offshore"/></svg></div>
-        <figcaption><b data-i18n="app.offshore">Offshore Oil &amp; Gas</b><span data-i18n="appd.offshore">High-pressure flexible hose systems for offshore service, with engineering support for API 17K constructions.</span></figcaption></figure>
-      <figure class="tri-item reveal"><div class="tri-art"><svg viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-fpso"/></svg></div>
-        <figcaption><b data-i18n="app.fpso">FPSO Applications</b><span data-i18n="appd.fpso">Hose systems on floating production, storage and offloading units, based on experience with offshore hose systems.</span></figcaption></figure>
-      <figure class="tri-item reveal"><div class="tri-art"><svg viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-onshore"/></svg></div>
-        <figcaption><b data-i18n="app.onshore">Onshore Oil &amp; Gas</b><span data-i18n="appd.onshore">Drilling and well-service hoses, with engineering support for API 7K and API 16C applications.</span></figcaption></figure>
-    </div>
+      <div class="photos4">
+        <figure class="ph4 reveal"><div class="ph4-img"><picture><source type="image/avif" srcset="img/photo/app-offshore-768.avif 768w, img/photo/app-offshore-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"><source type="image/webp" srcset="img/photo/app-offshore-768.webp 768w, img/photo/app-offshore-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"><img loading="lazy" decoding="async" src="img/photo/app-offshore-768.webp" width="1920" height="1280" alt="Offshore gas platform in the North Sea (illustrative photo)" data-i18n-attr="alt:img.a1"></picture><svg class="ph-inset" viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-offshore"/></svg></div>
+          <figcaption><b data-i18n="app.offshore">Offshore Oil &amp; Gas</b><span data-i18n="appd.offshore">High-pressure flexible hose systems for offshore service, with engineering support for API 17K constructions.</span><small>Gary Bembridge · CC BY 2.0</small></figcaption></figure>
+        <figure class="ph4 reveal"><div class="ph4-img"><picture><source type="image/avif" srcset="img/photo/app-fpso-768.avif 768w, img/photo/app-fpso-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"><source type="image/webp" srcset="img/photo/app-fpso-768.webp 768w, img/photo/app-fpso-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"><img loading="lazy" decoding="async" src="img/photo/app-fpso-768.webp" width="1920" height="1280" alt="FPSO unit at sea, seen from a helideck (illustrative photo)" data-i18n-attr="alt:img.a2"></picture><svg class="ph-inset" viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-fpso"/></svg></div>
+          <figcaption><b data-i18n="app.fpso">FPSO Applications</b><span data-i18n="appd.fpso">Hose systems on floating production, storage and offloading units, based on experience with offshore hose systems.</span><small>Depepel · CC BY-SA 4.0</small></figcaption></figure>
+        <figure class="ph4 reveal"><div class="ph4-img"><picture><source type="image/avif" srcset="img/photo/app-onshore-768.avif 768w, img/photo/app-onshore-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"><source type="image/webp" srcset="img/photo/app-onshore-768.webp 768w, img/photo/app-onshore-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"><img loading="lazy" decoding="async" src="img/photo/app-onshore-768.webp" width="1920" height="1280" alt="Land drilling rig in a desert oil field (illustrative photo)" data-i18n-attr="alt:img.a3"></picture><svg class="ph-inset" viewBox="0 0 800 500" aria-hidden="true"><use href="#sc-onshore"/></svg></div>
+          <figcaption><b data-i18n="app.onshore">Onshore Oil &amp; Gas</b><span data-i18n="appd.onshore">Drilling and well-service hoses, with engineering support for API 7K and API 16C applications.</span><small>Allan Mustard · CC BY-SA 4.0</small></figcaption></figure>
+        <figure class="ph4 reveal"><div class="ph4-img"><picture><source type="image/avif" srcset="img/photo/app-hose-768.avif 768w, img/photo/app-hose-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"><source type="image/webp" srcset="img/photo/app-hose-768.webp 768w, img/photo/app-hose-1280.webp 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"><img loading="lazy" decoding="async" src="img/photo/app-hose-768.webp" width="1920" height="1280" alt="Hose reels on the deck of an offshore fuel distribution vessel (illustrative photo)" data-i18n-attr="alt:img.a4"></picture></div>
+          <figcaption><b data-i18n="app.marine">Marine Hose Systems</b><span data-i18n="appd.marine">GMPHOM 2009 marine hoses: design, manufacturing and qualification support, backed by experience with offshore hose systems.</span><small>U.S. Navy / Edward Baxter · Public domain</small></figcaption></figure>
+      </div>
       <div class="rows">
-      <div class="app reveal"><h3 data-i18n="app.marine">Marine Hose Systems</h3><p data-i18n="appd.marine">GMPHOM 2009 marine hoses: design, manufacturing and qualification support, backed by experience with offshore hose systems.</p></div>
       <div class="app reveal"><h3 data-i18n="app.bunker">Bunkering Systems</h3><p data-i18n="appd.bunker">EN 1756 bunkering hoses: design and development of hose assemblies, with manufacturing and qualification support.</p></div>
       <div class="app reveal"><h3 data-i18n="app.swi">Seawater Intake Systems</h3><p data-i18n="appd.swi">GMPHOM 2009 marine and seawater intake (SWI) hoses, including experience with API 17K-certified seawater intake hoses.</p></div>
       <div class="app reveal"><h3 data-i18n="app.float">Self-Floating Hose Systems</h3><p data-i18n="appd.float">Self-floating hose constructions, where buoyancy calculations form part of the design basis.</p></div>
@@ -520,7 +523,11 @@
     </div>
   </div>
   <div class="wrap">
-    <p class="art-note" data-i18n="ft.artNote">Illustrations are schematic drawings made for this website. They do not show specific Uziel projects or products.</p>
+    <details class="credits" id="credits">
+      <summary data-i18n="ft.credits">Photo sources and licences</summary>
+      <ul><li><a href="https://commons.wikimedia.org/wiki/File:Oil_Platform_Crew_Transfer.jpg" rel="noopener" target="_blank">Oil Platform Crew Transfer</a> · GuavaTrain · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license" target="_blank">CC0 1.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Drilling_rig_NV_(35231574420).jpg" rel="noopener" target="_blank">Drilling rig NV</a> · BLM Nevada (U.S. Bureau of Land Management) · <span>Public domain</span></li><li><a href="https://commons.wikimedia.org/wiki/File:Pumpjacks.JPG" rel="noopener" target="_blank">Pumpjacks</a> · Arne Hückelheim · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license" target="_blank">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:SeaRose_FPSO_and_offshore_support_vessels.jpg" rel="noopener" target="_blank">SeaRose FPSO and offshore support vessels</a> · Berardo62 · <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license" target="_blank">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:North_Sea_Oil_Rig_(7573694644).jpg" rel="noopener" target="_blank">North Sea Oil Rig</a> · Gary Bembridge · <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license" target="_blank">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Kizomba_A.jpg" rel="noopener" target="_blank">Kizomba A</a> · Depepel · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license" target="_blank">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Oil_drilling_rig_on_the_Cheleken_Peninsula.jpg" rel="noopener" target="_blank">Oil drilling rig on the Cheleken Peninsula</a> · Allan Mustard · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license" target="_blank">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:US_Navy_090818-N-3392B-002_The_Military_Sealift_Command_offshore_petroleum_distribution_system_ship_MV_Vice_Adm._K.R._Wheeler_(foreground)_and_Military_Sealift_Command_tanker_USNS_Lawrence_H._Gianella_(background)_practice_runn.jpg" rel="noopener" target="_blank">MV Vice Adm. K.R. Wheeler offshore petroleum distribution system</a> · U.S. Navy photo by Edward Baxter · <span>Public domain</span></li></ul>
+      <p data-i18n="ft.creditNote2">Illustrative photos from Wikimedia Commons, resized and compressed for the web and shown with a colour overlay. The adapted files of CC BY-SA photos are shared under the same licence. The photos do not show Uziel projects or products. Technical drawings were made for this website.</p>
+    </details>
     <div class="foot-bottom">
       <p>© 2026 Uziel Ltd. · <span data-i18n="ft.preview">Design preview, not for publication</span></p>
       <p class="daekon"><span data-i18n="ft.by">Website by</span> <a href="https://daekon.hu" rel="noopener" target="_blank">DAEKON</a></p>

@@ -114,3 +114,11 @@ Visszajelzés: a Commons-fotók véletlenszerűek és amatőrök, egy prémium i
   - Az alkalmazási területek kétoszlopos sorlistába kerültek (a 4+3-as egyenetlen rács helyett).
   - A vizsgálati rész három egyforma listát kapott (programok, anyagvizsgálatok, minőségirányítás), a fehér doboz megszűnt.
   - A kapcsolatfelvétel teljes sötét szekció lett névjeggyel és űrlappal.
+
+## V4 – valódi, licencelt iparági fotók (2026.12.04.)
+- **Hero:** négy fotó lassú, filmszerű áttűnéssel (2,4 s áttűnés, 12 s lassú zoom, 7 s-onként váltás): tengeri platform, szárazföldi fúrótorony éjszaka, himbás kutak naplementében, FPSO szürkületben. Sötétkék színátmenet alulról és balról az olvashatóságért. A jelenetválasztó négy elemű, haladásjelző csíkkal. A forrásmegjelölés jobb felül, és az aktív képpel együtt vált.
+- **Alkalmazások:** négy fotós kártya (tengeri platform, FPSO, szárazföldi fúrótorony, tengeri tömlőrendszer) forrásmegjelöléssel. A sarokban kis navy alapon a korábbi saját vonalas műszaki rajz.
+- **Megmaradt:** tömlő-keresztmetszet (sima és érdes belső felület), MBR/nyomáslüktetés rajz, A/B/C jelölés, számítások, a lenyitható szolgáltatáslista, kétnyelvűség, a demó űrlap és a noindex.
+- **Képek:** helyben tárolva, `img/photo/`, AVIF + WebP, 768/1280/1920 px (az alkalmazásoknál 768/1280), összesen kb. 2,1 MB minden méretre és formátumra együtt. A hero első képe elsőbbségi betöltésű (preload + fetchpriority), a többi a betöltés után, tétlen időben töltődik.
+- **Licencek:** lásd `IMAGE-LICENSES.md`.
+- **Teszt:** 320/360/390/430/768/1024/1440/1920 px, EN és HU – minden kép betöltődik (9/9), nincs vízszintes túlcsordulás, nincs konzolhiba és 4xx/5xx kérés. A noindex megvan, a menü, a jelenetváltás, a nyelvváltó, a lenyitható lista, a metszet-fülek és a demó űrlap működik (0 POST kérés). Képernyőképek: `_qa/`.

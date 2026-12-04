@@ -1,5 +1,16 @@
 /* Uziel látványterv – magyar szöveg. Az angol változat az index.html-ben van (elsődleges nyelv). */
 window.UZIEL_HU = {
+  "hero.scene2b": "Szárazföldi fúrás",
+  "hero.scene4": "Himbás kutak",
+  "img.h1": "Tengeri olajplatform, mellette ellátóhajó (illusztrációs fotó)",
+  "img.h2": "Szárazföldi fúrótorony éjszaka (illusztrációs fotó)",
+  "img.h3": "Himbás olajkutak naplementében a kaliforniai Lost Hills olajmezőn (illusztrációs fotó)",
+  "img.h4": "FPSO egység ellátóhajókkal szürkületben (illusztrációs fotó)",
+  "img.a1": "Tengeri gázkitermelő platform az Északi-tengeren (illusztrációs fotó)",
+  "img.a2": "FPSO egység a tengeren, helikopter-leszállóról fotózva (illusztrációs fotó)",
+  "img.a3": "Szárazföldi fúrótorony sivatagi olajmezőn (illusztrációs fotó)",
+  "img.a4": "Tömlődobok egy tengeri üzemanyag-ellátó hajó fedélzetén (illusztrációs fotó)",
+  "ft.creditNote2": "Illusztrációs fotók a Wikimedia Commonsról, webre átméretezve és tömörítve, színes takaróréteggel. A CC BY-SA licencű fotók módosított fájljai ugyanazon licenc alatt érhetők el. A fotók nem UZIEL-projekteket vagy -termékeket ábrázolnak. A műszaki rajzok erre a weboldalra készültek.",
   "ft.artNote": "Az illusztrációk erre a weboldalra készült vázlatos rajzok, nem konkrét UZIEL-projekteket vagy -termékeket ábrázolnak.",
   "hero.kicker": "Flexibilis tömlők mérnöki tanácsadása",
   "about.statement": "Az UZIEL Kft. flexibilis tömlőrendszerekre szakosodott mérnöki tanácsadó vállalkozás. Ott kezdünk, ahol a szabványos minősítés véget ér: annál, hogyan viselkedik a tömlő valós üzemben.",
