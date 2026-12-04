@@ -464,3 +464,8 @@ p{margin:0 0 1em}
 .gap-block{align-items:stretch}
 .gap-block .gap-art{display:grid;place-items:center}
 @media (max-width:640px){.inside-grid .observed{grid-template-columns:1fr}}
+.focus{margin:0 0 48px}
+.focus h3{font-size:1.25rem;font-weight:500;color:#fff;margin-bottom:14px}
+.focus .plain{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:1px solid rgba(255,255,255,.3)}
+.focus .plain li{border-bottom:1px solid rgba(255,255,255,.12);color:#e3e9f0;padding:11px 0}
+@media (max-width:640px){.focus .plain{grid-template-columns:1fr}}
