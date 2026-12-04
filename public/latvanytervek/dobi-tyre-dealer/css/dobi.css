@@ -334,3 +334,24 @@ body { font-size: 15.5px; }
 .reszlet .termek__kep { margin: 0; }
 .reszlet { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
 @media (max-width: 860px) { .reszlet { grid-template-columns: minmax(0, 1fr); } }
+
+/* V5.2 – logó a fejlécben, minden fotó egyszer */
+.fejlec__logo img { height: 46px; }
+@media (max-width: 860px) { .fejlec__logo img { height: 40px; } }
+.hos__racs--szoveg { grid-template-columns: minmax(0, 1fr); }
+.hos__racs--szoveg h1 { max-width: 30ch; }
+.hos { padding-block: clamp(32px, 4.5vw, 64px) clamp(32px, 4.5vw, 56px); }
+.ules-kepek { display: grid; grid-template-columns: minmax(0, 1fr) 28%; gap: 12px; align-items: start; }
+.ules-kepek .termek__kep { margin: 0; }
+.ules-kepek__allo { margin: 0; }
+.ules-kepek__allo figcaption { font-size: .74rem; color: var(--szoveg-3); padding-top: 6px; }
+.kepgomb { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.kepgomb img { width: 100%; height: 100%; object-fit: cover; }
+.hos__racs--szoveg { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; }
+.hos__adat { margin: 0; border-top: 1px solid var(--tinta); font-size: .86rem; }
+.hos__adat div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--vonal); }
+.hos__adat dt { color: var(--szoveg-3); }
+.hos__adat dd { margin: 0; color: var(--tinta); overflow-wrap: anywhere; }
+.hos__adat a { color: var(--tinta); text-decoration: none; }
+.hos__adat a:hover { color: var(--kek); }
+@media (max-width: 860px) { .hos__racs--szoveg { grid-template-columns: minmax(0, 1fr); } .hos__adat { display: none; } }

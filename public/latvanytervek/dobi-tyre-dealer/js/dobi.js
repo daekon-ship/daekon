@@ -108,7 +108,7 @@
     });
   });
   var nagy = $('#nagyito'), nImg = $('#nagyito-img'), nCim = $('#nagyito-cim'), aktiv = 0, elozo = null;
-  function kepek() { return $$('.g:not([hidden]) button[data-nagy]', gal || document); }
+  function kepek() { return $$('.g:not([hidden]) button[data-nagy], .kepgomb[data-nagy]'); }
   function mutat(i) {
     var l = kepek(); if (!l.length) return;
     aktiv = (i + l.length) % l.length;
