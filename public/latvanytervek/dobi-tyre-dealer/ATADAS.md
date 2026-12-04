@@ -1,3 +1,6 @@
+# V6.0 javítás 2 – villarajz törölve
+Roland kérésére az animált villarajz lekerült a főoldalról és a Termékek oldalról. A villa kártyája világosszürke szövegtábla (kék felső sáv), amíg nem érkezik valódi villafotó; ekkor egyszerűen `<figure class="kat__kep">` kerül az elejére, és a `kat--kepnelkul` osztály törölhető.
+
 # V6.0 javítás – nyitóblokk fotó nélkül
 Roland: a kék csík a gumin rossz, a lenti (közeli) gumikép alig látszik – a nyitóképet tegyem a lenti kép helyére, a nyitóblokkba ne kerüljön kép.
 - A nyitóblokk csak szöveg (kék–ezüst vonalpár, cím, alcím, gombok) + a sötét szalag; ferde sávok sehol.

@@ -131,14 +131,4 @@
     M.animate(el, { opacity: [0, 1], y: [12, 0] }, { duration: 0.7, ease: ease }).then(function () { el.style.transform = ''; });
   }, { amount: 0.12 });
 
-  // 3) Műszaki rajzok – a vonalak „megrajzolódnak”, amikor a rajz a képbe ér.
-  M.inView('[data-rajz]', function (a) {
-    var svg = a && a.target ? a.target : a;
-    $$('path, circle', svg).forEach(function (p, i) {
-      var h = p.getTotalLength ? p.getTotalLength() : 0; if (!h) return;
-      p.style.strokeDasharray = h; p.style.strokeDashoffset = h;
-      M.animate(p, { strokeDashoffset: [h, 0] }, { duration: 1.1, delay: i * 0.05, ease: ease }).then(function () { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; });
-    });
-  }, { amount: 0.3 });
-
 })();

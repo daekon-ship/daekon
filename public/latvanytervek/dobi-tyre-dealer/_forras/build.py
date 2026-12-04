@@ -13,7 +13,7 @@ header = cut('<div class="demo">', '</header>')
 footer = cut('<footer class="lab">', '</footer>')
 mcta = cut('<div class="mcta"', '</div>')
 nagy = cut('<div class="nagyito"', '<svg><use href="#i-jobb"/></svg></button></div>\n</div>')
-villa = cut('<!--villarajz-->', '<!--/villarajz-->').replace('villarajz-cim', 'villarajz-cim-2')
+villa = ''
 
 def sub(h, aktiv, sajat_kapcsolat):
     h = re.sub(r'href="#(termekek|vizsgalatok|rolunk|csere|gyik|kapcsolat|galeria)"', r'href="./#\1"', h)
