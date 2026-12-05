@@ -99,6 +99,8 @@
         videoId: VIDEO_ID,
         playerVars: { vq: "hd2160", autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, origin: location.origin },
         events: {
+          // Lejátszási hiba (pl. letiltott beágyazás): a zöld háttér marad, a vezérlők eltűnnek
+          onError: () => { ready = false; hctl.hidden = true; heroBox.classList.remove("is-on"); },
           onReady: (e) => {
             ready = true;
             const f = e.target.getIframe(); f.setAttribute("tabindex", "-1"); f.title = "Szekeres Cukrászda – film";

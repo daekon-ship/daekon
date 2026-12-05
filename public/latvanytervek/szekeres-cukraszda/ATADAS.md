@@ -1,5 +1,57 @@
 # Szekeres Cukrászda – látványterv
 
+## 10. kör (2026.12.06.) – véglegesítés és minőségellenőrzés
+**Visszaállítás:** a módosítások előtti állapot a `szekeres-backup-2026-12-06` git-tagben és a gitelőzményekben van meg. A tag feltöltése az origin távoli tárolóba megszakadt, ezért csak a helyi klónban van meg, és újra fel kell tölteni. A korábbi commitok bármikor visszaállíthatók.
+
+### Módosítások
+- **Tények:** az alapítás 1965, az 1947 Szekeres Károly szakmai kezdete. Ez a kettő mostantól külön szerepel: a hero „Mohács, 1965 óta”, a lábléc „1965 óta”, a JSON-LD-ben `foundingDate: 1965`.
+- **Kínálat:** a pultkártyán hat tétel van, valódi forrásokból:
+  - kedvenc régi sütemények (keleti csemege, lúdláb, párizsi csúcs);
+  - Dani kedvence (főzött vaníliakrém, karamellás piskóta, eperpüré);
+  - a vanília- és a karamellfagylalt, amellyel 1999-ben megnyerték az év fagylaltja versenyt;
+  - mentes termékek (gluténmentes, laktózmentes, tejmentes, tejfehérje-mentes, cukormentes);
+  - alkalmi torta és rendezvény;
+  - kávé a 2025-ben megújult vendégtérben.
+- **Történet:**
+  - Attila és a felesége nyugdíjasként is segítenek.
+  - Dániel kétszer járt fagylaltegyetemre.
+  - 2025-ben megújult a vendégtér (világos színek, natúr fa, sötétzöld részletek), közben a busójárásra elvitelre kinyitottak.
+  - A 60. évfordulót élő zenével ünnepelték, az épületen emléktábla van.
+  - „Régi kollégák”: van, aki 30 éve dolgozik ott; a tanulók gyakran maradnak.
+- **Kapcsolat:** „a buszpályaudvarral szemben”.
+- **SEO:** új title és description, többszörös schema-típus, `areaServed`.
+- **Videó:** `onError` ág (letiltott vagy hibás beágyazásnál a zöld háttér marad, a vezérlők eltűnnek). Fekvő mobilon a nyitókép kitölti a képernyőt, a hosszabb bevezető szöveg elrejtve.
+- **Akadálymentesség:** a fejléc telefonlinkje legalább 40 px magas lett (érintési felület).
+
+### Források (2026.12.06-án ellenőrizve)
+- PBKIK 2025.10.07., „60 éves a mohácsi Szekeres cukrászda”: mentes termékek; keleti csemege, lúdláb, párizsi csúcs; fagylaltegyetem; a nyugdíjas szülők szerepe; 60. évforduló élő zenével, emléktábla; 30 éve ott dolgozó kolléga; változatlan alapreceptek.
+- Coninvest 2025.04.26., „Családi örökség, Dani kedvence, busójelmez és megújuló design”: a buszpályaudvarral szemben; mindig van családtag a pultnál; vendégtér-felújítás (Nagy Veronika); 1999-es „Az év fagylaltja” vanília- és karamellfagylalttal; Dani kedvence leírása; nyitás elvitelre a busójárás idejére.
+- BAMA 2022.02., PBKIK 2020.03., utazzitthon.hu, Mohácsi Újság 2025.09., cégnyilvántartás: lásd a 9. kört.
+
+### Ügyféllel tisztázandó (ellentmondó vagy hiányzó adat)
+1. Nyitvatartás. A források ellentmondanak egymásnak (K–V 9–17; H–Cs 9–18; K–V 9–12 és 13–21; 9–19), ezért az oldalon nincs feltüntetve.
+2. A 60. évforduló időtartama: a Mohácsi Újság szerint szeptember 19–21., a PBKIK szerint öt napos rendezvénysorozat volt.
+3. 1965 (a cukrászda megnyitása) vagy 1966 (magánkisiparos) – az utazzitthon.hu 1966-ot ír.
+4. Az 1999-es verseny pontos neve és szervezője.
+5. Ki adta a „Dani kedvence” nevet (a cikk szövegéből ez nem derül ki egyértelműen).
+6. A második nemzedék pontos szerepe: ifj. Károly, illetve hogy Gábor dolgozik-e még a cukrászdában.
+7. A logó vektoros fájlja, saját fotók, archív családi fotók, a film eredeti MP4 fájlja.
+8. 3–8 kiválasztott Facebook-ajánlás, a szerzők hozzájárulásával. Addig csak a hivatkozás szerepel az oldalon.
+
+### Tesztek (Playwright, Chromium, helyi szerver, külső kérések tiltva)
+- 15 nézet: 320, 360, 375, 390, 412, 430, 768, 1024, 1280, 1366, 1440, 1920, 2560 px, valamint fekvő 844×390 és 932×430. Mindegyiken 0 vízszintes túlcsordulás, 0 JS-hiba, 0 sikertelen helyi kérés, 0 alt nélküli kép, 0 hibás belső horgony, és a nyitókép gombjai látszanak.
+- A h1 27–37 px, a h2 21–26 px, a legkisebb betű 12 px (lábléc, jogi szöveg).
+- Billentyűzet: a Tab sorrend logikus, a fókuszkeret mindenhol látszik.
+- Kontraszt (WCAG AA): minden szövegpár legalább 4,8:1, a legrosszabb a térkép-tipp (4,81).
+- Funkcionális teszt: 14/14.
+- Labormérés, 390 px, külső kérések nélkül: LCP 60 ms, CLS 0,0016, ~145 kB helyi átvitel. **Ez nem Lighthouse-eredmény**: a Lighthouse ebben a környezetben nem érhető el (nincs telepítve, és a hálózat zárt). A YouTube-lejátszás, a hang és a térkép itt nem tesztelhető, ezek valódi böngészőben ellenőrizendők.
+
+### Fennmaradó korlátok
+- A film YouTube-beágyazás. A felbontást és a hangot a YouTube szabja meg, iPhone-on a hang bekapcsolása bizonytalan. Saját MP4 fájllal ez megoldódik.
+- Nincs saját fotó, így nincs tartalék háttérkép sem. Ha a videó nem tölt be, sötétzöld háttér marad.
+- A logó külső hivatkozás az ügyfél régi oldaláról.
+
+
 ## 9. kör (2026.12.04. este) – a család története, levegősebb oldal
 - A Történet szekció most három nemzedéken vezet végig, és megvan benne a „Régen” blokk (50 filléres gombóc, 15 féle fagylalt) és az „Ahogy ma dolgozunk” rész is. A térközök újra nagyobbak.
 - Források (ügyféllel ellenőrizendő):

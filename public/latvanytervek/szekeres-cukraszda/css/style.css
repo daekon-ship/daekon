@@ -323,3 +323,18 @@ p{margin:0 0 1em}
 .reviews{padding-block:clamp(40px,5vw,64px)}
 .map{min-height:320px}
 @media (max-width:760px){.gen,.then{grid-template-columns:1fr;gap:8px}}
+
+/* 10. kör */
+.visit__near{margin:0 0 6px;color:var(--ink-soft);font-size:.9375rem}
+.board__list{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.board__list{grid-template-columns:1fr}}
+.ways{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1024px){.ways{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ways{grid-template-columns:1fr}}
+@media (orientation:landscape) and (max-height:520px){
+  .hero{min-height:100svh}
+  .hero__lead{display:none}
+  .hero__in{padding-bottom:20px}
+  .hctl{top:calc(var(--hdr) + 10px);bottom:auto}
+}
+.hdr__tel{min-height:40px}
