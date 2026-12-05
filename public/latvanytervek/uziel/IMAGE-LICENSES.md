@@ -1,6 +1,7 @@
 # UZIEL látványterv – képforrások és licencek
 
-**Ellenőrzés dátuma:** 2026-12-04
+**Első ellenőrzés:** 2026-12-04  
+**Újraellenőrzés:** 2026-12-05 (05:58 UTC, a szakmai audit után)
 **Ellenőrzés módja:** minden képnél a Wikimedia Commons fájloldalának licenc-metaadatai (`extmetadata`: LicenseShortName, LicenseUrl, Artist, Credit) a Commons API-n keresztül, majd a kép tartalmának szemrevételezése (nincs vízjel, nincs AI-generált tartalom, nincs olajipari vállalat által közölt fotó).
 
 **Kiválasztási szabályok:**
@@ -25,6 +26,21 @@ A fotók **illusztrációk**: nem az UZIEL projektjeit, termékeit vagy telephel
 | `img/photo/app-fpso-*.webp/.avif` | Kizomba A FPSO – Alkalmazások | https://commons.wikimedia.org/wiki/File:Kizomba_A.jpg | Depepel | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | **Kötelező:** „Depepel · CC BY-SA 4.0” + licenclink + a módosítás jelzése |
 | `img/photo/app-onshore-*.webp/.avif` | Szárazföldi fúrótorony, Cseleken-félsziget – Alkalmazások | https://commons.wikimedia.org/wiki/File:Oil_drilling_rig_on_the_Cheleken_Peninsula.jpg | Allan Mustard | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | **Kötelező:** „Allan Mustard · CC BY-SA 4.0” + licenclink + a módosítás jelzése |
 | `img/photo/app-hose-*.webp/.avif` | Tömlődobok egy tengeri üzemanyag-elosztó hajón – Alkalmazások | https://commons.wikimedia.org/wiki/File:US_Navy_090818-N-3392B-002_The_Military_Sealift_Command_offshore_petroleum_distribution_system_ship_MV_Vice_Adm._K.R._Wheeler_(foreground)_and_Military_Sealift_Command_tanker_USNS_Lawrence_H._Gianella_(background)_practice_runn.jpg | U.S. Navy, fotó: Edward Baxter | Közkincs (amerikai szövetségi kormányzati mű) | Nem kötelező; feltüntetve. A katonai fotó nem jelenti az amerikai haditengerészet támogatását vagy jóváhagyását. |
+
+**Újraellenőrzés eredménye (2026-12-05):** a Commons API-ból mind a 8 fájlnál újra lekértük a licencet, a szerzőt, a méretet és a fájlhoz kapcsolt sablonokat (törlési javaslat, copyvio, hiányzó forrás vagy licenc, sikertelen Flickr-ellenőrzés).
+
+| Fájl | Licenc (API) | Szerző (API) | Eredeti méret | Problémás sablon |
+|---|---|---|---|---|
+| Oil_Platform_Crew_Transfer.jpg | CC0 | GuavaTrain | 4000×3000 | nincs |
+| Drilling_rig_NV_(35231574420).jpg | Public domain | BLM Nevada | 4032×3024 | nincs (Flickr-ellenőrzés sablon megvan) |
+| Pumpjacks.JPG | CC BY-SA 3.0 | Arne Hückelheim | 3821×1777 | nincs |
+| SeaRose_FPSO_and_offshore_support_vessels.jpg | CC BY-SA 2.0 | Berardo62 | 3008×2000 | nincs (Flickr-ellenőrzés sablon megvan) |
+| North_Sea_Oil_Rig_(7573694644).jpg | CC BY 2.0 | Gary Bembridge | 4896×3672 | nincs (Flickr-ellenőrzés sablon megvan) |
+| Kizomba_A.jpg | CC BY-SA 4.0 | Depepel | 2272×1704 | nincs |
+| Oil_drilling_rig_on_the_Cheleken_Peninsula.jpg | CC BY-SA 4.0 | Allan Mustard | 4032×3024 | nincs |
+| US_Navy_090818-N-3392B-002_….jpg | Public domain | U.S. Navy, Edward Baxter | 2496×1664 | nincs |
+
+Az alternatív szövegek (EN és HU) mind a 8 képnél a kép valódi tartalmát írják le, és mindegyik jelzi, hogy illusztrációs fotóról van szó.
 
 **Hol jelenik meg a forrásmegjelölés az oldalon:**
 - **Hero:** a jobb felső sarokban az aktuális kép szerzője és licence (mobilon a hero alatt).

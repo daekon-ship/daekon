@@ -1,4 +1,6 @@
-# UZIEL Kft. / Uziel Ltd. – látványterv átadás
+# UZIEL Kft. / Uziel Ltd. – látványterv átadás (BELSŐ)
+
+> **V4.3 – 2026-12-05, szakmai audit utáni korrekció.** Ez a fájl már nem a publikált mappában van. Az alábbi V1-es leírás történeti; az aktuális szakmai állapotot a `FACT-CHECK.md`, a nyitott kérdéseket a `CLIENT-QUESTIONS.md` tartalmazza. Az EN 1756 megnevezés **minden publikus szövegből törölve**, EN 1765-re csak az ügyfél megerősítése után cserélhető. Visszaállítási pont: `50b1fa1` (`git checkout 50b1fa1 -- public/latvanytervek/uziel`). A V1 mentés helye: `belso/latvanytervek/uziel/v1/`, QA-képek: `belso/latvanytervek/uziel/_qa/`.
 
 **Állapot:** V1 látványterv, 2026.12.02. – nem végleges, ügyféljóváhagyás nincs. `noindex`.
 **Élő bemutató:** https://daekon-ship.github.io/daekon/latvanytervek/uziel/ (magyar: `?lang=hu`)
@@ -70,7 +72,7 @@ Mindegyik sima HTML, CSS és JS. GSAP, Three.js/WebGL, React Bits vagy HorizonX 
 A tesztkörnyezet nem érte el a Wikimedia szervereit, ezért a fotókat helyettesítő képekkel teszteltem. **Lighthouse-mérés nem készült**, mert a Lighthouse nem futtatható ebben a környezetben.
 
 ## Ügyféllel egyeztetendő
-1. **„EN 1756”** szerepel a prezentációban a bunkerolótömlőknél. A bunkerolótömlőkre jellemzően az **EN 1765** vonatkozik, az EN 1756 egy másik szabvány. Elírás lehet – az oldalon egyelőre a prezentáció szerinti szám áll.
+1. **„EN 1756”** szerepel a prezentációban a bunkerolótömlőknél. A bunkerolótömlőkre jellemzően az **EN 1765** vonatkozik, az EN 1756 egy másik szabvány. Elírás lehet. **V4.3-tól az oldalon nincs szabványszám** (lásd CLIENT-QUESTIONS.md 1. kérdés).
 2. Dávid József magyar beosztása: „mérnök tanácsadó (Engineering Consultant)” – megfelelő-e?
 3. Saját vagy engedélyezett fotók (projektek, labor, tömlőbontás) – ezek sokkal erősebbek lennének az illusztrációs képeknél.
 4. Logó vektoros (SVG/AI) változata – most a prezentációba ágyazott JPG-ből kivágott PNG/WebP szerepel.

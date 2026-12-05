@@ -16,7 +16,7 @@
     "menu.open": "Open menu",
     "menu.close": "Close menu",
     "form.err": "Please complete the fields marked in red.",
-    "form.ok": "Thank you. This is a demo: no data has been sent. On the live site the enquiry would be submitted here."
+    "form.ok": "Thank you. This is a demo: no data has been sent. On the live site your quote request would be submitted here."
   };
   $$("[data-i18n]").forEach(function (el) { el._en = el.textContent; });
   $$("[data-i18n-html]").forEach(function (el) { el._enHtml = el.innerHTML; });
@@ -149,7 +149,7 @@
       }
     });
   });
-  // interlocked carcass profile (drawn once)
+  // simplified carcass profile (drawn once)
   var teeth = $("#teeth");
   if (teeth) {
     var ns = "http://www.w3.org/2000/svg", n = 36, d = "";
