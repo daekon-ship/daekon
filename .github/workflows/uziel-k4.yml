@@ -1,0 +1,22 @@
+name: Uziel 4K képforrások (ideiglenes, csak az uziel-kepek ágon)
+on:
+  push:
+    branches: [uziel-kepek]
+    paths: ["public/latvanytervek/uziel/_forras/k4_keres.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 public/latvanytervek/uziel/_forras/k4.py
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add public/latvanytervek/uziel/_forras/k4 || true
+          git commit -m "uziel: 4K képforrások" || echo nincs
+          git pull --rebase -q || true
+          git push
