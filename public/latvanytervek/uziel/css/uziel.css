@@ -479,7 +479,7 @@ p{margin:0 0 1em}
 .hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center 55%;transform:scale(1.07);transition:transform 12s linear}
 .hero-slide.is-active img{transform:scale(1)}
 .hero-shade{position:absolute;inset:0;background:
-  linear-gradient(to top,rgba(7,20,33,.94) 0%,rgba(7,20,33,.62) 30%,rgba(7,20,33,.18) 62%,rgba(7,20,33,.42) 100%),
+  linear-gradient(to top,rgba(7,20,33,.94) 0%,rgba(7,20,33,.62) 30%,rgba(7,20,33,.1) 62%,rgba(7,20,33,.3) 100%),
   linear-gradient(to right,rgba(7,20,33,.78) 0%,rgba(7,20,33,.3) 48%,rgba(7,20,33,0) 75%)}
 .hero-inner{order:0;padding-top:0;padding-bottom:44px}
 .hero .hero-title{max-width:16ch;text-shadow:0 2px 24px rgba(7,20,33,.35)}
@@ -582,3 +582,24 @@ p{margin:0 0 1em}
 .gap-block .gap-art{flex-direction:column;gap:12px}
 .art-cap{color:#8494a6;font-size:.72rem;line-height:1.45;max-width:46ch;text-align:left;width:100%}
 .foot-nav ul{columns:auto;display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-template-columns:repeat(2,minmax(min-content,1fr));column-gap:24px}
+/* V4.5: hero slideshow pause control */
+.scenes .scene-ctl{display:flex;align-items:center}
+.scenes .scene-pause{min-width:0;width:36px;height:36px;padding:0;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:#fff;flex-direction:row}
+.scenes .scene-pause:hover,.scenes .scene-pause:focus-visible{border-color:#fff;background:rgba(255,255,255,.12)}
+.scene-pause svg{fill:currentColor}
+.scene-pause .i-play,.hero.is-paused .scene-pause .i-pause{display:none}
+.hero.is-paused .scene-pause .i-play{display:inline}
+.hero.is-paused .scenes .is-active i::after{animation-play-state:paused}
+/* V4.5: framing for the 4K hero photos */
+.hs-rig img{object-position:40% 60%}
+@media (max-width:640px){.hs-rig img{object-position:31% 55%}.scenes{grid-template-columns:repeat(4,auto) 36px;gap:10px}}
+@media (max-width:400px){.scenes{grid-template-columns:repeat(4,auto);}}
+/* V4.5: portrait art-direction crops are used up to 640 px, so they only need centring */
+@media (max-width:640px){.hero-slide img,.hs-pump img,.hs-rig img{object-position:50% 50%}}
+/* V4.5: hero kicker contrast over the brighter 4K photos (WCAG AA, measured on every slide) */
+.hero .kicker-light,.band .kicker-light{color:#ffe4e5;text-shadow:0 1px 10px rgba(7,20,33,.7)}
+@media (max-width:640px){.hero-shade{background:linear-gradient(to top,rgba(7,20,33,.95) 0%,rgba(7,20,33,.74) 45%,rgba(7,20,33,.6) 70%,rgba(7,20,33,.5) 100%)}}
+@media (min-width:641px){.hero-credit{background:rgba(7,20,33,.72);padding:4px 9px;border-radius:2px;color:#fff}}
+/* V4.5: the pumpjack photo keeps the beams in frame on very wide (QHD/4K) hero crops */
+@media (min-width:641px){.hs-pump img{object-position:50% 52%}}
+@media (min-width:641px){.hs-rig img{object-position:38% 80%}}

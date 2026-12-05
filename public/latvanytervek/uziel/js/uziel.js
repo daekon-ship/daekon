@@ -15,6 +15,8 @@
     "meta.ogDesc": $('meta[property="og:description"]').content,
     "menu.open": "Open menu",
     "menu.close": "Close menu",
+    "hero.pause": "Pause background slideshow",
+    "hero.play": "Play background slideshow",
     "form.err": "Please complete the fields marked in red.",
     "form.ok": "Thank you. This is a demo: no data has been sent. On the live site your quote request would be submitted here."
   };
@@ -53,6 +55,8 @@
     $('meta[property="og:locale"]').content = lang === "hu" ? "hu_HU" : "en_GB";
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
     syncMenuLabel();
+    $$("[data-msg]").forEach(function (el) { el.textContent = t(el.getAttribute("data-msg")); });
+    syncPause();
     if (persist) {
       try { localStorage.setItem("uziel-lang", lang); } catch (e) {}
       var u = new URL(location.href);
@@ -80,35 +84,41 @@
   window.addEventListener("resize", function () { if (window.innerWidth > 1024 && nav.classList.contains("open")) setMenu(false); });
   window.addEventListener("scroll", function () { header.classList.toggle("scrolled", window.scrollY > 30); }, { passive: true });
 
-  /* ---------- image fallback (Commons thumb → Special:FilePath → hide) ---------- */
-  function guard(img) {
-    img.addEventListener("error", function () {
-      var fb = img.getAttribute("data-fallback");
-      if (fb && !img._fb) { img._fb = 1; img.removeAttribute("srcset"); img.src = fb; }
-      else img.classList.add("is-broken");
-    });
-    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) img.dispatchEvent(new Event("error"));
-  }
-  $$("img[data-fallback]").forEach(guard);
+  /* ---------- broken image guard: hide the image, keep the dark backdrop ---------- */
+  $$("main img, .band img").forEach(function (img) {
+    img.addEventListener("error", function () { img.classList.add("is-broken"); });
+  });
 
-  /* ---------- hero: slow crossfade between three scenes ---------- */
-  var slides = $$(".hero-slide"), dots = $$(".scenes li"), credit = $(".hero-credit-text");
-  var cur = 0, timer = null, loaded = false;
-  function loadRest() {
-    if (loaded) return; loaded = true;
-    $$("img[data-lazy-hero]").forEach(function (img) {
-      $$("source[data-srcset]", img.parentNode).forEach(function (so) { so.srcset = so.getAttribute("data-srcset"); });
-      img.src = img.getAttribute("data-src");
-    });
+  /* ---------- hero: slow crossfade between four scenes, with a pause control (WCAG 2.2.2) ---------- */
+  var slides = $$(".hero-slide"), dots = $$(".scenes li[data-scene]"), credit = $(".hero-credit-text"), pauseBtn = $(".scene-pause");
+  var cur = 0, timer = null, loaded = false, paused = reduce;
+  function syncPause() {
+    if (!pauseBtn) return;
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.setAttribute("aria-label", t(paused ? "hero.play" : "hero.pause"));
+    $(".hero").classList.toggle("is-paused", paused);
   }
+  // Load slides on demand: the next slide is fetched ahead of its turn, so a phone never downloads all four photos at once.
+  function loadSlide(i) {
+    var img = $("img[data-lazy-hero]", slides[(i + slides.length) % slides.length]);
+    if (!img) return;
+    $$("source[data-srcset]", img.parentNode).forEach(function (so) { so.srcset = so.getAttribute("data-srcset"); so.removeAttribute("data-srcset"); });
+    img.src = img.getAttribute("data-src"); img.removeAttribute("data-lazy-hero");
+  }
+  function loadRest() { loaded = true; loadSlide(cur + 1); }
   function show(i) {
     cur = (i + slides.length) % slides.length;
+    loadSlide(cur); if (!paused) loadSlide(cur + 1);
     slides.forEach(function (s, k) { s.classList.toggle("is-active", k === cur); });
     dots.forEach(function (d, k) { d.classList.remove("is-active"); if (k === cur) { void d.offsetWidth; d.classList.add("is-active"); } });
     if (credit) credit.textContent = slides[cur].getAttribute("data-credit");
   }
-  function schedule() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!doc.hidden) show(cur + 1); }, 7000); }
-  dots.forEach(function (d, k) { $("button", d).addEventListener("click", function () { loadRest(); show(k); schedule(); }); });
+  function schedule() { clearInterval(timer); timer = null; if (!paused) timer = setInterval(function () { if (!doc.hidden) show(cur + 1); }, 7000); }
+  dots.forEach(function (d, k) { $("button", d).addEventListener("click", function () { loadRest(); if (k !== cur) show(k); schedule(); }); });
+  if (pauseBtn) {
+    if (reduce) pauseBtn.parentNode.hidden = true;
+    pauseBtn.addEventListener("click", function () { paused = !paused; syncPause(); loadRest(); if (!paused) show(cur); schedule(); });
+  }
   window.addEventListener("load", function () {
     var go = function () { loadRest(); schedule(); };
     if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200);
@@ -117,18 +127,21 @@
 
   /* ---------- services accordion ---------- */
   $$(".acc-item").forEach(function (item) {
-    var btn = $("button", item), panel = $(".acc-panel", item);
+    var btn = $("button", item), panel = $(".acc-panel", item), anim = null;
     btn.addEventListener("click", function () {
       var open = btn.getAttribute("aria-expanded") !== "true";
       btn.setAttribute("aria-expanded", String(open));
       item.classList.toggle("is-open", open);
-      var M = window.Motion;
-      if (open) {
-        panel.hidden = false;
-        if (M && !reduce) M.animate(panel, { height: [0, panel.scrollHeight + "px"], opacity: [0, 1] }, { duration: 0.45, ease: [0.22, 0.7, 0.12, 1] }).finished.then(function () { panel.style.height = ""; });
-      } else if (M && !reduce) {
-        M.animate(panel, { height: [panel.scrollHeight + "px", 0], opacity: [1, 0] }, { duration: 0.35, ease: [0.22, 0.7, 0.12, 1] }).finished.then(function () { panel.hidden = true; panel.style.height = ""; });
-      } else panel.hidden = true;
+      var M = window.Motion, from = panel.hidden ? 0 : panel.getBoundingClientRect().height;
+      if (anim) { anim.stop(); anim = null; }
+      panel.hidden = false;
+      if (!M || reduce) { panel.style.height = ""; panel.style.opacity = ""; panel.hidden = !open; return; }
+      var a = anim = M.animate(panel, open ? { height: [from + "px", panel.scrollHeight + "px"], opacity: [panel.hidden ? 0 : 1, 1] } : { height: [from + "px", "0px"], opacity: [1, 0] }, { duration: open ? 0.45 : 0.35, ease: [0.22, 0.7, 0.12, 1] });
+      a.finished.then(function () {
+        if (anim !== a) return; anim = null;
+        panel.style.height = ""; panel.style.opacity = "";
+        if (btn.getAttribute("aria-expanded") !== "true") panel.hidden = true;
+      });
     });
   });
 
@@ -209,6 +222,7 @@
 
   /* ---------- demo form ---------- */
   var form = $("#rfq"), status = $(".f-status", form);
+  function setStatus(kind) { status.className = "f-status " + kind; status.setAttribute("data-msg", "form." + kind); status.textContent = t("form." + kind); }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var bad = [];
@@ -217,12 +231,13 @@
       f.classList.toggle("is-invalid", !ok); f.setAttribute("aria-invalid", String(!ok));
       if (!ok) bad.push(f);
     });
-    if (bad.length) { status.className = "f-status err"; status.textContent = t("form.err"); bad[0].focus(); return; }
-    status.className = "f-status ok"; status.textContent = t("form.ok"); form.reset();
+    if (bad.length) { setStatus("err"); bad[0].focus(); return; }
+    setStatus("ok"); form.reset();
   });
 
   /* ---------- start language ---------- */
   var q = new URLSearchParams(location.search).get("lang"), saved = null;
   try { saved = localStorage.getItem("uziel-lang"); } catch (e) {}
-  setLang(q || saved || "en", false);
+  if (q !== "hu" && q !== "en") q = null;
+  setLang(q || saved || "en", !q && saved === "hu");
 })();
