@@ -1,6 +1,6 @@
 # UZIEL – tényellenőrző táblázat (BELSŐ, nem publikus)
 
-Állapot: 2026-12-05, V4.3. Forrás: „Uziel Ltd – Flexible hose engineering” prezentáció (16 dia, 2026-07-08), valamint a cégadatok (névjegy: 16. dia).
+Állapot: 2026-12-05, V4.4 (végső kör: a tömlőbontás és a vizsgálatok mindenhol „support / támogatás”; „design circumstances” → „definition of test conditions”, D14 szándéka szerint). Forrás: „Uziel Ltd – Flexible hose engineering” prezentáció (16 dia, 2026-07-08), valamint a cégadatok (névjegy: 16. dia).
 Jelölés: **D#** = a prezentáció diája · **Cég** = cégadat · **Lev.** = a diákból levezetett megfogalmazás (ügyféllel jóváhagyatandó) · **Szerk.** = szerkesztői keretszöveg, nem szakmai állítás.
 
 ## Cégadatok

@@ -1,7 +1,7 @@
 # UZIEL látványterv – képforrások és licencek
 
 **Első ellenőrzés:** 2026-12-04  
-**Újraellenőrzés:** 2026-12-05 (05:58 UTC, a szakmai audit után)
+**Újraellenőrzés:** 2026-12-05 (05:58 UTC, a szakmai audit után) és 2026-12-05 (09:52 UTC, végső ellenőrzés: licenc, szerző, problémás sablonok, valamint az oldalon szereplő 5 licenclink és 8 Commons-fájllink, mind HTTP 200)
 **Ellenőrzés módja:** minden képnél a Wikimedia Commons fájloldalának licenc-metaadatai (`extmetadata`: LicenseShortName, LicenseUrl, Artist, Credit) a Commons API-n keresztül, majd a kép tartalmának szemrevételezése (nincs vízjel, nincs AI-generált tartalom, nincs olajipari vállalat által közölt fotó).
 
 **Kiválasztási szabályok:**

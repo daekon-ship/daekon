@@ -578,7 +578,7 @@ p{margin:0 0 1em}
 @media (max-width:1024px){.band .side{margin-bottom:10px}}
 @media (max-width:640px){.band{min-height:auto}.band-inner{padding-top:64px;padding-bottom:64px}.band-shade{background:linear-gradient(to top,rgba(7,20,33,.9),rgba(7,20,33,.6))}}
 /* audit 2026-12-05 */
-.flow-note{color:var(--ink-3);font-size:.82rem;margin:-20px 0 40px;max-width:70ch}
+.flow-note{color:var(--ink-2);font-size:.82rem;margin:-20px 0 40px;max-width:70ch}
 .gap-block .gap-art{flex-direction:column;gap:12px}
 .art-cap{color:#8494a6;font-size:.72rem;line-height:1.45;max-width:46ch;text-align:left;width:100%}
 .foot-nav ul{columns:auto;display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-template-columns:repeat(2,minmax(min-content,1fr));column-gap:24px}
