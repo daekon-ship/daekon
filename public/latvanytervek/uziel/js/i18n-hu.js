@@ -7,7 +7,7 @@ window.UZIEL_HU = {
   "band.sub": "Mérnöki támogatás API 7K, API 16C és API 17K flexibilis tömlőrendszerekhez, a tervezési tanulmányoktól a meghibásodások elemzéséig.",
   "cta.call": "Hívás",
   "cta.quote": "Ajánlatkérés",
-  "cta.callAria": "Dávid József hívása: +36 30 399 7873",
+  "cta.callAria": "Hívás: Dávid József, +36 30 399 7873",
   "cta.barAria": "Gyors kapcsolatfelvétel",
   "hero.scene2b": "Szárazföldi fúrás",
   "hero.scene4": "Himbás kutak",

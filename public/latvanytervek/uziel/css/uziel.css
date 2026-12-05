@@ -603,3 +603,6 @@ p{margin:0 0 1em}
 /* V4.5: the pumpjack photo keeps the beams in frame on very wide (QHD/4K) hero crops */
 @media (min-width:641px){.hs-pump img{object-position:50% 52%}}
 @media (min-width:641px){.hs-rig img{object-position:38% 80%}}
+/* V4.5: section and service numbers meet WCAG AA on the light backgrounds (axe-core) */
+.acc-no,.side .sec-no{color:var(--ink-2)}
+.inside .side .sec-no,.contact .side .sec-no{color:#8a9bb0}
