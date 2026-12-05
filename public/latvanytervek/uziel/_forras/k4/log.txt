@@ -1,0 +1,4 @@
+pumpjack 103
+fpso 42
+offshore 80
+onshore 45
