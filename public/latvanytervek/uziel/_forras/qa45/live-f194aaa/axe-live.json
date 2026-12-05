@@ -1,0 +1,90 @@
+{
+ "en-390-closed": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "en-390-open": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "en-1440-closed": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 67
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "en-1440-open": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 67
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "?lang=hu-390-closed": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "?lang=hu-390-open": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "?lang=hu-1440-closed": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 65
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "?lang=hu-1440-open": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 65
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ }
+}
