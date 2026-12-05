@@ -1,0 +1,146 @@
+{
+ "en-390-closed": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     ".flow > li:nth-child(1) > span",
+     ".flow > li:nth-child(2) > span",
+     ".flow > li:nth-child(3) > span",
+     ".flow > li:nth-child(4) > span",
+     ".flow > li:nth-child(5) > span",
+     "li:nth-child(6) > span"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "en-390-open": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     ".flow > li:nth-child(1) > span",
+     ".flow > li:nth-child(2) > span",
+     ".flow > li:nth-child(3) > span",
+     ".flow > li:nth-child(4) > span",
+     ".flow > li:nth-child(5) > span",
+     "li:nth-child(6) > span"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "en-1440-closed": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 67
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "en-1440-open": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 67
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "?lang=hu-390-closed": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     ".flow > li:nth-child(1) > span",
+     ".flow > li:nth-child(2) > span",
+     ".flow > li:nth-child(3) > span",
+     ".flow > li:nth-child(4) > span",
+     ".flow > li:nth-child(5) > span",
+     "li:nth-child(6) > span"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "?lang=hu-390-open": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     ".flow > li:nth-child(1) > span",
+     ".flow > li:nth-child(2) > span",
+     ".flow > li:nth-child(3) > span",
+     ".flow > li:nth-child(4) > span",
+     ".flow > li:nth-child(5) > span",
+     "li:nth-child(6) > span"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "?lang=hu-1440-closed": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 65
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "?lang=hu-1440-open": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 65
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ }
+}
