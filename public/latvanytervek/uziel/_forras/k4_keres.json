@@ -1,5 +1,9 @@
-{"mode":"search","limit":40,"topics":{
- "pumpjack":["pumpjack","pump jack oil","nodding donkey oil","oil well pump jack field","pumpjacks sunset"],
- "fpso":["FPSO","floating production storage offloading","FPSO vessel","FPSO ship offshore"],
- "offshore":["offshore oil platform","oil platform North Sea","offshore drilling rig sea"],
- "onshore":["land drilling rig","oil drilling rig desert","drilling rig oil field"]}}
+{"mode":"files","files":{
+ "hero-offshore":"File:Oil Platform Crew Transfer.jpg",
+ "hero-onshore":"File:Drilling rig NV (35231574420).jpg",
+ "hero-pumpjack":"File:2026019-FS-SCM-010 (55196746856).jpg",
+ "hero-fpso":"File:Skarv, Norskehavet (28530082766).jpg",
+ "app-offshore":"File:North Sea Oil Rig (7573694644).jpg",
+ "app-fpso":"File:Kizomba A.jpg",
+ "app-onshore":"File:Oil drilling rig on the Cheleken Peninsula.jpg",
+ "app-hose":"File:US Navy 090818-N-3392B-002 The Military Sealift Command offshore petroleum distribution system ship MV Vice Adm. K.R. Wheeler (foreground) and Military Sealift Command tanker USNS Lawrence H. Gianella (background) practice runn.jpg"}}
