@@ -1,0 +1,250 @@
+{
+ "en-390-closed": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     "#services > .layout.wrap > .side > .sec-no",
+     "button[aria-controls=\"s1\"] > .acc-no",
+     "button[aria-controls=\"s2\"] > .acc-no",
+     "button[aria-controls=\"s3\"] > .acc-no",
+     "button[aria-controls=\"s4\"] > .acc-no",
+     "button[aria-controls=\"s5\"] > .acc-no",
+     "button[aria-controls=\"s6\"] > .acc-no",
+     "button[aria-controls=\"s7\"] > .acc-no"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "en-390-open": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     "#services > .layout.wrap > .side > .sec-no",
+     "button[aria-controls=\"s1\"] > .acc-no",
+     "button[aria-controls=\"s2\"] > .acc-no",
+     "button[aria-controls=\"s3\"] > .acc-no",
+     "button[aria-controls=\"s4\"] > .acc-no",
+     "button[aria-controls=\"s5\"] > .acc-no",
+     "button[aria-controls=\"s6\"] > .acc-no",
+     "button[aria-controls=\"s7\"] > .acc-no"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "en-1440-closed": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     "#services > .layout.wrap > .side > .sec-no",
+     "button[aria-controls=\"s1\"] > .acc-no",
+     "button[aria-controls=\"s2\"] > .acc-no",
+     "button[aria-controls=\"s3\"] > .acc-no",
+     "button[aria-controls=\"s4\"] > .acc-no",
+     "button[aria-controls=\"s5\"] > .acc-no",
+     "button[aria-controls=\"s6\"] > .acc-no",
+     "button[aria-controls=\"s7\"] > .acc-no"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 67
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "en-1440-open": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     "#services > .layout.wrap > .side > .sec-no",
+     "button[aria-controls=\"s1\"] > .acc-no",
+     "button[aria-controls=\"s2\"] > .acc-no",
+     "button[aria-controls=\"s3\"] > .acc-no",
+     "button[aria-controls=\"s4\"] > .acc-no",
+     "button[aria-controls=\"s5\"] > .acc-no",
+     "button[aria-controls=\"s6\"] > .acc-no",
+     "button[aria-controls=\"s7\"] > .acc-no"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 67
+   }
+  ],
+  "passes": 61,
+  "version": "4.14.1"
+ },
+ "?lang=hu-390-closed": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     "#services > .layout.wrap > .side > .sec-no",
+     "button[aria-controls=\"s1\"] > .acc-no",
+     "button[aria-controls=\"s2\"] > .acc-no",
+     "button[aria-controls=\"s3\"] > .acc-no",
+     "button[aria-controls=\"s4\"] > .acc-no",
+     "button[aria-controls=\"s5\"] > .acc-no",
+     "button[aria-controls=\"s6\"] > .acc-no",
+     "button[aria-controls=\"s7\"] > .acc-no"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "nodes": [
+     ".ab-call"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 60,
+  "version": "4.14.1"
+ },
+ "?lang=hu-390-open": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     "#services > .layout.wrap > .side > .sec-no",
+     "button[aria-controls=\"s1\"] > .acc-no",
+     "button[aria-controls=\"s2\"] > .acc-no",
+     "button[aria-controls=\"s3\"] > .acc-no",
+     "button[aria-controls=\"s4\"] > .acc-no",
+     "button[aria-controls=\"s5\"] > .acc-no",
+     "button[aria-controls=\"s6\"] > .acc-no",
+     "button[aria-controls=\"s7\"] > .acc-no"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "nodes": [
+     ".ab-call"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 54
+   }
+  ],
+  "passes": 60,
+  "version": "4.14.1"
+ },
+ "?lang=hu-1440-closed": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     "#services > .layout.wrap > .side > .sec-no",
+     "button[aria-controls=\"s1\"] > .acc-no",
+     "button[aria-controls=\"s2\"] > .acc-no",
+     "button[aria-controls=\"s3\"] > .acc-no",
+     "button[aria-controls=\"s4\"] > .acc-no",
+     "button[aria-controls=\"s5\"] > .acc-no",
+     "button[aria-controls=\"s6\"] > .acc-no",
+     "button[aria-controls=\"s7\"] > .acc-no"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "nodes": [
+     ".btn-line.btn-call.header-cta"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 65
+   }
+  ],
+  "passes": 60,
+  "version": "4.14.1"
+ },
+ "?lang=hu-1440-open": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     "#services > .layout.wrap > .side > .sec-no",
+     "button[aria-controls=\"s1\"] > .acc-no",
+     "button[aria-controls=\"s2\"] > .acc-no",
+     "button[aria-controls=\"s3\"] > .acc-no",
+     "button[aria-controls=\"s4\"] > .acc-no",
+     "button[aria-controls=\"s5\"] > .acc-no",
+     "button[aria-controls=\"s6\"] > .acc-no",
+     "button[aria-controls=\"s7\"] > .acc-no"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "nodes": [
+     ".btn-line.btn-call.header-cta"
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": 65
+   }
+  ],
+  "passes": 60,
+  "version": "4.14.1"
+ }
+}

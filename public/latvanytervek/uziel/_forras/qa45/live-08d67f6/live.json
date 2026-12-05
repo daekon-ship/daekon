@@ -1,0 +1,46 @@
+{
+ "files": {
+  "index.html": {
+   "live_sha256": "8053d9e3cdf3f15278ade70b0970d419f0aea1e99b97f93fdb75272808d5da98",
+   "repo_sha256": "8053d9e3cdf3f15278ade70b0970d419f0aea1e99b97f93fdb75272808d5da98",
+   "equal": true,
+   "bytes": 59726
+  },
+  "js/uziel.js": {
+   "live_sha256": "e1e0b028b33fbebb5654150540fb7e3a3fd1edbad76510264e23eede3aad0396",
+   "repo_sha256": "e1e0b028b33fbebb5654150540fb7e3a3fd1edbad76510264e23eede3aad0396",
+   "equal": true,
+   "bytes": 12898
+  },
+  "js/i18n-hu.js": {
+   "live_sha256": "3252cb258262c04a3c52d7c610aaff837b361b8e70607f81c825769de6f37d56",
+   "repo_sha256": "3252cb258262c04a3c52d7c610aaff837b361b8e70607f81c825769de6f37d56",
+   "equal": true,
+   "bytes": 19873
+  },
+  "css/uziel.css": {
+   "live_sha256": "94e3bb15d63bfd1567e99612881151dc93c9ca4f7e8c8a9bf4c6f0355900ab6a",
+   "repo_sha256": "94e3bb15d63bfd1567e99612881151dc93c9ca4f7e8c8a9bf4c6f0355900ab6a",
+   "equal": true,
+   "bytes": 39211
+  },
+  "IMAGE-LICENSES.md": {
+   "live_sha256": "4dcb2682e4eb038297c36e3d0b7f0d517c10f050c68d2c4969d3c4412846aaf0",
+   "repo_sha256": "4dcb2682e4eb038297c36e3d0b7f0d517c10f050c68d2c4969d3c4412846aaf0",
+   "equal": true,
+   "bytes": 9279
+  }
+ },
+ "robots": "noindex, nofollow, noarchive",
+ "count_1756": 0,
+ "count_1765": 0,
+ "hu_url_status": 200,
+ "images_checked": 100,
+ "images_bad": [],
+ "internal_paths": {
+  "belso/latvanytervek/uziel/FACT-CHECK.md": "HTTP Error 404: Not Found",
+  "latvanytervek/uziel/ATADAS.md": "HTTP Error 404: Not Found",
+  "latvanytervek/uziel/_qa/": "HTTP Error 404: Not Found",
+  "latvanytervek/uziel/v1/": "HTTP Error 404: Not Found"
+ }
+}
