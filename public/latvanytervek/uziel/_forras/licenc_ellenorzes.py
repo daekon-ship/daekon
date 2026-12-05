@@ -17,5 +17,11 @@ for t in T:
     out["files"][t]={"license":g("LicenseShortName"),"license_url":g("LicenseUrl"),"artist":g("Artist"),"credit":g("Credit"),
       "usage_terms":g("UsageTerms"),"restrictions":g("Restrictions"),"size":[ii.get("width"),ii.get("height")],
       "problem_templates":flags,"flickrreview":[x for x in tpl if "flickrreview" in x.lower()]}
-json.dump(out,open("public/latvanytervek/uziel/_forras/licenc_2026-12-05.json","w"),ensure_ascii=False,indent=1)
+LINKS=["https://creativecommons.org/licenses/by-sa/2.0/","https://creativecommons.org/licenses/by-sa/3.0/","https://creativecommons.org/licenses/by-sa/4.0/","https://creativecommons.org/licenses/by/2.0/","https://creativecommons.org/publicdomain/zero/1.0/"]+["https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(t) for t in T]
+out["links"]={}
+for u in LINKS:
+    try:
+        r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"DAEKON-licence-check/1.0"}),timeout=60); out["links"][u]=r.status
+    except Exception as e: out["links"][u]=str(e)
+json.dump(out,open("public/latvanytervek/uziel/_forras/licenc_2026-12-05_final.json","w"),ensure_ascii=False,indent=1)
 print(json.dumps(out,ensure_ascii=False,indent=1))
