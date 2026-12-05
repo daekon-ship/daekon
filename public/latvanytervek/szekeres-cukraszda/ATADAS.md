@@ -1,7 +1,7 @@
 # Szekeres Cukrászda – látványterv
 
 ## 10. kör (2026.12.06.) – véglegesítés és minőségellenőrzés
-**Visszaállítás:** a módosítások előtti állapot a `szekeres-backup-2026-12-06` git-tagben és a gitelőzményekben van meg. A tag feltöltése az origin távoli tárolóba megszakadt, ezért csak a helyi klónban van meg, és újra fel kell tölteni. A korábbi commitok bármikor visszaállíthatók.
+**Visszaállítás:** a módosítások előtti állapot a `backup/szekeres-2026-12-06` ágon (commit f194aaa) és a gitelőzményekben van meg.
 
 ### Módosítások
 - **Tények:** az alapítás 1965, az 1947 Szekeres Károly szakmai kezdete. Ez a kettő mostantól külön szerepel: a hero „Mohács, 1965 óta”, a lábléc „1965 óta”, a JSON-LD-ben `foundingDate: 1965`.
