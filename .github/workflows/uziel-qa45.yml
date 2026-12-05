@@ -1,0 +1,74 @@
+name: Uziel V4.5 QA – Lighthouse, axe-core, élő ellenőrzés (ideiglenes, csak az uziel-kepek ágon)
+on:
+  push:
+    branches: [uziel-kepek]
+    paths: ["public/latvanytervek/uziel/_forras/qa45/req.json"]
+permissions:
+  contents: write
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools }
+      - name: Read request
+        id: req
+        run: |
+          echo "sha=$(jq -r .sha tools/public/latvanytervek/uziel/_forras/qa45/req.json)" >> $GITHUB_OUTPUT
+          echo "mode=$(jq -r .mode tools/public/latvanytervek/uziel/_forras/qa45/req.json)" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with: { ref: "${{ steps.req.outputs.sha }}", path: site }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save --prefix /tmp/n lighthouse@12 axe-core@4
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Serve committed site
+        run: cd site/public/latvanytervek && (python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/srv.log 2>&1 &) && sleep 2
+      - name: Lighthouse (local + live)
+        run: |
+          mkdir -p out
+          CHROME=$(python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()")
+          export CHROME_PATH=$CHROME
+          L=/tmp/n/node_modules/.bin/lighthouse
+          F="--quiet --chrome-flags=--headless=new --chrome-flags=--no-sandbox --only-categories=performance,accessibility,best-practices --output=json"
+          $L http://127.0.0.1:8765/uziel/ $F --output-path=out/lh-local-mobile.json || true
+          $L http://127.0.0.1:8765/uziel/ $F --preset=desktop --output-path=out/lh-local-desktop.json || true
+          $L "http://127.0.0.1:8765/uziel/?lang=hu" $F --output-path=out/lh-local-mobile-hu.json || true
+          if [ "${{ steps.req.outputs.mode }}" = "live" ]; then
+            $L https://daekon-ship.github.io/daekon/latvanytervek/uziel/ $F --output-path=out/lh-live-mobile.json || true
+            $L https://daekon-ship.github.io/daekon/latvanytervek/uziel/ $F --preset=desktop --output-path=out/lh-live-desktop.json || true
+            $L "https://daekon-ship.github.io/daekon/latvanytervek/uziel/?lang=hu" $F --output-path=out/lh-live-mobile-hu.json || true
+          fi
+          python3 - <<'PY'
+          import json,glob
+          s={}
+          for f in sorted(glob.glob('out/lh-*.json')):
+              try: d=json.load(open(f))
+              except Exception as e: s[f]=str(e); continue
+              a=d['audits']; s[f]={k:round(v['score']*100) if v.get('score') is not None else None for k,v in d['categories'].items()}
+              for m in ['largest-contentful-paint','cumulative-layout-shift','total-blocking-time','first-contentful-paint','speed-index','total-byte-weight']:
+                  s[f][m]=a[m].get('numericValue'); s[f][m+'_display']=a[m].get('displayValue')
+              s[f]['failed_a11y']=[k for k,v in a.items() if v.get('score')==0 and k in [r['id'] for r in d['categories']['accessibility']['auditRefs']]]
+              s[f]['failed_bp']=[k for k,v in a.items() if v.get('score')==0 and k in [r['id'] for r in d['categories']['best-practices']['auditRefs']]]
+              s[f]['lcp_element']=(a.get('largest-contentful-paint-element',{}).get('details') or {}).get('items',[{}])[0].get('items',[{}])[0].get('node',{}).get('snippet') if a.get('largest-contentful-paint-element') else None
+              s[f]['lighthouse']=d.get('lighthouseVersion')
+          json.dump(s,open('out/lh-summary.json','w'),indent=1); print(json.dumps(s,indent=1))
+          PY
+      - name: axe-core (local + live)
+        run: |
+          python3 tools/public/latvanytervek/uziel/_forras/qa45/axe_run.py http://127.0.0.1:8765/uziel/ out/axe-local.json /tmp/n/node_modules/axe-core/axe.min.js
+          if [ "${{ steps.req.outputs.mode }}" = "live" ]; then python3 tools/public/latvanytervek/uziel/_forras/qa45/axe_run.py https://daekon-ship.github.io/daekon/latvanytervek/uziel/ out/axe-live.json /tmp/n/node_modules/axe-core/axe.min.js; fi
+      - name: Live file comparison
+        if: steps.req.outputs.mode == 'live'
+        run: cd site && python3 ../tools/public/latvanytervek/uziel/_forras/qa45/live_check.py ../out/live.json
+      - name: Store results
+        if: always()
+        run: |
+          cd tools
+          D=public/latvanytervek/uziel/_forras/qa45/${{ steps.req.outputs.mode }}-$(echo ${{ steps.req.outputs.sha }} | cut -c1-7)
+          mkdir -p $D && cp ../out/*-summary.json ../out/axe-*.json ../out/live.json $D/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add public/latvanytervek/uziel/_forras/qa45 && git commit -m "uziel: V4.5 QA eredmények" || echo nincs
+          git pull --rebase -q || true
+          git push
