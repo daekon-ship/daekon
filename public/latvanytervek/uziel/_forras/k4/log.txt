@@ -1,8 +1,6 @@
-ok hero-offshore 4000 3000 3208563 True
-ok hero-onshore 4032 3024 2053237 True
-ok hero-pumpjack 8160 6144 12612269 True
-ok hero-fpso 5224 3121 4860265 True
-ok app-offshore 4896 3672 5624613 True
-ok app-fpso 2272 1704 1642266 True
-ok app-onshore 4032 3024 1678934 True
-ok app-hose 2496 1664 2139566 True
+ok cand-170 4752 3168 6214622 True
+ok cand-179 5184 3456 6339114 True
+ok cand-144 5044 3384 16840817 True
+ok cand-105 4608 3456 3531912 True
+ok cand-122 4608 3456 3404363 True
+ok cand-110 4608 3456 8156372 True
