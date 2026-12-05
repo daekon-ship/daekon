@@ -15,6 +15,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add public/latvanytervek/uziel/_forras/licenc_2026-12-05_final.json || true
+          git add public/latvanytervek/uziel/_forras/licenc_2026-12-05_v45.json || true
           git commit -m "uziel: licenc-újraellenőrzés" || echo nincs
           git push
