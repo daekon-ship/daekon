@@ -67,5 +67,5 @@ else:
         open(f"{OUT}/orig-{slug}{ext}", "wb").write(b)
         r["sha1_ok"] = hashlib.sha1(b).hexdigest() == r["sha1"]; r["bytes"] = len(b); res[slug] = r
         log("ok", slug, r["w"], r["h"], len(b), r["sha1_ok"])
-    json.dump(res, open(f"{OUT}/eredeti.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(res, open(f"{OUT}/" + cfg.get("out","eredeti.json"), "w"), ensure_ascii=False, indent=1)
 open(f"{OUT}/log.txt", "w").write("\n".join(LOG))

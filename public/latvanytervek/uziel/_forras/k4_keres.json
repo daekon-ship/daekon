@@ -1,9 +1,12 @@
-{"mode":"files","files":{
- "hero-offshore":"File:Oil Platform Crew Transfer.jpg",
- "hero-onshore":"File:Drilling rig NV (35231574420).jpg",
- "hero-pumpjack":"File:2026019-FS-SCM-010 (55196746856).jpg",
- "hero-fpso":"File:Skarv, Norskehavet (28530082766).jpg",
- "app-offshore":"File:North Sea Oil Rig (7573694644).jpg",
- "app-fpso":"File:Kizomba A.jpg",
- "app-onshore":"File:Oil drilling rig on the Cheleken Peninsula.jpg",
- "app-hose":"File:US Navy 090818-N-3392B-002 The Military Sealift Command offshore petroleum distribution system ship MV Vice Adm. K.R. Wheeler (foreground) and Military Sealift Command tanker USNS Lawrence H. Gianella (background) practice runn.jpg"}}
+{
+ "mode": "files",
+ "files": {
+  "cand-170": "File:Oil Drilling Rig Saline Township Michigan.JPG",
+  "cand-179": "File:Williston North Dakota Oil Field Oil Rig (5894614162).jpg",
+  "cand-144": "File:Petrojarl Knarr (2) (15622347651).jpg",
+  "cand-105": "File:FPSO ARMADA INTREPID - IMO 9183439, Botlek, Port of Rotterdam.JPG",
+  "cand-122": "File:Western Isles (ship, 2017) IMO 9736171 FPSO (Floating, Production, Storage, Offloading), Welplaathaven, Port of Rotterdam photo 1.JPG",
+  "cand-110": "File:FPSO Petrojarl I (ship, 1986) IMO 8410720 Port of Rotterdam pic1.JPG"
+ },
+ "out": "jelolt-eredeti.json"
+}
