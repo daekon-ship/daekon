@@ -1,4 +1,8 @@
-pumpjack 103
-fpso 42
-offshore 80
-onshore 45
+ok hero-offshore 4000 3000 3208563 True
+ok hero-onshore 4032 3024 2053237 True
+ok hero-pumpjack 8160 6144 12612269 True
+ok hero-fpso 5224 3121 4860265 True
+ok app-offshore 4896 3672 5624613 True
+ok app-fpso 2272 1704 1642266 True
+ok app-onshore 4032 3024 1678934 True
+ok app-hose 2496 1664 2139566 True
