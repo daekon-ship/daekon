@@ -338,3 +338,17 @@ p{margin:0 0 1em}
   .hctl{top:calc(var(--hdr) + 10px);bottom:auto}
 }
 .hdr__tel{min-height:40px}
+
+/* 11. kör: zene ki/be görgetés közben is */
+[data-snd] .ic-on{display:none}
+[data-snd][aria-pressed="true"] .ic-on{display:block}
+[data-snd][aria-pressed="true"] .ic-off{display:none}
+.sndfloat{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,178,124,.5);background:var(--green);color:var(--on-green);box-shadow:0 8px 20px -10px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.sndfloat.is-on{opacity:1;transform:none;pointer-events:auto}
+.sndfloat svg{width:18px;height:18px}
+.mbar__snd{display:grid;place-items:center;min-height:48px;border:0;border-left:1px solid rgba(236,232,221,.18);background:var(--green);color:var(--on-green)}
+.mbar__snd svg{width:18px;height:18px}
+@media (max-width:760px){
+  .sndfloat{display:none}
+  .mbar.has-snd{grid-template-columns:1fr 1fr 56px}
+}

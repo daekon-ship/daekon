@@ -1,5 +1,12 @@
 # Szekeres Cukrászda – látványterv
 
+## 11. kör (2026.12.06.) – zene ki/be görgetés közben
+- **Hangerő:** 35% helyett 20% (`VOL`).
+- **Mobil:** a „Hívás / Útvonal” sáv kapott egy harmadik, kis hangszóró gombot (56 px széles).
+- **Gép:** lefelé görgetve a jobb alsó sarokban megjelenik egy 42 px-es kerek hanggomb.
+- **Közös állapot:** a sáv gombja, a sarokgomb és a videón lévő ikon együtt vált. A gombok csak akkor jelennek meg, ha a film lejátszója betöltött.
+
+
 ## 10. kör (2026.12.06.) – véglegesítés és minőségellenőrzés
 **Visszaállítás:** a módosítások előtti állapot a `backup/szekeres-2026-12-06` ágon (commit f194aaa) és a gitelőzményekben van meg.
 

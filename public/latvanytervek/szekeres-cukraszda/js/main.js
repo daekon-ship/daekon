@@ -20,7 +20,10 @@
 
   /* Fejléc, mobil sáv */
   const hdr = $("#hdr"), mbar = $("#mbar");
-  const onScroll = () => { hdr.classList.toggle("is-solid", scrollY > 10); mbar.classList.toggle("is-on", scrollY > innerHeight * 0.6); };
+  const onScroll = () => {
+    hdr.classList.toggle("is-solid", scrollY > 10); mbar.classList.toggle("is-on", scrollY > innerHeight * 0.6);
+    const f = document.querySelector(".sndfloat"); if (f && !f.hidden) f.classList.toggle("is-on", scrollY > innerHeight * 0.6);
+  };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* Mobilmenü */
@@ -50,7 +53,8 @@
      és a látogató első érintésére / kattintására / billentyűjére bekapcsol a hang. */
   const heroBox = $(".hero .vbg");
   const soundBtn = $("#soundBtn"), vt = $("#vToggle"), hctl = $("#hctl");
-  const VOL = 35; // halk háttérhang (0–100)
+  const VOL = 20; // halk háttérhang (0–100)
+  const sndBtns = $$("[data-snd]"), sndFloat = $(".sndfloat");
   let player = null, ready = false, userMuted = false, paused = false, soundOn = false;
   // Az előző verzió szerint: a film 6%-ánál kezdődő, 40 mp-es részlet ismétlődik (benne a film vágásaival)
   const FRAC = parseFloat(heroBox && heroBox.dataset.yt) || 0, SEGLEN = parseFloat(heroBox && heroBox.dataset.seg) || 40;
@@ -65,6 +69,7 @@
   const setSoundUI = () => {
     soundBtn.setAttribute("aria-pressed", String(soundOn));
     soundBtn.setAttribute("aria-label", soundOn ? "Hang kikapcsolása" : "Hang bekapcsolása");
+    sndBtns.forEach((b) => { b.setAttribute("aria-pressed", String(soundOn)); b.setAttribute("aria-label", soundOn ? "Zene kikapcsolása" : "Zene bekapcsolása"); });
   };
   // Hang bekapcsolása halkan (VOL). Csak valódi felhasználói mozdulatból (kattintás, érintés felengedése, billentyű) működik.
   // Utána ellenőrizzük, hogy tényleg szól-e; ha a böngésző nem engedte, a következő mozdulatnál újrapróbáljuk.
@@ -107,7 +112,7 @@
             e.target.mute();
             if (calcStart()) toStart();
             if (reduce) { paused = true; heroBox.classList.add("is-on"); vt.setAttribute("aria-pressed", "true"); } else e.target.playVideo();
-            hctl.hidden = false; setSoundUI();
+            hctl.hidden = false; sndBtns.forEach((b) => (b.hidden = false)); mbar.classList.add("has-snd"); setSoundUI();
           },
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.PLAYING && !heroBox.classList.contains("is-on")) {
@@ -133,16 +138,18 @@
 
     // Első felhasználói mozdulatra bekapcsol a hang (ha nem némította le saját maga)
     const firstGesture = (e) => {
-      if (e.target.closest && (e.target.closest("#soundBtn") || e.target.closest("#vToggle"))) return;
+      if (e.target.closest && (e.target.closest("#soundBtn") || e.target.closest("#vToggle") || e.target.closest("[data-snd]"))) return;
       if (e.type === "keydown" && e.key === "Escape") return;
       if (!reduce && !userMuted && !soundOn) unmute();
     };
     // Csak a böngésző által „engedélynek” számító események: kattintás, érintés vége, billentyű
     ["click", "touchend", "keydown"].forEach((t) => addEventListener(t, firstGesture, { passive: true, capture: true }));
 
-    soundBtn.addEventListener("click", () => {
+    const toggleSound = () => {
       if (soundOn) { userMuted = true; mute(); } else { userMuted = false; paused = false; vt.setAttribute("aria-pressed", "false"); vt.setAttribute("aria-label", "Film megállítása"); unmute(); }
-    });
+    };
+    soundBtn.addEventListener("click", toggleSound);
+    sndBtns.forEach((b) => b.addEventListener("click", toggleSound));
     vt.addEventListener("click", () => {
       if (!ready) return;
       paused = !paused;
