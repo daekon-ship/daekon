@@ -226,7 +226,7 @@ p{margin:0 0 1em}
 
 /* ---------- Lábléc ---------- */
 .ftr{background:var(--green-2);color:var(--on-green-soft);font-size:.8125rem}
-.ftr__grid{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:clamp(28px,4vw,64px);padding-top:clamp(32px,4vw,48px)}
+.ftr__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);padding-top:clamp(32px,4vw,48px)}
 .ftr__name{color:var(--on-green);font-size:.9375rem;font-weight:500;letter-spacing:.04em;margin-bottom:8px}
 .ftr p{margin:0 0 6px}
 .ftr a{text-decoration:none}
@@ -255,7 +255,7 @@ p{margin:0 0 1em}
 @media (max-width:380px){.hdr__in{gap:10px}.hdr__aside{gap:6px}.brand__word{font-size:1.0625rem;letter-spacing:.03em}}
 
 /* Nyitókép: a lejátszó kétszeres méretben renderel (a YouTube így nagyobb, akár 4K felbontást ad), majd vissza van kicsinyítve */
-.vbg--hq > div,.vbg--hq iframe{width:calc(max(100cqw,177.78cqh) * 2);height:calc(max(100cqh,56.25cqw) * 2);transform:translate(-50%,-50%) scale(.56)}
+.vbg--hq > div,.vbg--hq iframe{width:calc(max(100cqw,177.78cqh) * 1.5);height:calc(max(100cqh,56.25cqw) * 1.5);transform:translate(-50%,-50%) scale(.787)}
 
 /* 7. kör: a film csak a kezdőlapon, hanggal */
 .menu{padding-top:0}
@@ -351,4 +351,18 @@ p{margin:0 0 1em}
 @media (max-width:760px){
   .sndfloat{display:none}
   .mbar.has-snd{grid-template-columns:1fr 1fr 56px}
+}
+
+/* 12. kör: mobilon a film nem nagyított, a szöveg alatta; gépen halvány zene-tipp */
+.hctl{align-items:center}
+.hctl__tip{font-size:.75rem;color:rgba(255,255,255,.7);margin-right:4px;transition:opacity .5s}
+.hctl__tip.is-gone{opacity:0;pointer-events:none}
+@media (max-width:760px) and (orientation:portrait){
+  .hero{height:auto;min-height:0;max-height:none;display:block;padding-top:var(--hdr);background:var(--green-2)}
+  .hero .vbg{position:relative;inset:auto;width:100%;aspect-ratio:16/10;z-index:0}
+  .vbg--hq > div,.vbg--hq iframe{width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%) scale(1.06)}
+  .hero__shade{display:none}
+  .hero__in{padding:24px var(--pad) 32px}
+  .hctl{top:calc(var(--hdr) + 10px);bottom:auto;right:10px}
+  .hctl__tip{display:none}
 }

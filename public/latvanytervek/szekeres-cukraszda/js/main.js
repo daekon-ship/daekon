@@ -69,6 +69,7 @@
   const setSoundUI = () => {
     soundBtn.setAttribute("aria-pressed", String(soundOn));
     soundBtn.setAttribute("aria-label", soundOn ? "Hang kikapcsolása" : "Hang bekapcsolása");
+    const tip = document.getElementById("hctlTip"); if (tip) tip.classList.toggle("is-gone", soundOn || userMuted);
     sndBtns.forEach((b) => { b.setAttribute("aria-pressed", String(soundOn)); b.setAttribute("aria-label", soundOn ? "Zene kikapcsolása" : "Zene bekapcsolása"); });
   };
   // Hang bekapcsolása halkan (VOL). Csak valódi felhasználói mozdulatból (kattintás, érintés felengedése, billentyű) működik.
@@ -102,7 +103,7 @@
       player = new YT.Player(el, {
         host: "https://www.youtube-nocookie.com",
         videoId: VIDEO_ID,
-        playerVars: { vq: "hd2160", autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, origin: location.origin },
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, origin: location.origin },
         events: {
           // Lejátszási hiba (pl. letiltott beágyazás): a zöld háttér marad, a vezérlők eltűnnek
           onError: () => { ready = false; hctl.hidden = true; heroBox.classList.remove("is-on"); },
@@ -116,13 +117,7 @@
           },
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.PLAYING && !heroBox.classList.contains("is-on")) {
-              const t0 = Date.now();
-              const wait = () => {
-                let q = ""; try { q = player.getPlaybackQuality(); } catch (_) {}
-                if (/hd1080|hd1440|hd2160|highres/.test(q) || Date.now() - t0 > 3500) heroBox.classList.add("is-on");
-                else setTimeout(wait, 250);
-              };
-              wait();
+              setTimeout(() => heroBox.classList.add("is-on"), 300);
             }
             if (e.data === YT.PlayerState.PLAYING && !segStart && FRAC && calcStart()) toStart();
             if (e.data === YT.PlayerState.ENDED) { toStart(); player.playVideo(); }

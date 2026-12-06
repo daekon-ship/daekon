@@ -1,5 +1,12 @@
 # Szekeres Cukrászda – látványterv
 
+## 12. kör (2026.12.06.)
+- **Mobil (álló):** a film 16:10-es sávban, teljes szélességben jelenik meg, minimálisan kivágva (eddig az álló képernyőre nagyítva kb. 3,5–4-szeresen kellett kivágni, ezért volt homályos). A szöveg a film alatt, zöld alapon áll.
+- **Akadás:** a lejátszó gépen 2× helyett 1,5×-es méretben renderel, mobilon normál méretben. A `vq=hd2160` kérést kivettem, és a film már nem vár a HD-minőségre, 0,3 mp után feltűnik.
+- **Gép:** a hangikon mellé halvány „Kattintson a zenéért” felirat került. Hangos automatikus indítást a böngészők nem engednek, a zene az első kattintásra vagy billentyűre indul.
+- **Lábléc:** a pályázati szöveg kikerült. Élesítéskor az EMVA-infoblokk megjelenítési kötelezettségét a pályázati dokumentáció alapján ellenőrizni kell.
+
+
 ## 11. kör (2026.12.06.) – zene ki/be görgetés közben
 - **Hangerő:** 35% helyett 20% (`VOL`).
 - **Mobil:** a „Hívás / Útvonal” sáv kapott egy harmadik, kis hangszóró gombot (56 px széles).
