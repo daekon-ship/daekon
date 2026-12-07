@@ -1,0 +1,101 @@
+{
+ "320": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 320,
+   "W": 320,
+   "bad": []
+  }
+ },
+ "360": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 360,
+   "W": 360,
+   "bad": []
+  }
+ },
+ "375": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 375,
+   "W": 375,
+   "bad": []
+  }
+ },
+ "390": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 390,
+   "W": 390,
+   "bad": []
+  }
+ },
+ "412": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 412,
+   "W": 412,
+   "bad": []
+  }
+ },
+ "430": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 430,
+   "W": 430,
+   "bad": []
+  }
+ },
+ "768": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 768,
+   "W": 768,
+   "bad": []
+  }
+ },
+ "1024": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 1024,
+   "W": 1024,
+   "bad": []
+  }
+ },
+ "1280": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 1280,
+   "W": 1280,
+   "bad": []
+  }
+ },
+ "1440": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 1440,
+   "W": 1440,
+   "bad": []
+  }
+ },
+ "1920": {
+  "errors": [],
+  "external": [],
+  "overflow": {
+   "sw": 1920,
+   "W": 1920,
+   "bad": []
+  }
+ }
+}

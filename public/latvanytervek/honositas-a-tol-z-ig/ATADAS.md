@@ -1,0 +1,85 @@
+# HONOSÍTÁS A-tól Z-ig Kft. – látványterv V1.0 · átadás
+
+- **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/honositas-a-tol-z-ig/ (noindex)
+- **Állapot:** díjmentes látványterv, ügyfél-jóváhagyás nincs, megrendelés nincs (ajánlat elfogadva: 2026.12.07.)
+- **Kutatás, források, bizonyossági szintek:** `belso/latvanytervek/honositas-a-tol-z-ig/RESEARCH.md` (nem kerül a Pages-re)
+- **Ügyféladatok és szolgáltatások egy helyen:** `js/data.js`
+
+## 1. Három irány – és a választás
+
+| | A) „Okmánytár” | B) „Rendszámváltás” ✔ | C) „Útvonal” |
+|---|---|---|---|
+| Ötlet | Világos, papírszerű, okmányos rács, pecsétszerű címkék | A rendszám mint márkajel: külföldi tábla → magyar tábla | Egy kék útvonal végigfut az egész oldalon Európától a magyar rendszámig |
+| Paletta | törtfehér + grafit | grafit #10151D / #171F2B, törtfehér, platina, kék #2563EB | sötétkék + kék |
+| Hős | betűk, okmányrács | rajzolt autó, letapogató fénycsík, rendszámváltás | térkép-vonal |
+| Gyengeség | kevésbé „autós”, hivatalnak hat | – | a térkép és a végig futó vonal mobilon zsúfolt, scrolljacking-veszély |
+
+**B nyert**, mert egy képben mondja el a szolgáltatás lényegét (külföldi autóból magyar rendszám), saját fotó nélkül is prémium és autóipari, és nem kell hozzá stock kép. A C irány jó elemét – a haladó útvonalat – az „Ügyintézés menete” szekció kapta meg, csak ott.
+
+## 2. Tipográfia, színek, térközök
+
+- **Címek:** Archivo (változó, wdth 78–86 %, wght 640–700) – precíz, félkondenzált, autóipari. Méretek mérsékeltek: H1 legfeljebb ~57 px, H2 legfeljebb ~42 px.
+- **Szöveg:** Hanken Grotesk 17 px / 1,65.
+- **Okmányadatok, címkék:** IBM Plex Mono Medium (cégjegyzékszám, adószám, állomásszámok).
+- Mindhárom OFL 1.1, helyben, magyar karakterekre szűkítve (WOFF, összesen ~110 KB). Fraunces nincs.
+- **Színek:** grafit `#10151D`, sötét háttér `#171F2B`, törtfehér `#F7F8FA`, platina `#A8B1BE`, kék `#2563EB` (világos alapon), világoskék `#7EA4FF` (sötét alapon szöveghez – 7,5:1).
+- **Ritmus:** szekciók 88–148 px, 1200 px tartalom, 20–56 px oldalmargó; világos és sötét szekciók váltakoznak.
+- Lekerekítés legfeljebb 3–5 px, nincs üveghatás, neon, indokolatlan színátmenet.
+
+## 3. Szerkezet
+
+Demósáv → fejléc (márkajel, 6 menüpont, Ajánlatot kérek) → nyitóblokk → 3 élethelyzet → Szolgáltatások (7, „Javasolt” jelöléssel) → Ügyintézés menete (5 állomás) → Szükséges dokumentumok (EU / EU-n kívüli kapcsoló + regisztrációs adó panel, forrásokkal) → Bemutatkozás (csak igazolt cégadatok, fotóhely) → Ajánlatkérő (3 lépés + összegzés) → GYIK (9 kérdés) → Kapcsolat → lábléc. Külön: `adatkezeles.html`, `impresszum.html` (tervezetek).
+
+## 4. Mozgás (Motion 11.18.2, helyben)
+
+| Elem | Mit csinál | Indító | Átadás |
+|---|---|---|---|
+| Nyitószöveg | sorban beúszik (16 px, 0,7 s) | betöltés | – |
+| Autó vonalrajz | vonalanként megrajzolódik (1,3 s) | betöltés | 1,2 s-nál indul a letapogatás |
+| Fénycsík + címkék | kék csík végigfut, megjelenik „alvázszám · eredetiség”, „műszaki adatlap”, „teljesítmény · kW” | betöltés után | 1,6 s-nál rendszámváltás |
+| Rendszámváltás | a külföldi tábla halványul, a magyar tábla beúszik | betöltés után | – |
+| Szekciók | egyszeri, finom beúszás | görgetés (inView) | – |
+| Útvonal | a kék vonal a görgetéssel együtt telik ki, az állomások sorban jelennek meg | görgetés (scroll) | – |
+| Űrlaplépések | rövid beúszás lépésváltáskor | kattintás | – |
+
+`prefers-reduced-motion` esetén minden azonnal, teljes állapotban látszik. Nincs betöltőképernyő, nincs scrolljacking.
+
+## 5. Ajánlatkérő (demó)
+
+3 lépés + összegzés, folyamatjelző, visszalépés adatvesztés nélkül, kliensoldali ellenőrzés (évjárat 1950–jövő év, kW 1–1500 egész, telefon 8–15 számjegy, e-mail, kötelező adatkezelési elfogadás), hibánál fókusz az első hibás mezőre, képernyőolvasós állapotüzenetek. **Nem küld, nem tárol semmit** (nincs fetch, nincs localStorage, nincs süti); „küldéskor” törli a mezőket. Élesítéshez kell: szerveroldali fogadó (pl. PHP-mailer vagy űrlapszolgáltatás), spamvédelem, végleges adatkezelési tájékoztató.
+
+## 6. Valós vs. helyőrző
+
+- **Valós, igazolt:** cégnév, székhely, adószám, cégjegyzékszám, ügyvezető, e-mail.
+- **Javaslat (jelölve):** a 7 szolgáltatás, a folyamat 5 állomása.
+- **Helyőrző:** telefonszám („Egyeztetés alatt”), fotó (rajzolt keret), márkajel (ideiglenes tipográfiai „H | A–Z” rendszámtábla), működési terület.
+- **Illusztráció:** a rajzolt autó és a rendszámok fiktívek, ezt a nyitóblokk felirata is jelzi.
+- A székhely kifejezetten nem ügyfélfogadási helyként szerepel.
+
+## 7. SEO és AI-keresés
+
+- Egyedi title + description, OG-adatok, `img/og.jpg`, H1 → H2 → H3 hierarchia, szemantikus szekciók.
+- Strukturált adat: `AutomotiveBusiness` kizárólag igazolt mezőkkel (nincs telefon, nyitvatartás, értékelés).
+- **noindex, nofollow** marad – élesítéskor törlendő, és kell: canonical, saját domain, sitemap, Google Cégprofil (ha van ügyfélfogadás), FAQPage strukturált adat (a GYIK tartalma már erre írva).
+- Kulcsszó-javaslatok és bővíthető aloldal-struktúra: RESEARCH.md 4. pont.
+
+## 8. Tesztek (2026.12.07., Playwright + Chrome)
+
+- 11 szélesség (320–1920 px): 0 konzolhiba, 0 vízszintes túlcsordulás, 0 külső kérés.
+- 93/93 funkcionális ellenőrzés OK (390 és 1440 px): menü nyit/zár/Escape, összes menüpont és CTA, EU/EU-n kívüli kapcsoló, 9 GYIK, mobil CTA-sáv elrejtése az űrlapnál, űrlap minden ága (üres, hibás, javított, vissza, összegzés, HTML-befecskendezés ellen, küldéskor nincs hálózati kérés, nincs tárolás), jogi oldalak.
+- Reduced-motion: minden tartalom látható.
+- Kontraszt: minden szövegpár ≥ 4,5:1 (a mérés a RESEARCH melletti QA-jegyzetben).
+- Teljesítmény (saját mérés, nem Lighthouse): 257 KB, 9 kérés; mobil, 4× CPU-lassítás + lassú 4G: FCP/LCP ~1,2 s, CLS 0,003; asztali LCP ~0,3 s.
+- **Lighthouse nem futott:** a munkakörnyezetben nincs Lighthouse, és csomag telepítésére nem volt hálózati engedély. Élesítés előtt futtatandó; a noindex miatt a SEO-pontszám szándékosan alacsonyabb lesz – ezt nem kell „javítani”.
+
+## 9. Hozzáférés-korlátozás
+
+A GitHub Pages nyilvános statikus tárhely, valódi jelszavas védelmet nem ad (kliensoldali „jelszó” nem lenne valódi védelem, ezért nincs). Az oldal noindex, a listán kívül csak a link ismeretében érhető el. Valódi korlátozáshoz: a DAEKON VPS-en külön, izolált vhost HTTP Basic Auth-tal – az élő szolgáltatások érintése nélkül.
+
+## 10. Mi NINCS benne
+
+GSAP, Three.js, WebGL, React Bits, HorizonX – nem kellett és nem is szerepel. Nincs követőkód, nincs külső betűtípus vagy API.
+
+## 11. Bekérendő az ügyféltől
+
+Telefonszám · pontos szolgáltatási kör · működési terület · van-e ügyfélfogadás · logó (vagy jóváhagyás az ideiglenes jelhez) · saját fotók · valós, közölhető vélemények · alapítás/tapasztalat megerősítése · árazási logika · adatkezelési adatok (tárhely, feldolgozók).
