@@ -1,5 +1,19 @@
 # Szekeres Cukrászda – látványterv
 
+## 13. kör (2026.12.07.) – „Vendégeink mondták”
+- **Új vélemény-szekció:** cím „Vendégeink mondták”, alcím „Akik már jártak nálunk.”, alul „További vélemények a Facebookon” gomb. A vélemények saját HTML-tartalomként jelennek meg: nincs Facebook-szkript, süti vagy bejelentkezés, így inkognitóban és reklámblokkolóval is működik.
+- **Rács:** gépen 4×2, tableten 2×4, telefonon 1×8. Nincs carousel, az egy sorban lévő kártyák egyforma magasak. A rácsot 8 tesztkártyával 320–1920 px-en ellenőriztem (a tesztadat nem került fel).
+- **Kártya:** bézs kavicsszürke alap, méregzöld szöveg, finom sárgaréz keret, nagy halvány „ idézőjel, név és dátum, Facebook-ikon és link, visszafogott hover.
+- **Tartalom:** **a 8 valódi Facebook-vélemény még NINCS benne.** A Facebook-oldal ebből a környezetből nem olvasható, kitalált véleményt pedig nem teszünk ki. A lista (`<ol class="quotes">`) üres, és ilyenkor a rács rejtve marad. A kártyasablon az `index.html`-ben, a szekció előtti megjegyzésben van.
+- **Szöveg:** „Több mint hat évtized, három nemzedék”; „2020 óta a család a Szekeres Finomságok Kft. keretében működteti a cukrászdát”; „Saját receptek” általános, nem igazolt állítás nélkül; a mentes termékeknél az aktuális kínálatról telefonon kell érdeklődni (kattintható szám).
+
+### Bekérendő a vélemény-szekcióhoz
+8 Facebook-ajánlás szövege változtatás nélkül (pl. képernyőkép vagy bemásolt szöveg), a dátumuk és a hivatkozásuk. A szerzők nevét csak hozzájárulással tesszük ki, különben „Facebook-vendég” felirat áll a kártyán. Csillagos értékelést nem adunk hozzá.
+
+### Ügyféljóváhagyásra jelölt alapanyag-állítások (PBKIK 2020-as interjúból)
+Közeli tehenészetből hozott nyers tej, saját verésű tejszínhab, csak vaj, friss tojás (tojáspor soha), főzött gyümölcsfagylalt. Ezek sajtóforrásból származnak, élesítés előtt a tulajdonosnak meg kell erősítenie őket.
+
+
 ## 12. kör (2026.12.06.)
 - **Mobil (álló):** a film 16:10-es sávban, teljes szélességben jelenik meg, minimálisan kivágva (eddig az álló képernyőre nagyítva kb. 3,5–4-szeresen kellett kivágni, ezért volt homályos). A szöveg a film alatt, zöld alapon áll.
 - **Akadás:** a lejátszó gépen 2× helyett 1,5×-es méretben renderel, mobilon normál méretben. A `vq=hd2160` kérést kivettem, és a film már nem vár a HD-minőségre, 0,3 mp után feltűnik.

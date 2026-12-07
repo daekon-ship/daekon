@@ -366,3 +366,30 @@ p{margin:0 0 1em}
   .hctl{top:calc(var(--hdr) + 10px);bottom:auto;right:10px}
   .hctl__tip{display:none}
 }
+
+/* 13. kör: „Vendégeink mondták” – saját HTML-vélemények, 4/2/1 oszlop, carousel nélkül */
+.reviews{padding-block:var(--sec)}
+.reviews__head{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.reviews__head h2{color:var(--on-green)}
+.reviews__head p{margin:8px 0 0;color:var(--on-green-soft)}
+.quotes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,22px);align-items:stretch}
+.quotes:empty{display:none}
+.quote{position:relative;display:flex;flex-direction:column;padding:clamp(22px,2.2vw,30px) clamp(20px,2vw,26px) 20px;background:#e9e5db;color:var(--green);border:1px solid rgba(201,178,124,.55);border-radius:var(--r);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.quote::before{content:"\201E";position:absolute;top:-4px;left:18px;font:300 4.5rem/1 var(--font);color:rgba(31,58,45,.16);pointer-events:none}
+.quote:hover{transform:translateY(-3px);box-shadow:0 14px 28px -20px rgba(0,0,0,.6)}
+.quote__text{margin:18px 0 18px;flex:1}
+.quote__text p{margin:0;font-size:.9375rem;line-height:1.65;color:#25382d}
+.quote__by{margin:0;padding-top:14px;border-top:1px solid rgba(31,58,45,.18);font-size:.8125rem;line-height:1.45;color:var(--ink-soft)}
+.quote__name{display:block;font-weight:500;color:var(--green)}
+.quote__src{position:absolute;right:16px;bottom:18px;display:inline-flex;align-items:center;gap:5px;font-size:.75rem;color:var(--ink-soft);text-decoration:none}
+.quote__src svg{width:14px;height:14px}
+.quote__src:hover{color:var(--green)}
+.reviews__more{display:flex;justify-content:center;margin-top:clamp(28px,4vw,44px)}
+@media (max-width:1024px){.quotes{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.quotes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.quote:hover{transform:none}}
+.reviews .quote__text{margin-top:34px}
+.reviews .quote__text p{color:#25382d;max-width:none}
+.reviews .quote__by{color:#4c5650;max-width:none}
+.reviews .quote__by .quote__name{color:var(--green)}
+.quote::before{top:-34px}
