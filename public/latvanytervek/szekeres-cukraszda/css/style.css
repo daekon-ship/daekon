@@ -432,3 +432,19 @@ p{margin:0 0 1em}
 .sub__note{margin-top:28px;font-size:.8125rem;border-left:2px solid var(--pebble);padding-left:12px}
 .ftr__base a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:560px){.grant div{grid-template-columns:1fr}}
+
+/* 15. kör: belépő-választó – a film nem indul némítva */
+.gate{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:calc(var(--hdr) + 16px) var(--pad) 24px;background:rgba(15,32,24,.9);color:#fff;text-align:center}
+.gate[hidden]{display:none}
+.gate__box{max-width:420px}
+.gate__name{margin:0;font-size:clamp(1.35rem,1.2rem + .6vw,1.75rem);font-weight:400;letter-spacing:.05em}
+.gate__since{margin:6px 0 0;font-size:.875rem;letter-spacing:.14em;color:rgba(255,255,255,.75)}
+.gate__since::before,.gate__since::after{content:"";display:inline-block;vertical-align:middle;width:22px;height:1px;background:rgba(201,178,124,.7);margin:0 10px}
+.gate__txt{margin:18px 0 24px;color:rgba(255,255,255,.85);font-size:.9375rem}
+.gate__btns{display:flex;flex-direction:column;align-items:center;gap:12px}
+.gate__btns .btn{min-width:220px}
+.gate__mute{border:0;background:none;color:rgba(255,255,255,.75);font-size:.875rem;text-decoration:underline;text-underline-offset:4px;padding:8px 12px}
+.gate__mute:hover{color:#fff}
+.gate.is-leaving{opacity:0;transition:opacity .5s var(--ease)}
+@media (max-width:760px) and (orientation:portrait){.gate{padding:calc(var(--hdr) + 12px) var(--pad) 20px;background:rgba(15,32,24,.96)}.gate__txt{margin:14px 0 18px}}
+.hero:has(.gate:not([hidden])) .hero__in{visibility:hidden}

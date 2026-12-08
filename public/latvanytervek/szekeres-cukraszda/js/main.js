@@ -55,7 +55,8 @@
   const soundBtn = $("#soundBtn"), vt = $("#vToggle"), hctl = $("#hctl");
   const VOL = 20; // halk háttérhang (0–100)
   const sndBtns = $$("[data-snd]"), sndFloat = $(".sndfloat");
-  let player = null, ready = false, userMuted = false, paused = false, soundOn = false;
+  let player = null, ready = false, userMuted = false, paused = false, soundOn = false, wantSound = false, decided = false;
+  const gate = $("#gate");
   // Az előző verzió szerint: a film 6%-ánál kezdődő, 40 mp-es részlet ismétlődik (benne a film vágásaival)
   const FRAC = parseFloat(heroBox && heroBox.dataset.yt) || 0, SEGLEN = parseFloat(heroBox && heroBox.dataset.seg) || 40;
   let segStart = 0;
@@ -90,6 +91,35 @@
     }, 700);
   };
   const mute = () => { if (!ready) return; try { player.mute(); } catch (_) {} soundOn = false; setSoundUI(); };
+  // A film indítása a látogató választása szerint (felhasználói mozdulatból hívva → hanggal is indulhat)
+  const startFilm = (withSound) => {
+    decided = true; wantSound = withSound;
+    if (!ready) return; // betöltés után az onReady elindítja
+    paused = false; vt.setAttribute("aria-pressed", "false");
+    try {
+      if (withSound) { userMuted = false; player.unMute(); player.setVolume(VOL); }
+      else { userMuted = true; player.mute(); }
+      toStart(); player.playVideo();
+    } catch (_) {}
+    setTimeout(() => {
+      let st = -1, m = true; try { st = player.getPlayerState(); m = player.isMuted(); } catch (_) {}
+      soundOn = withSound && st === 1 && !m;
+      // Ha a böngésző hanggal mégsem engedte (pl. iPhone + YouTube), némítva fusson, a hanggomb marad
+      if (st !== 1) { try { player.mute(); player.playVideo(); } catch (_) {} }
+      setSoundUI();
+    }, 800);
+  };
+  const showGate = () => {
+    if (!gate || decided) return;
+    gate.hidden = false;
+    setTimeout(() => { const b = $("#gateSound"); b && b.focus({ preventScroll: true }); }, 50);
+  };
+  const closeGate = () => { if (!gate || gate.hidden) return; gate.classList.add("is-leaving"); setTimeout(() => { gate.hidden = true; gate.classList.remove("is-leaving"); }, 500); };
+  if (gate) {
+    $("#gateSound").addEventListener("click", () => { closeGate(); startFilm(true); });
+    $("#gateMute").addEventListener("click", () => { closeGate(); startFilm(false); });
+    gate.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeGate(); startFilm(false); } });
+  }
   const loadAPI = () => new Promise((res) => {
     if (window.YT && YT.Player) return res();
     window.onYouTubeIframeAPIReady = res;
@@ -103,17 +133,25 @@
       player = new YT.Player(el, {
         host: "https://www.youtube-nocookie.com",
         videoId: VIDEO_ID,
-        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, origin: location.origin },
+        playerVars: { autoplay: 0, mute: 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, origin: location.origin },
         events: {
           // Lejátszási hiba (pl. letiltott beágyazás): a zöld háttér marad, a vezérlők eltűnnek
           onError: () => { ready = false; hctl.hidden = true; heroBox.classList.remove("is-on"); },
           onReady: (e) => {
             ready = true;
             const f = e.target.getIframe(); f.setAttribute("tabindex", "-1"); f.title = "Szekeres Cukrászda – film";
-            e.target.mute();
-            if (calcStart()) toStart();
-            if (reduce) { paused = true; heroBox.classList.add("is-on"); vt.setAttribute("aria-pressed", "true"); } else e.target.playVideo();
-            hctl.hidden = false; sndBtns.forEach((b) => (b.hidden = false)); mbar.classList.add("has-snd"); setSoundUI();
+            calcStart();
+            hctl.hidden = false; sndBtns.forEach((b) => (b.hidden = false)); mbar.classList.add("has-snd");
+            if (decided) { startFilm(wantSound); return; }
+            if (reduce) { showGate(); return; }
+            // 1. kísérlet: rögtön hanggal (ahol a böngésző engedi, pl. visszatérő látogató Chrome-ban)
+            e.target.unMute(); e.target.setVolume(VOL); toStart(); e.target.playVideo();
+            setTimeout(() => {
+              if (decided) return;
+              let ok = false; try { ok = player.getPlayerState() === 1 && !player.isMuted(); } catch (_) {}
+              if (ok) { decided = true; soundOn = true; setSoundUI(); }
+              else { try { player.pauseVideo(); } catch (_) {} showGate(); }
+            }, 1600);
           },
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.PLAYING && !heroBox.classList.contains("is-on")) {
@@ -135,7 +173,9 @@
     const firstGesture = (e) => {
       if (e.target.closest && (e.target.closest("#soundBtn") || e.target.closest("#vToggle") || e.target.closest("[data-snd]"))) return;
       if (e.type === "keydown" && e.key === "Escape") return;
-      if (!reduce && !userMuted && !soundOn) unmute();
+      if (e.target.closest && e.target.closest("#gate")) return;
+      if (!gate.hidden) return;
+      if (decided && !reduce && !userMuted && !soundOn) unmute();
     };
     // Csak a böngésző által „engedélynek” számító események: kattintás, érintés vége, billentyű
     ["click", "touchend", "keydown"].forEach((t) => addEventListener(t, firstGesture, { passive: true, capture: true }));
@@ -154,7 +194,7 @@
     });
     // Ha némítva fut és kiment a képből: szünet (hanggal tovább szól görgetés közben is)
     if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => {
-      if (!ready || paused || soundOn) return;
+      if (!ready || !decided || paused || soundOn) return;
       try { en.isIntersecting ? player.playVideo() : player.pauseVideo(); } catch (_) {}
     }).observe(heroBox);
   } else if (soundBtn) {

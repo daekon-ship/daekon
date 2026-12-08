@@ -1,5 +1,13 @@
 # Szekeres Cukrászda – látványterv
 
+## 15. kör (2026.12.08.) – a film nem indul némítva
+- **1. lépés:** a lejátszó betöltés után megpróbálja rögtön hanggal indítani a filmet (20% hangerő, a 40 mp-es részlet elejétől). Ha 1,6 mp múlva hanggal szól, kész.
+- **2. lépés:** ha a böngésző nem engedi (első látogatás, Firefox, Safari, iPhone), a film megáll, és a nyitóképen megjelenik a „Belépés zenével” / „Zene nélkül” választó. Kattintásra a film a részlet elejétől indul, a választott módon. Az Esc a „Zene nélkül”-lel egyenértékű.
+- **Tartalék:** ha a böngésző a kattintás után sem enged hangot (pl. iPhone + YouTube-beágyazás), a film némítva fut, és a hanggombbal lehet próbálkozni. Biztos megoldás erre a saját MP4 fájl.
+- Csökkentett mozgás beállításnál nincs automatikus indítás, csak a választó jelenik meg.
+- Háttér: Chrome – hanggal csak felhasználói mozdulat vagy magas Media Engagement Index után; Safari – hangos lejátszáshoz mozdulat kell; Firefox – alapból tiltja a hangos automatikus lejátszást.
+
+
 ## 14. kör (2026.12.08.)
 - **Vélemények:** jóváhagyott idézet még nincs, ezért a szekció kompakt sáv lett: „Vélemények a Facebookon” cím és „Vélemények megnyitása” gomb (facebook.com/szekerescukraszda/reviews). Az „Akik már jártak nálunk” sor kikerült, a sáv 120–135 px magas. A `#velemenyek` horgony és a 8 kártyás rács (`ol.quotes`) megmaradt, kártyák nélkül a rács rejtve van.
 - **Nyitvatartás:** a „Hol talál minket?” szakaszban a cím mellett (mobilon alatta) „Nyitvatartás” blokk van, benne „Aktuális nyitvatartás” Facebook-link és a telefonszám. Megerősített nyitvatartás nincs, ezért időpont nem szerepel. Közvetlenül alatta az „Útvonaltervezés” és a „Hívás” gomb.
