@@ -36,6 +36,17 @@
   const phoneDd = $("#phone-dd");
   if (phoneDd && D.phone) phoneDd.innerHTML = `<a href="tel:${esc(D.phone.replace(/[^\d+]/g, ""))}">${esc(D.phone)}</a>`;
 
+  /* Logókoncepció kipróbálása: index.html?logo=1…5 (csak bemutató) */
+  const LOGOS = { 1: "tabla", 2: "egy-vonal", 3: "utvonal", 4: "lendulet", 5: "tipografikus" };
+  const lp = new URLSearchParams(location.search).get("logo");
+  if (LOGOS[lp]) {
+    const f = `arculat/logo-${lp}-${LOGOS[lp]}-sotet.svg`;
+    $$(".brand").forEach((b) => { b.innerHTML = `<img class="brand__img" src="${f}" alt="HONOSÍTÁS A-tól Z-ig">`; });
+    const fb = $(".ftr__brand .brand__plate"); if (fb) fb.outerHTML = `<img class="brand__img brand__img--ftr" src="${f}" alt="">`;
+    const ic = $('link[rel="icon"]'); if (ic) ic.href = `arculat/favicon-${lp}-${LOGOS[lp]}.svg`;
+    $$('a[href^="#"]').forEach((a) => { if (a.closest(".brand")) a.href = "?logo=" + lp + "#fooldal"; });
+  }
+
   /* ---------- 2. Fejléc, mobilmenü, aktív menüpont ---------- */
   const burger = $("#burger"), nav = $("#nav"), hdrEl = $("#hdr");
   const setMenu = (open) => {
