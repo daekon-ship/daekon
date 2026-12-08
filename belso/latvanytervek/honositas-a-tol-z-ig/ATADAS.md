@@ -96,3 +96,9 @@ GSAP, Three.js, WebGL, React Bits, HorizonX – nem kellett és nem is szerepel.
 ## 11. Bekérendő az ügyféltől
 
 Telefonszám · pontos szolgáltatási kör · működési terület · van-e ügyfélfogadás · logó (vagy jóváhagyás az ideiglenes jelhez) · saját fotók · valós, közölhető vélemények · alapítás/tapasztalat megerősítése · árazási logika · adatkezelési adatok (tárhely, feldolgozók).
+
+## Arculat (2026.12.08.)
+- Logó V1 (5 irány): elutasítva, fájlok: logo-v1/.
+- Logó V2 (10 irány): logo.html, arculat/v2/, ?logo=1..10.
+- Kiválasztva: 3. Rendszám-szóvédjegy és 4. Út → kidolgozott csomag: arculat.html, arculat/vegleges/ (színes/fekete/fehér változatok, névjegy-PDF 90×50+2 mm kifutó RGB-ben, FB-profilkép és -borító). Generátorok: _logo/build2.py, build3.py, pack.py.
+- Nyomda előtt: CMYK-konverzió és próbanyomat; a névjegyen a telefonszám helyőrző.
