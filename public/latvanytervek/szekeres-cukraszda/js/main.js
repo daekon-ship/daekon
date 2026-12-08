@@ -111,8 +111,7 @@
   };
   const showGate = () => {
     if (!gate || decided) return;
-    gate.hidden = false;
-    setTimeout(() => { const b = $("#gateSound"); b && b.focus({ preventScroll: true }); }, 50);
+    gate.hidden = false; // nem modális: a nyitókép és az oldal közben is használható
   };
   const closeGate = () => { if (!gate || gate.hidden) return; gate.classList.add("is-leaving"); setTimeout(() => { gate.hidden = true; gate.classList.remove("is-leaving"); }, 500); };
   if (gate) {
@@ -127,7 +126,14 @@
     document.head.appendChild(s);
   });
 
+  const heroEl = $(".hero");
+  // Tartalék: ha a film nem töltődik be (letiltott YouTube, hálózat, adatkímélés), a nyitókép
+  // a háttérfotóra (ha van, .has-poster) vagy egy rövidebb, nyugodt zöld felületre vált
+  const noFilm = () => { if (!heroEl) return; heroEl.classList.add("no-film"); if (gate) gate.hidden = true; if (hctl) hctl.hidden = true; };
+  if (heroBox && heroBox.dataset.poster) { heroBox.style.setProperty("--poster", `url("${heroBox.dataset.poster}")`); heroEl.classList.add("has-poster"); }
+  if (!heroBox || saveData) noFilm();
   if (heroBox && !saveData) {
+    setTimeout(() => { if (!ready) noFilm(); }, 8000);
     loadAPI().then(() => {
       const el = document.createElement("div"); heroBox.appendChild(el);
       player = new YT.Player(el, {
@@ -136,9 +142,9 @@
         playerVars: { autoplay: 0, mute: 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, origin: location.origin },
         events: {
           // Lejátszási hiba (pl. letiltott beágyazás): a zöld háttér marad, a vezérlők eltűnnek
-          onError: () => { ready = false; hctl.hidden = true; heroBox.classList.remove("is-on"); },
+          onError: () => { ready = false; heroBox.classList.remove("is-on"); noFilm(); },
           onReady: (e) => {
-            ready = true;
+            ready = true; heroEl.classList.remove("no-film");
             const f = e.target.getIframe(); f.setAttribute("tabindex", "-1"); f.title = "Szekeres Cukrászda – film";
             calcStart();
             hctl.hidden = false; sndBtns.forEach((b) => (b.hidden = false)); mbar.classList.add("has-snd");
@@ -172,9 +178,11 @@
     // Első felhasználói mozdulatra bekapcsol a hang (ha nem némította le saját maga)
     const firstGesture = (e) => {
       if (e.target.closest && (e.target.closest("#soundBtn") || e.target.closest("#vToggle") || e.target.closest("[data-snd]"))) return;
-      if (e.type === "keydown" && e.key === "Escape") return;
+      if (e.type === "keydown" && e.key === "Escape" && !gate.hidden) { closeGate(); startFilm(false); return; }
+      if (e.type === "keydown" && ["Escape", "Tab", "Shift", "Alt", "Control", "Meta"].includes(e.key)) return;
       if (e.target.closest && e.target.closest("#gate")) return;
-      if (!gate.hidden) return;
+      // Ha a választó látszik, de a látogató máshová kattint: zenével indul (ezt kérte az ügyfél), a választó eltűnik
+      if (!gate.hidden) { closeGate(); startFilm(true); return; }
       if (decided && !reduce && !userMuted && !soundOn) unmute();
     };
     // Csak a böngésző által „engedélynek” számító események: kattintás, érintés vége, billentyű

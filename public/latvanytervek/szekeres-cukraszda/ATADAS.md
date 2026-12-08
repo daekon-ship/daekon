@@ -1,5 +1,15 @@
 # Szekeres Cukrászda – látványterv
 
+## 17. kör (2026.12.08.) – küldés előtti minőségellenőrzés
+- **Zene-választó nem takar:** a „Zenével / Zene nélkül” most kis panel a nyitókép jobb alsó sarkában (telefonon a nyitószöveg alatt). A cím, a gombok és az egész oldal közben is használható. Ha a látogató máshová kattint, a film zenével indul (20%), az Esc vagy a „Zene nélkül” némítva indítja. A 40 mp-es ismétlődés változatlan.
+- **Ha a film nem indul** (YouTube tiltva, hálózati hiba, adatkímélő mód): 8 mp után a nyitókép rövidebb, nyugodt zöld felületre vált, üres sáv nélkül. **Háttérfotó helye kész:** `<div class="vbg vbg--hq" data-poster="img/nyitokep.jpg" …>` – a fotó a film alatt és helyette is látszik. Fotó még nincs: az eredeti oldalon nincs fotó (csak a logó és az EMVA-infoblokk), a Facebookot nem kerüljük meg.
+- **Termékfotók helye kész:** egy kínálati tétel elejére `<img class="board__ph" src="img/kinalat/….jpg" alt="…" width="800" height="600" loading="lazy">`. Csak az ügyféltől kapott fotó kerülhet be.
+- **Logó:** továbbra is az eredeti oldalról töltődik (helyben tárolni ebben a körben nem lehetett, a munkakörnyezet nem éri el a domaint). A 190 px-es PNG Retina kijelzőn kissé lágy – SVG vagy legalább 600 px széles PNG kell az ügyféltől.
+- **Mentes termékek:** új tájékoztató sor: „Az összetevőkről és az allergénekről vásárlás előtt a pultnál vagy telefonon adunk tájékoztatást.” Egyeztetendő: a „cukormentes” jelölés (1924/2006/EK: legfeljebb 0,5 g cukor/100 g; különben „hozzáadott cukor nélkül”), a „gluténmentes” (828/2014/EU: legfeljebb 20 mg/kg, közös műhelyben keresztszennyeződés-kockázat), és hogy a pultnál írásos allergéntájékoztató elérhető-e (1169/2011/EU).
+- **Történet:** a nemzedékeknél az évszám a kiemelt elem, a bal oszlop gépen görgetéskor a helyén marad, sötétebb és nagyobb szöveg (16 px, 1,75 sorköz, max. 62 karakter).
+- **Apróságok:** 320–360 px-en a hero-gombok teljes szélesek (a telefonszám nem törik), a „3 nemzedék” nem törik, a térkép felirata nem a rajzolt vonalakon ül.
+- **Tesztek:** 7 szélesség (320–1920), funkcióteszt 14/14, zene/videó-teszt 18/18 (szimulált lejátszóval), linkek, telefonszám, horgonyok ellenőrizve.
+
 ## 16. kör (2026.12.08.) – évszám-szalag, díjpecsét, hibajavítás
 - **Évszám-szalag** a Történet elején: 1929, 1947, 1965, 1968, 1971, 1999, 2011, 2020, 2023, 2025 (csak a forrásokkal igazolt évek). Gépen egy sorban, tableten két sorban, telefonon függőleges lista. A vonal görgetéskor rajzolódik ki.
 - **Díjpecsét** a Fagylalt tételen: „1999 · Az év fagylaltja”.

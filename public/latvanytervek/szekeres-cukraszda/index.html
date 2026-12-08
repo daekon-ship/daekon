@@ -96,15 +96,11 @@
       <a class="btn btn--ghost" href="tel:+36205058077"><svg><use href="#i-phone"/></svg>+36 20 505 8077</a>
     </div>
   </div>
-  <div class="gate" id="gate" role="dialog" aria-modal="false" aria-labelledby="gateTitle" hidden>
-    <div class="gate__box">
-      <p class="gate__name" id="gateTitle">Szekeres Cukrászda</p>
-      <p class="gate__since">Mohács, 1965 óta</p>
-      <p class="gate__txt">A cukrászdáról készült filmünk zenével a legszebb.</p>
-      <div class="gate__btns">
-        <button class="btn btn--light" type="button" id="gateSound"><svg><use href="#i-sound"/></svg>Belépés zenével</button>
-        <button class="gate__mute" type="button" id="gateMute">Zene nélkül</button>
-      </div>
+  <div class="gate" id="gate" role="group" aria-labelledby="gateTitle" hidden>
+    <p class="gate__txt" id="gateTitle">A filmünk zenével szól.</p>
+    <div class="gate__btns">
+      <button class="btn btn--light btn--sm" type="button" id="gateSound"><svg><use href="#i-sound"/></svg>Zenével</button>
+      <button class="gate__mute" type="button" id="gateMute">Zene nélkül</button>
     </div>
   </div>
   <div class="hctl" id="hctl" hidden>
@@ -138,7 +134,7 @@
         <li><h3>Klasszikus sütemények</h3><p>A vendégek ma is a régi kedvenceket keresik a legjobban: keleti csemege, lúdláb, párizsi csúcs. A sütemények és a fagylalt alapreceptjein évtizedek óta nem változtattunk.</p></li>
         <li><h3>Dani kedvence</h3><p>A ház saját süteménye: főzött vaníliakrém tejszínnel lazítva, karamellás piskótán, a tetején eperpürével.</p></li>
         <li><h3>Fagylalt <span class="seal" title="1999-ben a vanília- és karamellfagylalttal">1999 · Az év fagylaltja</span></h3><p>Főzött fagylalt, gyümölcsből. A vanília és a karamell a két alapíz: 1999-ben ezzel a kettővel nyertük meg az év fagylaltja versenyt, és ma is ugyanúgy készítjük őket.</p></li>
-        <li><h3>Mentes termékek</h3><p>Gluténmentes, laktózmentes, tejmentes, tejfehérje-mentes és cukormentes süteményt és fagylaltot is készítünk. Hogy aznap éppen mi kapható, arról telefonon érdeklődjön: <a href="tel:+36205058077">+36 20 505 8077</a>.</p></li>
+        <li><h3>Mentes termékek</h3><p>Készítünk gluténmentes, laktózmentes, tejmentes, tejfehérje-mentes és cukormentes süteményt és fagylaltot is. Hogy aznap mi kapható, telefonon érdeklődjön: <a href="tel:+36205058077">+36 20 505 8077</a>.</p><p class="board__note">Az összetevőkről és az allergénekről vásárlás előtt a pultnál vagy telefonon adunk tájékoztatást.</p></li>
         <li><h3>Alkalmi torta, rendezvény</h3><p>Születésnapra, esküvőre, családi ünnepre rendelésre készítünk tortát és süteményt. Hívjon minket, és megbeszéljük, milyen legyen.</p></li>
         <li><h3>Kávé helyben</h3><p>A 2025-ben megújult vendégtérben le is lehet ülni egy kávéra és egy szelet süteményre.</p></li>
       </ul>
@@ -176,7 +172,7 @@
         </div>
       </li>
       <li class="gen">
-        <div class="gen__meta"><p class="gen__n">Harmadik nemzedék</p><p class="gen__y">ma</p></div>
+        <div class="gen__meta"><p class="gen__n">Harmadik nemzedék</p><p class="gen__y">Ma</p></div>
         <div class="gen__body">
           <h3>Szekeres Attila és Szekeres Dániel</h3>
           <p>Attila két fia vitte tovább a hagyományt. A céget ma Szekeres Dániel vezeti. Gyerekként hétvégenként a műhelyben keverte a krémeket és a fagylaltot. Később Pécsen tanult vendéglátást, pincér-, szakács- és cukrászvizsgát tett, és több telet Svájcban és Ausztriában dolgozott.</p>
