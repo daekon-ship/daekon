@@ -25,7 +25,7 @@ Aloldalak: `impresszum.html`, `adatkezeles.html` (tervezetek, jelölt hiányokka
 | Pezsgőarany | #C2A578 (sötéten) · szövegként világoson: #7A5F34 (5,5:1) |
 | Törtfehér / papír | #F7F5EF / #EFEBE1 · kártya #FCFBF8 |
 | Szöveg | #26332F (12:1) · halvány #56665F |
-| Címsor | Cormorant Garamond 500–600 (+ dőlt), mérsékelt méret: H1 max. 3,55rem, H2 max. 2,6rem |
+| Címsor | Lora 500–600 (+ dőlt), mérsékelt méret: H1 max. 2,9rem, H2 max. 2,15rem. (2026.12.09.: a Cormorant Garamond túl vékony volt mobilon – az ügyfél/DAEKON elutasította, lecserélve; a logók is Lorával újrarajzolva.) |
 | Szöveg | Manrope 400–700, 16–17 px |
 Betűk helyben (`fonts/`, SIL OFL 1.1, licencfájlokkal). Lekerekítés 2 px, nincs színátmenet, nincs üveghatás, nincs kártyarács-ismétlés.
 Térköz: szekciók `clamp(72px, 9vw, 128px)`, tartalomszélesség 1200 px, margó `clamp(20px, 5vw, 48px)`.

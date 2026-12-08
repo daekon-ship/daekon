@@ -5,7 +5,7 @@ from glyphs import text_path, bounds
 OUT='/home/claude/daekon/public/latvanytervek/g-factor/arculat/'
 os.makedirs(OUT, exist_ok=True)
 GREEN='#142D29'; GREEN2='#244B40'; GOLD='#C2A578'; GOLD_D='#8A6D3F'; IVORY='#F7F5EF'; INK='#26332F'
-COR='cormorant-var.woff'; MAN='manrope-var.woff'
+COR='lora-var.woff'; MAN='manrope-var.woff'
 
 def svg(w,h,body,title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}" role="img" aria-labelledby="t">'
@@ -14,7 +14,7 @@ def save(name, s):
     open(OUT+name,'w').write(s)
 
 # ---------- 1. GF monogram ----------
-MONO=dict(gw=560, fw=520, gs=78, fs=62, fdx=0.72, fdy=0.0, gap=3.6)
+MONO=dict(gw=600, fw=560, gs=64, fs=52, fdx=0.88, fdy=0.0, gap=3.6)
 def monogram(fg, accent, uid, ring=True, size=100, **kw):
     p=dict(MONO); p.update(kw)
     S=p['gs']; FS=p['fs']
@@ -45,7 +45,7 @@ for nm,fg,ac,bg in [('vilagos',GREEN,GOLD_D,None),('sotet',IVORY,GOLD,None)]:
 # lockup: monogram + wordmark (used in header)
 def lockup(fg, ac, sub, uid, h=56):
     m=monogram(fg,ac,uid,ring=True,size=h)
-    wd,ww=text_path(COR,600,'G-Factor',h*0.5,h+h*0.26,h*0.53)
+    wd,ww=text_path(COR,600,'G-Factor',h*0.42,h+h*0.26,h*0.52)
     sd,sw=text_path(MAN,600,'KÖNYVELÉS · GÖDÖLLŐ',h*0.135,h+h*0.27,h*0.80,tracking=h*0.034)
     w=h+h*0.26+max(ww,sw)+2
     return w, m+f'<path d="{wd}" fill="{fg}"/><path d="{sd}" fill="{sub}"/>'
@@ -62,7 +62,7 @@ save('favicon.svg', svg(100,100,fav,'G-Factor'))
 
 # ---------- 2. Typographic wordmark ----------
 def wordmark(fg, ac, sub, h=60):
-    S=h*0.78
+    S=h*0.66
     gd,gw=text_path(COR,600,'G',S,0,h*0.66)
     # champagne rule instead of hyphen
     rx=gw+h*0.06; rw=h*0.2
@@ -100,7 +100,7 @@ print('ok', sorted(os.listdir(OUT)))
 # mobile logo: ring-monogram + name, no tagline
 def mobile(fg, ac, uid, h=40):
     m=monogram(fg,ac,uid,ring=True,size=h)
-    wd,ww=text_path(COR,600,'G-Factor',h*0.56,h+h*0.22,h*0.66)
+    wd,ww=text_path(COR,600,'G-Factor',h*0.47,h+h*0.22,h*0.65)
     return h+h*0.22+ww+1, m+f'<path d="{wd}" fill="{fg}"/>'
 for nm,fg,ac in [('vilagos',GREEN,GOLD_D),('sotet',IVORY,GOLD)]:
     w,b=mobile(fg,ac,'M'+nm)

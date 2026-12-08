@@ -21,7 +21,7 @@ Futtatva: `_forras/qa.py`, `_forras/audit.py`, `_forras/perf.py` a `public/` map
 - prefers-reduced-motion: iratlapok átlátszósága 1, rejtett felúszó elem: 0.
 - JavaScript nélkül: rajz látható (1), GYIK-válaszok nyitva: True, túlcsordulás 0 px, demó-jelzés: True.
 - Hiányzó horgony: 0 · H1: 1 db · sütik: 0 · localStorage: 0.
-- Betöltött betűk: Cormorant Garamond normal, Cormorant Garamond italic, Manrope normal.
+- Betöltött betűk: Lora normal, Lora italic, Manrope normal. (2026.12.09-i betűcsere után újrafuttatva: 10 szélesség, 0 konzolhiba, 0 px túlcsordulás, 0 kontraszthiba.)
 - Aloldalak (impresszum, adatkezelés, logók) 320 és 1440 px: HTTP 200, 0 konzolhiba, 0 px túlcsordulás, 0 hibás kép.
 - Éles mód szimulálva (`demoMode: false`): bemutató sáv, jóváhagyásra váró szolgáltatások, e-mail/telefon/székhely, fejlesztői jelölések rejtve; GYIK online-válasza az általános szöveg.
 
