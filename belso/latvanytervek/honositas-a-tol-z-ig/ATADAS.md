@@ -103,3 +103,10 @@ Telefonszám · pontos szolgáltatási kör · működési terület · van-e üg
 - Kiválasztva: 3. Rendszám-szóvédjegy és 4. Út → kidolgozott csomag: arculat.html, arculat/vegleges/ (színes/fekete/fehér változatok, névjegy-PDF 90×50+2 mm kifutó RGB-ben, FB-profilkép és -borító). Generátorok: _logo/build2.py, build3.py, pack.py.
 - Nyomda előtt: CMYK-konverzió és próbanyomat; a névjegyen a telefonszám helyőrző.
 - Végleges logó (2026.12.08.): 4. „Út” V3 – tömör A-sziluett, belső háromszög = út, perspektivikus felezővonal, kék célvonal; szóvédjegy Hanken Grotesk, az í ékezete kék útszaggatás. Generátor: _logo/build4.py. Kitéve: fejléc (img/logo-sotet.svg), lábléc (img/logo-jel-sotet.svg), favicon (img/favicon.svg), jogi oldalak. A 3. irány archiválva: logo-03-archiv/.
+
+## 2026-12-08 – bemutató előtti javítás
+- Telefonszám (az ügyfél levele alapján): 06 30 309 8301 – fejléc, nyitókép, mobil alsó sáv, kapcsolat, GYIK, JSON-LD.
+- Szolgáltatások az ügyfél felsorolása szerint; teljes körű ügyintézés kiemelve; „Autóbehozatal és autókereskedelem” kivéve.
+- Ajánlatkérő V3: ügytípus szerinti mezők (átírás / rendszámpótlás külföldi adatok nélkül kitölthető), nincs adatküldés.
+- Kompaktabb oldal: mobil ~12 500 → ~9 650 px, asztali ~8 300 → ~6 750 px; GYIK 10 → 6.
+- QA: 293 funkcionális ellenőrzés (honosítási és rendszámpótlási példa végigkattintva), 11 szélesség, 0 hiba, 0 túlcsordulás.
