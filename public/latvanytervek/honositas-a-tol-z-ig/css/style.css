@@ -16,7 +16,7 @@
   --f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --wrap:1200px; --gut:clamp(20px,4.5vw,56px);
-  --sec:clamp(88px,10vw,148px);
+  --sec:clamp(52px,6.2vw,96px);
   --hdr:72px;
   --ease:cubic-bezier(.22,.8,.24,1);
 }
@@ -381,8 +381,9 @@ p{margin:0 0 1em}
 /* ---------- mobil CTA-sáv ---------- */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(16,21,29,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line-d);transform:translateY(110%);transition:transform .35s var(--ease);display:none}
 .mbar .btn{width:100%}
+@media (max-width:760px){.mbar .btn{flex:1 1 0}.mbar .mbar__tel{flex:0 0 38%;color:var(--paper);border-color:rgba(247,248,250,.36)}}
 .mbar.is-on{transform:none}
-@media (max-width:760px){ .mbar{display:block} body{padding-bottom:0} .ftr{padding-bottom:calc(100px + env(safe-area-inset-bottom))} }
+@media (max-width:760px){ .mbar{display:flex;gap:10px} body{padding-bottom:0} .ftr{padding-bottom:calc(100px + env(safe-area-inset-bottom))} }
 
 /* ---------- mozgás (Motion) – kezdőállapotok csak JS-sel ---------- */
 .js.motion-ok [data-reveal]{opacity:0;transform:translateY(18px)}
@@ -443,3 +444,74 @@ p{margin:0 0 1em}
 .brand__img--ftr{height:30px}
 .ftr__logo{width:40px;height:40px;flex:0 0 40px}
 @media (max-width:520px){.brand__img{height:38px}}
+
+/* kiemelt (első) szolgáltatás */
+.svc__item--lead{background:var(--white);border:1px solid var(--line-l);border-left:3px solid var(--blue);padding:28px 24px;margin:0 0 8px;grid-template-columns:44px 52px minmax(0,1.1fr) minmax(0,1.4fr)}
+.svc__item--lead h3{font-size:clamp(1.2rem,1.05rem + .5vw,1.5rem)}
+.svc__badge{display:inline-block;vertical-align:3px;margin-left:8px;font:600 10.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue);padding:4px 6px;border-radius:2px;white-space:nowrap}
+.svc__body p{margin:0;color:var(--txt-soft);font-size:16px}
+.svc__tags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.svc__tags li{font-size:13px;color:var(--txt);background:var(--paper2);border-radius:2px;padding:5px 9px}
+@media (max-width:860px){.svc__item--lead{padding:22px 16px;grid-template-columns:44px 1fr}.svc__item .svc__body{grid-column:2}.svc__badge{display:table;margin:8px 0 0}}
+
+/* ügyválasztó: két oszlop asztalon */
+.choice--grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice--grid label{display:flex}
+.choice--grid span{height:100%}
+@media (max-width:560px){.choice--grid{grid-template-columns:1fr}}
+
+/* ---- Kompakt ritmus (2026-12-08) ---- */
+.sec-head{margin-bottom:clamp(24px,3vw,40px)}
+.situ__list li{padding:clamp(18px,2.2vw,28px) clamp(16px,2vw,28px)}
+.svc__item{padding:18px 0}
+.svc__item--lead{padding:22px 22px}
+.checklist li{padding:12px 0}
+.docs__body{gap:clamp(24px,4vw,56px)}
+.regado h3{margin-bottom:14px}.regado__f{margin-bottom:16px}.regado__f li{padding:9px 0}
+.stop{padding-top:34px}.stop__k{margin-bottom:8px}.stop h3{margin-bottom:8px}
+.about__copy h2{margin-bottom:16px}
+@media (min-width:901px){.about__in{grid-template-columns:minmax(0,3fr) minmax(0,7fr)}}
+.ftr{padding-top:40px}
+@media (max-width:900px){
+  .about__art{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .situ__list li{padding:14px 0}
+  .svc__item{padding:14px 0}
+  .svc__n{display:none}
+  .svc__item--lead{padding:18px 14px}
+  .svc__item p,.svc__body p{font-size:15px}
+  .stop{padding:0 0 22px}
+  .stop p{font-size:15px}
+  .checklist small{font-size:14px}
+  .regado{padding:22px 18px}
+  .ftr__in{gap:18px}
+  .ftr{padding-top:32px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:560px){
+  .choice--grid{gap:8px}
+  .choice--grid span{padding:11px 14px 11px 44px;min-height:48px}
+  .choice--grid small{display:none}
+  .choice--grid span::before{top:15px}
+}
+@media (min-width:1024px){
+  .svc__list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  .svc__list > .svc__item:not(.svc__item--lead){grid-template-columns:44px minmax(0,1fr);gap:6px 16px;align-items:start}
+  .svc__list > .svc__item:not(.svc__item--lead) .svc__ico{grid-row:1/span 3;margin-top:0}
+  .svc__list > .svc__item:not(.svc__item--lead) > *:not(.svc__ico){grid-column:2}
+  .svc__list > .svc__item:not(.svc__item--lead) .svc__n{display:none}
+  .svc__item--lead{grid-column:1/-1}
+}
+
+/* Hívás gombok */
+.ico-tel{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;margin-right:8px}
+.btn{align-items:center}
+.hdr__tel{padding:10px 14px;min-height:44px;font-size:14px;margin-right:-8px;white-space:nowrap;color:var(--paper);border-color:rgba(247,248,250,.36)}
+.hdr__tel .ico-tel{margin-right:7px}
+.nav .nav__tel{margin-top:10px;background:transparent;border:1px solid rgba(247,248,250,.36)!important}
+.contact .contact__q{color:var(--paper);border-color:rgba(247,248,250,.36)}
+@media (max-width:1299px){ .hdr__tel-n{display:none} .hdr__tel .ico-tel{margin-right:0} .hdr__tel{padding:10px 12px} }
+@media (max-width:520px){ .hdr__tel{display:inline-flex} }
+.nav a{white-space:nowrap}
+@media (min-width:1101px) and (max-width:1199px){ .nav a{padding-left:9px;padding-right:9px} .hdr__in{gap:12px} }

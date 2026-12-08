@@ -22,16 +22,22 @@
     muszaki: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><path d="M4 16h2M18 16h2M12 8V6"/>',
     eredetiseg: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5h5"/>',
     kormanyablak: '<path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9"/><path d="M3 20h18"/>',
-    kereskedelem: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>'
+    kereskedelem: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+    teljes: '<path d="M4 18h16"/><path d="M6 18l4-12h4l4 12"/><path d="M12 8v2M12 13v2"/>',
+    vamolas: '<path d="M3 9l9-5 9 5v10H3z"/><path d="M8 19v-6h8v6"/><path d="M8 16h8"/>',
+    atiras: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+    rendszam: '<rect x="2.5" y="7" width="19" height="10" rx="1.5"/><path d="M6 7v10"/><path d="M15 10l-4 4M11 10l4 4"/>'
   };
   const icon = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || ICONS.honositas}</svg>`;
   const list = $("#svc-list");
   if (list && Array.isArray(D.services)) {
     list.innerHTML = D.services.map((s, i) =>
-      `<li class="svc__item"><span class="svc__ico">${icon(s.id)}</span><span class="mono svc__n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`
+      `<li class="svc__item${s.lead ? " svc__item--lead" : ""}"><span class="svc__ico">${icon(s.id)}</span><span class="mono svc__n">${String(i + 1).padStart(2, "0")}</span>` +
+      `<h3>${esc(s.title)}${s.lead ? ' <span class="svc__badge">Fő szolgáltatás</span>' : ""}</h3><div class="svc__body"><p>${esc(s.text)}</p>` +
+      (Array.isArray(s.tags) ? `<ul class="svc__tags">${s.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "") + `</div></li>`
     ).join("");
   }
-  if (D.servicesConfirmed) $$("[data-unconfirmed]").forEach((n) => n.remove());
+  if (D.servicesConfirmed) $$('[data-unconfirmed="szolgaltatas"]').forEach((n) => n.remove());
   if (D.email) $$(".js-email").forEach((a) => { a.href = "mailto:" + D.email; a.textContent = D.email; });
   const phoneDd = $("#phone-dd");
   if (phoneDd && D.phone) phoneDd.innerHTML = `<a href="tel:${esc(D.phone.replace(/[^\d+]/g, ""))}">${esc(D.phone)}</a>`;
@@ -129,63 +135,70 @@
   /* A mezők JavaScript nélkül le vannak tiltva; csak a sikeres indulás után oldjuk fel őket. */
   const unlock = (f) => $$(".js-lock", f).forEach((fs) => (fs.disabled = false));
 
-  /* ---------- 5. Ajánlatkérő V2 (demó) ---------- */
+  /* ---------- 5. Ajánlatkérő V3 (demó) – az ügytípus dönti el, mely mezők jelennek meg ---------- */
   const form = $("#qf");
   if (form) {
     const steps = $$(".qf__step", form);
     const prog = $$(".qf__prog li", form);
     const bar = $(".qf__bar i", form);
     const next = $("#qf-next"), back = $("#qf-back"), status = $("#qf-status"), done = $("#qf-done");
-    const names = ["Jármű", "Ügyintézés", "Kapcsolat", "Összegzés"];
-    const resz = $("#resz-box");
-    const kat = $("#kat");
+    const names = ["Ügy", "Részletek", "Kapcsolat", "Összegzés"];
+    const UGY = { honositas: "Külföldi autó honosítása, forgalomba helyezése", vamolas: "Vámolás", atiras: "Átírás",
+      rendszam: "Rendszámpótlás vagy -csere", eredetiseg: "Eredetiségvizsgálat", tanacs: "Még nem tudom, tanácsot kérek" };
+    const IMPORT = ["honositas", "vamolas"];
+    const resz = $("#resz-box"), kat = $("#kat");
+    const ugy = () => ($('input[name="ugy"]:checked', form) || {}).value || "";
+    const shown = (el) => { const b = el.closest("[data-show-for], [data-hide-for]"); return !b || !b.hidden; };
     let cur = 1;
 
-    /* Kategóriafüggő mezők: utánfutónál nincs üzemanyag és teljesítmény */
-    const applyKat = () => {
-      $$("[data-hide-for]", form).forEach((box) => {
-        const hide = box.dataset.hideFor.split("|").includes(kat.value);
-        box.hidden = hide;
-        if (hide) {
-          $$("input, select", box).forEach((f) => { f.value = ""; f.setAttribute("aria-invalid", "false"); });
+    /* Mezők láthatósága: data-show-for = ügytípusok, data-hide-for = járműkategória (pl. utánfutó) */
+    const applyFields = () => {
+      const u = ugy(), k = kat.value;
+      $$("[data-show-for], [data-hide-for]", form).forEach((box) => {
+        const okU = !box.dataset.showFor || box.dataset.showFor.split("|").includes(u);
+        const okK = !box.dataset.hideFor || !box.dataset.hideFor.split("|").includes(k);
+        const hide = !(okU && okK);
+        if (hide && !box.hidden) {
+          $$("input:not([type=radio]):not([type=checkbox]), select", box).forEach((f) => { f.value = ""; f.setAttribute("aria-invalid", "false"); });
+          $$("input[type=checkbox]", box).forEach((c) => (c.checked = false));
+          $$('input[type=radio][name="kor"], input[type=radio][name="rok"]', box).forEach((r) => (r.checked = false));
           $$(".err", box).forEach((e) => (e.textContent = ""));
         }
+        box.hidden = hide;
       });
+      const kor = ($('input[name="kor"]:checked', form) || {}).value;
+      resz.hidden = !(u === "honositas" && kor === "resz");
+      if (resz.hidden) { $$('input[name="resz"]', form).forEach((c) => (c.checked = false)); setErr(null, "resz-err", ""); }
+      $$(".req-imp", form).forEach((s) => (s.hidden = !IMPORT.includes(u)));
     };
-    kat.addEventListener("change", applyKat);
+    kat.addEventListener("change", applyFields);
+    $$('input[name="ugy"], input[name="kor"]', form).forEach((r) => r.addEventListener("change", applyFields));
 
-    /* Teljes körű / egyes lépések / tanács – egymást kizáró választás, a részlépések csak a középsőnél */
-    const applyKor = () => {
-      const k = ($('input[name="kor"]:checked', form) || {}).value;
-      resz.hidden = k !== "resz";
-      if (k !== "resz") { $$('input[name="resz"]', form).forEach((c) => (c.checked = false)); setErr(null, "resz-err", ""); }
+    const groupErr = (name, id, msg) => {
+      setErr(null, id, msg);
+      $$(`input[name="${name}"]`, form).forEach((i) => i.setAttribute("aria-invalid", msg ? "true" : "false"));
+      return !msg;
     };
-    $$('input[name="kor"]', form).forEach((r) => r.addEventListener("change", applyKor));
-
     const rules = {
-      1: () => {
-        const r = [];
+      1: () => groupErr("ugy", "ugy-err", ugy() ? "" : "Kérjük, válassza ki, miben segíthetünk."),
+      2: () => {
+        const u = ugy(), r = [];
+        if (u === "honositas") {
+          const k = $('input[name="kor"]:checked', form);
+          r.push(groupErr("kor", "kor-err", k ? "" : "Kérjük, válasszon: teljes körű ügyintézés vagy egyes lépések."));
+          if (k && k.value === "resz") r.push(groupErr("resz", "resz-err", $$('input[name="resz"]:checked', form).length ? "" : "Jelöljön meg legalább egy lépést."));
+        }
+        if (u === "rendszam") r.push(groupErr("rok", "rok-err", $('input[name="rok"]:checked', form) ? "" : "Kérjük, jelölje meg, mi történt a rendszámtáblával."));
         r.push(setErr(kat, "kat-err", kat.value ? "" : "Kérjük, válassza ki a jármű kategóriáját."));
         r.push(setErr($("#mm"), "mm-err", val("mm").length >= 2 ? "" : "Kérjük, adja meg a márkát és a modellt."));
+        if (IMPORT.includes(u)) r.push(setErr($("#orsz"), "orsz-err", val("orsz").length >= 2 ? "" : "Kérjük, adja meg, melyik országból érkezett a jármű."));
         const y = val("ev");
         r.push(setErr($("#ev"), "ev-err", !y || (/^\d{4}$/.test(y) && +y >= 1900 && +y <= thisYear + 1) ? "" : `Négy számjeggyel adja meg az évet (legfeljebb ${thisYear + 1}), vagy hagyja üresen.`));
-        r.push(setErr($("#orsz"), "orsz-err", val("orsz").length >= 2 ? "" : "Kérjük, adja meg, melyik országból érkezett a jármű."));
-        if (!$("#kw").closest("[hidden]")) {
+        if (shown($("#kw"))) {
           const k = val("kw").replace(",", ".");
           r.push(setErr($("#kw"), "kw-err", !k || (/^\d{1,4}(\.\d)?$/.test(k) && +k >= 1 && +k <= 2000) ? "" : "Számmal adja meg, kW-ban (pl. 85 vagy 85,5), vagy hagyja üresen."));
         }
         return r.every(Boolean);
-      },
-      2: () => {
-        const k = $('input[name="kor"]:checked', form);
-        const okK = setErr(null, "kor-err", k ? "" : "Kérjük, válasszon a három lehetőség közül.");
-        $$('input[name="kor"]', form).forEach((i) => i.setAttribute("aria-invalid", k ? "false" : "true"));
-        let okR = true;
-        if (k && k.value === "resz") {
-          okR = setErr(null, "resz-err", $$('input[name="resz"]:checked', form).length ? "" : "Jelöljön meg legalább egy lépést.");
-          $$('input[name="resz"]', form).forEach((i) => i.setAttribute("aria-invalid", okR ? "false" : "true"));
-        }
-        return okK && okR;
       },
       3: () => {
         const r = [];
@@ -201,23 +214,20 @@
       }
     };
 
-    const korText = () => {
-      const k = ($('input[name="kor"]:checked', form) || {}).value;
-      if (k === "teljes") return "Teljes körű ügyintézés";
-      if (k === "tanacs") return "Még nem tudom, tanácsot kérek";
-      if (k === "resz") return "Egyes lépések: " + $$('input[name="resz"]:checked', form).map((i) => i.value).join(", ");
-      return "–";
-    };
     const buildSummary = () => {
-      const trailer = kat.value === "Utánfutó";
-      const rows = [
-        ["Járműkategória", val("kat")], ["Márka és modell", val("mm")], ["Évjárat", val("ev") || "nincs megadva"],
-        ["Származási ország", val("orsz")],
-        ...(trailer ? [] : [["Üzemanyag", val("uz") || "nincs megadva"], ["Teljesítmény", val("kw") ? val("kw") + " kW" : "nincs megadva"]]),
-        ["Ügyintézés", korText()],
-        ["Külföldi műszaki", ($('input[name="muszaki"]:checked', form) || {}).value || "–"],
-        ["Megjegyzés", val("megj") || "–"], ["Név", val("nev")], ["Telefon", val("tel") || "–"], ["E-mail", val("em") || "–"]
-      ];
+      const u = ugy();
+      const kor = ($('input[name="kor"]:checked', form) || {}).value;
+      const rows = [["Ügy", UGY[u] || "–"]];
+      if (u === "honositas") rows.push(["Ügyintézés", kor === "teljes" ? "Teljes körű" : "Egyes lépések: " + $$('input[name="resz"]:checked', form).map((i) => i.value).join(", ")]);
+      if (u === "rendszam") rows.push(["Mi történt", ($('input[name="rok"]:checked', form) || {}).value || "–"]);
+      rows.push(["Járműkategória", val("kat")], ["Márka és modell", val("mm")]);
+      if (shown($("#rsz"))) rows.push(["Magyar rendszám", val("rsz") || "nincs megadva"]);
+      if (shown($("#orsz"))) rows.push(["Származási ország", val("orsz") || "nincs megadva"]);
+      rows.push(["Évjárat", val("ev") || "nincs megadva"]);
+      if (shown($("#uz"))) rows.push(["Üzemanyag", val("uz") || "nincs megadva"]);
+      if (shown($("#kw"))) rows.push(["Teljesítmény", val("kw") ? val("kw") + " kW" : "nincs megadva"]);
+      if (u === "honositas") rows.push(["Külföldi műszaki", ($('input[name="muszaki"]:checked', form) || {}).value || "–"]);
+      rows.push(["Megjegyzés", val("megj") || "–"], ["Név", val("nev")], ["Telefon", val("tel") || "–"], ["E-mail", val("em") || "–"]);
       $("#qf-sum").innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
     };
 
@@ -236,7 +246,7 @@
       if (motionOk) M.animate(step, { opacity: [0, 1], transform: ["translateY(10px)", "translateY(0px)"] }, { duration: .3, ease: [.22, .8, .24, 1] });
       if (focus) {
         if (form.getBoundingClientRect().top < 60) form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-        const first = n === 4 ? step : $("input:not([type=radio]):not([type=checkbox]), select, textarea, input[type=radio]", step);
+        const first = n === 4 ? step : $("input:checked, input:not([type=radio]):not([type=checkbox]), select, textarea, input[type=radio]", step);
         if (first) first.focus({ preventScroll: true });
       }
     };
@@ -246,7 +256,7 @@
       $("#qf-sum").innerHTML = "";
       $$("[aria-invalid]", form).forEach((f) => f.setAttribute("aria-invalid", "false"));
       $$(".err", form).forEach((e) => (e.textContent = ""));
-      applyKat(); applyKor();
+      applyFields();
     };
     const go = () => {
       if (cur <= 3) {
@@ -278,15 +288,14 @@
         $("#contact-err").textContent = "";
         ["tel", "em"].forEach((id) => { if (!$("#" + id + "-err").textContent) $("#" + id).setAttribute("aria-invalid", "false"); });
       }
-      if (f.name === "kor") { setErr(null, "kor-err", ""); $$('input[name="kor"]', form).forEach((i) => i.setAttribute("aria-invalid", "false")); }
-      if (f.name === "resz") { setErr(null, "resz-err", ""); $$('input[name="resz"]', form).forEach((i) => i.setAttribute("aria-invalid", "false")); }
+      if (["ugy", "kor", "resz", "rok"].includes(f.name)) groupErr(f.name, f.name + "-err", "");
     });
     $("#qf-restart").addEventListener("click", () => {
       done.hidden = true;
       $(".qf__nav", form).hidden = false; $(".qf__prog", form).hidden = false; $(".qf__bar", form).hidden = false;
       show(1);
     });
-    applyKat(); applyKor();
+    applyFields();
     show(1, false);
     unlock(form);
   }
