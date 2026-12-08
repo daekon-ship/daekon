@@ -1,3 +1,4 @@
+import srv; srv.start()
 import asyncio, json, sys
 from playwright.async_api import async_playwright
 BASE="http://localhost:8765/latvanytervek/honositas-a-tol-z-ig/"

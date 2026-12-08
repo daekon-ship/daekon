@@ -1,7 +1,7 @@
 /* HONOSÍTÁS A-tól Z-ig – KÖZPONTI ÜGYFÉLADATOK
    Minden ügyféladat, szolgáltatás és elérhetőség itt módosítható.
    Ami null: még nincs megerősítve, az oldal "egyeztetés alatt" jelzést mutat.
-   Ellenőrizve: 2026-12-07 (lásd RESEARCH.md). */
+   Ellenőrizve: 2026-12-08 (lásd RESEARCH.md). */
 window.HAZ = {
   brand: "HONOSÍTÁS A-tól Z-ig",
   company: "HONOSÍTÁS A-tól Z-ig Szolgáltató és Kereskedelmi Kft.",
@@ -19,18 +19,18 @@ window.HAZ = {
 
   services: [
     { id: "honositas", title: "Külföldi gépjárművek honosítása",
-      text: "Az EU-ból behozott használt autó honosítási eljárásának előkészítése és végigkísérése, a külföldi okmányok átnézésétől kezdve." },
+      text: "Az EGT-ből vagy Svájcból behozott használt autó honosítási eljárásának előkészítése és végigkísérése, a külföldi okmányok átnézésétől kezdve." },
     { id: "forgalomba", title: "Magyarországi forgalomba helyezés",
-      text: "A kormányablakos lépések előkészítése: forgalmi engedély, rendszám, törzskönyv – amikor minden feltétel teljesül." },
+      text: "A kormányablakos lépések előkészítése a forgalmi engedélyig, a törzskönyvig és a magyar rendszámig, amennyiben minden feltétel teljesül." },
     { id: "regado", title: "Regisztrációs adó ügyintézése",
       text: "A NAV-eljárás előkészítése a jármű adatai alapján, hogy a forgalomba helyezés ne ezen akadjon el." },
     { id: "muszaki", title: "Műszaki vizsgával kapcsolatos ügyintézés",
-      text: "Időpont, előkészítés és a vizsgához szükséges papírok – akkor is, ha a külföldi műszaki már lejárt." },
+      text: "Az időszakos vizsgálat előkészítése, ha a külföldi műszaki lejárt, vagy ha a tulajdonos kéri." },
     { id: "eredetiseg", title: "Eredetiségvizsgálattal kapcsolatos ügyintézés",
-      text: "Az előzetes eredetiségvizsgálat megszervezése, amely minden külföldről érkező használt járműnél kötelező lépés." },
+      text: "Az előzetes eredetiségvizsgálat megszervezése, amennyiben az adott jármű esetében szükséges." },
     { id: "kormanyablak", title: "Kormányablakos ügyintézés",
-      text: "Meghatalmazással intézhető okmányirodai ügyek, hogy ne Önnek kelljen sorban állnia." },
+      text: "A kormányablakos ügyek előkészítése, a meghatalmazással intézhető lépésekben." },
     { id: "kereskedelem", title: "Autóbehozatal és autókereskedelem",
-      text: "A cég fő tevékenysége gépjármű-kereskedelem; a behozatal pontos tartalma egyeztetés alatt áll." }
+      text: "A cég fő tevékenysége a gépjármű-kereskedelem; a behozatalhoz kapcsolódó szolgáltatások tartalma egyeztetés alatt áll." }
   ]
 };

@@ -1,6 +1,6 @@
 # HONOSÍTÁS A-tól Z-ig Kft. – kutatási jegyzet (látványterv V1.0)
 
-Ellenőrzés napja: **2026. december 7.** · Készítette: DAEKON (Bartalos Roland megbízásából, Claude)
+Ellenőrzés napja: **2026. december 7.**, jogszabályi rész frissítve: **2026. december 8.** (V1.1) · Készítette: DAEKON (Bartalos Roland megbízásából, Claude)
 Bizonyossági szintek: **MAGAS** = több független hivatalos/adatbázis-forrás egyezik · **KÖZEPES** = egy megbízható forrás vagy sajtóforrás · **ALACSONY** = régi, közvetett vagy ellentmondó adat · **NEM IGAZOLT** = nem találtam nyilvános forrást.
 
 > Magánéleti adatot nem gyűjtöttem. Csak céges, nyilvános adatokkal dolgoztam.
@@ -39,35 +39,39 @@ Források:
 
 ---
 
-## 2. Hatósági háttér (tájékoztató, nem jogi tanács)
+## 2. Hatósági háttér – V1.1 jogszabályi pontosítás (ellenőrizve: 2026. 12. 08.)
 
-| Megállapítás | Forrás | Bizonyosság |
-|---|---|---|
-| A regisztrációs adót a forgalomba helyezés előtt kell megfizetni; a NAV a jármű adatai alapján állapítja meg. | kormanyhivatalok.hu (JM10 ügyleírás), nav.gov.hu | MAGAS |
-| 2025. március 1-jétől a személygépkocsik regisztrációs adója **teljesítmény (kW) alapú**, a korábbi hengerűrtartalom/motortípus helyett; új VPOP_REGADO adatlap. | nav.gov.hu/ado/regisztracios_ado, nav.gov.hu/vam/regisztracios-ado/a-regisztraciosado-eljaras-valtozasai | MAGAS |
-| Az adótételek 2026. január 1-jétől valorizálva változtak (NAV „Adótétel változás 20260101”). Konkrét összeget **nem** teszünk az oldalra, a NAV kalkulátorára mutatunk. | nav.gov.hu, adozona.hu (HÉ 2025/49.) | MAGAS |
-| NAV információs füzet a regisztrációs adóigazgatási eljárásról: 2026. október 1. | adozona.hu | KÖZEPES |
-| 2025. június 1-jétől az EU-ból származó használt járművek honosítását a hatóság által engedélyezett (magán) vizsgálóállomások is végezhetik (kb. 1400 hely a korábbi 26 helyett). | Telex (2025.05.16., 06.26.), Pénzcentrum, Economx, 168/2025. Korm. rendelet indoklása (njt.hu) | MAGAS |
-| A változással megszűnt az a feltétel, hogy a külföldi műszaki vizsgának még érvényesnek kell lennie; lejárt külföldi műszaki mellett is indítható a honosítás, de forgalomban csak érvényes magyar műszakival lehet részt venni. | Telex 2025.05.16., Pénzcentrum 2025.05.16., HVG 2025.02.27. | KÖZEPES (sajtó; jogszabályi szöveget részletesen nem elemeztem) |
-| Harmadik (EU-n kívüli) országból származó járműnél vámokmány is szükséges; egyedi forgalomba helyezési engedély kellhet. | kormanyhivatalok.hu – JM07 ügyleírás | MAGAS |
-| Külföldről származó használt jármű első forgalomba helyezéséhez: külföldi forgalmi engedély/törzskönyv, tulajdonjogot igazoló okirat (adásvételi szerződés/számla), műszaki adatlap, eredetiségvizsgálat, regadó-igazolás, KGFB. | kormanyhivatalok.hu, R-Carnet, Automoli, Telex 2025.02.27. | MAGAS (összegezve) |
-| Az eljárás helyszínei: vizsgálóállomás (honosítás / műszaki), eredetiségvizsgáló, NAV (regadó), kormányablak (forgalomba helyezés). Keszthelyi járás: Gyenesdiás, Hévíz, Keszthely ugyanahhoz a járáshoz tartozik. | kormanyhivatalok.hu (Zala) | MAGAS |
+Tájékoztató összefoglaló, nem jogi tanács. A hatályos szöveget a Nemzeti Jogszabálytárban (njt.jog.gov.hu) a weboldal élesítése előtt újra meg kell nézni.
 
-**Szándékosan kihagyva az oldalról:** minden konkrét hatósági díj (gyakran változik – pl. műszaki vizsga díja 2025 februárjában emelkedett), ügyintézési határidő-ígéret, „1 nap alatt” típusú állítás.
+| # | Állítás az oldalon | Hivatalos forrás | Ellenőrizve | Bizonyosság |
+|---|---|---|---|---|
+| J1 | A honosítás új szabályai a Magyar Közlöny 2025/77. számában **2025. június 26-án** jelentek meg (168/2025. (VI. 26.) Korm. rendelet, 18/2025. (VI. 26.) ÉKM rendelet), **2025. július 1-jén** léptek hatályba. | 168/2025. Korm. rendelet 13. § (1) („kihirdetését követő 5. napon”); mvvsz.hu 39. hírlevél; nit.hu | 2026.12.08. | MAGAS |
+| J2 | A honosítás a hatósági vizsgálóállomáson, az országos lefedettséget biztosító vizsgálóállomáson (Magyar Autóklub) és a **közlekedési hatóság által engedélyezett vizsgálóállomáson** is elvégezhető, az engedélyében szereplő járműkategóriákban. | 5/1990. (IV. 12.) KöHÉM rendelet (ER) 4/C. § (5) – njt.jog.gov.hu/jogszabaly/1990-5-20-5E; kormanyhivatalok.hu JM04 ügyleírás (2025.07.31.) | 2026.12.08. | MAGAS |
+| J3 | Kivételek – engedélyezett (külső) állomás **nem** honosíthat, ha: a) a járművet az EK-típusjóváhagyott kivitelhez képest átalakították; b) a műszaki bizonyítvány vagy a vizsgáló tagállam nyilvános rendszerében a vizsgálati adat nem érhető el; c) ER 4/C. § (2)–(3) szerinti, illetve az EGT-n kívül nyilvántartott, 1186/2009/EK rendelet szerinti személyes ingóságként behozott jármű; d) 1999.12.31. előtt forgalomba helyezett jármű COC és gyártói adattábla nélkül. | ER 4/C. § (5a); JM04 ügyleírás | 2026.12.08. | MAGAS (a pontok szövegét a JM04 összefoglalójából és az NJT-kivonatból rögzítettem) |
+| J4 | Lejárt külföldi műszaki: a honosítási szemlén kívül **időszakos vizsgálatot** kell végezni, ha a származási országban kiadott műszaki bizonyítvány lejárt, vagy ha a tulajdonos kéri. A műszaki adatlapon a következő vizsga határideje a származási országban megállapított érvényességgel egyező, de legfeljebb az ER 11. § (3) szerinti idő. | ER 4/C. § (8)–(9) (18/2025. ÉKM rendelettel módosítva); JM04 | 2026.12.08. | MAGAS |
+| J5 | A V1.0 GYIK „forgalomban csak érvényes magyar műszakival lehet részt venni” általánosítását **töröltem**: a honosításkor a származási országbeli érvényesség elfogadható, lejárt vizsgánál az időszakos vizsgálat kötelező. | ER 4/C. § (8)–(9); JM04 „Egyéb tudnivalók” | 2026.12.08. | MAGAS |
+| J6 | A honosítási eljárás az **EGT** valamely államában (EU-tagállamok + Izland, Liechtenstein, Norvégia), **továbbá Svájcban** használtan vásárolt járműre vonatkozik. Harmadik országból jellemzően vámkezelés + egyedi forgalomba helyezés; egyedi esetek (pl. 1186/2009/EK szerinti személyes ingóság) eltérhetnek. | kormanyhivatalok.hu JM04 rövid leírás; JM07 (egyedi forgalomba helyezés) | 2026.12.08. | MAGAS |
+| J7 | Külföldi forgalmi engedély: harmonizált okmánynál az **I. rész, és ha kiállították, a II. rész** – ezeket a forgalomba helyezéskor bevonják; nem harmonizált okmánynál az eredeti vagy a kiállító hatóság által hitelesített másolat. Harmadik országnál forgalmi + törzskönyv (ha kiadták) eredetiben vagy hitelesített másolatban, hiteles fordítással. | magyarorszag.hu / KEKKH ügyleírás „Használt jármű forgalomba helyezése”; kormanyhivatal.hu járműigazgatási tájékoztató | 2026.12.08. | KÖZEPES–MAGAS (a forrás részben archív ügyleírás; élesítés előtt a kormányablak aktuális ügyleírásával egyeztetendő) |
+| J8 | Idegen nyelvű tulajdonjog-igazoló okiratnál **hiteles fordítás szükséges lehet** (az oldalon feltételesen fogalmazva). | KEKKH archív ügyleírás | 2026.12.08. | KÖZEPES |
+| R1 | A regisztrációs adó mértékét 2025. március 1-jétől személygépkocsinál a **teljesítmény (kW), a környezetvédelmi osztály és az első forgalomba helyezés időpontja** határozza meg. | NAV információs füzet 67. „A regisztrációs adóigazgatási eljárás általános szabályai” (2025.03.01.); nav.gov.hu/ado/regisztracios_ado | 2026.12.08. | MAGAS |
+| R2 | 2026. január 1-jétől az alapösszeg **45 000 Ft → 47 000 Ft** (KSH júliusi fogyasztóiár-index 4,3%, ezer forintra kerekítve, Rega. tv. melléklet I. rész). | NAV: „Regisztrációs adó – 2026. január 1-jétől változnak az adótételek” (2025.12.17.) | 2026.12.08. | MAGAS |
+| R3 | Az alapösszeg **nem** a fizetendő adó: alapösszeg × (kW és környezetvédelmi osztály szerinti szorzó) × az avultatás szerinti csökkentés. | NAV információs füzet 67.; Rega. tv. melléklet I–II. rész (szorzótáblák a weboldalon szándékosan nem szerepelnek) | 2026.12.08. | MAGAS (a képlet szerkezete); a szorzótáblát nem közöljük |
+| R4 | Mentesség: tisztán elektromos (5E) és nulla emissziós (5Z) besorolású gépkocsi után nem kell regisztrációs adót fizetni. 2025.01.01-től az 5N és 5P kód a regadó-adatlapon nem használható. | NAV információs füzet 67. | 2026.12.08. | MAGAS |
+| R5 | NAV-hivatkozások működnek: nav.gov.hu/ado/regisztracios_ado és nav.gov.hu/ugyfeliranytu/kalkulatorok/regisztracios-ado-kalkulator (a kalkulátor oldala a személygépkocsi- és motorkalkulátorra mutat). | saját ellenőrzés | 2026.12.08. | MAGAS |
+| E1 | Eredetiségvizsgálat: a V1.0 „minden külföldről érkező használt járműnél kötelező” mondata **törölve**; helyette: „…megszervezése, amennyiben az adott jármű esetében szükséges.” | ügyféli utasítás (V1.1 javítócsomag) | 2026.12.08. | – |
+| D1 | Konkrét hatósági díjat továbbra sem közlünk (pl. a JM04 szerinti 11 100 Ft-os honosítási díj csak itt, belső jegyzetként szerepel). | JM04 | 2026.12.08. | MAGAS |
 
-Források:
+Hivatalos források:
+- https://njt.jog.gov.hu/jogszabaly/1990-5-20-5E (5/1990. KöHÉM rendelet, hatályos szöveg)
+- https://kormanyhivatalok.hu/sites/default/files/2025-09/jm04_valtozas.pdf (JM04 Honosítási eljárás, 2025.07.31.)
+- https://kormanyhivatalok.hu/ugyek/jarmuvek-egyedi-forgalomba-helyezesi-engedelyenek-kiadasa (JM07)
 - https://nav.gov.hu/ado/regisztracios_ado
-- https://nav.gov.hu/vam/regisztracios-ado/a-regisztraciosado-eljaras-valtozasai
-- https://adozona.hu/jogtar/497937_NAV_kozlemeny_HE_2025_49_2026_valorizalt
-- https://kormanyhivatalok.hu/ugyek/jarmuvek-egyedi-forgalomba-helyezesi-engedelyenek-kiadasa
-- https://kormanyhivatalok.hu/sites/default/files/2025-07/jm10.pdf
-- https://telex.hu/belfold/2025/06/26/honositasi-eljaras-valtozas-vizsgaallomas-magyar-kozlony
-- https://telex.hu/belfold/2025/05/16/muszaki-vizsga-honositas-auto-kilometerszamlalo-manipulacio-europai-bizottsag-epitesi-es-kozlekedesi-miniszterium
-- https://www.penzcentrum.hu/auto/20250516/fontos-szabalyt-vezetnek-be-juniustol-a-muszaki-vizsgaknal-ez-minden-autost-erint-1178901
-- https://njt.jog.gov.hu/jogszabaly/2025-168-20-22
-- https://kormanyhivatalok.hu/kormanyhivatalok/zala/megye/ugyfelszolgalat/zalaegerszeg-8900-21
+- https://nav.gov.hu/pfile/file?path=/ado/regisztracios_ado/regisztracios-ado--2026.-januar-1-jetol-valtoznak-az-adotetelek
+- https://nav.gov.hu/pfile/file?path=%2Fugyfeliranytu%2Fnezzen-utana%2Finf_fuz%2F2025%2F67.-A-regisztracios-adoigazgatasi-eljaras-altalanos-szabalyai-2025.-03.01
+- https://nav.gov.hu/ugyfeliranytu/kalkulatorok/regisztracios-ado-kalkulator
+Másodlagos (megerősítő) források: mvvsz.hu 39. hírlevél, nit.hu, jogkodex.hu (18/2025. ÉKM, 168/2025. Korm.), economx.hu, telex.hu.
 
----
+Nem sikerült: a Magyar Közlöny 2025/77. PDF-jét és az njt.hu 18/2025. ÉKM oldalát közvetlenül megnyitni (a letöltés hibát adott); a szövegeket az NJT hatályos ER-kivonatából, a kormányhivatali JM04 ügyleírásból és a jogkodex.hu-n közölt rendeletszövegből egyeztettem.
 
 ## 3. Konkurenciaelemzés (13 oldal)
 
@@ -107,6 +111,10 @@ Keresési volumen-adatbázishoz nincs hozzáférésem, ezért **nem közlök sz�
 Javasolt későbbi aloldal-struktúra: `/szolgaltatasok/auto-honositas/`, `/szolgaltatasok/forgalomba-helyezes/`, `/szolgaltatasok/regisztracios-ado/`, `/nemet-auto-honositasa/`, `/autohonositas-keszthely/` (csak igazolt működési terület esetén).
 
 ---
+
+## 4/b. Bizalomépítés – újraellenőrzés (2026.12.08.)
+
+A cégnév, ügyvezető, székhely, cégjegyzékszám, adószám a V1.0 forrásai szerint változatlan. Új nyilvános telefonszámot, Facebook-/Instagram-oldalt, Google Cégprofilt, logót vagy ügyfélvéleményt **nem találtam** (keresés: cégnév, rövid név, „Kálóczi Tamás” + autó, honositas a-tol z-ig). Magánéleti adatot nem gyűjtöttem.
 
 ## 5. Az ügyféltől bekérendő
 
