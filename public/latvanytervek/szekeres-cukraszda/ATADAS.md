@@ -1,5 +1,11 @@
 # Szekeres Cukrászda – látványterv
 
+## 16. kör (2026.12.08.) – évszám-szalag, díjpecsét, hibajavítás
+- **Évszám-szalag** a Történet elején: 1929, 1947, 1965, 1968, 1971, 1999, 2011, 2020, 2023, 2025 (csak a forrásokkal igazolt évek). Gépen egy sorban, tableten két sorban, telefonon függőleges lista. A vonal görgetéskor rajzolódik ki.
+- **Díjpecsét** a Fagylalt tételen: „1999 · Az év fagylaltja”.
+- **Görgetéses megjelenés** a kínálatnál, nemzedékeknél, a régi árnál és a mai teendőknél (Motion inView). Csökkentett mozgásnál nincs animáció; 4 mp után minden látható elem biztosan megjelenik.
+- **Hibajavítás:** a 13. körben a „Mentes termékek” tétel címe elveszett, és a térkép-gombostű ikonja (főoldal és pályázati aloldal) hibás jelölést kapott. Mindhárom javítva.
+
 ## 15. kör (2026.12.08.) – a film nem indul némítva
 - **1. lépés:** a lejátszó betöltés után megpróbálja rögtön hanggal indítani a filmet (20% hangerő, a 40 mp-es részlet elejétől). Ha 1,6 mp múlva hanggal szól, kész.
 - **2. lépés:** ha a böngésző nem engedi (első látogatás, Firefox, Safari, iPhone), a film megáll, és a nyitóképen megjelenik a „Belépés zenével” / „Zene nélkül” választó. Kattintásra a film a részlet elejétől indul, a választott módon. Az Esc a „Zene nélkül”-lel egyenértékű.

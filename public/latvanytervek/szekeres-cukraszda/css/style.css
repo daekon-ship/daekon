@@ -448,3 +448,27 @@ p{margin:0 0 1em}
 .gate.is-leaving{opacity:0;transition:opacity .5s var(--ease)}
 @media (max-width:760px) and (orientation:portrait){.gate{padding:calc(var(--hdr) + 12px) var(--pad) 20px;background:rgba(15,32,24,.96)}.gate__txt{margin:14px 0 18px}}
 .hero:has(.gate:not([hidden])) .hero__in{visibility:hidden}
+
+/* 16. kör: évszám-szalag, díjpecsét, finom görgetéses megjelenés */
+.tl{list-style:none;margin:0 0 clamp(40px,5vw,64px);padding:0;display:grid;grid-template-columns:repeat(10,1fr);position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:34px;height:1px;background:var(--green);opacity:.35;transform-origin:left;transform:scaleX(var(--tl,1))}
+.tl li{position:relative;padding:0 6px 0 0}
+.tl li::before{content:"";position:absolute;left:0;top:29px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid var(--green)}
+.tl li:nth-child(3)::before,.tl li:nth-child(6)::before,.tl li:nth-child(10)::before{background:var(--green)}
+.tl__y{display:block;font-weight:500;color:var(--green);font-size:1rem;line-height:1.2}
+.tl__t{display:block;margin-top:26px;font-size:.8125rem;line-height:1.35;color:var(--ink-soft)}
+@media (max-width:1024px){
+  .tl{grid-template-columns:repeat(5,1fr);row-gap:28px}
+  .tl::before{display:none}
+  .tl li{border-top:1px solid rgba(31,58,45,.3);padding-top:10px}
+  .tl li::before{top:-6px}
+  .tl__t{margin-top:4px}
+}
+@media (max-width:560px){
+  .tl{grid-template-columns:1fr;row-gap:0;padding-left:18px;border-left:1px solid rgba(31,58,45,.35)}
+  .tl li{border-top:0;padding:0 0 14px;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline}
+  .tl li::before{left:-24px;top:5px}
+  .tl__t{margin:0;font-size:.875rem}
+}
+.seal{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 9px;border:1px solid rgba(201,178,124,.7);border-radius:999px;font-size:.6875rem;font-weight:500;letter-spacing:.04em;color:var(--brass);white-space:nowrap}
+.js-motion [data-rv],.js-motion [data-rv-kids] > *{opacity:0}

@@ -212,6 +212,28 @@
     $("#map").replaceChildren(f);
   });
 
+  /* Görgetéses megjelenés: pultkártya, évszám-szalag, nemzedékek – egyszer, visszafogottan */
+  if (M && !reduce) {
+    const ease = [0.22, 0.61, 0.36, 1];
+    $$("[data-rv]").forEach((el) => M.inView(el, () => {
+      M.animate(el, { opacity: [0, 1], transform: ["translateY(18px)", "translateY(0px)"] }, { duration: 0.8, ease });
+    }, { amount: 0.15 }));
+    $$("[data-rv-kids]").forEach((el) => M.inView(el, () => {
+      M.animate([...el.children], { opacity: [0, 1], transform: ["translateY(14px)", "translateY(0px)"] }, { duration: 0.7, delay: M.stagger(0.12), ease });
+    }, { amount: 0.1 }));
+    const tl = $(".tl");
+    if (tl) {
+      tl.style.setProperty("--tl", 0);
+      [...tl.children].forEach((li) => (li.style.opacity = 0));
+      M.inView(tl, () => {
+        M.animate(0, 1, { duration: 1.4, ease, onUpdate: (v) => tl.style.setProperty("--tl", v) });
+        M.animate([...tl.children], { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0px)"] }, { duration: 0.5, delay: M.stagger(0.1, { startDelay: 0.15 }), ease });
+      }, { amount: 0.3 });
+    }
+    // Biztonsági háló: ami 4 mp után is láthatatlan és a képen van, megjelenik
+    setTimeout(() => $$("[data-rv],[data-rv-kids] > *,.tl > li").forEach((el) => { if (getComputedStyle(el).opacity === "0" && el.getBoundingClientRect().top < innerHeight) el.style.opacity = 1; }), 4000);
+  }
+
   /* Nyitómozdulat: a felirat a film fölött úszik be */
   if (M && !reduce) {
     M.animate($$(".hero [data-hero]"), { opacity: [0, 1], transform: ["translateY(12px)", "translateY(0px)"] }, { duration: 0.9, delay: M.stagger(0.12, { startDelay: 0.3 }), ease: [0.22, 0.61, 0.36, 1] });
