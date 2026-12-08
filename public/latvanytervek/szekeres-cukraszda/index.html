@@ -202,16 +202,11 @@
        <a class="quote__src" href="[az ajánlás linkje vagy https://www.facebook.com/szekerescukraszda/reviews]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
      </li>
 -->
-<section class="reviews" id="velemenyek" aria-labelledby="rev-title">
-  <div class="wrap">
-    <div class="reviews__head">
-      <h2 id="rev-title">Vendégeink mondták</h2>
-      <p>Akik már jártak nálunk.</p>
-    </div>
+<section class="reviews reviews--compact" id="velemenyek" aria-labelledby="rev-title">
+  <div class="wrap reviews__row">
+    <h2 id="rev-title">Vélemények a Facebookon</h2>
     <ol class="quotes" id="quotes"></ol>
-    <div class="reviews__more">
-      <a class="btn btn--light" href="https://www.facebook.com/szekerescukraszda/reviews" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>További vélemények a Facebookon</a>
-    </div>
+    <a class="btn btn--light" href="https://www.facebook.com/szekerescukraszda/reviews" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Vélemények megnyitása</a>
   </div>
 </section>
 
@@ -220,12 +215,18 @@
   <div class="wrap visit__grid">
     <div class="visit__card">
       <h2 id="contact-title">Hol talál minket?</h2>
-      <address>
-        <p class="visit__addr">7700 Mohács,<br>Dózsa György utca 2.</p>
-        <p class="visit__near">A belvárosban, a buszpályaudvarral szemben.</p>
-        <p><a class="visit__tel" href="tel:+36205058077">+36 20 505 8077</a></p>
-      </address>
-      <p class="visit__hours">A nyitvatartást a Facebook-oldalunkon találja, vagy hívjon minket.</p>
+      <div class="visit__info">
+        <address>
+          <p class="visit__lbl">Cím</p>
+          <p class="visit__addr">7700 Mohács,<br>Dózsa György utca 2.</p>
+          <p class="visit__near">A belvárosban, a buszpályaudvarral szemben.</p>
+        </address>
+        <div class="visit__open">
+          <p class="visit__lbl">Nyitvatartás</p>
+          <p><a class="visit__fb" href="https://www.facebook.com/szekerescukraszda/" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Aktuális nyitvatartás</a></p>
+          <p class="visit__tel-row"><a class="visit__tel" href="tel:+36205058077">+36 20 505 8077</a></p>
+        </div>
+      </div>
       <div class="visit__btns">
         <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Szekeres%20Cukr%C3%A1szda%2C%20Moh%C3%A1cs%2C%20D%C3%B3zsa%20Gy%C3%B6rgy%20u.%202" target="_blank" rel="noopener"><svg><use href="#i-route"/></svg>Útvonaltervezés</a>
         <a class="btn btn--line" href="tel:+36205058077"><svg><use href="#i-phone"/></svg>Hívás</a>
@@ -270,7 +271,7 @@
     </div>
   </div>
   <div class="wrap ftr__base">
-    <p>© Szekeres Cukrászda, Szekeres Finomságok Kft.</p>
+    <p>© Szekeres Cukrászda, Szekeres Finomságok Kft. · <a href="palyazat.html">Pályázat</a></p>
     <p>Látványterv, DAEKON. Zárt bemutató.</p>
   </div>
 </footer>

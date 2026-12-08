@@ -1,5 +1,13 @@
 # Szekeres Cukrászda – látványterv
 
+## 14. kör (2026.12.08.)
+- **Vélemények:** jóváhagyott idézet még nincs, ezért a szekció kompakt sáv lett: „Vélemények a Facebookon” cím és „Vélemények megnyitása” gomb (facebook.com/szekerescukraszda/reviews). Az „Akik már jártak nálunk” sor kikerült, a sáv 120–135 px magas. A `#velemenyek` horgony és a 8 kártyás rács (`ol.quotes`) megmaradt, kártyák nélkül a rács rejtve van.
+- **Nyitvatartás:** a „Hol talál minket?” szakaszban a cím mellett (mobilon alatta) „Nyitvatartás” blokk van, benne „Aktuális nyitvatartás” Facebook-link és a telefonszám. Megerősített nyitvatartás nincs, ezért időpont nem szerepel. Közvetlenül alatta az „Útvonaltervezés” és a „Hívás” gomb.
+- **Pályázat:** új aloldal (`palyazat.html`), a lábléc alsó sorából linkelve. Tartalma a jelenlegi oldal „Pályázat” menüpontja alapján készült: kedvezményezett, felhívás és kód, projektazonosító, összeg, mérték, tervezett befejezés, a beszerzések listája, valamint az EMVA infoblokk (a régi oldalról hivatkozva, link: agriculture.ec.europa.eu). Az aloldal is `noindex`.
+- **Az infoblokk elhelyezése:** a projekt dokumentumait (támogatói okirat, tájékoztatási kötelezettségek) nem láttuk. A régi oldalon az infoblokk a főoldalon, a menü alatt jelenik meg. Élesítés előtt a tulajdonossal ellenőrizni kell, hogy a főoldalon is kötelező-e kitenni.
+- **Ellenőrzés:** 390 és 1440 px. A Vélemények menüpont a szekcióhoz ugrik, az aloldalról is. A Pályázat link az aloldalra visz. A Facebook-, telefon- és útvonaltervező-linkek célja helyes. A 15 nézet hibátlan, JS-hiba 0, funkcionális teszt 14/14.
+
+
 ## 13. kör (2026.12.07.) – „Vendégeink mondták”
 - **Új vélemény-szekció:** cím „Vendégeink mondták”, alcím „Akik már jártak nálunk.”, alul „További vélemények a Facebookon” gomb. A vélemények saját HTML-tartalomként jelennek meg: nincs Facebook-szkript, süti vagy bejelentkezés, így inkognitóban és reklámblokkolóval is működik.
 - **Rács:** gépen 4×2, tableten 2×4, telefonon 1×8. Nincs carousel, az egy sorban lévő kártyák egyforma magasak. A rácsot 8 tesztkártyával 320–1920 px-en ellenőriztem (a tesztadat nem került fel).
