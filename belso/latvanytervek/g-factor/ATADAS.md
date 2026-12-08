@@ -1,0 +1,81 @@
+# G-Factor – látványterv V1.0 · átadás
+
+- **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/g-factor/
+- **Logókoncepciók:** https://daekon-ship.github.io/daekon/latvanytervek/g-factor/logo.html
+- **Forrás:** `public/latvanytervek/g-factor/` (build nélküli statikus oldal) · belső anyagok: `belso/latvanytervek/g-factor/`
+- **Állapot:** látványterv, `noindex, nofollow`, bemutató üzemmód. Éles domainre semmi nincs telepítve.
+
+## Igazolt adatok (forrás: megbízás, 2026.12.08-i ügyfél-e-mail, nyilvános cégadatok)
+Márkanév G-Factor · G-Factor Kereskedelmi és Szolgáltató Kft. · kapcsolattartó Gaál Éva Nikoletta · alapítás 2020.02.20. · székhely 2100 Gödöllő, Ligeti Juliska utca 19. · adószám 27341410-2-13 · cégjegyzékszám 13-09-204371 · tevékenység: **könyvelés**, személyesen végzi.
+A cégadatbázisban szereplő mérnöki tevékenység szándékosan nem jelenik meg.
+
+## Koncepció: „Főkönyv”
+Szerkesztett, magazinszerű oldal. Vezérmotívumok: főkönyvi hajszálvonalak, római számozott elvek, a könyvelői **kettős összegzővonal** (a szólogóban és a nyitóképen is).
+Nyitókép: saját SVG-csendélet (nem fotó, nem AI-kép) – betöltéskor a szétcsúszott iratlapok rendezett köteggé igazodnak = „Rendezett pénzügyek”.
+
+### Szekciók
+1. Bemutató sáv (csak demó módban) · 2. Fejléc (logó, 5 menüpont, kiemelt CTA; mobilon teljes képernyős, fókuszcsapdás menü, Esc-re zár) · 3. Nyitó (H1 „Könyvelés Gödöllőn / Rendezett pénzügyek. Nyugodtabb vállalkozás.”, 2 CTA, 2 tény) · 4. Ahogyan dolgozom (4 elv – szándékként, nem garanciaként) · 5. Szolgáltatások (Könyvelés kiemelve; 6 további kategória konfigurálható, jóváhagyásig „Jóváhagyásra vár”) · 6. Bemutatkozás (Gaál Éva középpontban, portréhely, kitalált szakmai múlt nélkül; a 2020 csak cégbejegyzés) · 7. Együttműködés menete (3 lépés) · 8. GYIK (5 kérdés, akadálymentes harmonika) · 9. Kapcsolat (cégadatok, jelölt elérhetőségek, demó ajánlatkérő) · 10. Lábléc (cégadatok, impresszum, adatkezelés, logók).
+Aloldalak: `impresszum.html`, `adatkezeles.html` (tervezetek, jelölt hiányokkal), `logo.html`.
+
+## Arculat
+| Token | Érték |
+|---|---|
+| Mély erdőzöld | #142D29 (fő) · mélyebb: #0F2420 (lábléc, sáv) |
+| Másodlagos zöld | #244B40 |
+| Pezsgőarany | #C2A578 (sötéten) · szövegként világoson: #7A5F34 (5,5:1) |
+| Törtfehér / papír | #F7F5EF / #EFEBE1 · kártya #FCFBF8 |
+| Szöveg | #26332F (12:1) · halvány #56665F |
+| Címsor | Cormorant Garamond 500–600 (+ dőlt), mérsékelt méret: H1 max. 3,55rem, H2 max. 2,6rem |
+| Szöveg | Manrope 400–700, 16–17 px |
+Betűk helyben (`fonts/`, SIL OFL 1.1, licencfájlokkal). Lekerekítés 2 px, nincs színátmenet, nincs üveghatás, nincs kártyarács-ismétlés.
+Térköz: szekciók `clamp(72px, 9vw, 128px)`, tartalomszélesség 1200 px, margó `clamp(20px, 5vw, 48px)`.
+
+## Logók (`public/latvanytervek/g-factor/arculat/`)
+1. **GF monogram – javasolt, ezt használja az oldal.** A G szára az F szárába fut. `1-monogram-vilagos/sotet.svg`, `1-monogram-fekvo-vilagos/sotet.svg` (fejléc/lábléc), `1-monogram-mobil-vilagos/sotet.svg`, `favicon.svg` (+ `img/favicon-32.png`, `img/apple-touch-icon.png`).
+2. Tipográfiai szólogó: `2-szologo-vilagos/sotet.svg`.
+3. Geometrikus embléma (főkönyvi sorokból G): `3-emblema-vilagos/sotet.svg`.
+Mind vektoros körvonal (nem kell hozzá betűkészlet). Generátor: `belso/latvanytervek/g-factor/_forras/logos.py`. **Mindegyik arculati javaslat, nem jóváhagyott márkajelzés.**
+
+## Mozgás (Motion 11.18.2, MIT, helyben)
+| Mi | Kiváltó | Részlet |
+|---|---|---|
+| Iratlapok igazodása | betöltés, egyszer | 4 lap szórt helyzetből (±11°) a végállapotba, 0,12 s lépcsőzés, 1,1 s, `animateMini` (WAAPI) |
+| Összegzővonal + pipa | betöltés, 1,25 s-tól | `stroke-dasharray` rajzolás |
+| Toll | betöltés, 1,0 s | beúszik jobbról lentről |
+| Szekcióelemek | görgetés (`inView`, 25%) | 18 px-es finom felúszás, egyszer |
+A szöveg (LCP) nem animált. `prefers-reduced-motion`: semmi nem mozog. JS/Motion nélkül a végállapot látszik (2,5 s-os biztonsági háló). Nincs scrolljacking, nincs blokkoló betöltő.
+
+## Konfiguráció – minden ügyféljóváhagyásra váró adat: `js/config.js`
+- `demoMode: true` → a jelölések és a jóváhagyásra váró tételek látszanak (jelölve). `false` → csak az `approved: true` tételek jelennek meg (tesztelve).
+- `contact.email / phone / seat` – mind `approved: false`; a székhely nem ügyfélfogadási iroda.
+- `services[]` – 6 kategória, mind `approved: false`. Csak a könyvelés igazolt (HTML-ben).
+- `online`, `faq.online` – online együttműködés csak megerősítés után.
+- `about.portrait` (AVIF/WebP/JPG útvonal), `about.intro` (saját bemutatkozó szöveg).
+
+## Élesítési teendők
+1. `demoMode: false`, jóváhagyott tételek `approved: true`.
+2. `<meta name="robots">` + `googlebot` sor törlése, canonical + `og:url`, strukturált adat bővítése (`SEO.md`).
+3. Valódi űrlapküldés (pl. PHP-mailer a tárhelyen) + a CSP `form-action` módosítása; adatkezelési tájékoztató véglegesítése jogi ellenőrzéssel.
+4. Impresszum: képviselő, elérhetőség, tárhelyszolgáltató.
+5. Ügyfélfotók: AVIF + WebP + JPG, 4:5 portré (min. 1200×1500 px).
+
+## Mi NINCS benne (szándékosan)
+Vélemények, csillagok, ügyfélszám, árak, tapasztalati évek, végzettség/minősítés (mérlegképes, adótanácsadó stb.), garanciák, ingyenes konzultáció, válaszidő-ígéret, országos szolgáltatás, „könyvelőiroda” megnevezés, idegen fotó. Követőkód, süti, külső betöltés (CSP: `connect-src 'none'`, `form-action 'none'`).
+GSAP / Three.js / WebGL / React Bits / HorizonX nem kell és nincs benne.
+
+## Ügyféltől még szükséges
+1. Pontos szolgáltatások (a 6 kategóriából melyik igaz), célcsoport (egyéni vállalkozók, kft.-k, bt.-k, induló vállalkozások?).
+2. Szolgáltatási terület (Gödöllő és környéke? Pest vármegye?), online együttműködés lehetősége.
+3. Van-e személyes ügyfélfogadás, és hol (a székhely nem tüntethető fel irodaként megerősítés nélkül).
+4. Nyilvános e-mail és telefonszám megerősítése (+36 20 384 0027?), melyik e-mail legyen a weboldalon (gfactorkft@gmail.com vagy gaal.evi9@gmail.com).
+5. Saját portré + esetleg munkakörnyezet-fotók.
+6. Saját bemutatkozó szöveg; szakmai háttér/végzettség/nyilvántartási adatok – csak ha szeretné feltüntetni.
+7. Logó: a három koncepcióból melyik, vagy saját meglévő logó / színigény.
+8. GYIK: mit válaszolna a könyvelőváltásra és az online munkára a saját gyakorlata szerint.
+9. Impresszumhoz: a cég képviselője; tárhely/domain terve.
+
+## Ismert korlátok
+- A konkurens oldalakról nem készült képernyőkép (a munkakörnyezet hálózata nem érte el őket) – az elemzés a szöveges tartalmukon alapul (`KUTATAS.md`).
+- A GitHub Pages nyilvános: valódi hozzáférés-korlátozás itt nem lehetséges, csak `noindex`. Védett bemutatóhoz külön, jelszavas hely kell (pl. a DAEKON VPS-en, elszigetelten).
+- A teljesítményt helyben mértem (lassított CPU/hálózat), nem terepi (CrUX) adat.
+- Raszteres kép most csak az OG-kép (JPG) és az ikonok; AVIF/WebP-útvonal az ügyfélfotókhoz előkészítve.

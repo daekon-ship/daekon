@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<title>Logókoncepciók – arculati javaslat | G-Factor</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .lg { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 56px; }
+  .lg__item { border-top: 1px solid var(--green); padding-top: 24px; }
+  .lg__item.is-chosen { border-top-width: 3px; }
+  .lg__meta { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline; }
+  .lg__meta h2 { margin: 0; }
+  .lg__meta .badge { margin: 0; }
+  .lg__item > p { margin-top: 12px; max-width: 44rem; color: var(--muted); }
+  .lg__boards { display: grid; gap: 16px; margin-top: 24px; }
+  .board { display: grid; place-items: center; min-height: 220px; padding: 32px; }
+  .board--light { background: var(--white); border: 1px solid var(--line); }
+  .board--dark { background: var(--green); }
+  .board img { max-height: 120px; width: auto; }
+  .board figcaption { margin-top: 14px; font-size: .8rem; color: var(--muted); }
+  .board--dark figcaption { color: var(--on-dark-2); }
+  .board { margin: 0; }
+  .variants { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 16px; }
+  .variants .board { min-height: 160px; }
+  .variants .board img { max-height: 64px; }
+  .doc__body--wide { max-width: 1100px; }
+  @media (min-width: 768px) { .lg__boards { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="demo-strip" role="note"><p><strong>Arculati javaslat</strong> · egyik logó sem az ügyfél által jóváhagyott, végleges márkajelzés.</p></div>
+<header class="hdr is-scrolled"><div class="hdr__in wrap"><a class="brand" href="./"><img src="arculat/1-monogram-fekvo-vilagos.svg" width="171" height="50" alt="G-Factor – vissza a főoldalra"></a></div></header>
+<main class="doc" id="tartalom">
+  <div class="wrap doc__body doc__body--wide">
+    <a class="back" href="./">← Vissza a látványtervhez</a>
+    <p class="eyebrow">Arculat · V1.0</p>
+    <h1>Három logókoncepció a G-Factornak</h1>
+    <p>Mindhárom saját rajz: a betűformák a Cormorant Garamond és a Manrope (SIL Open Font License 1.1) körvonalaiból készültek, vektorként – a logó futásidejű betűkészlet nélkül is pontos. Színek: mély erdőzöld #142D29, pezsgőarany #C2A578, törtfehér #F7F5EF.</p>
+
+    <ol class="lg">
+      <li class="lg__item is-chosen">
+        <div class="lg__meta"><h2>1. GF monogram</h2><span class="badge">Javasolt – ezt használja a látványterv</span></div>
+        <p>A G vízszintes szára közvetlenül az F szárába fut: a két betű egyetlen jellé kapcsolódik. Az arany F és a vékony arany kör a pezsgőarany részleteket hozza, a zöld G a stabilitást. Klasszikus, személyes és könnyen megjegyezhető – egy egyéni szakember által vitt könyvelő márkához illik a legjobban, és favicon méretben is olvasható.</p>
+        <div class="lg__boards">
+          <figure class="board board--light"><img src="arculat/1-monogram-vilagos.svg" width="120" height="120" alt="GF monogram világos háttéren"><figcaption>Világos háttér</figcaption></figure>
+          <figure class="board board--dark"><img src="arculat/1-monogram-sotet.svg" width="120" height="120" alt="GF monogram sötét háttéren"><figcaption>Sötét háttér</figcaption></figure>
+        </div>
+        <div class="variants">
+          <figure class="board board--light"><img src="arculat/1-monogram-fekvo-vilagos.svg" width="190" height="56" alt="Fekvő logó, világos"><figcaption>Fekvő logó – fejléc</figcaption></figure>
+          <figure class="board board--dark"><img src="arculat/1-monogram-fekvo-sotet.svg" width="210" height="72" alt="Fekvő logó, sötét"><figcaption>Fekvő logó – lábléc</figcaption></figure>
+          <figure class="board board--light"><img src="arculat/1-monogram-mobil-vilagos.svg" width="131" height="40" alt="Mobil logó, világos"><figcaption>Mobil logó</figcaption></figure>
+          <figure class="board board--dark"><img src="arculat/1-monogram-mobil-sotet.svg" width="131" height="40" alt="Mobil logó, sötét"><figcaption>Mobil logó, sötét</figcaption></figure>
+          <figure class="board board--light"><img src="arculat/favicon.svg" width="64" height="64" alt="Favicon"><figcaption>Favicon / alkalmazásikon</figcaption></figure>
+        </div>
+      </li>
+
+      <li class="lg__item">
+        <div class="lg__meta"><h2>2. Tipográfiai szólogó</h2></div>
+        <p>A teljes márkanév, a kötőjel helyén egy arany „összegzővonallal”, alatta ritkított KÖNYVELÉS felirat. Elegáns és egyértelmű, de kis méretben (favicon, profilkép) önmagában nem működik – ehhez külön jel kellene.</p>
+        <div class="lg__boards">
+          <figure class="board board--light"><img src="arculat/2-szologo-vilagos.svg" width="189" height="80" alt="G-Factor szólogó világos háttéren"><figcaption>Világos háttér</figcaption></figure>
+          <figure class="board board--dark"><img src="arculat/2-szologo-sotet.svg" width="189" height="80" alt="G-Factor szólogó sötét háttéren"><figcaption>Sötét háttér</figcaption></figure>
+        </div>
+      </li>
+
+      <li class="lg__item">
+        <div class="lg__meta"><h2>3. Geometrikus embléma</h2></div>
+        <p>Főkönyvi sorokból összerakott G: a vonalak rendszerezettséget és pontosságot jeleznek, az arany sor a G szára. Modern és absztrakt, de hidegebb, mint amit a személyes kapcsolattartásra épülő márka kíván – ezért nem ez lett a fő javaslat.</p>
+        <div class="lg__boards">
+          <figure class="board board--light"><img src="arculat/3-emblema-vilagos.svg" width="120" height="120" alt="Geometrikus embléma világos háttéren"><figcaption>Világos háttér</figcaption></figure>
+          <figure class="board board--dark"><img src="arculat/3-emblema-sotet.svg" width="120" height="120" alt="Geometrikus embléma sötét háttéren"><figcaption>Sötét háttér</figcaption></figure>
+        </div>
+      </li>
+    </ol>
+  </div>
+</main>
+<footer class="ftr"><div class="wrap ftr__base" style="margin-top:0;border-top:0;padding-top:0"><p>Arculati javaslat – nem végleges márkajelzés.</p><p>Tervezte: DAEKON</p></div></footer>
+</body>
+</html>
