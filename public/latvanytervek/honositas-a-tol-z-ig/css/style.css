@@ -438,7 +438,8 @@ p{margin:0 0 1em}
 .quote__head{grid-area:head}.qf{grid-area:form}.cb{grid-area:cb;align-self:start}
 @media (max-width:960px){ .quote__in{grid-template-areas:"head" "form" "cb";grid-template-rows:auto} .cb{margin-top:8px} }
 
-/* logókoncepció-előnézet (?logo=N) */
-.brand__img{height:34px;width:auto;display:block}
+/* logó (végleges „Út” jel); ?logo=N előnézetnél is ezt az osztályt használja */
+.brand__img{height:44px;width:auto;display:block}
 .brand__img--ftr{height:30px}
-@media (max-width:520px){.brand__img{height:28px}}
+.ftr__logo{width:40px;height:40px;flex:0 0 40px}
+@media (max-width:520px){.brand__img{height:38px}}

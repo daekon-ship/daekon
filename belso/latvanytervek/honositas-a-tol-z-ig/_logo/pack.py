@@ -42,10 +42,8 @@ p b{{color:#7EA4FF;font-weight:600}}
 </style></head><body><div class="g"></div><div class="w"><img src="file://{A}/{logo}"><h1>Külföldi autóból magyar rendszám.</h1><p>Autóhonosítás és forgalomba helyezés · <b>Gyenesdiás</b></p></div></body></html>"""
 
 JOBS = {
-    "03": dict(front="03-rendszam-sotet.svg", back="03-jel-negyzetes-vilagos.svg", fh=17, cover="03-rendszam-alcim-nelkul-sotet.svg", ch=96,
-               png=["03-rendszam-vilagos.svg", "03-rendszam-sotet.svg", "03-jel-negyzetes-vilagos.svg"], prof="03-ikon.svg"),
-    "04": dict(front="04-ut-allo-sotet.svg", back="04-jel-ut-vilagos.svg", fh=28, cover="04-ut-fekvo-sotet.svg", ch=110,
-               png=["04-ut-fekvo-vilagos.svg", "04-ut-fekvo-sotet.svg", "04-ut-allo-vilagos.svg", "04-jel-ut-vilagos.svg"], prof="04-ikon.svg"),
+    "04": dict(front="04-ut-allo-sotet.svg", back="04-jel-ut-vilagos.svg", fh=28, cover="04-ut-fekvo-sotet.svg", ch=104,
+               png=["04-ut-fekvo-vilagos.svg", "04-ut-fekvo-sotet.svg", "04-ut-allo-vilagos.svg", "04-ut-allo-sotet.svg", "04-jel-ut-vilagos.svg", "04-jel-ut-sotet.svg"], prof="04-ikon.svg"),
 }
 
 async def main():

@@ -102,3 +102,4 @@ Telefonszám · pontos szolgáltatási kör · működési terület · van-e üg
 - Logó V2 (10 irány): logo.html, arculat/v2/, ?logo=1..10.
 - Kiválasztva: 3. Rendszám-szóvédjegy és 4. Út → kidolgozott csomag: arculat.html, arculat/vegleges/ (színes/fekete/fehér változatok, névjegy-PDF 90×50+2 mm kifutó RGB-ben, FB-profilkép és -borító). Generátorok: _logo/build2.py, build3.py, pack.py.
 - Nyomda előtt: CMYK-konverzió és próbanyomat; a névjegyen a telefonszám helyőrző.
+- Végleges logó (2026.12.08.): 4. „Út” V3 – tömör A-sziluett, belső háromszög = út, perspektivikus felezővonal, kék célvonal; szóvédjegy Hanken Grotesk, az í ékezete kék útszaggatás. Generátor: _logo/build4.py. Kitéve: fejléc (img/logo-sotet.svg), lábléc (img/logo-jel-sotet.svg), favicon (img/favicon.svg), jogi oldalak. A 3. irány archiválva: logo-03-archiv/.

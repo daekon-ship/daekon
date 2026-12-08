@@ -56,7 +56,7 @@
 .dl li{padding:8px 0;border-bottom:1px solid var(--line-l);break-inside:avoid}
 .dl a{color:var(--blue);font-size:14.5px;text-decoration:none}
 .dl a:hover{text-decoration:underline}
-.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .sw>div{border:1px solid var(--line-l);border-radius:3px;padding:44px 14px 14px;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
 .sw b{font-size:14px}
 .note{color:var(--txt-soft);font-size:14.5px;max-width:780px;margin-top:14px}

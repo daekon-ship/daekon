@@ -42,7 +42,7 @@
   if (LOGOS[lp]) {
     const nn = String(lp).padStart(2, "0"); const f = `arculat/v2/logo-${nn}-${LOGOS[lp]}-sotet.svg`;
     $$(".brand").forEach((b) => { b.innerHTML = `<img class="brand__img" src="${f}" alt="HONOSÍTÁS A-tól Z-ig">`; });
-    const fb = $(".ftr__brand .brand__plate"); if (fb) fb.outerHTML = `<img class="brand__img brand__img--ftr" src="${f}" alt="">`;
+    const fb = $(".ftr__logo"); if (fb) fb.outerHTML = `<img class="brand__img brand__img--ftr" src="${f}" alt="">`;
     const ic = $('link[rel="icon"]'); if (ic) ic.href = `arculat/v2/jel-${nn}-${LOGOS[lp]}.svg`;
     $$('a[href^="#"]').forEach((a) => { if (a.closest(".brand")) a.href = "?logo=" + lp + "#fooldal"; });
   }
