@@ -1,5 +1,13 @@
 # Szekeres Cukrászda – látványterv
 
+## 18. kör (2026.12.08.) – finomítás
+- A bevezető tényei már nem ismétlik az évszám-szalagot: 1968 óta saját műhely a Bakács utcában · 1999 az év fagylaltja (vanília, karamell) · 3 nemzedék.
+- Kínálati tábla telefonon: egy keret, szélesebb szöveghasáb, nagyobb betű.
+- Térkép-előlap: a rajzolt utcák középen elhalványulnak, a felirat nem ül a vonalakon.
+- Telefonon a lábléc a képernyő aljáig ér (nem marad kavicsszürke csík a mobilsáv alatt).
+- „Ahogy ma dolgozunk”: vékonyabb vonalak, sötétebb, olvashatóbb szöveg.
+- Tesztek: 14/14, zene–videó 18/18, qa 15/15.
+
 ## 17. kör (2026.12.08.) – küldés előtti minőségellenőrzés
 - **Zene-választó nem takar:** a „Zenével / Zene nélkül” most kis panel a nyitókép jobb alsó sarkában (telefonon a nyitószöveg alatt). A cím, a gombok és az egész oldal közben is használható. Ha a látogató máshová kattint, a film zenével indul (20%), az Esc vagy a „Zene nélkül” némítva indítja. A 40 mp-es ismétlődés változatlan.
 - **Ha a film nem indul** (YouTube tiltva, hálózati hiba, adatkímélő mód): 8 mp után a nyitókép rövidebb, nyugodt zöld felületre vált, üres sáv nélkül. **Háttérfotó helye kész:** `<div class="vbg vbg--hq" data-poster="img/nyitokep.jpg" …>` – a fotó a film alatt és helyette is látszik. Fotó még nincs: az eredeti oldalon nincs fotó (csak a logó és az EMVA-infoblokk), a Facebookot nem kerüljük meg.

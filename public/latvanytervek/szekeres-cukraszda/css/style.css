@@ -514,3 +514,22 @@ p{margin:0 0 1em}
 .map__hint{background:var(--stone);padding:4px 10px;border-radius:2px}
 @media not ((max-width:760px) and (orientation:portrait)){.gate{right:max(var(--pad),calc((100% - var(--wrap)) / 2 + var(--pad)));bottom:clamp(40px,7vh,72px)}}
 @media (max-width:360px){.hero__cta .btn{flex:1 1 100%}.intro__facts dt{white-space:nowrap;font-size:1rem}}
+
+/* 18. kör: finomítás – kínálati tábla telefonon, térkép-előlap, lábléc, apró ritmus */
+.map__facade::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,#dcd7cb 35%,rgba(220,215,203,0) 100%);pointer-events:none}
+.map__hint{background:none;padding:0;max-width:30ch;font-size:.75rem}
+.ways li{border-top:1px solid var(--green);padding-top:14px}
+.ways p{color:#3d4640}
+.reviews__row h2,.reviews h2{font-weight:300}
+@media (max-width:760px){
+  .board{padding:28px 20px 24px}
+  .board::before{inset:8px}
+  .board::after{display:none}
+  .board__list li{padding:16px 0}
+  .board__list p{font-size:.9375rem;max-width:none}
+  .board__head h2{font-size:1.375rem}
+  .intro__facts dd{font-size:.8125rem}
+}
+@media (max-width:760px){body{padding-bottom:0}.ftr{padding-bottom:calc(48px + env(safe-area-inset-bottom))}}
+.map__draw{z-index:0}.map__facade::before{z-index:1}.map__pin,.map__load,.map__hint{z-index:2}
+.visit__info{column-gap:clamp(20px,3vw,40px)}
