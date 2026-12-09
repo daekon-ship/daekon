@@ -14,28 +14,21 @@ def save(name, s):
     open(OUT+name,'w').write(s)
 
 # ---------- 1. GF monogram ----------
-MONO=dict(gw=600, fw=560, gs=64, fs=52, fdx=0.88, fdy=0.0, gap=3.6)
+MONO=dict(S=42, w=560, gap=6)
 def monogram(fg, accent, uid, ring=True, size=100, **kw):
-    p=dict(MONO); p.update(kw)
-    S=p['gs']; FS=p['fs']
-    gx,gy0,gx1,gy1,_=bounds(COR,p['gw'],'G',S)
-    fx,fy0,fx1,fy1,_=bounds(COR,p['fw'],'F',FS)
-    # combined width: G from gx.., F starts at G_x + gx1*fdx
-    F_rel = gx1*p['fdx']
-    left = gx; right = max(gx1, F_rel+fx1)
-    G_x = 50-(left+right)/2
-    base = 50-(gy0+gy1)/2
-    F_x = G_x + F_rel
-    F_base = base + p['fdy']
-    gd,_=text_path(COR,p['gw'],'G',S,G_x,base)
-    fd,_=text_path(COR,p['fw'],'F',FS,F_x,F_base)
-    sc=size/100
-    out=f'<g transform="scale({sc:g})">'
-    out+=(f'<defs><mask id="m{uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">'
-          f'<rect width="100" height="100" fill="#fff"/><path d="{fd}" fill="#000" stroke="#000" stroke-width="{p["gap"]}" stroke-linejoin="round"/></mask></defs>')
+    """G és F külön, egyforma magasságban, köztük vékony arany függőleges vonal."""
+    p=dict(MONO); p.update(kw); S=p['S']; w=p['w']; gap=p['gap']
+    gx,gy0,gx1,gy1,_=bounds(COR,w,'G',S); fx,fy0,fx1,fy1,_=bounds(COR,w,'F',S)
+    tot=(gx1-gx)+2*gap+(fx1-fx); x0=50-tot/2; base=50-(gy0+gy1)/2
+    gd,_=text_path(COR,w,'G',S,x0-gx,base)
+    lx=x0+(gx1-gx)+gap
+    fd,_=text_path(COR,w,'F',S,lx+gap-fx,base)
+    out=f'<g transform="scale({size/100:g})">'
     if ring:
         out+=f'<circle cx="50" cy="50" r="47.2" fill="none" stroke="{accent}" stroke-width="1.1"/>'
-    out+=f'<path d="{gd}" fill="{fg}" mask="url(#m{uid})"/><path d="{fd}" fill="{accent}"/>'
+    out+=(f'<path d="{gd}" fill="{fg}"/>'
+          f'<rect x="{lx-0.6:.2f}" y="{base+gy0-3:.2f}" width="1.2" height="{gy1-gy0+6:.2f}" fill="{accent}"/>'
+          f'<path d="{fd}" fill="{accent}"/>')
     return out+'</g>'
 
 for nm,fg,ac,bg in [('vilagos',GREEN,GOLD_D,None),('sotet',IVORY,GOLD,None)]:

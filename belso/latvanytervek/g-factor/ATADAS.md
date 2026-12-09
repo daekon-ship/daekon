@@ -31,7 +31,7 @@ Betűk helyben (`fonts/`, SIL OFL 1.1, licencfájlokkal). Lekerekítés 2 px, ni
 Térköz: szekciók `clamp(72px, 9vw, 128px)`, tartalomszélesség 1200 px, margó `clamp(20px, 5vw, 48px)`.
 
 ## Logók (`public/latvanytervek/g-factor/arculat/`)
-1. **GF monogram – javasolt, ezt használja az oldal.** A G szára az F szárába fut. `1-monogram-vilagos/sotet.svg`, `1-monogram-fekvo-vilagos/sotet.svg` (fejléc/lábléc), `1-monogram-mobil-vilagos/sotet.svg`, `favicon.svg` (+ `img/favicon-32.png`, `img/apple-touch-icon.png`).
+1. **GF monogram – javasolt, ezt használja az oldal.** 2026.12.09.: a G és F külön áll, köztük vékony arany választóvonal (az egybeolvadó változat elutasítva). `1-monogram-vilagos/sotet.svg`, `1-monogram-fekvo-vilagos/sotet.svg` (fejléc/lábléc), `1-monogram-mobil-vilagos/sotet.svg`, `favicon.svg` (+ `img/favicon-32.png`, `img/apple-touch-icon.png`).
 2. Tipográfiai szólogó: `2-szologo-vilagos/sotet.svg`.
 3. Geometrikus embléma (főkönyvi sorokból G): `3-emblema-vilagos/sotet.svg`.
 **10 logóváltozat** (2026.12.09.): `arculat/valtozatok/01–10-*-vilagos|sotet.svg` – körös és keret nélküli monogram, keretes monogram összegzővonallal, fekvő, álló, szólogó, szólogó kettős összegzővonallal, pecsét körbefutó felirattal, főkönyvi embléma, embléma + név; generátor: `_forras/logos10.py`. Mind vektoros körvonal (nem kell hozzá betűkészlet). Generátor: `belso/latvanytervek/g-factor/_forras/logos.py`. **Mindegyik arculati javaslat, nem jóváhagyott márkajelzés.**
