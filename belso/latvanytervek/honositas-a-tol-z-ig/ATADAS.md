@@ -110,3 +110,9 @@ Telefonszám · pontos szolgáltatási kör · működési terület · van-e üg
 - Ajánlatkérő V3: ügytípus szerinti mezők (átírás / rendszámpótlás külföldi adatok nélkül kitölthető), nincs adatküldés.
 - Kompaktabb oldal: mobil ~12 500 → ~9 650 px, asztali ~8 300 → ~6 750 px; GYIK 10 → 6.
 - QA: 293 funkcionális ellenőrzés (honosítási és rendszámpótlási példa végigkattintva), 11 szélesség, 0 hiba, 0 túlcsordulás.
+
+## 2026-12-09 – csak hívás
+- Az ajánlatkérő és a visszahíváskérő űrlap kikerült (az ügyfél telefonon intéz mindent). Egyetlen konverzió: hívás a 06 30 309 8301 számra.
+- Hívógomb mindig látható: asztali/tablet nézetben a ragadós fejlécben (kék, számmal), mobilon az első pillanattól látható alsó sávban.
+- Adatkezelési tervezet igazítva: nincs űrlap, nincs adatgyűjtés.
+- QA: 195 funkcionális ellenőrzés + 11 szélesség, 0 hiba.

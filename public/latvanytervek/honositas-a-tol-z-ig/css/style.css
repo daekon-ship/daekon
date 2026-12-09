@@ -381,7 +381,7 @@ p{margin:0 0 1em}
 /* ---------- mobil CTA-sáv ---------- */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(16,21,29,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line-d);transform:translateY(110%);transition:transform .35s var(--ease);display:none}
 .mbar .btn{width:100%}
-@media (max-width:760px){.mbar .btn{flex:1 1 0}.mbar .mbar__tel{flex:0 0 38%;color:var(--paper);border-color:rgba(247,248,250,.36)}}
+@media (max-width:760px){.mbar .btn{flex:1 1 auto;min-height:52px;font-size:17px}}
 .mbar.is-on{transform:none}
 @media (max-width:760px){ .mbar{display:flex;gap:10px} body{padding-bottom:0} .ftr{padding-bottom:calc(100px + env(safe-area-inset-bottom))} }
 
@@ -507,11 +507,15 @@ p{margin:0 0 1em}
 /* Hívás gombok */
 .ico-tel{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;margin-right:8px}
 .btn{align-items:center}
-.hdr__tel{padding:10px 14px;min-height:44px;font-size:14px;margin-right:-8px;white-space:nowrap;color:var(--paper);border-color:rgba(247,248,250,.36)}
+.hdr__tel{padding:10px 18px;min-height:44px;font-size:15px;white-space:nowrap}
 .hdr__tel .ico-tel{margin-right:7px}
 .nav .nav__tel{margin-top:10px;background:transparent;border:1px solid rgba(247,248,250,.36)!important}
 .contact .contact__q{color:var(--paper);border-color:rgba(247,248,250,.36)}
-@media (max-width:1299px){ .hdr__tel-n{display:none} .hdr__tel .ico-tel{margin-right:0} .hdr__tel{padding:10px 12px} }
+@media (max-width:520px){ .hdr__tel-n{display:none} .hdr__tel .ico-tel{margin-right:0} .hdr__tel{padding:10px 12px} }
 @media (max-width:520px){ .hdr__tel{display:inline-flex} }
 .nav a{white-space:nowrap}
 @media (min-width:1101px) and (max-width:1199px){ .nav a{padding-left:9px;padding-right:9px} .hdr__in{gap:12px} }
+
+/* Csak hívás (2026-12-09): a mobil hívássáv az első pillanattól látható */
+@media (max-width:760px){ .mbar{transform:none} body.mbar-on .ftr{padding-bottom:calc(96px + env(safe-area-inset-bottom))} body{scroll-padding-bottom:80px} }
+@media (max-width:760px){ .hdr__tel{display:none} }
