@@ -112,13 +112,60 @@
      a címkék előtűnnek, a magyar rendszám „ráfordul” – kb. 1,5 s alatt kész. */
   animate([".hero .eyebrow", ".hero__title", ".hero__lead", ".hero__ctas", ".hero__facts"].map((s) => $(s)).filter(Boolean),
     { opacity: [0, 1], transform: ["translateY(12px)", "translateY(0px)"] }, { duration: .55, delay: stagger(.06), ease });
-  const tags = $$(".car .tag");
-  tags.forEach((t) => t.setAttribute("opacity", "0"));
-  animate(tags, { opacity: [0, 1] }, { duration: .45, delay: stagger(.15, { start: .35 }) });
+  /* Térkép: a háttér előtűnik, Magyarország „kiemelkedik”, az útvonalak sorban kirajzolódnak, majd
+     egy fénypont felváltva végigfut rajtuk – a külföldi rendszám országjele ehhez igazodik. */
+  const map = $(".map");
+  if (map) {
+    const base = $(".map__base"), huG = $(".map__hu"), rts = $$(".rt"), chips = $$(".cc"), lbl = $(".map__hu-label"), pin = $(".map__pin");
+    animate(base, { opacity: [0, 1] }, { duration: 1.1 });
+    animate(huG, { opacity: [0, 1], transform: ["translateY(16px)", "translateY(0px)"] }, { duration: .9, delay: .15, ease });
+    if (lbl) animate(lbl, { opacity: [0, 1] }, { duration: .5, delay: .7 });
+    if (pin) { pin.style.opacity = "0"; animate(pin, { opacity: [0, 1] }, { duration: .4, delay: .6 }); }
+    rts.forEach((g, i) => {
+      const rev = g.querySelector(".rt__rev"), head = g.querySelector(".rt__head"), o = g.querySelector(".rt__o");
+      const chip = chips[i], d = .55 + i * .11;
+      rev.style.strokeDashoffset = "1";
+      const wa = rev.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1050, delay: d * 1000, easing: "cubic-bezier(.45,.05,.25,1)", fill: "forwards" });
+      wa.onfinish = () => { rev.style.strokeDashoffset = "0"; };
+      head.setAttribute("opacity", "0"); animate(head, { opacity: [0, 1] }, { duration: .3, delay: d + .95 });
+      if (o) { o.setAttribute("opacity", "0"); animate(o, { opacity: [0, 1] }, { duration: .3, delay: d }); }
+      if (chip) chip.animate([{ opacity: 0, scale: .6 }, { opacity: 1, scale: 1 }], { duration: 400, delay: d * 1000, easing: "cubic-bezier(.22,.8,.24,1)", fill: "backwards" });
+    });
+    const NS = "http://www.w3.org/2000/svg", band = $(".plate--eu .plate__band b"), euTxt = $(".plate--eu");
+    const pk = document.createElementNS(NS, "circle"); pk.setAttribute("r", "4.5"); pk.setAttribute("class", "pk"); pk.setAttribute("opacity", "0");
+    $(".map__routes").appendChild(pk);
+    let k = 0, timer = 0, running = false;
+    const step = () => {
+      const g = rts[k % rts.length], path = g.querySelector(".rt__line"), code = g.dataset.code;
+      rts.forEach((r) => r.classList.toggle("is-on", r === g));
+      chips.forEach((c) => c.classList.toggle("is-on", c.dataset.code === code));
+      if (band && code.length <= 2 && code !== "CH") {
+        animate(euTxt, { transform: ["scale(.86) rotateX(0deg)", "scale(.86) rotateX(90deg)", "scale(.86) rotateX(0deg)"] }, { duration: .5 });
+        setTimeout(() => { band.textContent = code; }, 250);
+      }
+      const L = path.getTotalLength();
+      animate(0, 1, { duration: 1.5, ease: [.5, 0, .3, 1], onUpdate: (t) => {
+        const p = path.getPointAtLength(t * L); pk.setAttribute("cx", p.x); pk.setAttribute("cy", p.y);
+        pk.setAttribute("opacity", t < .06 ? t / .06 : t > .94 ? (1 - t) / .06 : 1);
+      } }).then(() => {
+        animate($(".map__hu-glow"), { opacity: [.5, .95, .5] }, { duration: 1.1 });
+        if (shine) animate(shine, { transform: ["translateX(-120%)", "translateX(380%)"], opacity: [1, 1, 0] }, { duration: .8, ease: [.4, 0, .2, 1] });
+      });
+      k++;
+    };
+    const start = () => { if (running) return; running = true; timer = setInterval(step, 2800); };
+    const stop = () => { running = false; clearInterval(timer); };
+    setTimeout(() => { step(); start(); }, 2300);
+    inView(".hero", () => { if (k) start(); return () => stop(); });
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  }
+  /* Az autó a térkép előtt balról begurul, a fénycsík végigfut rajta, a fényszóró felkapcsol. */
+  const car = $(".hero__car");
+  if (car) animate(car, { opacity: [0, 1], transform: ["translateX(-70px)", "translateX(0px)"] }, { duration: 1.2, delay: .35, ease: [.16, .84, .3, 1] });
   const scan = $(".car__scan");
-  if (scan) animate(scan, { x: [0, 1320], opacity: [0, 1, 1, 0] }, { duration: 1.3, delay: .15, ease: [.45, 0, .2, 1] });
+  if (scan) animate(scan, { x: [0, 1320], opacity: [0, 1, 1, 0] }, { duration: 1.3, delay: 1.2, ease: [.45, 0, .2, 1] });
   const beam = $(".car__beam");
-  if (beam) { beam.setAttribute("opacity", "0"); animate(beam, { opacity: [0, 1] }, { duration: .8, delay: .5 }); }
+  if (beam) { beam.setAttribute("opacity", "0"); animate(beam, { opacity: [0, 1] }, { duration: .8, delay: 1.3 }); }
   const hu = $(".plate--hu"), arrow = $(".plate-swap__arrow"), shine = $(".plate__shine");
   if (hu) animate(hu, { opacity: [0, 1], transform: ["perspective(400px) rotateX(70deg)", "perspective(400px) rotateX(0deg)"] }, { duration: .55, delay: .55, ease });
   if (arrow) animate(arrow, { opacity: [0, 1], transform: ["translateX(-6px)", "translateX(0px)"] }, { duration: .35, delay: .4 });

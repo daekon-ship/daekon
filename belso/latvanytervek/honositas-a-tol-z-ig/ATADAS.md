@@ -123,3 +123,8 @@ Telefonszám · pontos szolgáltatási kör · működési terület · van-e üg
 - Fő szolgáltatás kártya átrendezve (sorszám nélkül), dokumentum-kapcsoló mobilon egy sorban, kisebb nyitókép-térköz.
 - OG-kép újragenerálva az aktuális nyitóképből (hívógomb, új logó).
 - Oldalhossz: mobil 8 103 → ~7 600 px, asztali 5 702 → ~5 470 px.
+
+## 2026-12-09 – térkép a nyitóképen (az ügyfél ötlete) + az autó megmarad
+- Közép-Európa-térkép, Magyarország kiemelve (3D-s kék sziget, Balaton, Duna/Tisza), 9 útvonal nyíllal Magyarország felé: D, NL, B, F, I, A, CZ (EU – folytonos), CH és USA (EU-n kívül, vámkezeléssel – szaggatott).
+- Térképadat: Natural Earth 1:10m/1:50m (közkincs). Generátor: belso/.../_terkep/terkep.py + epit.py + beilleszt.py (az index.html <!--TERKEP--> jelölők közé ír).
+- Animáció: útvonalak sorban kirajzolódnak, utána egy fénypont felváltva végigfut rajtuk; az aktív ország jelvénye kék, a külföldi rendszám országjele hozzá igazodik, érkezéskor Magyarország felfénylik és a magyar táblán végigfut a csillanás. Az autó balról begurul a térkép elé. Csökkentett mozgásnál / JS nélkül statikus, teljes kép.

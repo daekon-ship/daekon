@@ -1,0 +1,60 @@
+      <svg class="car" viewBox="0 0 1200 430" role="img" aria-labelledby="car-t">
+        <title id="car-t">Elegáns autó oldalnézeti vonalrajza</title>
+        <defs>
+          <linearGradient id="sweep" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#7EA4FF" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#CFE0FF" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#7EA4FF" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#2563EB" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="beam" cx="0" cy=".5" r="1">
+            <stop offset="0" stop-color="#DCE7FF" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#DCE7FF" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="tail" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#FF5A4E" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#FF5A4E" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="glass" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#7EA4FF" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#7EA4FF" stop-opacity=".02"/>
+          </linearGradient>
+          <linearGradient id="body" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#2563EB" stop-opacity=".07"/>
+            <stop offset="1" stop-color="#2563EB" stop-opacity=".01"/>
+          </linearGradient>
+          <clipPath id="bodyclip"><path d="M90 300 C80 290 78 262 92 248 L170 226 C230 214 300 206 350 200 C420 160 480 128 560 120 C640 112 720 114 780 130 C830 146 880 180 920 200 C990 206 1060 214 1100 226 C1124 232 1132 250 1126 270 C1122 288 1110 300 1090 302 L1010 304 A70 70 0 0 0 870 304 L330 304 A70 70 0 0 0 190 304 L120 304 C104 304 94 302 90 300 Z"/></clipPath>
+        </defs>
+        <ellipse cx="610" cy="364" rx="560" ry="34" fill="url(#floor)"/>
+        <ellipse class="car__beam" cx="1150" cy="246" rx="120" ry="34" fill="url(#beam)"/>
+        <ellipse cx="96" cy="254" rx="30" ry="14" fill="url(#tail)"/>
+        <line x1="40" y1="358" x2="1160" y2="358" class="car__ground"/>
+        <g class="car__lines">
+          <path class="body" d="M90 300 C80 290 78 262 92 248 L170 226 C230 214 300 206 350 200 C420 160 480 128 560 120 C640 112 720 114 780 130 C830 146 880 180 920 200 C990 206 1060 214 1100 226 C1124 232 1132 250 1126 270 C1122 288 1110 300 1090 302 L1010 304 A70 70 0 0 0 870 304 L330 304 A70 70 0 0 0 190 304 L120 304 C104 304 94 302 90 300 Z"/>
+          <path class="glass" d="M402 196 C450 160 500 138 560 132 C640 126 720 128 770 142 C805 156 838 176 858 196 Z"/>
+          <path class="thin" d="M640 128 L646 196"/>
+          <path class="hair" d="M560 132 C620 129 700 130 770 142"/>
+          <path class="hair hl" d="M380 206 C560 192 820 194 1050 216"/>
+          <path class="hair" d="M130 252 C400 236 800 230 1112 244"/>
+          <path class="hair" d="M150 286 C420 280 800 282 1060 290"/>
+          <path class="hair" d="M646 200 C650 236 652 270 650 300"/>
+          <path class="hair" d="M862 200 C870 238 872 268 868 300"/>
+          <path class="hair" d="M430 204 C436 236 438 270 436 300"/>
+          <path class="thin" d="M560 214 L596 213 M776 214 L812 214"/>
+          <path class="thin lamp" d="M1054 226 L1112 234 L1106 246 L1050 240 Z"/>
+          <path class="thin tail" d="M96 250 L150 238 L152 248 L102 260 Z"/>
+          <path class="thin" d="M862 196 C872 186 886 184 892 192 L884 204 Z"/>
+          <path class="hair" d="M1080 286 L1122 280 M98 292 L150 294"/>
+          <g class="wheel" transform="translate(260 304)"><circle class="thin" r="58"/><circle class="hair" r="50"/><circle class="hair disc" r="30"/><circle class="hair" r="8"/><path class="hair" d="M0 -48 L-4 -9 M0 -48 L4 -9 M45.6 -14.8 L8.8 -6.6 M45.6 -14.8 L5.4 -0.7 M28.2 38.8 L5.2 8.7 M28.2 38.8 L0 10 M-28.2 38.8 L0 10 M-28.2 38.8 L-5.2 8.7 M-45.6 -14.8 L-5.4 -0.7 M-45.6 -14.8 L-8.8 -6.6"/></g>
+          <g class="wheel" transform="translate(940 304)"><circle class="thin" r="58"/><circle class="hair" r="50"/><circle class="hair disc" r="30"/><circle class="hair" r="8"/><path class="hair" d="M0 -48 L-4 -9 M0 -48 L4 -9 M45.6 -14.8 L8.8 -6.6 M45.6 -14.8 L5.4 -0.7 M28.2 38.8 L5.2 8.7 M28.2 38.8 L0 10 M-28.2 38.8 L0 10 M-28.2 38.8 L-5.2 8.7 M-45.6 -14.8 L-5.4 -0.7 M-45.6 -14.8 L-8.8 -6.6"/></g>
+        </g>
+        <g clip-path="url(#bodyclip)"><rect class="car__scan" x="-140" y="90" width="120" height="260" fill="url(#sweep)" opacity="0"/></g>
+        <g class="car__tags" font-family="IBM Plex Mono, monospace" font-size="15">
+          <g class="tag" transform="translate(964 150)"><circle r="3"/><line x1="0" y1="0" x2="-40" y2="52"/><text x="8" y="4">teljesítmény · kW</text></g>
+          <g class="tag" transform="translate(560 84)"><circle r="3"/><line x1="0" y1="0" x2="0" y2="40"/><text x="-70" y="-10">műszaki adatlap</text></g>
+          <g class="tag" transform="translate(180 168)"><circle r="3"/><line x1="0" y1="0" x2="30" y2="62"/><text x="-120" y="-8">alvázszám · eredetiség</text></g>
+        </g>
+      </svg>

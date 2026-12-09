@@ -552,3 +552,73 @@ p{margin:0 0 1em}
 .plate{overflow:hidden}
 .plate__shine{opacity:0}
 .js .plate__shine{opacity:1}
+
+/* ================= Nyitókép-térkép (2026-12-09) ================= */
+.map-wrap{position:relative;margin:-8px 0 0}
+.map{width:100%;height:auto;display:block;overflow:visible}
+.map__grat{fill:none;stroke:rgba(126,164,255,.075);stroke-width:1}
+.map__land path{fill:#151C29;stroke:#334055;stroke-width:.9;stroke-linejoin:round}
+.map__hu-glow{fill:#2F64FF;opacity:.5}
+.map__hu-top{fill:url(#hug);stroke:#B4CAFF;stroke-width:1.3;stroke-linejoin:round}
+.map__hu-sheen{fill:url(#hush);pointer-events:none}
+.map__riv{fill:none;stroke:#DCE7FF;stroke-opacity:.28;stroke-width:.9;stroke-linecap:round}
+.map__bal{fill:#9CC1FF;stroke:#E1EBFF;stroke-width:.6}
+.rt__rev{fill:none;stroke:#fff;stroke-width:16;stroke-dasharray:1 1;stroke-dashoffset:0}
+.rt__line{fill:none;stroke:#8FB0FF;stroke-width:2;stroke-linecap:round;transition:stroke .4s,stroke-width .4s}
+.rt--vam .rt__line{stroke-dasharray:7 7}
+.rt__glow{fill:none;stroke:#4C7DFF;stroke-width:7;opacity:.16;stroke-linecap:round;transition:opacity .4s}
+.rt__head{fill:none;stroke:#D5E3FF;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rt__o{fill:#0F1420;stroke:#8FB0FF;stroke-width:2}
+.rt.is-on .rt__line{stroke:#fff;stroke-width:2.6}
+.rt.is-on .rt__glow{opacity:.5}
+.rt.is-on .rt__o{fill:#2563EB;stroke:#fff}
+.pk{fill:#fff;filter:drop-shadow(0 0 6px #8FB0FF)}
+.pin__dot{fill:#fff}
+.pin__core{fill:#2563EB}
+.pin__ring{fill:none;stroke:#BFD3FF;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.js .map__pin .pin__ring{animation:pinRing 2.6s cubic-bezier(.2,.7,.3,1) infinite}
+.js .map__pin .pin__ring--2{animation-delay:1.3s}
+@keyframes pinRing{0%{transform:scale(1);opacity:.85}100%{transform:scale(4.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){ .js .map__pin .pin__ring{animation:none} }
+.map__chips{position:absolute;inset:0;pointer-events:none}
+.cc{position:absolute;transform:translate(-50%,calc(-100% - 9px));font:600 11px/1 var(--f-mono);letter-spacing:.08em;color:#DCE6FF;background:rgba(14,19,30,.88);border:1px solid rgba(143,176,255,.5);border-radius:999px;padding:5px 8px;white-space:nowrap;transition:background .35s,border-color .35s,color .35s}
+.cc--vam{border-style:dashed}
+.cc--edge{transform:translate(-50%,-50%)}
+.cc.is-on{background:#2563EB;border-color:#2563EB;color:#fff}
+.map__hu-label{position:absolute;margin:0;transform:translate(-50%,22px);text-align:center;pointer-events:none;line-height:1.25;text-shadow:0 1px 8px rgba(8,18,50,.9)}
+.map__hu-label b{display:block;font:700 15px/1.2 var(--f-head);color:#fff;letter-spacing:.01em}
+.map__hu-label span{display:block;font:500 10.5px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#D7E3FF}
+.map__legend{position:absolute;left:0;bottom:6px;margin:0;padding:0;list-style:none;display:flex;gap:18px;font-size:12px;color:#8C96A5}
+.map__legend li{display:flex;align-items:center;gap:8px}
+.lg{display:inline-block;width:22px;border-top:2px solid #8FB0FF}
+.lg--vam{border-top-style:dashed}
+.hero__stage .plate-swap{left:auto;right:clamp(0px,3%,32px);bottom:-14px}
+@media (max-width:960px){ .map-wrap{margin:0} }
+@media (max-width:560px){
+  .map-wrap{margin:0 calc(var(--gut) * -.6)}
+  .cc{font-size:10px;padding:4px 6px}
+  .map__hu-label{transform:translate(-50%,16px)}
+  .map__hu-label b{font-size:13px}
+  .map__hu-label span{display:none}
+  .map__legend{position:static;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:4px 0 0;font-size:11.5px}
+  .hero__stage .plate-swap{right:auto}
+}
+.hero__stage > .map__legend{position:absolute;left:0;bottom:6px}
+@media (max-width:560px){ .hero__stage > .map__legend{position:static} }
+@media (max-width:1279px){
+  .hero__stage > .map__legend{position:static;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0}
+  .hero__stage .plate-swap{position:relative;left:auto;right:auto;bottom:auto;justify-content:center;margin-top:14px}
+}
+/* Térkép + autó együtt */
+.hero__car{position:relative;width:76%;margin:-21% 0 0 auto;pointer-events:none}
+.hero__car .car__tags{display:none}
+.hero__car .car{overflow:visible}
+@media (max-width:960px){ .hero__car{width:80%;margin-top:-19%} }
+@media (max-width:560px){ .hero__car{width:94%;margin:-14% auto 0} }
+.hero__car{width:90%;margin:-18% 0 0 auto}
+.hero__stage > .map__legend{position:static;justify-content:flex-start;margin:4px 0 0}
+.hero__stage .plate-swap{position:relative;left:auto;right:auto;bottom:auto;justify-content:flex-end;margin:-30px 0 0}
+@media (max-width:1279px){ .hero__stage > .map__legend{justify-content:center} .hero__stage .plate-swap{justify-content:center;margin-top:12px} }
+@media (max-width:960px){ .hero__car{width:88%;margin-top:-16%} }
+@media (max-width:560px){ .hero__car{width:96%;margin:-12% auto 0} }
+.map{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
