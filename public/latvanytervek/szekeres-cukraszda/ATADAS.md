@@ -1,5 +1,12 @@
 # Szekeres Cukrászda – látványterv
 
+## 19. kör (2026.12.09.) – rajzolt kínálat, „Régen” fagylaltos tábla
+- **Saját vonalas illusztrációk** (kézzel kódolt SVG, sárgaréz vonal a zöldön, egységes 1,4-es vonalvastagság): szelet sütemény, Dani kedvence torta, fagylaltkehely, gyümölcsös tortácska (mentes), emeletes torta, kávé. Nem fotó és nem AI-kép, hanem rajz. Ha megjönnek a saját fotók, a rajzok maradhatnak ikonnak, vagy a `board__ph` fotó kerül a helyükre.
+- **Kínálat**: gépen 3×2-es, tableten 2×3-as tábla vékony elválasztókkal, telefonon rajz balra, szöveg jobbra.
+- **„Régen”**: fagylaltos tábla: kehely-rajz, „1 gombóc – 50 fillér”, és az akkori ízek a forrás szerint (vanília, karamell, csokoládé, banán, citrom, meggy, eper, málna, fahéj, puncs, gesztenye).
+- Telefonszám sehol nem törik két sorba.
+- Tesztek: 7 szélesség, 14/14, zene–videó 18/18, qa 15/15.
+
 ## 18. kör (2026.12.08.) – finomítás
 - A bevezető tényei már nem ismétlik az évszám-szalagot: 1968 óta saját műhely a Bakács utcában · 1999 az év fagylaltja (vanília, karamell) · 3 nemzedék.
 - Kínálati tábla telefonon: egy keret, szélesebb szöveghasáb, nagyobb betű.
