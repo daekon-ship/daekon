@@ -10,7 +10,7 @@ _cache={}
 def font(name, wght):
     k=(name,wght)
     if k not in _cache:
-        t=TTFont(F+name); _cache[k]=instantiateVariableFont(t,{'wght':wght})
+        t=TTFont(name if name.startswith('/') else F+name); _cache[k]=instantiateVariableFont(t,{'wght':wght})
     return _cache[k]
 def text_path(name, wght, text, size, x=0, y=0, tracking=0, kern=None):
     """returns (d, width) – y is baseline, y-down coordinates"""

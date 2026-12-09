@@ -5,7 +5,9 @@ from glyphs import text_path, bounds
 OUT='/home/claude/daekon/public/latvanytervek/g-factor/arculat/'
 os.makedirs(OUT, exist_ok=True)
 GREEN='#142D29'; GREEN2='#244B40'; GOLD='#C2A578'; GOLD_D='#8A6D3F'; IVORY='#F7F5EF'; INK='#26332F'
-COR='lora-var.woff'; MAN='manrope-var.woff'
+COR='lora-var.woff'
+MONOFONT='/home/claude/daekon/belso/latvanytervek/g-factor/_forras/fonts/bodonimoda-var.woff'  # Bodoni Moda, OFL 1.1 – csak a GF monogramhoz
+MAN='manrope-var.woff'
 
 def svg(w,h,body,title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}" role="img" aria-labelledby="t">'
@@ -14,15 +16,16 @@ def save(name, s):
     open(OUT+name,'w').write(s)
 
 # ---------- 1. GF monogram ----------
-MONO=dict(S=42, w=560, gap=6)
+MONO=dict(S=42, w=620, gap=6)
 def monogram(fg, accent, uid, ring=True, size=100, **kw):
     """G és F külön, egyforma magasságban, köztük vékony arany függőleges vonal."""
     p=dict(MONO); p.update(kw); S=p['S']; w=p['w']; gap=p['gap']
-    gx,gy0,gx1,gy1,_=bounds(COR,w,'G',S); fx,fy0,fx1,fy1,_=bounds(COR,w,'F',S)
+    _,a0,_,a1,_=bounds(MONOFONT,w,'G',S); S=S*30/(a1-a0)
+    gx,gy0,gx1,gy1,_=bounds(MONOFONT,w,'G',S); fx,fy0,fx1,fy1,_=bounds(MONOFONT,w,'F',S)
     tot=(gx1-gx)+2*gap+(fx1-fx); x0=50-tot/2; base=50-(gy0+gy1)/2
-    gd,_=text_path(COR,w,'G',S,x0-gx,base)
+    gd,_=text_path(MONOFONT,w,'G',S,x0-gx,base)
     lx=x0+(gx1-gx)+gap
-    fd,_=text_path(COR,w,'F',S,lx+gap-fx,base)
+    fd,_=text_path(MONOFONT,w,'F',S,lx+gap-fx,base)
     out=f'<g transform="scale({size/100:g})">'
     if ring:
         out+=f'<circle cx="50" cy="50" r="47.2" fill="none" stroke="{accent}" stroke-width="1.1"/>'
