@@ -122,7 +122,7 @@
   const hu = $(".plate--hu"), arrow = $(".plate-swap__arrow"), shine = $(".plate__shine");
   if (hu) animate(hu, { opacity: [0, 1], transform: ["perspective(400px) rotateX(70deg)", "perspective(400px) rotateX(0deg)"] }, { duration: .55, delay: .55, ease });
   if (arrow) animate(arrow, { opacity: [0, 1], transform: ["translateX(-6px)", "translateX(0px)"] }, { duration: .35, delay: .4 });
-  if (shine) animate(shine, { transform: ["translateX(-120%)", "translateX(260%)"] }, { duration: .9, delay: 1.05, ease: [.4, 0, .2, 1] });
+  if (shine) animate(shine, { transform: ["translateX(-120%)", "translateX(380%)"], opacity: [1, 1, 0] }, { duration: .9, delay: 1.05, ease: [.4, 0, .2, 1] });
 
   /* 7b. Szekciók finom beúszása (egyszer, görgetésre) */
   const groups = [
