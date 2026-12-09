@@ -116,3 +116,10 @@ Telefonszám · pontos szolgáltatási kör · működési terület · van-e üg
 - Hívógomb mindig látható: asztali/tablet nézetben a ragadós fejlécben (kék, számmal), mobilon az első pillanattól látható alsó sávban.
 - Adatkezelési tervezet igazítva: nincs űrlap, nincs adatgyűjtés.
 - QA: 195 funkcionális ellenőrzés + 11 szélesség, 0 hiba.
+
+## 2026-12-09 – véglegesítés ügyfélnek küldés előtt
+- Kikerült minden belső jelölés a látható oldalról: verziószám, „Illusztráció · fiktív adatok”, a bemutatkozás „egyeztetés alatt” megjegyzése, a kapcsolat székhely-sora.
+- Mobil nyitókép: a székhely/cégjegyzékszám sor elrejtve, így az autó és a rendszámok az első képernyőn látszanak.
+- Fő szolgáltatás kártya átrendezve (sorszám nélkül), dokumentum-kapcsoló mobilon egy sorban, kisebb nyitókép-térköz.
+- OG-kép újragenerálva az aktuális nyitóképből (hívógomb, új logó).
+- Oldalhossz: mobil 8 103 → ~7 600 px, asztali 5 702 → ~5 470 px.
