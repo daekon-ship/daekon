@@ -14,38 +14,20 @@ window.GF_CONFIG = {
   demoMode: true,
 
   contact: {
-    // Nyilvános céges e-mail (nyilvános cégadat) – a megjelenítést az ügyfél hagyja jóvá.
-    email: { value: 'gfactorkft@gmail.com', approved: false, note: 'Nyilvános céges cím – megjelenítés ügyfél-megerősítésre vár' },
-    // Nyilvános adatbázisban szereplő szám – ügyfél-megerősítés nélkül élesben nem jelenik meg.
-    phone: { value: '+36 20 384 0027', href: 'tel:+36203840027', approved: false, note: 'Ügyfél-megerősítésre vár' },
+    // Telefon (+36 20 384 0027): az ügyfél 2026.12.09-én megerősítette – közvetlenül a HTML-ben.
+    // Nyilvános céges cím – melyik e-mail kerüljön az oldalra, még egyeztetendő.
+    email: { value: 'gfactorkft@gmail.com', approved: false, note: 'Melyik e-mail-cím legyen az oldalon? – ügyfél-megerősítésre vár' },
     // Székhely: NEM ügyfélfogadási iroda, amíg erre nincs megerősítés.
-    seat: { value: '2100 Gödöllő, Ligeti Juliska utca 19.', approved: false, note: 'Székhely – ügyfélfogadásra nem megerősített' },
-    clientReception: { approved: false, note: 'Van-e személyes ügyfélfogadás, és ha igen, hol?' }
+    seat: { value: '2100 Gödöllő, Ligeti Juliska utca 19.', approved: false, note: 'Székhely – ügyfélfogadásra nem megerősített' }
   },
 
-  // Csak a könyvelés igazolt (2026.12.08-i e-mail). A többi kategória jóváhagyásig nem igazolt szolgáltatás.
-  services: [
-    { id: 'vallalkozasok', title: 'Vállalkozások könyvelése', text: 'Kft.-k, bt.-k és más gazdasági társaságok folyamatos könyvelése.', approved: false },
-    { id: 'ev', title: 'Egyéni vállalkozók könyvelése', text: 'Egyéni vállalkozások nyilvántartásainak vezetése.', approved: false },
-    { id: 'ber', title: 'Bérszámfejtés', text: 'Munkavállalók bérének és járulékainak számfejtése.', approved: false },
-    { id: 'bevallas', title: 'Adóbevallások', text: 'A vállalkozás működéséhez kapcsolódó bevallások elkészítése.', approved: false },
-    { id: 'beszamolo', title: 'Éves beszámolók', text: 'Az üzleti év lezárása és az éves beszámoló összeállítása.', approved: false },
-    { id: 'egyeztetes', title: 'Könyveléssel kapcsolatos egyeztetés', text: 'Kérdések átbeszélése a vállalkozás könyvelési ügyeiről.', approved: false }
-  ],
-
-  // Online együttműködés – csak ügyfél-megerősítés után kommunikálható (SEO-téma is).
-  online: { approved: false },
-
-  // Ügyfélspecifikus GYIK-válaszok. Az általános válaszok a HTML-ben vannak.
-  faq: {
-    online: {
-      approved: false,
-      answer: 'Az online együttműködés lehetőségeit (például a bizonylatok elektronikus átadását) az ügyféllel egyeztetjük; a végleges válasz az ő megerősítése után kerül ide.'
-    }
-  },
+  /*
+   * Szolgáltatások, célcsoportok, terület, online együttműködés, tapasztalat (20+ év),
+   * felelősségbiztosítás: az ügyfél 2026.12.09-i e-mailje alapján igazolt – közvetlenül a HTML-ben.
+   */
 
   about: {
-    // Az ügyfél saját bemutatkozó szövege (jóváhagyás után). Üresen a helyőrző látszik.
+    // Az ügyfél saját, hosszabb bemutatkozó szövege (ha küld). Üresen a HTML-szöveg marad.
     intro: ''
   }
 };

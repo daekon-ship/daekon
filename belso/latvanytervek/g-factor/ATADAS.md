@@ -1,4 +1,22 @@
-# G-Factor – látványterv V1.0 · átadás
+# G-Factor – látványterv V2 · átadás
+
+## V2 (2026.12.09.) – az ügyfél e-mailje alapján
+Gaál Éva 2026.12.09-i e-mailje (DAEKON-nak) megerősítette:
+- **Szolgáltatások:** könyvelés, bérszámfejtés, adótanácsadás.
+- **Célcsoport:** egyéni vállalkozók (átalányadózók, KATA-s adózók, vállalkozói SZJA szerint adózók), kisvállalkozások (kft., bt.), induló vállalkozók, cégügyek rendbetétele, **könyvelőváltás** (évváltás miatt kapjon nagyobb hangsúlyt).
+- **Tapasztalat:** több mint 20 év a szakmában; **felelősségbiztosítással** rendelkezik.
+- **Eddigi ügyfélkör (ágazatok):** vendéglátóipari cég, tervezők, építőipari cég, kárszakértő cég, biztosítási ügynökök, grafikai tervező, szolgáltatók (műkörmös, pszichológus, kőműves, virágos).
+- **Terület:** elsősorban Gödöllő és környéke; online országos vállalás is.
+- **Arculat:** sötétkék + pezsgőarany + fehér; ne legyen túlzsúfolt, egyszerű, karakteres; szeretne kitűnni a gödöllői irodák közül.
+- **Logó:** nincs; lehet a G betűből – „a kivezető utat, a megoldás felé vezető utat szimbolizálja”; más javaslatot is szívesen fogad.
+- **Fénykép:** szerinte jó, ha van fénykép az oldalon → saját fotót kérni kell (a portréhely 2026.12.09-én DAEKON kérésére kikerült; fotó érkezése után visszatehető).
+- **Telefon:** +36 20 384 0027 – megerősítve.
+
+V2 változások: zöld → sötétkék paletta (#132A45 / #0E1F35 / #1E3A5F, arany #C2A578, szövegarany #7A5F34, fehér); új „kivezető út” G-jel (fő logó) és 10 változat (`arculat/valtozatok/`); Szolgáltatások szekció 3 igazolt szolgáltatással + „Kiknek dolgozom” + kiemelt „Könyvelőt váltana az új évtől?” blokk; Bemutatkozás: 20+ év, felelősségbiztosítás, terület, ágazatlista; GYIK online-válasz megerősítve; telefon statikusan; SEO title/description/JSON-LD bővítve (telefon, areaServed).
+Megjegyzés: „adótanácsadás” szolgáltatásként szerepel (az ügyfél szavai); „adótanácsadó” címet az oldal nem állít – ha szakképesítés/nyilvántartás van, megerősítés után feltüntethető.
+
+---
+# V1 (előzmény)
 
 - **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/g-factor/
 - **Logókoncepciók:** https://daekon-ship.github.io/daekon/latvanytervek/g-factor/logo.html
@@ -63,7 +81,7 @@ A szöveg (LCP) nem animált. `prefers-reduced-motion`: semmi nem mozog. JS/Moti
 Vélemények, csillagok, ügyfélszám, árak, tapasztalati évek, végzettség/minősítés (mérlegképes, adótanácsadó stb.), garanciák, ingyenes konzultáció, válaszidő-ígéret, országos szolgáltatás, „könyvelőiroda” megnevezés, idegen fotó. Követőkód, süti, külső betöltés (CSP: `connect-src 'none'`, `form-action 'none'`).
 GSAP / Three.js / WebGL / React Bits / HorizonX nem kell és nincs benne.
 
-## Ügyféltől még szükséges
+## Ügyféltől még szükséges (V1 – a V2 e-mail után frissítve: lásd lent)
 1. Pontos szolgáltatások (a 6 kategóriából melyik igaz), célcsoport (egyéni vállalkozók, kft.-k, bt.-k, induló vállalkozások?).
 2. Szolgáltatási terület (Gödöllő és környéke? Pest vármegye?), online együttműködés lehetősége.
 3. Van-e személyes ügyfélfogadás, és hol (a székhely nem tüntethető fel irodaként megerősítés nélkül).
@@ -79,3 +97,11 @@ GSAP / Three.js / WebGL / React Bits / HorizonX nem kell és nincs benne.
 - A GitHub Pages nyilvános: valódi hozzáférés-korlátozás itt nem lehetséges, csak `noindex`. Védett bemutatóhoz külön, jelszavas hely kell (pl. a DAEKON VPS-en, elszigetelten).
 - A teljesítményt helyben mértem (lassított CPU/hálózat), nem terepi (CrUX) adat.
 - Raszteres kép most csak az OG-kép (JPG) és az ikonok.
+
+## Ügyféltől még szükséges (V2 után)
+1. Saját fotó (portré és/vagy munkakörnyezet) – az ügyfél szerint jó, ha van.
+2. Melyik e-mail-cím legyen az oldalon (gfactorkft@gmail.com vagy más).
+3. Van-e személyes ügyfélfogadás, és ha igen, hol (a székhely csak megerősítés után tüntethető fel irodaként).
+4. Az adótanácsadáshoz kapcsolódó szakképesítés/nyilvántartás – csak ha szeretné feltüntetni.
+5. Logóválasztás: „kivezető út” G-jel (javasolt) vagy a 10 változat valamelyike.
+6. Impresszumhoz: a cég képviselője; tárhely/domain terve.

@@ -2,7 +2,7 @@
 import os, math, sys, io, contextlib
 sys.path.insert(0, os.path.dirname(__file__))
 with contextlib.redirect_stdout(io.StringIO()):
-    import logos as L
+    import logos_v1 as L
 from glyphs import text_path, bounds
 OUT=L.OUT+'valtozatok/'; os.makedirs(OUT, exist_ok=True)
 COR, MAN = L.COR, L.MAN

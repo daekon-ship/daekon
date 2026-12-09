@@ -22,7 +22,7 @@
   }
 
   // Elérhetőségek
-  ['email', 'phone', 'seat'].forEach(function (key) {
+  ['email', 'seat'].forEach(function (key) {
     var item = C.contact && C.contact[key];
     var row = $('[data-contact="' + key + '"]');
     if (!row || !visible(item)) return;
@@ -35,35 +35,6 @@
     var b = pendingBadge(item); if (b) dd.appendChild(b);
     row.hidden = false;
   });
-
-  // Szolgáltatáskategóriák (jóváhagyásig nem igazoltak)
-  var list = $('#szolg-lista');
-  var shown = (C.services || []).filter(visible);
-  if (list && shown.length) {
-    shown.forEach(function (s, i) {
-      var li = document.createElement('li');
-      li.className = 'ledger__row' + (s.approved ? '' : ' is-pending');
-      li.innerHTML = '<span class="ledger__no mono" aria-hidden="true"></span><div class="ledger__txt"><h4></h4><p></p></div>';
-      $('.ledger__no', li).textContent = String(i + 1).padStart(2, '0');
-      $('h4', li).textContent = s.title;
-      $('p', li).textContent = s.text;
-      if (!s.approved) {
-        var st = document.createElement('span'); st.className = 'ledger__state'; st.textContent = 'Jóváhagyásra vár';
-        li.appendChild(st);
-      }
-      list.appendChild(li);
-    });
-    $('#szolg-tovabbi').hidden = false;
-    // ha minden jóvá van hagyva, a jelölő szöveg felesleges
-    if (shown.every(function (s) { return s.approved; })) { var n = $('.ledger__note'); if (n) n.hidden = true; }
-  }
-
-  // GYIK: online együttműködés
-  var fo = C.faq && C.faq.online;
-  if (fo && visible(fo)) {
-    var p = $('#gyik-online-valasz'); p.textContent = fo.answer;
-    var b2 = pendingBadge(fo); if (b2) { p.appendChild(document.createTextNode(' ')); p.appendChild(b2); }
-  }
 
   // Bemutatkozó szöveg (ügyfél saját szövege, jóváhagyás után)
   var A = C.about || {};
