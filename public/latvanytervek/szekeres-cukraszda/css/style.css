@@ -575,3 +575,4 @@ p{margin:0 0 1em}
 }
 .board__list .seal{margin-left:0}
 a[href^="tel:"]{white-space:nowrap}
+.vbg:not(.is-on) > div,.vbg:not(.is-on) iframe{transition-duration:.5s}

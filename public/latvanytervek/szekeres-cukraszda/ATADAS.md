@@ -1,5 +1,12 @@
 # Szekeres Cukrászda – látványterv
 
+## 20. kör (2026.12.09.) – telefonos videó javítása
+- **Telefonon/tableten** (érintőképernyő) a film azonnal, csendben indul a „Zenével / Zene nélkül” választó mögött. Nincs hangos indítási kísérlet, ami ott sosem sikerül, csak akadást és a YouTube saját gombjait mutatta. A „Zenével” gomb vagy egy koppintás az oldalon bekapcsolja a zenét (20%), visszaugrás nélkül. Görgetés nem számít választásnak.
+- **Töltés közben a film elhalványul**, így a YouTube töltésjelzője és lejátszás-gombja soha nem látszik.
+- **Ismétlődés**: a 40 mp-es részlet vége előtt finoman elhalványul, visszaugrik, és újra előtűnik. Nincs látható akadás.
+- Gépen a viselkedés nem változott (csak az ismétlődés lett finomabb).
+- Tesztek: videó-folyamat 10/10 (telefon és gép, szimulált lejátszóval), 14/14, 18/18, qa 15/15.
+
 ## 19. kör (2026.12.09.) – rajzolt kínálat, „Régen” fagylaltos tábla
 - **Saját vonalas illusztrációk** (kézzel kódolt SVG, sárgaréz vonal a zöldön, egységes 1,4-es vonalvastagság): szelet sütemény, Dani kedvence torta, fagylaltkehely, gyümölcsös tortácska (mentes), emeletes torta, kávé. Nem fotó és nem AI-kép, hanem rajz. Ha megjönnek a saját fotók, a rajzok maradhatnak ikonnak, vagy a `board__ph` fotó kerül a helyükre.
 - **Kínálat**: gépen 3×2-es, tableten 2×3-as tábla vékony elválasztókkal, telefonon rajz balra, szöveg jobbra.

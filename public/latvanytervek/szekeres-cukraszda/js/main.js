@@ -60,6 +60,13 @@
   // Az előző verzió szerint: a film 6%-ánál kezdődő, 40 mp-es részlet ismétlődik (benne a film vágásaival)
   const FRAC = parseFloat(heroBox && heroBox.dataset.yt) || 0, SEGLEN = parseFloat(heroBox && heroBox.dataset.seg) || 40;
   let segStart = 0;
+  // Érintőképernyő (telefon, tablet): itt a hangos automatikus indítás sosem sikerül, a kísérlet csak akadást
+  // és a YouTube saját gombjait mutatná. Ezért a film azonnal, csendben fut a választó mögött.
+  const touch = matchMedia("(hover:none) and (pointer:coarse)").matches;
+  // A YouTube töltésjelzője / lejátszás-gombja soha ne látsszon: töltés közben a film elhalványul
+  let fadeT = 0, looping = false;
+  const showFilm = () => { clearTimeout(fadeT); heroBox.classList.add("is-on"); };
+  const hideFilmSoon = (ms) => { clearTimeout(fadeT); fadeT = setTimeout(() => heroBox.classList.remove("is-on"), ms); };
   const toStart = () => { try { player.seekTo(segStart, true); } catch (_) {} };
   const calcStart = () => {
     let d = 0; try { d = player.getDuration() || 0; } catch (_) {}
@@ -99,7 +106,9 @@
     try {
       if (withSound) { userMuted = false; player.unMute(); player.setVolume(VOL); }
       else { userMuted = true; player.mute(); }
-      toStart(); player.playVideo();
+      let cur = -1; try { cur = player.getPlayerState(); } catch (_) {}
+      if (cur !== 1) toStart(); // ha már fut (telefonon csendben), nem ugrunk vissza: nincs akadás
+      player.playVideo();
     } catch (_) {}
     setTimeout(() => {
       let st = -1, m = true; try { st = player.getPlayerState(); m = player.isMuted(); } catch (_) {}
@@ -150,6 +159,7 @@
             hctl.hidden = false; sndBtns.forEach((b) => (b.hidden = false)); mbar.classList.add("has-snd");
             if (decided) { startFilm(wantSound); return; }
             if (reduce) { showGate(); return; }
+            if (touch) { e.target.mute(); toStart(); e.target.playVideo(); showGate(); return; }
             // 1. kísérlet: rögtön hanggal (ahol a böngésző engedi, pl. visszatérő látogató Chrome-ban)
             e.target.unMute(); e.target.setVolume(VOL); toStart(); e.target.playVideo();
             setTimeout(() => {
@@ -160,9 +170,9 @@
             }, 1600);
           },
           onStateChange: (e) => {
-            if (e.data === YT.PlayerState.PLAYING && !heroBox.classList.contains("is-on")) {
-              setTimeout(() => heroBox.classList.add("is-on"), 300);
-            }
+            if (e.data === YT.PlayerState.PLAYING) { looping = false; clearTimeout(fadeT); fadeT = setTimeout(showFilm, 300); }
+            // töltés vagy nem kért megállás: elhalványul, hogy a YouTube felülete ne látsszon
+            else if (e.data === 3 || (e.data === YT.PlayerState.PAUSED && !paused) || e.data === -1) hideFilmSoon(looping ? 0 : 250);
             if (e.data === YT.PlayerState.PLAYING && !segStart && FRAC && calcStart()) toStart();
             if (e.data === YT.PlayerState.ENDED) { toStart(); player.playVideo(); }
           }
@@ -172,7 +182,13 @@
 
     setInterval(() => {
       if (!ready) return;
-      try { if (player.getPlayerState() === 1 && player.getCurrentTime() > segStart + SEGLEN) toStart(); } catch (_) {}
+      try {
+        // A részlet vége előtt finoman elhalványul, visszaugrik, és újra előtűnik: nincs látható akadás
+        if (!looping && player.getPlayerState() === 1 && player.getCurrentTime() > segStart + SEGLEN - 0.8) {
+          looping = true; heroBox.classList.remove("is-on");
+          setTimeout(() => { toStart(); setTimeout(() => { looping = false; }, 1500); }, 650);
+        }
+      } catch (_) {}
     }, 400);
 
     // Első felhasználói mozdulatra bekapcsol a hang (ha nem némította le saját maga)
@@ -182,7 +198,7 @@
       if (e.type === "keydown" && ["Escape", "Tab", "Shift", "Alt", "Control", "Meta"].includes(e.key)) return;
       if (e.target.closest && e.target.closest("#gate")) return;
       // Ha a választó látszik, de a látogató máshová kattint: zenével indul (ezt kérte az ügyfél), a választó eltűnik
-      if (!gate.hidden) { closeGate(); startFilm(true); return; }
+      if (!gate.hidden) { if (e.type === "touchend") return; /* görgetés nem választás */ closeGate(); startFilm(true); return; }
       if (decided && !reduce && !userMuted && !soundOn) unmute();
     };
     // Csak a böngésző által „engedélynek” számító események: kattintás, érintés vége, billentyű
