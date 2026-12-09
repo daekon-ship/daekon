@@ -65,17 +65,8 @@
     var b2 = pendingBadge(fo); if (b2) { p.appendChild(document.createTextNode(' ')); p.appendChild(b2); }
   }
 
-  // Portré és bemutatkozás
+  // Bemutatkozó szöveg (ügyfél saját szövege, jóváhagyás után)
   var A = C.about || {};
-  if (A.portrait) {
-    var fr = $('.portrait__frame');
-    var pic = document.createElement('picture');
-    if (A.portrait.avif) pic.innerHTML += '<source type="image/avif" srcset="' + A.portrait.avif + '">';
-    if (A.portrait.webp) pic.innerHTML += '<source type="image/webp" srcset="' + A.portrait.webp + '">';
-    var img = new Image(); img.src = A.portrait.jpg || A.portrait.webp; img.alt = A.portrait.alt || ''; img.width = 800; img.height = 1000; img.decoding = 'async'; img.loading = 'lazy';
-    pic.appendChild(img); fr.innerHTML = ''; fr.appendChild(pic);
-    var fc = $('#portre figcaption'); if (fc) fc.hidden = true;
-  }
   if (A.intro) { $('#bem-szoveg').innerHTML = ''; A.intro.split(/\n\s*\n/).forEach(function (t) { var pp = document.createElement('p'); pp.textContent = t; $('#bem-szoveg').appendChild(pp); }); }
 
   /* ---------- Fejléc ---------- */

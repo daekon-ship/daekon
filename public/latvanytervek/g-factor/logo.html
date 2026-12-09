@@ -29,6 +29,13 @@
   .variants .board img { max-height: 64px; }
   .doc__body--wide { max-width: 1100px; }
   @media (min-width: 768px) { .lg__boards { grid-template-columns: 1fr 1fr; } }
+  .vvs { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 32px; }
+  .vv__t { margin: 0 0 10px; font-weight: 600; color: var(--green); }
+  .vv__t .mono { color: var(--gold-t); margin-right: 8px; }
+  .vv__b { display: grid; gap: 12px; }
+  .vv__b .board { min-height: 180px; }
+  .vv__b .board img { max-height: 96px; max-width: 100%; }
+  @media (min-width: 768px) { .vv__b { grid-template-columns: 1fr 1fr; } .vvs { grid-template-columns: 1fr 1fr; gap: 40px 32px; } }
 </style>
 </head>
 <body>
@@ -75,6 +82,50 @@
           <figure class="board board--dark"><img src="arculat/3-emblema-sotet.svg" width="120" height="120" alt="Geometrikus embléma sötét háttéren"><figcaption>Sötét háttér</figcaption></figure>
         </div>
       </li>
+    </ol>
+    <h2 id="valtozatok" style="margin-top:72px">Tíz logóváltozat</h2>
+    <p>A javasolt GF monogram-család és a két másik irány alkalmazási változatai, mindegyik világos és sötét háttérre. Az SVG-fájlok: <code>arculat/valtozatok/</code>.</p>
+    <ol class="vvs">
+        <li class="vv">
+          <p class="vv__t"><span class="mono">01</span> GF monogram, körrel</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/01-gf-monogram-kor-vilagos.svg" width="96" height="96" alt="GF monogram, körrel, világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/01-gf-monogram-kor-sotet.svg" width="96" height="96" alt="GF monogram, körrel, sötét háttéren" loading="lazy"></figure></div>
+        </li>
+        <li class="vv">
+          <p class="vv__t"><span class="mono">02</span> GF monogram, keret nélkül</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/02-gf-monogram-vilagos.svg" width="96" height="96" alt="GF monogram, keret nélkül, világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/02-gf-monogram-sotet.svg" width="96" height="96" alt="GF monogram, keret nélkül, sötét háttéren" loading="lazy"></figure></div>
+        </li>
+        <li class="vv">
+          <p class="vv__t"><span class="mono">03</span> GF monogram, keretben, összegzővonallal</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/03-gf-monogram-keretes-vilagos.svg" width="81" height="96" alt="GF monogram, keretben, összegzővonallal, világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/03-gf-monogram-keretes-sotet.svg" width="81" height="96" alt="GF monogram, keretben, összegzővonallal, sötét háttéren" loading="lazy"></figure></div>
+        </li>
+        <li class="vv">
+          <p class="vv__t"><span class="mono">04</span> Fekvő logó (monogram + név)</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/04-fekvo-logo-vilagos.svg" width="190" height="64" alt="Fekvő logó (monogram + név), világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/04-fekvo-logo-sotet.svg" width="190" height="64" alt="Fekvő logó (monogram + név), sötét háttéren" loading="lazy"></figure></div>
+        </li>
+        <li class="vv">
+          <p class="vv__t"><span class="mono">05</span> Álló logó</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/05-allo-logo-vilagos.svg" width="98" height="96" alt="Álló logó, világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/05-allo-logo-sotet.svg" width="98" height="96" alt="Álló logó, sötét háttéren" loading="lazy"></figure></div>
+        </li>
+        <li class="vv">
+          <p class="vv__t"><span class="mono">06</span> Szólogó, arany vonallal</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/06-szologo-vilagos.svg" width="153" height="64" alt="Szólogó, arany vonallal, világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/06-szologo-sotet.svg" width="153" height="64" alt="Szólogó, arany vonallal, sötét háttéren" loading="lazy"></figure></div>
+        </li>
+        <li class="vv">
+          <p class="vv__t"><span class="mono">07</span> Szólogó kettős összegzővonallal</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/07-szologo-osszegzovonal-vilagos.svg" width="139" height="64" alt="Szólogó kettős összegzővonallal, világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/07-szologo-osszegzovonal-sotet.svg" width="139" height="64" alt="Szólogó kettős összegzővonallal, sötét háttéren" loading="lazy"></figure></div>
+        </li>
+        <li class="vv">
+          <p class="vv__t"><span class="mono">08</span> Pecsét, körbefutó felirattal</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/08-pecset-vilagos.svg" width="96" height="96" alt="Pecsét, körbefutó felirattal, világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/08-pecset-sotet.svg" width="96" height="96" alt="Pecsét, körbefutó felirattal, sötét háttéren" loading="lazy"></figure></div>
+        </li>
+        <li class="vv">
+          <p class="vv__t"><span class="mono">09</span> Főkönyvi embléma</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/09-fokonyvi-emblema-vilagos.svg" width="96" height="96" alt="Főkönyvi embléma, világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/09-fokonyvi-emblema-sotet.svg" width="96" height="96" alt="Főkönyvi embléma, sötét háttéren" loading="lazy"></figure></div>
+        </li>
+        <li class="vv">
+          <p class="vv__t"><span class="mono">10</span> Embléma + név, fekvő</p>
+          <div class="vv__b"><figure class="board board--light"><img src="arculat/valtozatok/10-emblema-fekvo-vilagos.svg" width="200" height="64" alt="Embléma + név, fekvő, világos háttéren" loading="lazy"></figure><figure class="board board--dark"><img src="arculat/valtozatok/10-emblema-fekvo-sotet.svg" width="200" height="64" alt="Embléma + név, fekvő, sötét háttéren" loading="lazy"></figure></div>
+        </li>
     </ol>
   </div>
 </main>

@@ -14,7 +14,7 @@ Szerkesztett, magazinszerű oldal. Vezérmotívumok: főkönyvi hajszálvonalak,
 Nyitókép: saját SVG-csendélet (nem fotó, nem AI-kép) – betöltéskor a szétcsúszott iratlapok rendezett köteggé igazodnak = „Rendezett pénzügyek”.
 
 ### Szekciók
-1. Bemutató sáv (csak demó módban) · 2. Fejléc (logó, 5 menüpont, kiemelt CTA; mobilon teljes képernyős, fókuszcsapdás menü, Esc-re zár) · 3. Nyitó (H1 „Könyvelés Gödöllőn / Rendezett pénzügyek. Nyugodtabb vállalkozás.”, 2 CTA, 2 tény) · 4. Ahogyan dolgozom (4 elv – szándékként, nem garanciaként) · 5. Szolgáltatások (Könyvelés kiemelve; 6 további kategória konfigurálható, jóváhagyásig „Jóváhagyásra vár”) · 6. Bemutatkozás (Gaál Éva középpontban, portréhely, kitalált szakmai múlt nélkül; a 2020 csak cégbejegyzés) · 7. Együttműködés menete (3 lépés) · 8. GYIK (5 kérdés, akadálymentes harmonika) · 9. Kapcsolat (cégadatok, jelölt elérhetőségek, demó ajánlatkérő) · 10. Lábléc (cégadatok, impresszum, adatkezelés, logók).
+1. Bemutató sáv (csak demó módban) · 2. Fejléc (logó, 5 menüpont, kiemelt CTA; mobilon teljes képernyős, fókuszcsapdás menü, Esc-re zár) · 3. Nyitó (H1 „Könyvelés Gödöllőn / Rendezett pénzügyek. Nyugodtabb vállalkozás.”, 2 CTA, 2 tény) · 4. Ahogyan dolgozom (4 elv – szándékként, nem garanciaként) · 5. Szolgáltatások (Könyvelés kiemelve; 6 további kategória konfigurálható, jóváhagyásig „Jóváhagyásra vár”) · 6. Bemutatkozás (Gaál Éva középpontban, kitalált szakmai múlt nélkül; a 2020 csak cégbejegyzés; 2026.12.09.: a portréhely a DAEKON kérésére kivéve – az oldal fotó nélkül teljes) · 7. Együttműködés menete (3 lépés) · 8. GYIK (5 kérdés, akadálymentes harmonika) · 9. Kapcsolat (cégadatok, jelölt elérhetőségek, demó ajánlatkérő) · 10. Lábléc (cégadatok, impresszum, adatkezelés, logók).
 Aloldalak: `impresszum.html`, `adatkezeles.html` (tervezetek, jelölt hiányokkal), `logo.html`.
 
 ## Arculat
@@ -34,7 +34,7 @@ Térköz: szekciók `clamp(72px, 9vw, 128px)`, tartalomszélesség 1200 px, marg
 1. **GF monogram – javasolt, ezt használja az oldal.** A G szára az F szárába fut. `1-monogram-vilagos/sotet.svg`, `1-monogram-fekvo-vilagos/sotet.svg` (fejléc/lábléc), `1-monogram-mobil-vilagos/sotet.svg`, `favicon.svg` (+ `img/favicon-32.png`, `img/apple-touch-icon.png`).
 2. Tipográfiai szólogó: `2-szologo-vilagos/sotet.svg`.
 3. Geometrikus embléma (főkönyvi sorokból G): `3-emblema-vilagos/sotet.svg`.
-Mind vektoros körvonal (nem kell hozzá betűkészlet). Generátor: `belso/latvanytervek/g-factor/_forras/logos.py`. **Mindegyik arculati javaslat, nem jóváhagyott márkajelzés.**
+**10 logóváltozat** (2026.12.09.): `arculat/valtozatok/01–10-*-vilagos|sotet.svg` – körös és keret nélküli monogram, keretes monogram összegzővonallal, fekvő, álló, szólogó, szólogó kettős összegzővonallal, pecsét körbefutó felirattal, főkönyvi embléma, embléma + név; generátor: `_forras/logos10.py`. Mind vektoros körvonal (nem kell hozzá betűkészlet). Generátor: `belso/latvanytervek/g-factor/_forras/logos.py`. **Mindegyik arculati javaslat, nem jóváhagyott márkajelzés.**
 
 ## Mozgás (Motion 11.18.2, MIT, helyben)
 | Mi | Kiváltó | Részlet |
@@ -50,14 +50,14 @@ A szöveg (LCP) nem animált. `prefers-reduced-motion`: semmi nem mozog. JS/Moti
 - `contact.email / phone / seat` – mind `approved: false`; a székhely nem ügyfélfogadási iroda.
 - `services[]` – 6 kategória, mind `approved: false`. Csak a könyvelés igazolt (HTML-ben).
 - `online`, `faq.online` – online együttműködés csak megerősítés után.
-- `about.portrait` (AVIF/WebP/JPG útvonal), `about.intro` (saját bemutatkozó szöveg).
+- `about.intro` (saját bemutatkozó szöveg).
 
 ## Élesítési teendők
 1. `demoMode: false`, jóváhagyott tételek `approved: true`.
 2. `<meta name="robots">` + `googlebot` sor törlése, canonical + `og:url`, strukturált adat bővítése (`SEO.md`).
 3. Valódi űrlapküldés (pl. PHP-mailer a tárhelyen) + a CSP `form-action` módosítása; adatkezelési tájékoztató véglegesítése jogi ellenőrzéssel.
 4. Impresszum: képviselő, elérhetőség, tárhelyszolgáltató.
-5. Ügyfélfotók: AVIF + WebP + JPG, 4:5 portré (min. 1200×1500 px).
+5. Fotó nincs az oldalon (a portréhely kivéve). Ha később mégis lesz saját fotó: AVIF + WebP + JPG.
 
 ## Mi NINCS benne (szándékosan)
 Vélemények, csillagok, ügyfélszám, árak, tapasztalati évek, végzettség/minősítés (mérlegképes, adótanácsadó stb.), garanciák, ingyenes konzultáció, válaszidő-ígéret, országos szolgáltatás, „könyvelőiroda” megnevezés, idegen fotó. Követőkód, süti, külső betöltés (CSP: `connect-src 'none'`, `form-action 'none'`).
@@ -68,7 +68,7 @@ GSAP / Three.js / WebGL / React Bits / HorizonX nem kell és nincs benne.
 2. Szolgáltatási terület (Gödöllő és környéke? Pest vármegye?), online együttműködés lehetősége.
 3. Van-e személyes ügyfélfogadás, és hol (a székhely nem tüntethető fel irodaként megerősítés nélkül).
 4. Nyilvános e-mail és telefonszám megerősítése (+36 20 384 0027?), melyik e-mail legyen a weboldalon (gfactorkft@gmail.com vagy gaal.evi9@gmail.com).
-5. Saját portré + esetleg munkakörnyezet-fotók.
+5. (Fotó most nem szükséges – a portréhely kivéve.)
 6. Saját bemutatkozó szöveg; szakmai háttér/végzettség/nyilvántartási adatok – csak ha szeretné feltüntetni.
 7. Logó: a három koncepcióból melyik, vagy saját meglévő logó / színigény.
 8. GYIK: mit válaszolna a könyvelőváltásra és az online munkára a saját gyakorlata szerint.
@@ -78,4 +78,4 @@ GSAP / Three.js / WebGL / React Bits / HorizonX nem kell és nincs benne.
 - A konkurens oldalakról nem készült képernyőkép (a munkakörnyezet hálózata nem érte el őket) – az elemzés a szöveges tartalmukon alapul (`KUTATAS.md`).
 - A GitHub Pages nyilvános: valódi hozzáférés-korlátozás itt nem lehetséges, csak `noindex`. Védett bemutatóhoz külön, jelszavas hely kell (pl. a DAEKON VPS-en, elszigetelten).
 - A teljesítményt helyben mértem (lassított CPU/hálózat), nem terepi (CrUX) adat.
-- Raszteres kép most csak az OG-kép (JPG) és az ikonok; AVIF/WebP-útvonal az ügyfélfotókhoz előkészítve.
+- Raszteres kép most csak az OG-kép (JPG) és az ikonok.

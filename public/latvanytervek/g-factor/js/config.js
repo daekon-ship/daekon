@@ -45,8 +45,6 @@ window.GF_CONFIG = {
   },
 
   about: {
-    // Az ügyfél saját portréja: pl. { avif: 'img/gaal-eva.avif', webp: 'img/gaal-eva.webp', jpg: 'img/gaal-eva.jpg', alt: 'Gaál Éva Nikoletta' }
-    portrait: null,
     // Az ügyfél saját bemutatkozó szövege (jóváhagyás után). Üresen a helyőrző látszik.
     intro: ''
   }
