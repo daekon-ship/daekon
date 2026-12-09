@@ -12,7 +12,7 @@ Gaál Éva 2026.12.09-i e-mailje (DAEKON-nak) megerősítette:
 - **Fénykép:** szerinte jó, ha van fénykép az oldalon → saját fotót kérni kell (a portréhely 2026.12.09-én DAEKON kérésére kikerült; fotó érkezése után visszatehető).
 - **Telefon:** +36 20 384 0027 – megerősítve.
 
-V2 változások: zöld → sötétkék paletta (#132A45 / #0E1F35 / #1E3A5F, arany #C2A578, szövegarany #7A5F34, fehér); „kivezető út” G-jel (fő logó; 2026.12.09. délután átrajzolva: erős Bodoni G, a vízszintes szár aranyban kivezet a betűből – a korábbi vonalas G „gyenge” volt) és 10 változat (`arculat/valtozatok/`); Szolgáltatások szekció 3 igazolt szolgáltatással + „Kiknek dolgozom” + kiemelt „Könyvelőt váltana az új évtől?” blokk; Bemutatkozás: 20+ év, felelősségbiztosítás, terület, ágazatlista; GYIK online-válasz megerősítve; telefon statikusan; SEO title/description/JSON-LD bővítve (telefon, areaServed).
+V2 változások: zöld → sötétkék paletta (#132A45 / #0E1F35 / #1E3A5F, arany #C2A578, szövegarany #7A5F34, fehér); „kivezető út” G-jel (fő logó; 2026.12.09. délután harmadszor átrajzolva: **Út-G** – maga a G egy út arany szaggatott felezővonallal, a G nyílásánál kifut a képből; a vonalas G „gyenge”, a Bodoni G + arany szár „nem hasonlít az ügyfél kérésére” volt) és 10 változat (`arculat/valtozatok/`); Szolgáltatások szekció 3 igazolt szolgáltatással + „Kiknek dolgozom” + kiemelt „Könyvelőt váltana az új évtől?” blokk; Bemutatkozás: 20+ év, felelősségbiztosítás, terület, ágazatlista; GYIK online-válasz megerősítve; telefon statikusan; SEO title/description/JSON-LD bővítve (telefon, areaServed).
 Megjegyzés: „adótanácsadás” szolgáltatásként szerepel (az ügyfél szavai); „adótanácsadó” címet az oldal nem állít – ha szakképesítés/nyilvántartás van, megerősítés után feltüntethető.
 
 ---

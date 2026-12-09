@@ -9,18 +9,21 @@ SERIF='lora-var.woff'; SANS='manrope-var.woff'
 BODONI=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts/bodonimoda-var.woff')
 PAL={'vilagos':dict(fg=NAVY, ac=GOLD_D, sub='#56657A'), 'sotet':dict(fg=WHITE, ac=GOLD, sub='#C9CFD8')}
 
-def gjel(fg, ac, size=100, x=0, y=0, th=2.4, dot=False, sw=None, **_):
-    """„Kivezető út” G (V2b, 2026.12.09.): erős, klasszikus Bodoni G; a G vízszintes szára aranyban
-    folytatódik, és kivezet a betűből (pont nélkül: tisztább, erősebb)."""
-    if sw: th=sw*0.5  # ikonhoz vastagabb vonal
-    S=86; w=760
-    x0,y0,x1,y1,_=bounds(BODONI,w,'G',S); gx=50-(x0+x1)/2-6; base=50-(y0+y1)/2
-    d,_=text_path(BODONI,w,'G',S,gx,base)
-    bar_y=57.0  # a G szárának teteje (mérés: 57,0–58,65)
-    o=f'<path d="{d}" fill="{fg}"/>'
-    o+=f'<rect x="42" y="{bar_y-0.2:.2f}" width="58" height="{th+0.2:.2f}" fill="{ac}"/>'
-    if dot: o+=f'<circle cx="40" cy="{bar_y+th/2:.2f}" r="{max(2.6,th*1.25):.2f}" fill="{ac}"/>'
-    return f'<g transform="translate({x:g} {y:g}) scale({size/100:g}) translate(-6.6 0)">{o}</g>'
+def gjel(fg, ac, size=100, x=0, y=0, band=13, dw=1.6, sw=None, **_):
+    """„Kivezető út” – Út-G (V2c, 2026.12.09.): maga a G egy út. A G szárától indul
+    (a kiindulópont), körbejárja a betűt, majd a G nyílásánál kifut a képből – a megoldás felé.
+    Középen arany szaggatott felezővonal. Az ügyfél kérése: „a kivezető utat, a megoldás felé vezető utat szimbolizálja”."""
+    if sw: band=sw*1.6; dw=sw*0.22
+    R=32; end=284
+    t0=0; x0,y0=50+R,50.0
+    t=math.radians(end); x1,y1=50+R*math.cos(t),50+R*math.sin(t); tx,ty=-math.sin(t),math.cos(t)
+    ex=(32,-14); L=math.hypot(*ex); ux,uy=ex[0]/L,ex[1]/L; X3,Y3=x1+ex[0],y1+ex[1]
+    path=(f'M52 50 H{x0:.2f} A{R} {R} 0 1 1 {x1:.2f} {y1:.2f} '
+          f'C{x1+tx*12:.2f} {y1+ty*12:.2f} {X3-ux*12:.2f} {Y3-uy*12:.2f} {X3:.2f} {Y3:.2f}')
+    o=(f'<path d="{path}" fill="none" stroke="{fg}" stroke-width="{band}" stroke-linejoin="round"/>'
+       f'<path d="{path}" fill="none" stroke="{ac}" stroke-width="{dw}" stroke-dasharray="{dw*2:.2f} {dw*1.6:.2f}"/>'
+       f'<circle cx="52" cy="50" r="{band/2:.2f}" fill="{fg}"/>')
+    return f'<g transform="translate({x:g} {y:g}) scale({size/100:g}) translate(-8 4)">{o}</g>'
 
 def gf_monogram(fg, ac, size=100, x=0, y=0):
     S=42; w=620; gap=6
@@ -56,7 +59,7 @@ def v_mobil(p,u, h=40):
     return h*1.1+w+1,h,gjel(p['fg'],p['ac'],size=h)+f'<path d="{d}" fill="{p["fg"]}"/>'
 def v_ikon(p,u):
     bg=NAVY if p['fg']==WHITE else WHITE
-    return 100,100,f'<rect width="100" height="100" rx="20" fill="{bg}"/>'+gjel(p['fg'],p['ac'],size=86,x=7,y=7,sw=7)
+    return 100,100,f'<rect width="100" height="100" rx="20" fill="{bg}"/>'+gjel(p['fg'],p['ac'],size=84,x=8,y=8,sw=9)
 def v_gf(p,u): return 100,100,gf_monogram(p['fg'],p['ac'])
 def v_szologo(p,u):
     d,w=name(p['fg'],44,0,40)
