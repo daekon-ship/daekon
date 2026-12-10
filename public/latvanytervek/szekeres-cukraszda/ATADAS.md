@@ -1,5 +1,9 @@
 # Szekeres Cukrászda – látványterv
 
+## 21. kör (2026.12.10.) – vélemény-gomb
+- A „Vélemények megnyitása” gomb a Facebook-oldal főoldalára mutat (`facebook.com/szekerescukraszda/`). A `/reviews` cím a Facebook mostani oldalain gyakran „nem elérhető” üzenetet ad, főleg bejelentkezés nélkül és a mobilos alkalmazásban.
+- Vélemény-kártyák: a 4/2/1 oszlopos kártyarács (`.quote`) és a sablon (HTML-megjegyzés a `#velemenyek` előtt) kész. Valódi szöveg nélkül nem töltjük fel. A Facebook-értékelések szövegét a munkakörnyezetből nem lehet elérni, és máshol sem találtunk nyilvános, névvel ellátott vélemény-szöveget. Kell: képernyőképek a Facebook-értékelésekről, és az ügyfél hozzájárulása.
+
 ## 20. kör (2026.12.09.) – telefonos videó javítása
 - **Telefonon/tableten** (érintőképernyő) a film azonnal, csendben indul a „Zenével / Zene nélkül” választó mögött. Nincs hangos indítási kísérlet, ami ott sosem sikerül, csak akadást és a YouTube saját gombjait mutatta. A „Zenével” gomb vagy egy koppintás az oldalon bekapcsolja a zenét (20%), visszaugrás nélkül. Görgetés nem számít választásnak.
 - **Töltés közben a film elhalványul**, így a YouTube töltésjelzője és lejátszás-gombja soha nem látszik.
