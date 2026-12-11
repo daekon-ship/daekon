@@ -68,23 +68,37 @@ def fekvo(p):
     return body, x0 + xr, S
 
 def allo(p):
+    """Álló: kisebb jelvény középen, alatta a név, alatta középre zárt alcím két oldalán útfelező-szaggatással."""
     nm, xl, xr, cap, acc_top = name(p)
-    W = xr - xl; S = 112
-    body = f'<g transform="translate({(W-S)/2:.2f} 0)">{tile(p, S)}</g>'
-    base1 = S + 28 + acc_top
-    td, tb, dash = tagline(p, W)
+    W = xr - xl; S = round(W * .36)
+    body = f'<g transform="translate({(W-S)/2:.2f} 0)">{tile(p, S, pad=.17)}</g>'
+    base1 = S + 24 + acc_top
     body += f'<g transform="translate({-xl:.2f} {base1:.2f})">{nm}</g>'
-    body += f'<g transform="translate({-tb[0]:.2f} {base1+34:.2f})"><path d="{td}" fill="{p["sub"]}"/></g>'
-    body += f'<g transform="translate(0 {base1+34:.2f})" fill="{p["acc"]}">{dash}</g>'
-    return body, W, base1 + 38
+    size, trk = 13.5, .3
+    t = "A-TÓL Z-IG"
+    d, _ = text(t, 0, 0, size, "mono", None, None, trk)
+    tb = bbox(t, size, "mono", None, None, trk); tw = tb[2] - tb[0]
+    capm = -bbox("A", size, "mono", None, None)[1]
+    base2 = base1 + 30
+    tx = (W - tw) / 2
+    body += f'<g transform="translate({tx-tb[0]:.2f} {base2:.2f})"><path d="{d}" fill="{p["sub"]}"/></g>'
+    y = base2 - capm / 2 - 1.1; L, G = 8.0, 5.5; dash = ""
+    x = tx - 12
+    while x - L > -0.5:
+        dash += f'<rect x="{x-L:.2f}" y="{y:.2f}" width="{L}" height="2.2" rx="1.1"/>'; x -= L + G
+    x = tx + tw + 12
+    while x + L < W + .5:
+        dash += f'<rect x="{x:.2f}" y="{y:.2f}" width="{L}" height="2.2" rx="1.1"/>'; x += L + G
+    body += f'<g fill="{p["acc"]}">{dash}</g>'
+    return body, W, base2 + 2
 
 def svg(body, w, h, pad=0):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-pad:.1f} {-pad:.1f} {w+2*pad:.1f} {h+2*pad:.1f}" width="{w+2*pad:.1f}" height="{h+2*pad:.1f}">{body}</svg>'
 
 if __name__ == "__main__":
     for v in PAL:
-        b, w, h = fekvo(PAL[v]); open(f"{OUT}/honositas-logo-fekvo-{v}.svg", "w").write(svg(b, w, h, 4))
-        b, w, h = allo(PAL[v]); open(f"{OUT}/honositas-logo-allo-{v}.svg", "w").write(svg(b, w, h, 4))
+        b, w, h = fekvo(PAL[v]); open(f"{OUT}/honositas-logo-fekvo-{v}.svg", "w").write(svg(b, w, h, 12))
+        b, w, h = allo(PAL[v]); open(f"{OUT}/honositas-logo-allo-{v}.svg", "w").write(svg(b, w, h, 22))
     open(f"{OUT}/honositas-logo-ikon.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">{tile(PAL["sotet"], 100, rx=.22, pad=.16)}</svg>')
     # weboldal fejléce és favicon
     for v in ("sotet", "vilagos"):
