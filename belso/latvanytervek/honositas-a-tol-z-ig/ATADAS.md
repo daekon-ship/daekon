@@ -128,3 +128,16 @@ Telefonszám · pontos szolgáltatási kör · működési terület · van-e üg
 - Közép-Európa-térkép, Magyarország kiemelve (3D-s kék sziget, Balaton, Duna/Tisza), 9 útvonal nyíllal Magyarország felé: D, NL, B, F, I, A, CZ (EU – folytonos), CH és USA (EU-n kívül, vámkezeléssel – szaggatott).
 - Térképadat: Natural Earth 1:10m/1:50m (közkincs). Generátor: belso/.../_terkep/terkep.py + epit.py + beilleszt.py (az index.html <!--TERKEP--> jelölők közé ír).
 - Animáció: útvonalak sorban kirajzolódnak, utána egy fénypont felváltva végigfut rajtuk; az aktív ország jelvénye kék, a külföldi rendszám országjele hozzá igazodik, érkezéskor Magyarország felfénylik és a magyar táblán végigfut a csillanás. Az autó balról begurul a térkép elé. Csökkentett mozgásnál / JS nélkül statikus, teljes kép.
+
+## 2026-12-11 – VÉGLEGES VERZIÓ (teljes átadásra)
+Látható oldalon nincs több bemutató-jelölés: kikerült a „Látványterv / Előzetes bemutató” sáv, a „Tervezet” feliratok, minden [szögletes zárójeles] kitöltendő rész, a ?logo= előnézet kódja. A logókoncepció-oldalak (arculat.html, logo.html, arculat/v2, arculat/vegleges, css/logo.css) átkerültek ide: belso/…/arculat-archiv/. A végleges logócsomag: public/…/arculat/logo/.
+Jogi oldalak véglegesítve (hatályos 2026.12.11.): telefonszám, cégbíróság (Zalaegerszegi Törvényszék Cégbírósága – a 20-as cégjegyzék-előtag Zala vármegye), tárhely (jelenleg GitHub Pages, GitHub, Inc.), e-mail-adatfeldolgozó (Google Ireland Ltd. – Gmail), megőrzési idő (megkereséstől max. 1 év, megbízásnál jogszabály szerint), nincs süti/követés.
+Az ügyféllel jóváhagyatandó: a megőrzési idő (1 év) és az adatkezelési szöveg; jogi ellenőrzés ajánlott.
+
+### Költözés saját domainre – ellenőrzőlista
+1. index.html, adatkezeles.html, impresszum.html: a `<meta name="robots" content="noindex, nofollow">` sor törlése.
+2. index.html: og:url és og:image átírása a saját domainre; `<link rel="canonical" href="https://DOMAIN/">` hozzáadása.
+3. Ha a tárhely nem GitHub Pages: impresszum „Tárhelyszolgáltató” bekezdés cseréje (név, cím, elérhetőség).
+4. robots.txt (`User-agent: *` / `Allow: /` / `Sitemap: https://DOMAIN/sitemap.xml`) és sitemap.xml (3 URL) feltöltése a gyökérbe.
+5. Google Cégprofil: logó = arculat/logo/HONOSITAS-ikon-1024.png, telefonszám 06 30 309 8301.
+6. Élesítés után: Lighthouse- és mobilteszt a saját domainen.

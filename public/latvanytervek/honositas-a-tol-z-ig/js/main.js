@@ -39,19 +39,6 @@
   }
   if (D.servicesConfirmed) $$('[data-unconfirmed="szolgaltatas"]').forEach((n) => n.remove());
   if (D.email) $$(".js-email").forEach((a) => { a.href = "mailto:" + D.email; a.textContent = D.email; });
-  const phoneDd = $("#phone-dd");
-  if (phoneDd && D.phone) phoneDd.innerHTML = `<a href="tel:${esc(D.phone.replace(/[^\d+]/g, ""))}">${esc(D.phone)}</a>`;
-
-  /* Logókoncepció kipróbálása: index.html?logo=1…5 (csak bemutató) */
-  const LOGOS = { 1: "import", 2: "negyzetes-tabla", 3: "rendszam-szovedjegy", 4: "ut", 5: "pontsor", 6: "ekezet", 7: "h-tabla", 8: "okmany", 9: "atlepes", 10: "emblema" };
-  const lp = new URLSearchParams(location.search).get("logo");
-  if (LOGOS[lp]) {
-    const nn = String(lp).padStart(2, "0"); const f = `arculat/v2/logo-${nn}-${LOGOS[lp]}-sotet.svg`;
-    $$(".brand").forEach((b) => { b.innerHTML = `<img class="brand__img" src="${f}" alt="HONOSÍTÁS A-tól Z-ig">`; });
-    const fb = $(".ftr__logo"); if (fb) fb.outerHTML = `<img class="brand__img brand__img--ftr" src="${f}" alt="">`;
-    const ic = $('link[rel="icon"]'); if (ic) ic.href = `arculat/v2/jel-${nn}-${LOGOS[lp]}.svg`;
-    $$('a[href^="#"]').forEach((a) => { if (a.closest(".brand")) a.href = "?logo=" + lp + "#fooldal"; });
-  }
 
   /* ---------- 2. Fejléc, mobilmenü, aktív menüpont ---------- */
   const burger = $("#burger"), nav = $("#nav"), hdrEl = $("#hdr");
