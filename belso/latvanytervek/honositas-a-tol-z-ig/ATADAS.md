@@ -147,3 +147,4 @@ Az ügyféllel jóváhagyatandó: a megőrzési idő (1 év) és az adatkezelés
 - Adatkezelés: tárhelyszolgáltató mint adatfeldolgozó + szervernapló-bekezdés (IP, időpont, oldal, böngésző; max. 30 nap; jogos érdek).
 - Telepítéskor a VPS-en: külön virtual host / külön könyvtár, a DAEKON OS-t (app.daekon.hu) és a többi ügyfélprojektet nem szabad érinteni; HTTPS (Let's Encrypt); az access log megőrzése legfeljebb 30 nap (logrotate), hogy egyezzen az adatkezelési tájékoztatóval; statikus oldal, build nem kell – a public/latvanytervek/honositas-a-tol-z-ig/ tartalma másolandó (arculat/logo opcionális).
 - A „Költözés saját domainre” lista 3. pontja ezzel teljesült; az 1., 2., 4–6. pont továbbra is a domain bekötésekor esedékes.
+- 2026-12-11: Roland megerősítette, hogy a VPS az OVH-nál van – az impresszum szerver-sora végleges.
