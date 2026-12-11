@@ -141,3 +141,9 @@ Az ügyféllel jóváhagyatandó: a megőrzési idő (1 év) és az adatkezelés
 4. robots.txt (`User-agent: *` / `Allow: /` / `Sitemap: https://DOMAIN/sitemap.xml`) és sitemap.xml (3 URL) feltöltése a gyökérbe.
 5. Google Cégprofil: logó = arculat/logo/HONOSITAS-ikon-1024.png, telefonszám 06 30 309 8301.
 6. Élesítés után: Lighthouse- és mobilteszt a saját domainen.
+
+## 2026-12-11 – tárhely: Roland saját VPS-e (DAEKON)
+- Impresszum „Tárhelyszolgáltató”: Bartalos Roland e.v. (DAEKON), 2212 Csévharaszt, Dózsa György u. 16., nyilv.sz. 62868622, adószám 92413957-1-33, hello@daekon.hu; szerver: OVH SAS (OVHcloud), Roubaix – a daekon.hu impresszuma alapján (2026-10-29-i állapot). Telefonszám szándékosan nincs kiírva.
+- Adatkezelés: tárhelyszolgáltató mint adatfeldolgozó + szervernapló-bekezdés (IP, időpont, oldal, böngésző; max. 30 nap; jogos érdek).
+- Telepítéskor a VPS-en: külön virtual host / külön könyvtár, a DAEKON OS-t (app.daekon.hu) és a többi ügyfélprojektet nem szabad érinteni; HTTPS (Let's Encrypt); az access log megőrzése legfeljebb 30 nap (logrotate), hogy egyezzen az adatkezelési tájékoztatóval; statikus oldal, build nem kell – a public/latvanytervek/honositas-a-tol-z-ig/ tartalma másolandó (arculat/logo opcionális).
+- A „Költözés saját domainre” lista 3. pontja ezzel teljesült; az 1., 2., 4–6. pont továbbra is a domain bekötésekor esedékes.
