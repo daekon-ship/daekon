@@ -30,7 +30,7 @@ front_svg=f'''<svg class="fr" viewBox="0 0 96 56">
 </svg>'''
 dash="".join(f'<i style="left:{-0.6+k*4.2:.1f}mm"></i>' for k in range(24))
 ICT='<svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4A2.5 2.5 0 0 1 18 19.5C10.5 19.5 4.5 13.5 4.5 6a2.5 2.5 0 0 1 2.1-2.5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'
-ICM='<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="#2563EB" stroke-width="2"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/></svg>'
+ICM='<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="#9DBBFF" stroke-width="2"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="#9DBBFF" stroke-width="2" stroke-linejoin="round"/></svg>'
 CSS=f"""
 @font-face{{font-family:Ar;src:url(file://{F}archivo-var.woff);font-weight:100 900;font-stretch:62% 125%}}
 @font-face{{font-family:Hk;src:url(file://{F}hanken-var.woff);font-weight:100 900}}
@@ -39,24 +39,26 @@ CSS=f"""
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .card{{width:96mm;height:56mm;position:relative;overflow:hidden;break-after:page}}
+.back > *{{z-index:1}}
 .fr{{position:absolute;inset:0;width:96mm;height:56mm}}
-.back{{background:#fff;color:#10151D;font-family:Hk}}
-.nm{{position:absolute;left:9mm;top:8.4mm;font:700 12.5pt/1 Ar;font-stretch:108%}}
-.ti{{position:absolute;left:9mm;top:14.1mm;font:500 6.2pt/1 Mo;letter-spacing:.16em;text-transform:uppercase;color:#5B6573}}
-.ln{{position:absolute;left:9mm;top:18.3mm;width:9mm;height:.5mm;background:#2563EB;border-radius:.3mm}}
+.back{{background:#10151D;color:#F7F8FA;font-family:Hk}}
+.back::before{{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 100% 0%,rgba(47,100,255,.22),rgba(47,100,255,0) 70%),repeating-linear-gradient(0deg,rgba(126,164,255,.06) 0 .15mm,transparent .15mm 6mm),repeating-linear-gradient(90deg,rgba(126,164,255,.06) 0 .15mm,transparent .15mm 6mm)}}
+.nm{{position:absolute;left:9mm;top:8.4mm;font:700 12.5pt/1 Ar;font-stretch:108%;color:#fff}}
+.ti{{position:absolute;left:9mm;top:14.1mm;font:500 6.2pt/1 Mo;letter-spacing:.16em;text-transform:uppercase;color:#AEB8C6}}
+.ln{{position:absolute;left:9mm;top:18.3mm;width:9mm;height:.5mm;background:#7EA4FF;border-radius:.3mm}}
 .ct{{position:absolute;left:9mm;top:20.9mm;display:grid;gap:1.8mm}}
 .row{{display:flex;align-items:center;gap:2.2mm}}
 .ic{{width:5.2mm;height:5.2mm;border-radius:1.4mm;display:grid;place-items:center;flex:none}}
 .ic svg{{width:3.3mm;height:3.3mm}}
-.ic--b{{background:#2563EB}} .ic--l{{background:#E8EEFD}}
-.tel{{font:700 10.6pt/1 Ar;font-stretch:108%;color:#10151D;letter-spacing:.01em}}
-.em{{font:600 8.2pt/1 Hk;color:#10151D}}
+.ic--b{{background:#2563EB}} .ic--l{{background:rgba(126,164,255,.16);border:.2mm solid rgba(126,164,255,.35)}}
+.tel{{font:700 10.6pt/1 Ar;font-stretch:108%;color:#FFFFFF;letter-spacing:.01em}}
+.em{{font:600 8.2pt/1 Hk;color:#DCE6FF}}
 .sv{{position:absolute;left:9mm;top:36.3mm;display:grid;grid-template-columns:auto auto;column-gap:7mm;row-gap:1.15mm;list-style:none}}
-.sv li{{font:600 6.2pt/1 Hk;color:#3B4452;display:flex;align-items:center;gap:1.4mm}}
-.sv li::before{{content:"";width:1.8mm;height:.5mm;border-radius:.3mm;background:#2563EB;flex:none}}
+.sv li{{font:600 6.2pt/1 Hk;color:#B9C3D1;display:flex;align-items:center;gap:1.4mm}}
+.sv li::before{{content:"";width:1.8mm;height:.5mm;border-radius:.3mm;background:#7EA4FF;flex:none}}
 .ico{{position:absolute;right:9mm;top:8.6mm;width:13mm;height:13mm}}
-.road{{position:absolute;left:0;right:0;bottom:0;height:6.4mm;background:#10151D}}
-.road i{{position:absolute;top:1.3mm;width:2.4mm;height:.7mm;border-radius:.35mm;background:#7EA4FF}}
+.road{{position:absolute;left:0;right:0;bottom:0;height:6.4mm;background:#2563EB}}
+.road i{{position:absolute;top:1.3mm;width:2.4mm;height:.7mm;border-radius:.35mm;background:#FFFFFF}}
 .firm{{position:absolute;right:9mm;top:45.5mm;font:500 5pt/1 Mo;letter-spacing:.1em;color:#8A93A0;text-transform:uppercase}}
 """
 # előlap: logó bal felül
