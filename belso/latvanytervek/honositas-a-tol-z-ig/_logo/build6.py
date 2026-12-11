@@ -4,7 +4,7 @@ Csiszolás: optikai igazítás a jelvény magasságához, az alcím pontosan a n
 import sys, io
 from build2 import text, bbox, INK, PAPER, PLAT, PLATD, BLUE, WHITE
 _o = sys.stdout; sys.stdout = io.StringIO()
-from build4 import mark
+from build4 import mark as _mark_v3
 sys.stdout = _o
 OUT = "/home/claude/daekon/public/latvanytervek/honositas-a-tol-z-ig/arculat/logo"
 IMG = "/home/claude/daekon/public/latvanytervek/honositas-a-tol-z-ig/img"
@@ -18,6 +18,22 @@ PAL = {
 }
 KW = dict(key="archivo", wght=700, wdth=112)
 SZ, TRK = 40, .035
+
+# ---- jel V4: vastagabb szárak, kevesebb, de jól látható útszaggatás (kis méretben is olvasható) ----
+VP4 = 22.0
+def _in(y, side): return 50 + side * 27.0 * (y - VP4) / (100 - VP4)
+def _out(y, side): return 50 + side * (5.5 + 42.0 * y / 100)
+def _hw(y): return 3.3 * (y - VP4) / (100 - VP4)
+def mark(p):
+    outer = f"M{_out(0,-1):.2f} 0H{_out(0,1):.2f}L{_out(100,1):.2f} 100H{_out(100,-1):.2f}Z"
+    inner = f"M50 {VP4}L{_in(100,1):.2f} 100H{_in(100,-1):.2f}Z"
+    body = f'<path d="{outer} {inner}" fill="{p["fg"]}" fill-rule="evenodd"/>'
+    y1, y2 = 57.0, 66.5
+    bar = f'<path d="M{_in(y1,-1):.2f} {y1}H{_in(y1,1):.2f}L{_in(y2,1):.2f} {y2}H{_in(y2,-1):.2f}Z" fill="{p["ac"]}"/>'
+    dashes = ""
+    for a, b in [(75, 100), (35, 50)]:
+        dashes += f'<path d="M{50-_hw(a):.2f} {a}H{50+_hw(a):.2f}L{50+_hw(b):.2f} {b}H{50-_hw(b):.2f}Z" fill="{p["dash"]}"/>'
+    return body + bar + dashes, 100, 100
 
 def tile(p, S=100, rx=.22, pad=.185):
     m = S * (1 - 2 * pad)

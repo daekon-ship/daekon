@@ -622,3 +622,4 @@ p{margin:0 0 1em}
 @media (max-width:960px){ .hero__car{width:88%;margin-top:-16%} }
 @media (max-width:560px){ .hero__car{width:96%;margin:-12% auto 0} }
 .map{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.ftr__logo{border-radius:9px}
