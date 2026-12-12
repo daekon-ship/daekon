@@ -32,12 +32,12 @@ html,body{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .back{{color:#F2F4F8;font-family:Hk}}
 .back::before{{content:"";position:absolute;inset:0;background:radial-gradient(80% 110% at 100% 0%,rgba(37,99,235,.20),rgba(37,99,235,0) 65%)}}
 .back > *{{position:absolute;z-index:1}}
-.nm{{left:10mm;top:10.6mm;font:500 9.2pt/1 Ar;font-stretch:104%;letter-spacing:.02em;color:#F2F4F8}}
-.ti{{left:10mm;top:15.5mm;font:500 5.6pt/1 Mo;letter-spacing:.24em;text-transform:uppercase;color:#8E9AAD}}
-.ct{{left:10mm;top:23.4mm;display:grid;grid-template-columns:6.5mm auto;row-gap:2.4mm;align-items:baseline}}
-.ct dt{{font:500 5.2pt/1 Mo;letter-spacing:.2em;color:#6F7C90}}
-.tel{{font:400 7.8pt/1 Hk;letter-spacing:.06em;color:#E4E9F1}}
-.em{{font:400 7.2pt/1 Hk;letter-spacing:.02em;color:#C9D3E2}}
+.nm{{left:10mm;top:11mm;font:500 7.8pt/1 Ar;font-stretch:104%;letter-spacing:.04em;color:#F2F4F8}}
+.ti{{left:10mm;top:15mm;font:500 5pt/1 Mo;letter-spacing:.24em;text-transform:uppercase;color:#8E9AAD}}
+.ct{{left:10mm;top:23.4mm;display:grid;grid-template-columns:5mm auto;row-gap:2.3mm;align-items:baseline}}
+.ct dt{{width:2.5mm;height:2.5mm;align-self:center}} .ct dt svg{{display:block;width:2.5mm;height:2.5mm}} .ct dd{{align-self:center}}
+.tel{{font:400 6.8pt/1 Hk;letter-spacing:.06em;color:#E4E9F1}}
+.em{{font:400 6.6pt/1 Hk;letter-spacing:.03em;color:#C9D3E2}}
 .rule{{left:10mm;right:10mm;top:34.4mm;height:.18mm;background:linear-gradient(90deg,rgba(157,187,255,.55),rgba(157,187,255,.08))}}
 .sv{{left:10mm;right:10mm;top:37mm;font:500 5.1pt/1.8 Mo;letter-spacing:.1em;text-transform:uppercase;color:#8E9AAD}}
 .sv b{{color:#9DBBFF;font-weight:500;padding:0 .9mm}}
@@ -49,7 +49,7 @@ dot='<b>·</b>'
 back=f'''<div class="card back">
  {svgfile("honositas-logo-ikon.svg","right:10mm;top:9.4mm;width:9mm;height:9mm;position:absolute;z-index:1")}
  <div class="nm">Kálóczi Tamás</div><div class="ti">Ügyvezető</div>
- <dl class="ct"><dt>T</dt><dd class="tel">06 30 309 8301</dd><dt>E</dt><dd class="em">tamas.kaloczi01@gmail.com</dd></dl>
+ <dl class="ct"><dt><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4A2.5 2.5 0 0 1 18 19.5C10.5 19.5 4.5 13.5 4.5 6a2.5 2.5 0 0 1 2.1-2.5Z" fill="none" stroke="#7EA4FF" stroke-width="1.6" stroke-linejoin="round"/></svg></dt><dd class="tel">06 30 309 8301</dd><dt><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="#7EA4FF" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="#7EA4FF" stroke-width="1.6" stroke-linejoin="round"/></svg></dt><dd class="em">tamas.kaloczi01@gmail.com</dd></dl>
  <div class="rule"></div>
  <p class="sv">Honosítás{dot}Vámolás{dot}Forgalomba helyezés<br>Eredetiségvizsgálat{dot}Átírás{dot}Rendszámpótlás</p>
  <div class="road">{"<i></i>"*7}</div>
