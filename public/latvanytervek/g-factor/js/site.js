@@ -7,38 +7,24 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- Konfiguráció → oldal ---------- */
-  // Csak bemutató módban látszó fejlesztői jelölések
-  $$('[data-demo-only]').forEach(function (el) { el.hidden = !demo; });
   if (!demo) { var strip = $('.demo-strip'); if (strip) strip.hidden = true; }
 
-  function visible(item) { return item && (item.approved || demo); }
-  function pendingBadge(item, dark) {
-    if (!item || item.approved) return null;
-    var b = document.createElement('span');
-    b.className = 'badge' + (dark ? ' badge--dark' : '');
-    b.textContent = 'Megerősítésre vár';
-    if (item.note) b.title = item.note;
-    return b;
-  }
-
-  // Elérhetőségek
-  ['email', 'seat'].forEach(function (key) {
+  // Elérhetőségek: csak az ügyfél által jóváhagyott adat jelenik meg (a jóváhagyásra várók rejtve maradnak)
+  ['email'].forEach(function (key) {
     var item = C.contact && C.contact[key];
     var row = $('[data-contact="' + key + '"]');
-    if (!row || !visible(item)) return;
-    var dd = $('dd', row);
-    var node;
-    if (key === 'email') { node = document.createElement('a'); node.href = 'mailto:' + item.value; node.textContent = item.value; }
-    else if (key === 'phone') { node = document.createElement('a'); node.href = item.href; node.textContent = item.value; }
-    else { node = document.createElement('span'); node.textContent = item.value; }
-    dd.appendChild(node);
-    var b = pendingBadge(item); if (b) dd.appendChild(b);
-    row.hidden = false;
+    if (!row || !item || !item.approved) return;
+    var a = document.createElement('a'); a.href = 'mailto:' + item.value; a.textContent = item.value;
+    $('dd', row).appendChild(a); row.hidden = false;
   });
 
   // Bemutatkozó szöveg (ügyfél saját szövege, jóváhagyás után)
   var A = C.about || {};
   if (A.intro) { $('#bem-szoveg').innerHTML = ''; A.intro.split(/\n\s*\n/).forEach(function (t) { var pp = document.createElement('p'); pp.textContent = t; $('#bem-szoveg').appendChild(pp); }); }
+
+  // Könyvelőváltás: szezonális (évváltás) ↔ általános változat
+  var S = (C.switchSeason && C.switchTexts && C.switchTexts[C.switchSeason]) || null;
+  if (S) { $('[data-season-label]').textContent = S.label; $('[data-season-title]').textContent = S.title; }
 
   /* ---------- Fejléc ---------- */
   var hdr = $('#hdr');
@@ -79,6 +65,27 @@
   });
   window.matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches && btn.getAttribute('aria-expanded') === 'true') closeMenu(false); });
 
+  /* ---------- Érdeklődési téma előválasztása a CTA-gombokból ---------- */
+  var tema = $('#f-tema');
+  $$('[data-tema]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (!tema) return;
+      tema.value = a.getAttribute('data-tema');
+      tema.removeAttribute('aria-invalid'); var er = $('#e-tema'); if (er) er.hidden = true;
+    });
+  });
+
+  /* ---------- Aktív navigációs pont ---------- */
+  var navLinks = $$('.nav__list a');
+  var secs = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function markActive() {
+    var y = window.scrollY + (hdr.offsetHeight || 80) + 120, cur = 0;
+    secs.forEach(function (sec, i) { if (sec && sec.offsetTop <= y) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = -1;
+    navLinks.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', markActive, { passive: true }); markActive();
+
   /* ---------- Harmonika (GYIK) ---------- */
   $$('.acc__btn').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -94,7 +101,9 @@
     var rules = [
       ['f-nev', 'e-nev', function (v) { return v.trim().length > 1; }],
       ['f-email', 'e-email', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }],
+      ['f-tel', 'e-tel', function (v) { v = v.trim(); return v === '' || /^\+?[\d\s()\/-]{8,20}$/.test(v); }],
       ['f-forma', 'e-forma', function (v) { return v !== ''; }],
+      ['f-tema', 'e-tema', function (v) { return v !== ''; }],
       ['f-uzenet', 'e-uzenet', function (v) { return v.trim().length > 4; }],
       ['f-adat', 'e-adat', function (_, el) { return el.checked; }]
     ];
@@ -115,7 +124,7 @@
       var st = $('#urlap-allapot');
       if (firstBad) { st.className = 'form__status is-error'; st.textContent = 'Kérjük, ellenőrizze a megjelölt mezőket.'; firstBad.focus(); return; }
       st.className = 'form__status is-ok';
-      st.textContent = 'Bemutató üzemmód: az üzenet nem lett elküldve, és semmilyen adat nem került tárolásra. Élesben itt jelenik meg a visszaigazolás.';
+      st.textContent = 'Bemutató üzemmód: az üzenet nem lett elküldve, és semmilyen adat nem került tárolásra. Az éles oldalon itt jelenik majd meg a visszaigazolás.';
       form.reset();
       rules.forEach(function (r) { document.getElementById(r[0]).removeAttribute('aria-invalid'); });
     });

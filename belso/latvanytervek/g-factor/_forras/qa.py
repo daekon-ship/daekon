@@ -36,8 +36,23 @@ async def main():
                 r['menu_nav']=await pg.evaluate("Math.abs(document.querySelector('#gyik').getBoundingClientRect().top) < 140 && document.querySelector('#mnav').hidden")
             else:
                 r['menu_btn_hidden']=True
-                await pg.click('.nav a[href="#kapcsolat"]'); await pg.wait_for_timeout(1200)
-                r['nav_click']=await pg.evaluate("Math.abs(document.querySelector('#kapcsolat').getBoundingClientRect().top) < 140")
+                await pg.click('.nav a[href="#konyvelovaltas"]'); await pg.wait_for_timeout(1200)
+                r['nav_click']=await pg.evaluate("Math.abs(document.querySelector('#konyvelovaltas').getBoundingClientRect().top) < 140")
+                await pg.wait_for_timeout(300)
+                r['nav_active']=await pg.evaluate("(document.querySelector('.nav a[aria-current]')||{}).textContent||''")
+            # CTA → téma előválasztás
+            await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(200)
+            await pg.click('.hero__cta [data-tema]'); await pg.wait_for_timeout(2200)
+            r['hero_preselect']=await pg.evaluate("document.querySelector('#f-tema').value+'|'+(Math.abs(document.querySelector('#kapcsolat').getBoundingClientRect().top)<160)")
+            await pg.select_option('#f-tema', index=0)
+            await pg.evaluate("document.querySelector('.switch__cta .btn').scrollIntoView({block:'center',behavior:'instant'})"); await pg.wait_for_timeout(200)
+            await pg.click('.switch__cta .btn'); await pg.wait_for_timeout(1200)
+            r['switch_preselect']=await pg.evaluate("document.querySelector('#f-tema').value")
+            await pg.evaluate("document.querySelector('.svc__item:nth-child(2) .link-arrow').scrollIntoView({block:'center',behavior:'instant'})"); await pg.click('.svc__item:nth-child(2) .link-arrow'); await pg.wait_for_timeout(1100)
+            r['svc_preselect']=await pg.evaluate("document.querySelector('#f-tema').value")
+            await pg.select_option('#f-tema', index=0)
+            r['tel_links']=await pg.evaluate("[...new Set([...document.querySelectorAll('a[href^=\"tel:\"]')].map(a=>a.getAttribute('href')))].join(',')+' ('+document.querySelectorAll('a[href^=\"tel:\"]').length+')'")
+            r['broken_img']=await pg.evaluate("[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)")
             # accordion
             await pg.click('#k2'); await pg.wait_for_timeout(500)
             r['acc']=await pg.evaluate("document.querySelector('#k2').getAttribute('aria-expanded')==='true' && document.querySelector('#v2').getBoundingClientRect().height>40")
@@ -46,8 +61,11 @@ async def main():
             r['form_errors_shown']=await pg.evaluate("[...document.querySelectorAll('.field__err')].filter(e=>!e.hidden).length")
             r['focus_after_error']=await pg.evaluate("document.activeElement.id")
             await pg.wait_for_timeout(900)
-            await pg.fill('#f-nev','Teszt Elek'); await pg.fill('#f-email','teszt@example.com'); await pg.select_option('#f-forma',index=2); await pg.fill('#f-uzenet','Kft. könyvelése érdekelne.'); await pg.keyboard.press('Tab'); await pg.wait_for_timeout(200); await pg.evaluate("document.querySelector('#f-adat').scrollIntoView({block:'center',behavior:'instant'})"); await pg.wait_for_timeout(300); await pg.check('#f-adat')
+            await pg.fill('#f-nev','Teszt Elek'); await pg.fill('#f-email','teszt@example.com'); await pg.select_option('#f-forma',index=2); await pg.select_option('#f-tema',index=3); await pg.fill('#f-tel','12'); await pg.fill('#f-uzenet','Kft. könyvelése érdekelne.'); await pg.keyboard.press('Tab'); await pg.wait_for_timeout(200); await pg.evaluate("document.querySelector('#f-adat').scrollIntoView({block:'center',behavior:'instant'})"); await pg.wait_for_timeout(300); await pg.check('#f-adat')
             await pg.evaluate("document.querySelector('.form__submit').scrollIntoView({block:'center',behavior:'instant'})"); await pg.click('.form__submit'); await pg.wait_for_timeout(200)
+            r['bad_tel_blocked']=await pg.evaluate("!document.querySelector('#e-tel').hidden && !document.querySelector('#urlap-allapot').className.includes('is-ok')")
+            await pg.fill('#f-tel','+36 20 123 4567'); await pg.keyboard.press('Tab'); await pg.wait_for_timeout(400)
+            await pg.evaluate("document.querySelector('.form__submit').scrollIntoView({block:'center',behavior:'instant'})"); await pg.wait_for_timeout(300); await pg.click('.form__submit'); await pg.wait_for_timeout(300)
             r['form_ok']=await pg.evaluate("document.querySelector('#urlap-allapot').className.includes('is-ok')")
             await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(300)
             if str(w) in SHOTS:

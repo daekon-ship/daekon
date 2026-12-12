@@ -4,83 +4,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
-<title>Logó | G-Factor</title>
+<title>Logó és arculat – A és B változat | G-Factor</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
 <style>
-  .hero-mark { display: grid; gap: 16px; margin-top: 32px; }
-  .board { margin: 0; display: grid; place-items: center; min-height: 220px; padding: 32px; }
+  .lg-intro { max-width: 44rem; }
+  .lg-sec { margin-top: clamp(56px, 8vw, 96px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--navy); }
+  .lg-sec__head { display: grid; gap: 10px; max-width: 46rem; }
+  .lg-tag { font: 700 .72rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-t); }
+  .lg-sec h2 { margin-top: 0; font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
+  .lg-sec h3 { margin-top: 36px; font-size: 1.05rem; font-family: var(--sans); font-weight: 700; letter-spacing: .02em; color: var(--navy); }
+  .story { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--line); max-width: 46rem; }
+  .story li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--line); position: relative; }
+  .story li::before { content: ""; position: absolute; left: 0; top: 24px; width: 10px; height: 1px; background: var(--gold-t); }
+  .boards { display: grid; gap: 12px; margin-top: 14px; }
+  .board { margin: 0; display: grid; place-items: center; min-height: 200px; padding: 28px; }
   .board--light { background: var(--white); border: 1px solid var(--line); }
   .board--dark { background: var(--navy); }
-  .hero-mark .board { min-height: 300px; }
-  .hero-mark .board img { width: 180px; height: 180px; }
-  .story { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-  .story li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .story i { display: block; width: 14px; height: 14px; margin-top: 6px; border-radius: 50%; }
-  .sw { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .board figcaption { align-self: end; margin-top: 14px; font-size: .78rem; color: var(--muted); }
+  .board--dark figcaption { color: var(--on-dark-2); }
+  .board img { display: block; }
+  .board .w-fekvo { width: min(300px, 100%); height: auto; }
+  .board .w-allo { width: 150px; height: auto; }
+  .board .w-jel { width: 130px; height: auto; }
+  .icons { display: flex; align-items: center; gap: 18px; }
+  .icons .i96 { width: 96px; height: 96px; } .icons .i48 { width: 48px; height: 48px; } .icons .i32 { width: 32px; height: 32px; } .icons .i16 { width: 16px; height: 16px; }
+  @media (min-width: 640px) { .boards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .boards--4 { grid-template-columns: repeat(4, 1fr); } }
+  .cmp { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: .95rem; }
+  .cmp th, .cmp td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .cmp thead th { font: 700 .72rem/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-t); border-bottom-color: var(--navy); }
+  .cmp tbody th { font-weight: 600; color: var(--navy); width: 26%; }
+  .cmp-wrap { overflow-x: auto; }
+  .files { margin-top: 14px; font-size: .9rem; color: var(--muted); }
+  .files a { color: var(--navy); text-underline-offset: 3px; }
+  .sw { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
   .sw div { width: 150px; border: 1px solid var(--line); background: var(--white); }
   .sw b { display: block; height: 64px; }
   .sw span { display: block; padding: 8px 10px; font-size: .82rem; }
-  .hero-mark .board img.tall { width: 180px; height: 215px; }
-  .hero-mark .board img[src*="fekvo"] { width: min(320px, 100%); height: auto; }
-  .hero-mark .board img[src*="g-jel"] { width: 160px; height: 160px; }
-  .icons { display: flex; align-items: center; gap: 20px; }
-  .icons img { display: block; }
-  .hero-mark .board .i120 { width: 120px; height: 120px; } .hero-mark .board .i48 { width: 48px; height: 48px; } .hero-mark .board .i24 { width: 24px; height: 24px; }
   .doc__body--wide { max-width: 1100px; }
-  @media (min-width: 768px) { .hero-mark { grid-template-columns: 1fr 1fr; } .hero-mark--3 { grid-template-columns: 1fr 1fr 1fr; } }
 </style>
 </head>
 <body>
-<div class="demo-strip" role="note"><p><strong>Arculati javaslat</strong> · a logó még nem jóváhagyott, végleges márkajelzés.</p></div>
-<header class="hdr is-scrolled"><div class="hdr__in wrap"><a class="brand" href="./"><img src="arculat/logo-fekvo-vilagos.svg" width="155" height="58" alt="G-Factor – vissza a főoldalra"></a></div></header>
+<div class="demo-strip" role="note"><p><strong>Arculati javaslat</strong> <span aria-hidden="true">·</span> két logóváltozat összehasonlításra, jóváhagyás előtt.</p></div>
+<header class="hdr is-scrolled"><div class="hdr__in wrap"><a class="brand" href="./"><img src="arculat/logo-fekvo-vilagos.svg" width="178" height="67" alt="G-Factor – vissza a főoldalra"></a></div></header>
 <main class="doc" id="tartalom">
   <div class="wrap doc__body doc__body--wide">
     <a class="back" href="./">← Vissza a látványtervhez</a>
-    <p class="eyebrow">Arculat</p>
-    <h1>G-Factor logó: iránytű a rendezett pénzügyekhez</h1>
-    <p>Gaál Éva kérése az volt, hogy a logó a G betűből induljon, és a kivezető, a megoldás felé vezető utat jelképezze. A jel ezért egy iránytű, a közepén a G betűvel.</p>
-    <ul class="story">
-      <li><i style="background:#132A45"></i><span><strong>A G áll a középpontban</strong>: klasszikus, talpas betű egy aranykeretes érmében. Ez a cég, ehhez igazodik minden.</span></li>
-      <li><i style="background:#C2A578"></i><span><strong>Az iránytű ágai</strong> a rendet és a tájékozódást jelentik: a vállalkozó mindig tudja, hol tart.</span></li>
-      <li><i style="background:#FFFFFF;border:1px solid #DCE2EA"></i><span><strong>Egy hosszabb arany ág kifelé, felfelé mutat</strong>: ez a kivezető út, a megoldás iránya.</span></li>
-      <li><i style="background:#0E1F35"></i><span><strong>A név alatt ott áll, mivel és hol foglalkozik</strong>: KÖNYVELÉS · GÖDÖLLŐ.</span></li>
-    </ul>
+    <p class="eyebrow">Logó és arculat</p>
+    <h1>Két logóváltozat a G-Factornak</h1>
+    <p class="lg-intro">Mindkét változat az Ön ötletéből indul: a G betűből, amely a kivezető, megoldás felé vezető utat jelképezi. Az A változat klasszikus, ünnepélyesebb jel; a B változat letisztult, modern monogram. Mindkettőben ott áll, mivel és hol foglalkozik: <strong>KÖNYVELÉS · GÖDÖLLŐ</strong>.</p>
 
-    <h2>Fő logó (fekvő)</h2>
-    <p>Weboldal fejlécébe, levélpapírra, e-mail-aláírásba, számlára.</p>
-    <div class="hero-mark">
-      <figure class="board board--light"><img src="arculat/logo-fekvo-vilagos.svg" width="320" height="120" alt="Fekvő logó világos háttéren"></figure>
-      <figure class="board board--dark"><img src="arculat/logo-fekvo-sotet.svg" width="320" height="120" alt="Fekvő logó sötétkék háttéren"></figure>
-    </div>
+    <section class="lg-sec" aria-labelledby="a-cim">
+      <div class="lg-sec__head">
+        <p class="lg-tag">A változat · ezt mutatja most a weboldal</p>
+        <h2 id="a-cim">Iránytű</h2>
+      </div>
+      <ul class="story">
+        <li><strong>A G áll a középpontban:</strong> klasszikus, talpas betű egy aranykeretes érmében.</li>
+        <li><strong>Az iránytű ágai</strong> a rendet és a tájékozódást jelentik: a vállalkozó mindig tudja, hol tart.</li>
+        <li><strong>Egy hosszabb arany ág kifelé, felfelé mutat:</strong> ez a kivezető út, a megoldás iránya.</li>
+      </ul>
+      <h3>Fekvő logó</h3><div class="boards"><figure class="board board--light"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-vilagos.svg" alt="A változat fekvő logó, világos háttéren" loading="lazy"><figcaption>világos háttérre</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-sotet.svg" alt="A változat fekvő logó, sötét háttéren" loading="lazy"><figcaption>sötét háttérre</figcaption></figure></div><h3>Álló logó és önálló embléma</h3><div class="boards boards--4"><figure class="board board--light"><img class="w-allo" src="arculat/a-iranytu/allo-vilagos.svg" alt="A változat álló logó, világos" loading="lazy"><figcaption>álló, világos</figcaption></figure><figure class="board board--dark"><img class="w-allo" src="arculat/a-iranytu/allo-sotet.svg" alt="A változat álló logó, sötét" loading="lazy"><figcaption>álló, sötét</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/a-iranytu/jel-vilagos.svg" alt="A változat embléma, világos" loading="lazy"><figcaption>embléma, világos</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/a-iranytu/jel-sotet.svg" alt="A változat embléma, sötét" loading="lazy"><figcaption>embléma, sötét</figcaption></figure></div><h3>Egyszínű változatok</h3><p class="files">Pecsételéshez, gravírozáshoz, egyszínű nyomtatáshoz.</p><div class="boards boards--4"><figure class="board board--light"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-egyszinu-sotetkek.svg" alt="A változat fekvő logó, egyszínű sötétkék" loading="lazy"><figcaption>fekvő, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-egyszinu-feher.svg" alt="A változat fekvő logó, egyszínű fehér" loading="lazy"><figcaption>fekvő, fehér</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/a-iranytu/jel-egyszinu-sotetkek.svg" alt="A változat embléma, egyszínű sötétkék" loading="lazy"><figcaption>embléma, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/a-iranytu/jel-egyszinu-feher.svg" alt="A változat embléma, egyszínű fehér" loading="lazy"><figcaption>embléma, fehér</figcaption></figure></div><h3>Favicon és alkalmazásikon</h3><div class="boards"><figure class="board board--light"><span class="icons"><img class="i96" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 96 pixelen"><img class="i48" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 48 pixelen"><img class="i32" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 32 pixelen"><img class="i16" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 16 pixelen"></span><figcaption>96 · 48 · 32 · 16 px</figcaption></figure></div>
+    </section>
 
-    <h2>Álló logó</h2>
-    <p>Névjegyre, táblára, közösségi oldalak borítójára.</p>
-    <div class="hero-mark">
-      <figure class="board board--light"><img class="tall" src="arculat/logo-allo-vilagos.svg" width="180" height="215" alt="Álló logó világos háttéren"></figure>
-      <figure class="board board--dark"><img class="tall" src="arculat/logo-allo-sotet.svg" width="180" height="215" alt="Álló logó sötétkék háttéren"></figure>
-    </div>
+    <section class="lg-sec" aria-labelledby="b-cim">
+      <div class="lg-sec__head">
+        <p class="lg-tag">B változat · új javaslat</p>
+        <h2 id="b-cim">Kiút</h2>
+      </div>
+      <ul class="story">
+        <li><strong>Egyetlen, határozott G betű:</strong> a bal oldala erősebb, a jobb oldala könnyedebb, mint egy klasszikus betűmetszeten.</li>
+        <li><strong>A G vízszintes szára maga az út:</strong> a betű belsejéből indul, és a G nyílásán túl kiszélesedve kivezet a jelből.</li>
+        <li><strong>Az út felezővonala a háttérből van kivágva:</strong> így kis méretben, egy színnel nyomtatva is megmarad a gondolat.</li>
+      </ul>
+      <h3>Fekvő logó</h3><div class="boards"><figure class="board board--light"><img class="w-fekvo" src="arculat/b-kiut/fekvo-vilagos.svg" alt="B változat fekvő logó, világos háttéren" loading="lazy"><figcaption>világos háttérre</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/b-kiut/fekvo-sotet.svg" alt="B változat fekvő logó, sötét háttéren" loading="lazy"><figcaption>sötét háttérre</figcaption></figure></div><h3>Álló logó és önálló embléma</h3><div class="boards boards--4"><figure class="board board--light"><img class="w-allo" src="arculat/b-kiut/allo-vilagos.svg" alt="B változat álló logó, világos" loading="lazy"><figcaption>álló, világos</figcaption></figure><figure class="board board--dark"><img class="w-allo" src="arculat/b-kiut/allo-sotet.svg" alt="B változat álló logó, sötét" loading="lazy"><figcaption>álló, sötét</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/b-kiut/jel-vilagos.svg" alt="B változat embléma, világos" loading="lazy"><figcaption>embléma, világos</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/b-kiut/jel-sotet.svg" alt="B változat embléma, sötét" loading="lazy"><figcaption>embléma, sötét</figcaption></figure></div><h3>Egyszínű változatok</h3><p class="files">Pecsételéshez, gravírozáshoz, egyszínű nyomtatáshoz.</p><div class="boards boards--4"><figure class="board board--light"><img class="w-fekvo" src="arculat/b-kiut/fekvo-egyszinu-sotetkek.svg" alt="B változat fekvő logó, egyszínű sötétkék" loading="lazy"><figcaption>fekvő, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/b-kiut/fekvo-egyszinu-feher.svg" alt="B változat fekvő logó, egyszínű fehér" loading="lazy"><figcaption>fekvő, fehér</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/b-kiut/jel-egyszinu-sotetkek.svg" alt="B változat embléma, egyszínű sötétkék" loading="lazy"><figcaption>embléma, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/b-kiut/jel-egyszinu-feher.svg" alt="B változat embléma, egyszínű fehér" loading="lazy"><figcaption>embléma, fehér</figcaption></figure></div><h3>Favicon és alkalmazásikon</h3><div class="boards"><figure class="board board--light"><span class="icons"><img class="i96" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 96 pixelen"><img class="i48" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 48 pixelen"><img class="i32" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 32 pixelen"><img class="i16" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 16 pixelen"></span><figcaption>96 · 48 · 32 · 16 px</figcaption></figure></div>
+    </section>
 
-    <h2>A jel önmagában és ikonként</h2>
-    <p>A jel profilképnek, pecsétnek jó. Kis méretben (böngészőfül, telefon kezdőképernyő) az egyszerűsített ikon használható, mert ott a finom ágak már összefolynának.</p>
-    <div class="hero-mark hero-mark--3">
-      <figure class="board board--light"><img src="arculat/g-jel-vilagos.svg" width="160" height="160" alt="A jel világos háttéren"></figure>
-      <figure class="board board--dark"><img src="arculat/g-jel-sotet.svg" width="160" height="160" alt="A jel sötétkék háttéren"></figure>
-      <figure class="board board--light"><span class="icons"><img class="i120" src="arculat/ikon.svg" width="120" height="120" alt="Egyszerűsített ikon"><img class="i48" src="arculat/ikon.svg" width="48" height="48" alt=""><img class="i24" src="arculat/ikon.svg" width="24" height="24" alt=""></span></figure>
-    </div>
+    <section class="lg-sec" aria-labelledby="ossz-cim">
+      <div class="lg-sec__head"><h2 id="ossz-cim">A két változat egymás mellett</h2></div>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th scope="col">Szempont</th><th scope="col">A · Iránytű</th><th scope="col">B · Kiút</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hangulat</th><td>Klasszikus, ünnepélyes, „pecsétszerű”</td><td>Letisztult, modern, határozott</td></tr>
+            <tr><th scope="row">A kivezető út</th><td>Kifelé, felfelé mutató arany iránytűág</td><td>A G szárából kivezető, szélesedő arany út</td></tr>
+            <tr><th scope="row">Kis méretben</th><td>A faviconhoz egyszerűsített ikon tartozik</td><td>A jel maga is egyszerű, kis méretben is jól felismerhető</td></tr>
+            <tr><th scope="row">Javasolt használat</th><td>Weboldal, névjegy, iroda tábla, ahol a jel nagyobb méretben is látszik</td><td>Közösségi profilkép, e-mail-aláírás, nyomtatványok, ahol sokszor kicsi a hely</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <h2>Színek és betűk</h2>
-    <div class="sw">
-      <div><b style="background:#132A45"></b><span>Sötétkék #132A45</span></div>
-      <div><b style="background:#0E1F35"></b><span>Mélykék #0E1F35</span></div>
-      <div><b style="background:#C2A578"></b><span>Pezsgőarany #C2A578</span></div>
-      <div><b style="background:#FFFFFF"></b><span>Fehér #FFFFFF</span></div>
-    </div>
-    <p>A „G-Factor” felirat Lora, a „KÖNYVELÉS · GÖDÖLLŐ” sor Manrope, a G betű Bodoni Moda (mind szabadon használható, SIL Open Font License 1.1). A logók vektoros körvonalak, így betűkészlet nélkül is pontosan jelennek meg, bármekkora méretben.</p>
-    <p>Legkisebb ajánlott méret: a fekvő logó 120 px (nyomtatásban 30 mm) széles legyen, kisebb helyre az ikon kerüljön.</p>
+    <section class="lg-sec" aria-labelledby="szin-cim">
+      <div class="lg-sec__head"><h2 id="szin-cim">Színek és betűk</h2></div>
+      <div class="sw">
+        <div><b style="background:#132A45"></b><span>Sötétkék #132A45</span></div>
+        <div><b style="background:#0E1F35"></b><span>Mélykék #0E1F35</span></div>
+        <div><b style="background:#C2A578"></b><span>Pezsgőarany #C2A578</span></div>
+        <div><b style="background:#FFFFFF"></b><span>Fehér #FFFFFF</span></div>
+      </div>
+      <p>A „G-Factor” felirat Lora, a „KÖNYVELÉS · GÖDÖLLŐ” sor Manrope, az A változat G betűje Bodoni Moda; mindhárom szabadon használható betűtípus (SIL Open Font License 1.1). A logók valódi vektoros SVG-fájlok, a betűk körvonalazva, így bármekkora méretben pontosak.</p>
+      <p class="files">Legkisebb ajánlott méret: a fekvő logó 120 px (nyomtatásban 30 mm) széles legyen; ennél kisebb helyre az embléma vagy az ikon kerüljön. Fájlok: <code>arculat/a-iranytu/</code> és <code>arculat/b-kiut/</code>.</p>
+    </section>
   </div>
 </main>
-<footer class="ftr"><div class="wrap ftr__base" style="margin-top:0;border-top:0;padding-top:0"><p>Arculati javaslat – nem végleges márkajelzés.</p><p>Tervezte: DAEKON</p></div></footer>
+<footer class="ftr"><div class="wrap ftr__base" style="margin-top:0;padding-top:0"><p>Arculati javaslat – a végleges logóról az ügyfél dönt.</p><p>Tervezte: DAEKON</p></div></footer>
 </body>
 </html>

@@ -1,7 +1,8 @@
 /*
  * G-Factor – Motion (motion.dev, MIT, helyben kiszolgálva)
  * 1) Nyitókép: a szétcsúszott iratlapok rendezett köteggé igazodnak (betöltéskor, egyszer),
- *    majd a kettős összegző vonal és a pipa megrajzolódik, végül beúszik a toll.
+ *    a kettős összegző vonal és a pipa megrajzolódik, beúszik a toll, az iránytű tűje
+ *    pedig a kivezető irányba (jobbra fel) áll be – ugyanoda, ahová a logó arany ága mutat.
  * 2) Görgetés: a .reveal elemek finoman, egyszer jelennek meg (inView).
  * prefers-reduced-motion esetén semmi nem mozog; a végállapot a HTML-ben van.
  */
@@ -37,10 +38,18 @@
   if (pen) {
     var pend = pen.style.transform;
     pen.style.opacity = '1';
-    svgAnimate(pen, { transform: [pend.replace('translate(356px,436px)', 'translate(446px,536px)'), pend], opacity: [0, 1] }, { duration: 0.9, delay: 1.0, ease: [0.22, 1, 0.36, 1] });
+    svgAnimate(pen, { transform: [pend.replace('translate(372px,498px)', 'translate(452px,580px)'), pend], opacity: [0, 1] }, { duration: 0.9, delay: 1.0, ease: [0.22, 1, 0.36, 1] });
   }
+  var nb = document.querySelector('.notebook');
+  if (nb) {
+    var nend = nb.style.transform; nb.style.opacity = '1';
+    svgAnimate(nb, { transform: [nend.replace('rotate(9deg)', 'rotate(15deg)'), nend], opacity: [0, 1] }, { duration: 1.0, delay: 0.05, ease: [0.22, 1, 0.36, 1] });
+  }
+  var cp = document.querySelector('.compass'), needle = document.querySelector('.needle');
+  if (cp) { cp.style.opacity = '1'; svgAnimate(cp, { opacity: [0, 1] }, { duration: 0.6, delay: 0.5 }); }
+  if (needle) svgAnimate(needle, { transform: ['rotate(118deg)', 'rotate(-10deg)', 'rotate(4deg)', 'rotate(0deg)'] }, { duration: 1.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] });
   // A szöveg (LCP) szándékosan nem animált: azonnal olvasható.
-  setTimeout(done, 2200);
+  setTimeout(done, 2600);
 
   /* --- 2. Görgetéses megjelenés --- */
   if (inView) {
@@ -50,6 +59,11 @@
         animate(el, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0)'] }, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
         el.classList.remove('reveal--armed');
       }, { amount: 0.25 });
+    });
+    // Finom arany vonal: a szekciók szemöldökcímének vonala kirajzolódik
+    document.querySelectorAll('.sec-head, .switch__copy, .about__copy, .contact__info').forEach(function (el) {
+      el.classList.add('reveal-line');
+      inView(el, function () { el.classList.add('is-in'); }, { amount: 0.3 });
     });
   }
 })();

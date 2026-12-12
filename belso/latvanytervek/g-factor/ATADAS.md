@@ -1,4 +1,46 @@
-# G-Factor – látványterv V3 · átadás
+# G-Factor – látványterv V4 · átadás
+
+## V4 (2026.12.12.) – „Prémium látványterv V2.0” brief szerint
+**Visszaállítási pont:** commit `3727c9c` (V3; helyi git-címke: `g-factor-v3-visszaallitas` – a címke feltöltését a tároló nem engedte, a commit maga a visszaállítási pont).
+
+### Szerkezet (index.html)
+1. Nyitókép – egyedi, rajzolt íróasztal-csendélet (SVG: iratköteg, töltőtoll, sárgaréz iránytű, jegyzetfüzet), Motion-animációval; a „I. TÁBLA” felirat és a fejlesztői képaláírás törölve.
+2. Könyvelőváltás (`#konyvelovaltas`, sötétkék) – szezonális kapcsoló: `js/config.js` → `switchSeason: 'evvaltas' | 'altalanos'` (csak a címke és a cím vált).
+3–4. Szolgáltatások (3 egyedi vonalikon) + „Kiknek segítek?” (összevonva).
+5. Bemutatkozás – portréhely monogramos emblémával; ágazatok 6 csoportban.
+6–7. Az együttműködés – előnyök + menet (összevonva).
+8. GYIK (7 kérdés). 9. Kapcsolat + bemutató űrlap. 10. Lábléc.
+
+### Portré cseréje (amint megérkezik Gaál Éva saját fotója)
+`index.html` → `<figure class="portrait">`: a `.portrait__frame` tartalma helyett `<img src="img/gaal-eva.webp" width="760" height="950" alt="Gaál Éva, a G-Factor könyvelője">` (4:5 arány, WebP, ~120 KB). A nyitókép SVG-je (`.hero__media`) szintén cserélhető saját irodai fotóra.
+**Idegen személy fotója nem kerülhet az oldalra Gaál Évaként.** Stock fotó nem került be (DAEKON-szabály: csak az ügyfél saját képei); a brief által megengedett „részletgazdagabb egyedi illusztráció” készült.
+
+### Űrlap (bemutató mód, nem küld, nem tárol)
+- Két külön mező: *Vállalkozási forma* (egyéni vállalkozó, kft., bt., egyéb, vállalkozásindítás előtt) és *Miben segíthetek?* (könyvelés, könyvelőváltás, bérszámfejtés, adótanácsadás, vállalkozásindítás, elmaradt könyvelés rendezése, egyéb).
+- `data-tema` attribútumú gombok előválasztják a témát (nyitókép „Könyvelőt váltanék”, könyvelőváltás-szekció, szolgáltatások „Érdeklődöm” linkjei).
+- Telefonszám mindenhol: `+36 20 384 0027` / `tel:+36203840027` (7 hivatkozás).
+
+### Ellenőrzésre vár (rejtve a főoldalon)
+- E-mail (`gfactorkft@gmail.com`) – melyik cím legyen nyilvános? (`config.js` → `approved: true` után jelenik meg).
+- Székhely (2100 Gödöllő, Ligeti Juliska u. 19.) – van-e ügyfélfogadás? A JSON-LD-ből is kivéve.
+- Saját portré és esetleg irodai fotó.
+- Impresszum: képviselő, tárhely (az aloldalon „Egyeztetendő” jelöléssel).
+- Logó: A (Iránytű) vagy B (Kiút) – az ügyfél döntése.
+
+### Logók (`arculat/a-iranytu/`, `arculat/b-kiut/`)
+Mindkettőhöz: `fekvo-`, `allo-`, `jel-` × `vilagos | sotet | egyszinu-sotetkek | egyszinu-feher` + `favicon.svg`, `ikon-negyzet.svg`. Valódi vektoros SVG, betűk körvonalazva. Generátor: `_forras/logos_v4.py`. A régi útvonalak (`arculat/logo-fekvo-*.svg` stb.) az A változatot tartalmazzák, az oldal ezeket használja.
+- **A · Iránytű** (finomítva): vastagabb kis ágak és érmekeret a kis méretű olvashatóságért; fejléc 56/60/66/70 px.
+- **B · Kiút** (új): kontrasztos geometrikus G, a vízszintes szára kifelé szélesedő arany út, negatív terű felezővonallal.
+
+### QA (2026.12.12., Playwright + Chrome, helyi szerver)
+- 320, 360, 375, 390, 412, 430, 768, 1024, 1280, 1440, 1920 px: 0 konzolhiba, 0 px vízszintes túlcsordulás; mobilmenü (nyitás, fókusz, Esc), navigáció, aktív menüpont, GYIK, űrlap (6 hibaüzenet üresen, hibás telefonszám blokkol, helyes kitöltés → bemutató-visszaigazolás), téma-előválasztás (nyitókép, könyvelőváltás, szolgáltatás), telefonlinkek egyeznek, képek betöltődnek.
+- Kontraszt: 0 hiba (390, 1440, menü); billentyűzet: minden fókuszpont látható keretet kap; reduced-motion és JS nélkül olvasható; aloldalak HTTP 200.
+- HTML-szerkezet (saját ellenőrző: címkepárosítás, duplikált id, aria-hivatkozások, label-for): 0 hiba mind a 4 oldalon. (W3C-validátor nem volt elérhető – nincs hálózat.)
+- Teljesítmény (helyi, lassított): mobil LCP 1,11 s, CLS 0,0002; asztali LCP 1,14 s; 14 kérés, 330 KB.
+- Valódi eszközön és képernyőolvasóval nem tesztelve.
+
+---
+# V3 (előzmény)
 
 ## V3 (2026.12.12.) – végleges logó, küldhető állapot
 - **Logó:** a 7. kör 04-es „Fekvő logó” változata lett kiválasztva (DAEKON döntése, 2026.12.12.). Iránytű/szélrózsa, közepén Bodoni G aranykeretes érmében; egy hosszabb arany ág kifelé-felfelé mutat (kivezető út); mellette „G-Factor” (Lora 600), arany vonal, „KÖNYVELÉS · GÖDÖLLŐ” (Manrope 600, a név szélességére zárva).
