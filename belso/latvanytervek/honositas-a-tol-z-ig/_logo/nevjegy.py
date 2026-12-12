@@ -32,12 +32,12 @@ html,body{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .back{{color:#F2F4F8;font-family:Hk}}
 .back::before{{content:"";position:absolute;inset:0;background:radial-gradient(80% 110% at 100% 0%,rgba(37,99,235,.20),rgba(37,99,235,0) 65%)}}
 .back > *{{position:absolute;z-index:1}}
-.nm{{left:10mm;top:10.2mm;font:600 11.5pt/1 Ar;font-stretch:104%;letter-spacing:.01em;color:#fff}}
-.ti{{left:10mm;top:15.6mm;font:500 5.6pt/1 Mo;letter-spacing:.24em;text-transform:uppercase;color:#8E9AAD}}
-.ct{{left:10mm;top:22.6mm;display:grid;grid-template-columns:6.5mm auto;row-gap:2.6mm;align-items:baseline}}
+.nm{{left:10mm;top:10.6mm;font:500 9.2pt/1 Ar;font-stretch:104%;letter-spacing:.02em;color:#F2F4F8}}
+.ti{{left:10mm;top:15.5mm;font:500 5.6pt/1 Mo;letter-spacing:.24em;text-transform:uppercase;color:#8E9AAD}}
+.ct{{left:10mm;top:23.4mm;display:grid;grid-template-columns:6.5mm auto;row-gap:2.4mm;align-items:baseline}}
 .ct dt{{font:500 5.2pt/1 Mo;letter-spacing:.2em;color:#6F7C90}}
-.tel{{font:600 10pt/1 Ar;font-stretch:104%;letter-spacing:.03em;color:#fff}}
-.em{{font:500 7.6pt/1 Hk;letter-spacing:.01em;color:#C9D3E2}}
+.tel{{font:400 7.8pt/1 Hk;letter-spacing:.06em;color:#E4E9F1}}
+.em{{font:400 7.2pt/1 Hk;letter-spacing:.02em;color:#C9D3E2}}
 .rule{{left:10mm;right:10mm;top:34.4mm;height:.18mm;background:linear-gradient(90deg,rgba(157,187,255,.55),rgba(157,187,255,.08))}}
 .sv{{left:10mm;right:10mm;top:37mm;font:500 5.1pt/1.8 Mo;letter-spacing:.1em;text-transform:uppercase;color:#8E9AAD}}
 .sv b{{color:#9DBBFF;font-weight:500;padding:0 .9mm}}
