@@ -7,8 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from koncepciok20 import P, glyph, BODONI
 from glyphs import text_path, bounds
 
-LORA='lora-var.woff'; MAN='plusjakarta-var.woff'
-WM_FONT='plusjakarta-var.woff'
+LORA='lora-var.woff'; MAN='plex-sans-semibold.woff'
+WM_FONT='spectral-medium.woff'
 ROOT='/home/claude/daekon/public/latvanytervek/g-factor/'
 NAVY='#132A45'; DEEP='#0E1F35'; WHITE='#FFFFFF'; GOLD='#C2A578'
 
@@ -47,9 +47,9 @@ def a_mark(mode, u, s=1.0, c=(50,50)):
     return o+f'<path d="{d}" fill="{fg}"/>'
 
 def wordmark(x, base, cap, fg):
-    """„G-FACTOR” felirat: Plus Jakarta Sans 700, nagybetűs, ritkított (2026.12.12.). cap = versalmagasság."""
-    capr=-bounds(WM_FONT,700,'F',100)[1]/100; size=cap/capr
-    d,w=text_path(WM_FONT,700,'G-FACTOR',size,x,base,tracking=size*0.071)
+    """„G-FACTOR” felirat: Spectral Medium, nagybetűs, ritkított (2026.12.12., ügyfél által választott 2. párosítás). cap = versalmagasság."""
+    capr=-bounds(WM_FONT,500,'F',100)[1]/100; size=cap/capr
+    d,w=text_path(WM_FONT,500,'G-FACTOR',size,x,base,tracking=size*0.10)
     return f'<path d="{d}" fill="{fg}"/>', w
 
 def tagline(x, base, width, size, fg, text='KÖNYVELÉS · GÖDÖLLŐ', font=MAN, w=600):
@@ -69,10 +69,10 @@ def a_fekvo(mode, u):
 def a_allo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
     s=.8; R=37*s; o=a_mark(mode,u,s,(50,R))
-    _,w=wordmark(0,0,12,fg); p_,_=wordmark(50-w/2,2*R+19,12,fg)
-    o+=p_+f'<rect x="{50-w/2:.2f}" y="{2*R+23.4:.2f}" width="{w:.2f}" height=".7" fill="{A}"/>'
-    o+=tagline(50-w/2,2*R+31.8,w,4.8,fg)
-    return o,(50-w/2-3,-1.5,w+6,2*R+35)
+    _,w=wordmark(0,0,8.6,fg); p_,_=wordmark(50-w/2,2*R+17,8.6,fg)
+    o+=p_+f'<rect x="{50-w/2:.2f}" y="{2*R+21.2:.2f}" width="{w:.2f}" height=".6" fill="{A}"/>'
+    o+=tagline(50-w/2,2*R+28.6,w,4.0,fg)
+    return o,(min(50-w/2,50-R)-3,-1.5,max(w,2*R)+6,2*R+31.5)
 
 def a_jel(mode,u): return a_mark(mode,u), (11.5,11.5,77,77)
 
@@ -139,12 +139,12 @@ def b_allo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
     k=.78; x_0,y_0,x_1,y_1=B_BOX; cxm=(x_0+x_1)/2
     o=b_mark(mode,u,50-cxm*k,-y_0*k,k)
-    _,w=wordmark(0,0,12,fg); base=(y_1-y_0)*k+19
-    p_,_=wordmark(50-w/2,base,12,fg)
-    o+=p_+f'<rect x="{50-w/2:.2f}" y="{base+4.4:.2f}" width="{w:.2f}" height=".7" fill="{A}"/>'
-    o+=tagline(50-w/2,base+12.8,w,4.8,fg)
+    _,w=wordmark(0,0,8.6,fg); base=(y_1-y_0)*k+16
+    p_,_=wordmark(50-w/2,base,8.6,fg)
+    o+=p_+f'<rect x="{50-w/2:.2f}" y="{base+4.2:.2f}" width="{w:.2f}" height=".6" fill="{A}"/>'
+    o+=tagline(50-w/2,base+11.6,w,4.0,fg)
     lft=min(50-w/2, 50-cxm*k+x_0*k)-3; rgt=max(50+w/2, 50-cxm*k+x_1*k)+3
-    return o,(lft,-2,rgt-lft,base+16)
+    return o,(lft,-2,rgt-lft,base+14.5)
 
 def b_jel(mode,u):
     x_0,y_0,x_1,y_1=B_BOX

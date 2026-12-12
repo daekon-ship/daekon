@@ -1,3 +1,9 @@
+# V9 (2026.12.12.) – betűpárosítás az ügyfél választása szerint (2. „Elegáns”)
+- Weboldal: címek **Spectral** (Regular/Medium), szöveg **IBM Plex Sans** (Regular/SemiBold) – helyben, OFL. Plus Jakarta Sans, Manrope, Lora-dőlt kivezetve.
+- Logó: „G-FACTOR” Spectral Medium, nagybetűs, ritkított (0,10 em); „KÖNYVELÉS · GÖDÖLLŐ” IBM Plex Sans SemiBold. Álló változatokban kisebb felirat (a jel domináljon). Minden A/B változat, favicon, og.jpg újragenerálva.
+- QA: 68 oldal–méret kombináció, 0 hiba.
+
+---
 # V8 (2026.12.12.) – új logófelirat
 - A „G-Factor” felirat Lora helyett **Plus Jakarta Sans 700, nagybetűs, ritkított: „G-FACTOR”** (6 betűtípus-próba közül: `_forras/felirat_probak.py`). A „KÖNYVELÉS · GÖDÖLLŐ” sor is Plus Jakarta Sans 600. Minden A és B változat (fekvő, álló) újragenerálva; a weboldal és az og.jpg frissítve.
 
