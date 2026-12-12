@@ -8,7 +8,8 @@ from PIL import Image
 from playwright.async_api import async_playwright
 
 W, H = 1600, 1600
-OUT = '/home/claude/daekon/public/latvanytervek/g-factor/img/'
+import sys
+OUT = sys.argv[1] if len(sys.argv)>1 else '/home/claude/daekon/public/latvanytervek/g-factor/img/'
 
 def lines(x, y, w, n, gap, col, op):
     return ''.join(f'<rect x="{x}" y="{y+i*gap}" width="{w*(0.55+0.4*((i*37)%10)/10):.0f}" height="5" rx="2.5" fill="{col}" opacity="{op}"/>' for i in range(n))
@@ -94,17 +95,22 @@ SVG = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
     <rect x="110" y="86" width="760" height="900" fill="#FAF8F3" transform="rotate(.9 500 540)"/>
     <g transform="rotate(-.3 500 540)">
       <rect x="116" y="80" width="760" height="900" fill="#FDFCF8" filter="url(#papir)"/>
-      <rect x="176" y="150" width="210" height="12" rx="3" fill="#1E3A5F"/>
-      <rect x="676" y="150" width="140" height="12" rx="3" fill="#C2A578"/>
-      <line x1="176" y1="200" x2="816" y2="200" stroke="#C9CFD8" stroke-width="2"/>
-      {lines(176, 250, 330, 9, 46, '#8E99A8', .75)}
-      {''.join(f'<rect x="{816-90+((i*23)%40)}" y="{250+i*46}" width="{90-((i*23)%40)}" height="5" rx="2.5" fill="#9AA4B1" opacity=".7"/>' for i in range(9))}
-      <line x1="636" y1="690" x2="816" y2="690" stroke="#132A45" stroke-width="2.6"/>
-      <line x1="636" y1="700" x2="816" y2="700" stroke="#132A45" stroke-width="2.6"/>
-      <rect x="176" y="726" width="150" height="10" rx="3" fill="#132A45"/>
-      <rect x="696" y="726" width="120" height="10" rx="3" fill="#132A45"/>
-      <path d="M182 866 l22 22 l46 -56" fill="none" stroke="#8A6D3F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="278" y="858" width="220" height="6" rx="3" fill="#B9B2A2"/>
+      <!-- nyomtatott űrlap jellegű lap: finom rácsozat, kitöltetlen sorok, nincs olvasható szöveg -->
+      <rect x="176" y="148" width="120" height="7" rx="2" fill="#2B3E58" opacity=".55"/>
+      <rect x="176" y="164" width="80" height="5" rx="2" fill="#2B3E58" opacity=".35"/>
+      <rect x="712" y="146" width="104" height="26" fill="none" stroke="#B9A274" stroke-width="1.4"/>
+      <g stroke="#D4D8DE" stroke-width="1.2">
+        <rect x="176" y="214" width="640" height="420" fill="none" stroke="#C9CED6" stroke-width="1.6"/>
+        <line x1="176" y1="256" x2="816" y2="256"/><line x1="176" y1="298" x2="816" y2="298"/><line x1="176" y1="340" x2="816" y2="340"/><line x1="176" y1="382" x2="816" y2="382"/><line x1="176" y1="424" x2="816" y2="424"/><line x1="176" y1="466" x2="816" y2="466"/><line x1="176" y1="508" x2="816" y2="508"/><line x1="176" y1="550" x2="816" y2="550"/><line x1="176" y1="592" x2="816" y2="592"/>
+        <line x1="236" y1="214" x2="236" y2="634"/><line x1="596" y1="214" x2="596" y2="634"/><line x1="706" y1="214" x2="706" y2="634"/>
+      </g>
+      <rect x="177" y="215" width="638" height="41" fill="#EEF1F5"/>
+      <rect x="252" y="274" width="220" height="4" rx="2" fill="#AEB6C1" opacity=".55"/><rect x="252" y="316" width="180" height="4" rx="2" fill="#AEB6C1" opacity=".55"/><rect x="252" y="358" width="250" height="4" rx="2" fill="#AEB6C1" opacity=".55"/><rect x="252" y="400" width="150" height="4" rx="2" fill="#AEB6C1" opacity=".55"/><rect x="252" y="442" width="200" height="4" rx="2" fill="#AEB6C1" opacity=".55"/><rect x="252" y="484" width="170" height="4" rx="2" fill="#AEB6C1" opacity=".55"/><rect x="252" y="526" width="230" height="4" rx="2" fill="#AEB6C1" opacity=".55"/><rect x="252" y="568" width="120" height="4" rx="2" fill="#AEB6C1" opacity=".55"/>
+      <line x1="596" y1="680" x2="816" y2="680" stroke="#132A45" stroke-width="2"/>
+      <line x1="596" y1="687" x2="816" y2="687" stroke="#132A45" stroke-width="2"/>
+      <rect x="176" y="760" width="220" height="1.6" fill="#9AA4B1"/>
+      <rect x="596" y="760" width="220" height="1.6" fill="#9AA4B1"/>
+      <path d="M600 748 c14 -18 26 -18 34 -4 s20 10 36 -12 s18 6 30 -2" fill="none" stroke="#1E3A5F" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
     </g>
   </g>
 </g>

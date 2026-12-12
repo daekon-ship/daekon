@@ -1,4 +1,19 @@
-# G-Factor – látványterv V5 · átadás
+# G-Factor – látványterv V6 · átadás
+
+## V6 (2026.12.12.) – „V4.0 Final Premium Polish” brief szerint
+**Visszaállítási pont:** commit `f2eab3f` (V5). Hiányzó adatok: `HIANYZO-ADATOK.md`.
+
+- **Szöveg:** a brief 6 konkrét javítása + teljes lektorálás (4 oldal), következetes nagybetűs „Ön”. Aloldalakon a nagybetűs EGYEZTETENDŐ helyett visszafogott „pontosítás alatt” jelölés; a nem megerősített e-mail az impresszumban sem jelenik meg; az adatkezelési tervezet mezőlistája = az űrlap mezői (téma mezővel).
+- **Nyitókép:** új változat (nyomtatott űrlap jellegű, kitöltetlen lap a színes sávok helyett) – azonos méretben összevetve, ez lett a jobb. Előző: `archiv/nyitokep-v1/` (képek + generátor). AVIF most kisebb a WebP-nél (20/15 KB).
+- **Portré:** egyetlen fájl – `img/portre.webp` (4:5). Fix méretarány, object-fit: cover, fókusz a felső harmadon → nincs torzulás, nincs elrendezésugrás (próbacserével mérve: CLS 0,0001–0,0002 fekvő tesztképpel is). A név és a szerep HTML-felirat.
+- **B logó v3:** valódi Lora G betűforma, a vízszintes szárat az arany út váltja fel (a szár vastagságával indul, kifelé-felfelé szélesedik). 4 konstrukciós próba (`_forras/b_probak.py`), 16–256 px-en vizsgálva. Előzmények: `archiv/b-kiut-v1/`, `archiv/b-kiut-v2/`.
+- **logo.html:** alkalmazási minták mindkét logóval – névjegy elő-/hátoldal, profilkép, weboldalfejléc (adatok nélkül); összehasonlító táblázat mobilon egymás alá rendezve.
+- **Űrlap:** blur-ellenőrzés csak az első küldési kísérlet után (a hibaüzenet nem tolja el a gombot kattintás közben – valódi hiba volt), javításkor azonnal eltűnő hibák, általános CTA csak az automatikus témát törli, kettős gombnyomás-védelem, „Sikeres próba – ez csak bemutató” üzenet.
+- **Akadálymentesség:** érintési célok ≥24 px (szolgáltatáslinkek, jelölőnégyzet), fekvő telefonon a fő gomb az első képernyőn.
+- **QA:** 17 méret × 4 oldal = 68 kombináció (0 konzolhiba, 0 hibás HTTP-válasz, 0 túlcsordulás, 0 törött kép), 68 képernyőkép kontaktlapon átnézve + speciális esetek (menü, billentyűzet, 200% zoom, fekvő). Csak Chromium (Firefox/WebKit nincs telepítve). Lighthouse nincs; saját mérés mediánja: mobil LCP 1,18 s, asztali 1,38 s, CLS 0,0002.
+
+---
+# V5 (előzmény)
 
 ## V5 (2026.12.12.) – „V3.0 prémium véglegesítés” brief szerint
 **Visszaállítási pont:** commit `7b72d99` (V4).

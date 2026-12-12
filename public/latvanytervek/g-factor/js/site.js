@@ -65,15 +65,22 @@
   });
   window.matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches && btn.getAttribute('aria-expanded') === 'true') closeMenu(false); });
 
-  /* ---------- Érdeklődési téma előválasztása a CTA-gombokból ---------- */
+  /* ---------- Érdeklődési téma előválasztása a CTA-gombokból ----------
+     - data-tema="…" gomb: beállítja a témát (a már kitöltött mezők megmaradnak)
+     - általános „Kapcsolatfelvétel” link: csak az automatikusan beállított témát törli,
+       a látogató saját választását nem írja felül */
   var tema = $('#f-tema');
-  $$('[data-tema]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (!tema) return;
-      tema.value = a.getAttribute('data-tema');
-      tema.removeAttribute('aria-invalid'); var er = $('#e-tema'); if (er) er.hidden = true;
+  function clearErr(id, errId) { var el = document.getElementById(id), er = document.getElementById(errId); if (el) el.removeAttribute('aria-invalid'); if (er) er.hidden = true; }
+  if (tema) {
+    tema.addEventListener('change', function () { tema.dataset.auto = '0'; });
+    $$('a[href="#kapcsolat"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var t = a.getAttribute('data-tema');
+        if (t) { tema.value = t; tema.dataset.auto = '1'; clearErr('f-tema', 'e-tema'); }
+        else if (tema.dataset.auto === '1') { tema.value = ''; tema.dataset.auto = '0'; }
+      });
     });
-  });
+  }
 
   /* ---------- Aktív navigációs pont ---------- */
   var navLinks = $$('.nav__list a');
@@ -128,18 +135,27 @@
     }
     rules.forEach(function (r) {
       var el = document.getElementById(r[0]);
-      el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'blur', function () { if (el.getAttribute('aria-invalid') !== null || el.value) check(r, true); });
+      // a mező elhagyásakor csak az első küldési próbálkozás után ellenőrzünk: így a megjelenő hibaüzenet
+      // nem tolja el a „Küldés” gombot éppen kattintás közben
+      el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'blur', function () { if (form.dataset.tried === '1') check(r, true); });
+      // javítás közben a hibaüzenet azonnal eltűnik, amint a mező helyes
+      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true' && r[2](el.value, el)) check(r, true); });
     });
+    var busy = false, submitBtn = $('.form__submit', form);
     form.addEventListener('submit', function (e) {
       e.preventDefault(); // bemutató: semmi nem hagyja el a böngészőt
+      if (busy) return;   // kettős gombnyomás: a második kattintás nem indít újabb „küldést”
+      form.dataset.tried = '1';
       var firstBad = null;
       rules.forEach(function (r) { if (!check(r, true) && !firstBad) firstBad = document.getElementById(r[0]); });
       var st = $('#urlap-allapot');
       if (firstBad) { st.className = 'form__status is-error'; st.textContent = 'Kérjük, ellenőrizze a megjelölt mezőket.'; firstBad.focus(); return; }
+      busy = true; submitBtn.setAttribute('aria-disabled', 'true');
       st.className = 'form__status is-ok';
-      st.textContent = 'Bemutató üzemmód: az üzenet nem lett elküldve, és semmilyen adat nem került tárolásra. Az éles oldalon itt jelenik majd meg a visszaigazolás.';
-      form.reset();
+      st.textContent = 'Sikeres próba – ez csak bemutató: üzenet nem lett elküldve, és semmilyen adat nem került tárolásra. Az éles oldalon itt jelenik majd meg a visszaigazolás.';
+      form.reset(); form.dataset.tried = '0'; if (tema) tema.dataset.auto = '0';
       rules.forEach(function (r) { document.getElementById(r[0]).removeAttribute('aria-invalid'); });
+      setTimeout(function () { busy = false; submitBtn.removeAttribute('aria-disabled'); }, 1500);
     });
   }
 })();

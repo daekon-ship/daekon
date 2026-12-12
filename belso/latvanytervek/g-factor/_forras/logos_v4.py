@@ -94,51 +94,59 @@ def ring_path(c, R, ci, r, a_start, a_end):
     d='M'+' L'.join(f'{x:.2f} {y:.2f}' for x,y in pts)+' L'+' L'.join(f'{x:.2f} {y:.2f}' for x,y in inner)+' Z'
     return d
 
-def b_mark(mode, u, c=(50,50), k=1.0):
-    """B · Kiút v2 (2026.12.12.): klasszikus G (gyűrű + vízszintes szár). A szár maga az út:
-    a betű belsejében keskenyen indul, a G jobb oldalán áthaladva perspektivikusan kiszélesedik és kifut."""
+LORA_PATH='/home/claude/daekon/public/latvanytervek/g-factor/fonts/lora-var.woff'
+def b_core(mode, u):
+    """B · Kiút v3 (2026.12.12., V4.0): valódi Lora G betűforma (sarkantyú + vízszintes szár → nem olvasható C-nek).
+    A G vízszintes szárát egy arany út váltja fel: a szár vastagságával indul a betű belsejében, majd a betűn túl
+    perspektivikusan, enyhén felfelé szélesedve kivezet. Felezővonala negatív terű szaggatás."""
     fg,bg,sub,A,Ad,df=scheme(mode,u)
-    cx,cy=c; R=40*k; r=27.5*k; ci=(cx+2.2*k,cy-.4*k)
-    # gyűrű: a jobb oldali vízszintestől (0°) az óramutató szerint körbe, a felső végig (−42°)
-    d=ring_path(c,R,ci,r,0,-42)
+    d,_=glyph(LORA_PATH,650,'G',92,cx=50,cy=50)
     o=df+f'<path d="{d}" fill="{fg}"/>'
-    # az út: felső éle vízszintes (a szár teteje), alsó éle lefelé nyílik → perspektíva, kifelé vezet
-    x0=cx+4*k; x1=cx+R+15*k
-    t0=cy-4.2*k; b0=cy-0.6*k       # bent: keskeny (3,6)
-    t1=cy-13.5*k; b1=cy+3.0*k      # kint: széles (16,5) – a tekintet kifelé, enyhén felfelé vezet
-    road=f'M{x0:.2f} {t0:.2f} C{x0+18*k:.2f} {t0:.2f} {x1-14*k:.2f} {t1+.4*k:.2f} {x1:.2f} {t1:.2f} L{x1:.2f} {b1:.2f} C{x1-14*k:.2f} {b1-.3*k:.2f} {x0+18*k:.2f} {b0:.2f} {x0:.2f} {b0:.2f} Z'
-    o+=f'<path d="{road}" fill="none" stroke="{bg}" stroke-width="{2.4*k:.2f}" stroke-linejoin="round"/>'
+    x0=58.6; x1=97.0; yc=53.85; h0=5.9; h1=13.6; lift=2.6
+    t0=yc-h0/2; b0=yc+h0/2; t1=yc-h1/2-lift; b1=yc+h1/2-lift
+    road=(f'M{x0:.2f} {t0:.2f} C{x0+15:.2f} {t0:.2f} {x1-12:.2f} {t1+.3:.2f} {x1:.2f} {t1:.2f} '
+          f'L{x1:.2f} {b1:.2f} C{x1-12:.2f} {b1-.2:.2f} {x0+15:.2f} {b0:.2f} {x0:.2f} {b0:.2f} Z')
+    o+=f'<path d="{road}" fill="none" stroke="{bg}" stroke-width="2.3" stroke-linejoin="round"/>'
     o+=f'<path d="{road}" fill="{A}"/>'
-    # negatív terű felezővonal: kifelé hosszabbodó szaggatás
-    mid=lambda x: ((t0+(t1-t0)*((x-x0)/(x1-x0))**1.3)+(b0+(b1-b0)*((x-x0)/(x1-x0))**1.3))/2
-    for xa,xb,h in ((x0+13*k,x0+17*k,.7),(x0+24*k,x0+31*k,1.0),(x0+38*k,x0+48*k,1.45)):
-        o+=f'<path d="M{xa:.2f} {mid(xa)-h*k/2:.2f} L{xb:.2f} {mid(xb)-h*k/2:.2f} L{xb:.2f} {mid(xb)+h*k/2:.2f} L{xa:.2f} {mid(xa)+h*k/2:.2f} Z" fill="{bg}"/>'
+    def mid(x): t=(x-x0)/(x1-x0); return yc-lift*t**1.3
+    def hw(x): t=(x-x0)/(x1-x0); return (h0+(h1-h0)*t**1.3)/2
+    for fa,fb,hh in ((.10,.20,.20),(.33,.47,.17),(.60,.80,.15)):
+        xa=x0+(x1-x0)*fa; xb=x0+(x1-x0)*fb; wa=hw(xa)*hh; wb=hw(xb)*hh
+        o+=f'<path d="M{xa:.2f} {mid(xa)-wa:.2f} L{xb:.2f} {mid(xb)-wb:.2f} L{xb:.2f} {mid(xb)+wb:.2f} L{xa:.2f} {mid(xa)+wa:.2f} Z" fill="{bg}"/>'
     return o
+B_BOX=(17.8,16.3,97.0,83.7)   # a jel befoglalója a saját koordinátáiban
 
-def b_bbox(c=(50,50),k=1.0): return (c[0]-41*k, c[1]-41*k, 89*k, 82*k)
+def b_mark(mode, u, tx=0, ty=0, k=1.0):
+    return f'<g transform="translate({tx:.2f} {ty:.2f}) scale({k})">{b_core(mode,u)}</g>'
 
 def b_fekvo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
-    k=.5; c=(20.5,1.5); o=b_mark(mode,u,c,k)
-    x0=c[0]+55*k+8; d,w=text_path(LORA,600,'G-Factor',15.5,x0,1.6)
+    k=.6; x_0,y_0,x_1,y_1=B_BOX
+    o=b_mark(mode,u,-x_0*k,-50*k,k)            # bal szél 0, függőleges közép 0
+    x0=(x_1-x_0)*k+8; d,w=text_path(LORA,600,'G-Factor',15.5,x0,1.6)
     o+=f'<path d="{d}" fill="{fg}"/><rect x="{x0+.3:.2f}" y="5.6" width="{w-.3:.2f}" height=".6" fill="{A}"/>'
     o+=tagline(x0+.3,13.4,w-.3,4.4,fg)
-    return o,(-1.2,-21.9,x0+w+1.6,43.8)
+    return o,(-1.4,-21.9,x0+w+1.6,43.8)
 
 def b_allo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
-    k=.72; c=(45,30); o=b_mark(mode,u,c,k)
-    _,w=text_path(LORA,600,'G-Factor',17,0,0); base=c[1]+41*k+19
+    k=.78; x_0,y_0,x_1,y_1=B_BOX; cxm=(x_0+x_1)/2
+    o=b_mark(mode,u,50-cxm*k,-y_0*k,k)
+    _,w=text_path(LORA,600,'G-Factor',17,0,0); base=(y_1-y_0)*k+19
     d,_=text_path(LORA,600,'G-Factor',17,50-w/2,base)
     o+=f'<path d="{d}" fill="{fg}"/><rect x="{50-w/2:.2f}" y="{base+4.4:.2f}" width="{w:.2f}" height=".7" fill="{A}"/>'
     o+=tagline(50-w/2,base+12.8,w,4.8,fg)
-    return o,(50-w/2-3,c[1]-41*k-1.5,w+6,base+16-(c[1]-41*k-1.5))
+    lft=min(50-w/2, 50-cxm*k+x_0*k)-3; rgt=max(50+w/2, 50-cxm*k+x_1*k)+3
+    return o,(lft,-2,rgt-lft,base+16)
 
-def b_jel(mode,u): return b_mark(mode,u), (7.5,7.5,99.5,85)
+def b_jel(mode,u):
+    x_0,y_0,x_1,y_1=B_BOX
+    return b_mark(mode,u), (x_0-3,y_0-3,(x_1-x_0)+6,(y_1-y_0)+6)
 
 def b_ikon(u, rounded=True):
+    x_0,y_0,x_1,y_1=B_BOX; k=.72; cxm=(x_0+x_1)/2
     o=f'<rect width="100" height="100"{" rx=\"22\"" if rounded else ""} fill="{NAVY}"/>'
-    o+=b_mark('dark',u,(43.5,50),.78)
+    o+=b_mark('dark',u,50-cxm*k,50-50*k,k)
     return o,(0,0,100,100)
 
 # ======================= írás =======================
