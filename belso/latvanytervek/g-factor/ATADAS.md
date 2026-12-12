@@ -1,3 +1,12 @@
+# V7 (2026.12.12. délután) – ügyfél-visszajelzés: „túl csicsás”, kompaktabb mobil
+- Betű: Lora + Manrope helyett egyetlen, letisztult **Plus Jakarta Sans** (OFL, `fonts/plusjakarta-var.woff`, magyar ékezetekkel). A logó betűi (Lora/Bodoni körvonalként) változatlanok.
+- Dőlt, arany sorok normál stílusra; gyémánt felsorolójelek pontra; a könyvelőváltás vízjel-iránytűje és a lábléc dísze kivéve; a nyitókép eltolt arany kerete kivéve (kicsúszott hatású volt).
+- Fejléc teljesen átlátszatlan (görgetéskor nem dereng át alatta a tartalom).
+- Kompakt mobil (< 768 px): kisebb betűméretek, szekciótávolság 56 px, kisebb fejléc (64 px), kisebb gombok/ikonok/portré. 390 px-en az oldal 8752 → 7343 px.
+- Javítva: az asztali nyitókép alján lévő 10 px-es fekete csík (kivágási hiba az AVIF/WebP újrakódolásnál).
+- QA: 68 oldal–méret kombináció, 0 hiba.
+
+---
 # G-Factor – látványterv V6 · átadás
 
 ## V6 (2026.12.12.) – „V4.0 Final Premium Polish” brief szerint
