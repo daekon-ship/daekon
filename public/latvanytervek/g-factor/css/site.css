@@ -86,9 +86,10 @@ p > .badge:first-child, .contact__note .badge, .about__pending .badge, .form-car
 .menu-open .hdr { background: var(--ivory); }
 .hdr__in { display: flex; align-items: center; gap: 16px; height: var(--hdr); }
 .brand { display: block; flex: none; margin-right: auto; text-decoration: none; }
-.brand img { height: 40px; width: auto; }
-@media (min-width: 560px) { .brand img { height: 46px; } }
-@media (min-width: 1024px) { .brand img { height: 50px; } }
+.brand img { height: 46px; width: auto; }
+@media (min-width: 360px) { .brand img { height: 50px; } }
+@media (min-width: 560px) { .brand img { height: 54px; } }
+@media (min-width: 1024px) { .brand img { height: 64px; } }
 
 .nav { display: none; }
 .nav__list { display: flex; gap: clamp(18px, 2.2vw, 34px); list-style: none; margin: 0; padding: 0; }
@@ -310,7 +311,7 @@ html:not(.js) .acc__panel { grid-template-rows: 1fr; visibility: visible; }
 /* ---------- Lábléc ---------- */
 .ftr { background: var(--navy-deep); color: var(--on-dark-2); padding: clamp(56px, 7vw, 88px) 0 28px; font-size: .92rem; }
 .ftr__grid { display: grid; gap: 36px; }
-.ftr__brand img { width: 171px; height: auto; }
+.ftr__brand img { width: 200px; height: auto; }
 .ftr__brand p { margin-top: 16px; max-width: 18rem; }
 .ftr__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .ftr__nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }

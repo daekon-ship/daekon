@@ -1,4 +1,15 @@
-# G-Factor – látványterv V2 · átadás
+# G-Factor – látványterv V3 · átadás
+
+## V3 (2026.12.12.) – végleges logó, küldhető állapot
+- **Logó:** a 7. kör 04-es „Fekvő logó” változata lett kiválasztva (DAEKON döntése, 2026.12.12.). Iránytű/szélrózsa, közepén Bodoni G aranykeretes érmében; egy hosszabb arany ág kifelé-felfelé mutat (kivezető út); mellette „G-Factor” (Lora 600), arany vonal, „KÖNYVELÉS · GÖDÖLLŐ” (Manrope 600, a név szélességére zárva).
+- **Fájlok (`public/latvanytervek/g-factor/arculat/`):** `logo-fekvo-vilagos|sotet.svg` (fő logó, fejléc/lábléc), `logo-allo-vilagos|sotet.svg`, `g-jel-vilagos|sotet.svg` (jel önmagában), `ikon.svg` (lekerekített, egyszerűsített ikon), `ikon-negyzet.svg`, `favicon.svg`; `img/favicon.svg`, `img/favicon-32.png`, `img/apple-touch-icon.png`, `img/og.jpg` újragenerálva.
+- **Generátor:** `belso/latvanytervek/g-factor/_forras/logos_vegleges.py` (épít: premium.py, premium2.py, premium5.py, glyphs.py).
+- Kivezetve: a korábbi „Út-G” jel, a `logo-mobil-*` és az `arculat/valtozatok/` (10 régi változat) – git-előzményben megvannak. A fejléc minden szélességen a fekvő logót mutatja (46 / 52 / 56 px magas).
+- `logo.html` átírva: a végleges logó története, fekvő, álló, jel, ikon, színek, betűk, minimális méret.
+- A logó továbbra is **arculati javaslat**, amíg az ügyfél jóvá nem hagyja (demó-sáv és lábléc jelzi).
+
+---
+# V2 (előzmény)
 
 ## V2 (2026.12.09.) – az ügyfél e-mailje alapján
 Gaál Éva 2026.12.09-i e-mailje (DAEKON-nak) megerősítette:
