@@ -86,6 +86,19 @@
   }
   window.addEventListener('scroll', markActive, { passive: true }); markActive();
 
+  /* ---------- Mobil hívósáv: a nyitókép után jelenik meg, a kapcsolatnál és a láblécnél elrejtőzik ---------- */
+  var bar = $('#callbar');
+  if (bar) {
+    bar.hidden = false;
+    var heroEl = $('.hero'), kap = $('#kapcsolat'), foot = $('.ftr');
+    function inView(el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function barUpdate() {
+      var past = heroEl.getBoundingClientRect().bottom < 0;
+      bar.classList.toggle('is-on', past && !inView(kap) && !inView(foot));
+    }
+    window.addEventListener('scroll', barUpdate, { passive: true }); window.addEventListener('resize', barUpdate); barUpdate();
+  }
+
   /* ---------- Harmonika (GYIK) ---------- */
   $$('.acc__btn').forEach(function (b) {
     b.addEventListener('click', function () {

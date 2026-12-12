@@ -47,12 +47,12 @@ async def main():
         rep['tab_stops']=stops; await pg.close()
         # reduced motion: sheets visible immediately
         ctx=await b.new_context(viewport={'width':1280,'height':900}, reduced_motion='reduce'); pg=await ctx.new_page(); await pg.goto(BASE); await pg.wait_for_timeout(300)
-        rep['reduced_motion_sheets_opacity']=await pg.evaluate("getComputedStyle(document.querySelector('.sheet--top')).opacity")
+        rep['reduced_motion_sheets_opacity']=await pg.evaluate("getComputedStyle(document.querySelector('.hero__img')).opacity")
         rep['reduced_motion_reveal']=await pg.evaluate("[...document.querySelectorAll('.reveal')].map(e=>getComputedStyle(e).opacity).filter(o=>o!=='1').length")
         await ctx.close()
         # no JS
         ctx=await b.new_context(viewport={'width':390,'height':800}, java_script_enabled=False); pg=await ctx.new_page(); await pg.goto(BASE); await pg.wait_for_timeout(500)
-        rep['nojs']=await pg.evaluate("({sheet:getComputedStyle(document.querySelector('.sheet--top')).opacity, faqOpen:document.querySelector('#v3').getBoundingClientRect().height>20, overflow:document.documentElement.scrollWidth-innerWidth, demoNote:!!document.querySelector('.form-card__demo')})")
+        rep['nojs']=await pg.evaluate("({sheet:getComputedStyle(document.querySelector('.hero__img')).opacity, faqOpen:document.querySelector('#v3').getBoundingClientRect().height>20, overflow:document.documentElement.scrollWidth-innerWidth, demoNote:!!document.querySelector('.form-card__demo')})")
         # submit without JS must not navigate anywhere (CSP form-action none)
         await ctx.close()
         # subpages

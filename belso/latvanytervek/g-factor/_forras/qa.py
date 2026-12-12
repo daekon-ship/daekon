@@ -1,7 +1,7 @@
 """Playwright QA: szélességek, túlcsordulás, konzolhibák, menü, űrlap, képernyőképek."""
 import sys, json, asyncio
 from playwright.async_api import async_playwright
-URL=sys.argv[1]; OUT=sys.argv[2]; WIDTHS=[int(w) for w in sys.argv[3].split(',')]; SHOTS=sys.argv[4].split(',') if len(sys.argv)>4 else []
+URL=sys.argv[1]; OUT=sys.argv[2]; VPS=[(int(t.split('x')[0]), int(t.split('x')[1]) if 'x' in t else None) for t in sys.argv[3].split(',')]; SHOTS=sys.argv[4].split(',') if len(sys.argv)>4 else []
 async def scroll_through(pg):
     h=await pg.evaluate('document.documentElement.scrollHeight')
     y=0
@@ -13,8 +13,8 @@ async def main():
     res={}
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
-        for w in WIDTHS:
-            ctx=await b.new_context(viewport={'width':w,'height':900 if w>=1024 else 800}, device_scale_factor=1)
+        for w,hh in VPS:
+            ctx=await b.new_context(viewport={'width':w,'height':hh or (900 if w>=1024 else 800)}, device_scale_factor=1)
             pg=await ctx.new_page(); errs=[]
             pg.on('console', lambda m: errs.append(m.type+': '+m.text) if m.type in ('error','warning') else None)
             pg.on('pageerror', lambda e: errs.append('pageerror: '+str(e)))
@@ -32,14 +32,16 @@ async def main():
                 await pg.keyboard.press('Escape'); await pg.wait_for_timeout(400)
                 r['menu_closed_esc']=await pg.evaluate("document.querySelector('.menu-btn').getAttribute('aria-expanded')==='false' && document.activeElement.classList.contains('menu-btn')")
                 await mb.click(); await pg.wait_for_timeout(300)
-                await pg.click('#mnav a[href="#gyik"]'); await pg.wait_for_timeout(1200)
-                r['menu_nav']=await pg.evaluate("Math.abs(document.querySelector('#gyik').getBoundingClientRect().top) < 140 && document.querySelector('#mnav').hidden")
+                await pg.click('#mnav a[href="#gyik"]'); await pg.wait_for_timeout(2600)
+                r['menu_nav']=await pg.evaluate("(()=>{const t=document.querySelector('#gyik').getBoundingClientRect().top, hh=document.querySelector('#hdr').getBoundingClientRect().bottom; return t>=hh-1 && t<hh+60 && document.querySelector('#mnav').hidden})()")
             else:
                 r['menu_btn_hidden']=True
                 await pg.click('.nav a[href="#konyvelovaltas"]'); await pg.wait_for_timeout(1200)
                 r['nav_click']=await pg.evaluate("Math.abs(document.querySelector('#konyvelovaltas').getBoundingClientRect().top) < 140")
                 await pg.wait_for_timeout(300)
                 r['nav_active']=await pg.evaluate("(document.querySelector('.nav a[aria-current]')||{}).textContent||''")
+            r['hero_fold']=await pg.evaluate("(()=>{const h=document.querySelector('#hero-cim').getBoundingClientRect(), c=document.querySelector('.hero__cta .btn').getBoundingClientRect(); return {h1_bottom:Math.round(h.bottom), cta_bottom:Math.round(c.bottom), vh:innerHeight, cta_visible:c.bottom<=innerHeight}})()")
+            # mobilmenü-link utáni cél nem csúszik a fejléc alá
             # CTA → téma előválasztás
             await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(200)
             await pg.click('.hero__cta [data-tema]'); await pg.wait_for_timeout(2200)
@@ -71,7 +73,7 @@ async def main():
             if str(w) in SHOTS:
                 await pg.reload(); await pg.wait_for_timeout(2600); await scroll_through(pg)
                 await pg.screenshot(path=f'{OUT}/teljes-{w}.png', full_page=True)
-            res[w]=r; await ctx.close()
+            res[f'{w}x{hh}' if hh else w]=r; await ctx.close()
         await b.close()
     print(json.dumps(res, ensure_ascii=False, indent=1))
 asyncio.run(main())

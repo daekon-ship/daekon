@@ -1,4 +1,34 @@
-# G-Factor – látványterv V4 · átadás
+# G-Factor – látványterv V5 · átadás
+
+## V5 (2026.12.12.) – „V3.0 prémium véglegesítés” brief szerint
+**Visszaállítási pont:** commit `7b72d99` (V4).
+
+### Nyitókép
+- **Fotó nem készült és nem került be.** Képgeneráló eszköz nem állt rendelkezésre, a munkakörnyezetből külső fotó nem tölthető le, és a DAEKON-szabály szerint stockfotó nem kerülhet az oldalra. Átmeneti megoldás: **fotóhatású, renderelt csendélet** (tölgy asztal, sötétkék bőrmappa arany sarkokkal, üres, adatmentes iratok, arany részletes toll, sárgaréz iránytű, oldalfény, meleg árnyék, mélységélesség, filmszemcse). Generátor: `_forras/nyitokep.py`. Kimenet: `img/nyitokep-asztali.{avif,webp}` (880×1100, 4:5) és `img/nyitokep-mobil.{avif,webp}` (960×720, 4:3), 24–38 KB.
+- **Csere saját fotóra:** ugyanezekre a fájlnevekre, ugyanebben az arányban; az `alt` szöveget igazítani kell.
+
+### Nyitóképernyő
+Új bevezető (a brief javaslata), a három szolgáltatás külön sorban, egy fő gomb + szöveges „Könyvelőt váltanék →” link, telefonszám ikonnal, a bizalmi elemek egy tömör sorban. A „20 év” a nyitóképen egyszer szerepel. Kis kijelzőn (≤359 px vagy ≤640 px magas mobil) a gombok a szolgáltatássor elé kerülnek, hogy az első képernyőn legyenek; alacsony laptopon a kép a képernyőmagassághoz igazodik.
+
+### Motívumrendszer (iránytű)
+Könyvelőváltás-szekció háttere (halvány iránytű-rajz), arany vonallal összekötött 01–03 lépések, iránytű-ihletésű szolgáltatásikonok (körbe foglalt vonalrajz), iránytűs portréhely a bemutatkozásnál, lábléci iránytű-dísz.
+
+### Szöveg
+A `<main>` szövege 885 → 692 szó (−22%). Ismétlések kivéve (pl. „Vendéglátás – vendéglátóipari cég”: ágazati címkék + egy felsoroló mondat), az „előnyök” blokk megszűnt (a nyitókép és a bemutatkozás már elmondja), a GYIK 6 kérdés.
+
+### Mobil hívósáv
+`< 768 px`: a nyitókép után alul megjelenik a „Hívás” + „Üzenet küldése” sáv; a kapcsolat szekciónál, a láblécnél és nyitott menünél rejtve van, így semmit nem takar le tartósan.
+
+### Logók
+- A · Iránytű: változatlan geometria, ellenőrizve (G optikai közép 560 px-en ±2 px).
+- B · Kiút v2: a G gyűrűjének végén vízszintes szár, amely perspektivikus, ívelt arany útként kifelé szélesedik; negatív terű felezővonal. Eredeti B archiválva: `belso/latvanytervek/g-factor/archiv/b-kiut-v1/` (SVG-k + generátor).
+- `logo.html`: a tetején a két fekvő logó egymás mellett, azonos méretben, világos és sötét háttéren; utána a részletek. „irodatábla” javítva, technikai magyarázatok rövidítve.
+
+### QA (helyi Playwright + Chrome)
+Nézetek: 320×568, 360×800, 375×812, 390×844, 412×915, 412×891 (S26 Ultra-közeli feltételezés), 430×932, 768×1024, 1024×768, 1366×768, 1440×900, 1920×1080 – mindenhol 0 konzolhiba, 0 px túlcsordulás, menü/GYIK/űrlap/előválasztás/telefonlinkek rendben, a fő gomb az első képernyőn. Kontraszt 0 hiba, JS nélkül és reduced-motion mellett olvasható, HTML-szerkezet 0 hiba. Teljesítmény (lassított): mobil LCP 1,23 s, CLS 0,0002; asztali LCP 1,45 s, CLS 0,0001. **Lighthouse nem futott** (nincs telepítve, hálózat nélkül nem telepíthető). Előtte–utána: `qa/v5-elotte-utana-*.jpg`.
+
+---
+# V4 (előzmény)
 
 ## V4 (2026.12.12.) – „Prémium látványterv V2.0” brief szerint
 **Visszaállítási pont:** commit `3727c9c` (V3; helyi git-címke: `g-factor-v3-visszaallitas` – a címke feltöltését a tároló nem engedte, a commit maga a visszaállítási pont).

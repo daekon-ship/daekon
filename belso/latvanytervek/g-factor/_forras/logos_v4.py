@@ -95,24 +95,24 @@ def ring_path(c, R, ci, r, a_start, a_end):
     return d
 
 def b_mark(mode, u, c=(50,50), k=1.0):
+    """B · Kiút v2 (2026.12.12.): klasszikus G (gyűrű + vízszintes szár). A szár maga az út:
+    a betű belsejében keskenyen indul, a G jobb oldalán áthaladva perspektivikusan kiszélesedik és kifut."""
     fg,bg,sub,A,Ad,df=scheme(mode,u)
-    cx,cy=c; R=40*k; r=27*k; ci=(cx+2.6*k,cy-.6*k)
-    # a gyűrű a jobb oldali vízszintestől (0°) körbe az óramutatóval a jobb felső végig (-42°)
-    d=ring_path(c,R,ci,r,14,-38)
+    cx,cy=c; R=40*k; r=27.5*k; ci=(cx+2.2*k,cy-.4*k)
+    # gyűrű: a jobb oldali vízszintestől (0°) az óramutató szerint körbe, a felső végig (−42°)
+    d=ring_path(c,R,ci,r,0,-42)
     o=df+f'<path d="{d}" fill="{fg}"/>'
-    # kivezető út: a középpontból indul, a G nyílásán át (−18°) kifelé szélesedik – perspektivikus út
-    th=-4; d0=2*k; d1=48*k; h0=.9*k; h1=9.5*k; oc=(cx,cy+2.2*k)
-    def pt(d,h): x,y=P(d,th,oc); return x+h*math.cos(math.radians(th+90)), y+h*math.sin(math.radians(th+90))
-    q=[pt(d0,-h0),pt(d1,-h1),pt(d1,h1),pt(d0,h0)]
-    road='M'+' L'.join(f'{x:.2f} {y:.2f}' for x,y in q)+' Z'
-    o+=f'<path d="{road}" fill="none" stroke="{bg}" stroke-width="{2.6*k:.2f}" stroke-linejoin="round"/>'
+    # az út: felső éle vízszintes (a szár teteje), alsó éle lefelé nyílik → perspektíva, kifelé vezet
+    x0=cx+4*k; x1=cx+R+15*k
+    t0=cy-4.2*k; b0=cy-0.6*k       # bent: keskeny (3,6)
+    t1=cy-13.5*k; b1=cy+3.0*k      # kint: széles (16,5) – a tekintet kifelé, enyhén felfelé vezet
+    road=f'M{x0:.2f} {t0:.2f} C{x0+18*k:.2f} {t0:.2f} {x1-14*k:.2f} {t1+.4*k:.2f} {x1:.2f} {t1:.2f} L{x1:.2f} {b1:.2f} C{x1-14*k:.2f} {b1-.3*k:.2f} {x0+18*k:.2f} {b0:.2f} {x0:.2f} {b0:.2f} Z'
+    o+=f'<path d="{road}" fill="none" stroke="{bg}" stroke-width="{2.4*k:.2f}" stroke-linejoin="round"/>'
     o+=f'<path d="{road}" fill="{A}"/>'
-    # negatív terű felezővonal: szaggatás, a távolban rövidebb és vékonyabb
-    for t0,t1 in ((.34,.42),(.52,.63),(.74,.9)):
-        da=d0+(d1-d0)*t0; db=d0+(d1-d0)*t1
-        wa=(h0+(h1-h0)*t0)*.16; wb=(h0+(h1-h0)*t1)*.16
-        qq=[pt(da,-wa),pt(db,-wb),pt(db,wb),pt(da,wa)]
-        o+='<path d="M'+' L'.join(f'{x:.2f} {y:.2f}' for x,y in qq)+f' Z" fill="{bg}"/>'
+    # negatív terű felezővonal: kifelé hosszabbodó szaggatás
+    mid=lambda x: ((t0+(t1-t0)*((x-x0)/(x1-x0))**1.3)+(b0+(b1-b0)*((x-x0)/(x1-x0))**1.3))/2
+    for xa,xb,h in ((x0+13*k,x0+17*k,.7),(x0+24*k,x0+31*k,1.0),(x0+38*k,x0+48*k,1.45)):
+        o+=f'<path d="M{xa:.2f} {mid(xa)-h*k/2:.2f} L{xb:.2f} {mid(xb)-h*k/2:.2f} L{xb:.2f} {mid(xb)+h*k/2:.2f} L{xa:.2f} {mid(xa)+h*k/2:.2f} Z" fill="{bg}"/>'
     return o
 
 def b_bbox(c=(50,50),k=1.0): return (c[0]-41*k, c[1]-41*k, 89*k, 82*k)
@@ -120,25 +120,25 @@ def b_bbox(c=(50,50),k=1.0): return (c[0]-41*k, c[1]-41*k, 89*k, 82*k)
 def b_fekvo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
     k=.5; c=(20.5,1.5); o=b_mark(mode,u,c,k)
-    x0=c[0]+48*k+10; d,w=text_path(LORA,600,'G-Factor',15.5,x0,1.6)
+    x0=c[0]+55*k+8; d,w=text_path(LORA,600,'G-Factor',15.5,x0,1.6)
     o+=f'<path d="{d}" fill="{fg}"/><rect x="{x0+.3:.2f}" y="5.6" width="{w-.3:.2f}" height=".6" fill="{A}"/>'
     o+=tagline(x0+.3,13.4,w-.3,4.4,fg)
     return o,(-1.2,-21.9,x0+w+1.6,43.8)
 
 def b_allo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
-    k=.72; c=(46.5,30); o=b_mark(mode,u,c,k)
+    k=.72; c=(45,30); o=b_mark(mode,u,c,k)
     _,w=text_path(LORA,600,'G-Factor',17,0,0); base=c[1]+41*k+19
     d,_=text_path(LORA,600,'G-Factor',17,50-w/2,base)
     o+=f'<path d="{d}" fill="{fg}"/><rect x="{50-w/2:.2f}" y="{base+4.4:.2f}" width="{w:.2f}" height=".7" fill="{A}"/>'
     o+=tagline(50-w/2,base+12.8,w,4.8,fg)
     return o,(50-w/2-3,c[1]-41*k-1.5,w+6,base+16-(c[1]-41*k-1.5))
 
-def b_jel(mode,u): return b_mark(mode,u), (7,3,92,90)
+def b_jel(mode,u): return b_mark(mode,u), (7.5,7.5,99.5,85)
 
 def b_ikon(u, rounded=True):
     o=f'<rect width="100" height="100"{" rx=\"22\"" if rounded else ""} fill="{NAVY}"/>'
-    o+=b_mark('dark',u,(45,53),.76)
+    o+=b_mark('dark',u,(43.5,50),.78)
     return o,(0,0,100,100)
 
 # ======================= írás =======================

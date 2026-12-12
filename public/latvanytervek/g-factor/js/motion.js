@@ -1,8 +1,6 @@
 /*
  * G-Factor – Motion (motion.dev, MIT, helyben kiszolgálva)
- * 1) Nyitókép: a szétcsúszott iratlapok rendezett köteggé igazodnak (betöltéskor, egyszer),
- *    a kettős összegző vonal és a pipa megrajzolódik, beúszik a toll, az iránytű tűje
- *    pedig a kivezető irányba (jobbra fel) áll be – ugyanoda, ahová a logó arany ága mutat.
+ * 1) Nyitókép: a kép finoman „fókuszba áll” (méretarány 1,035 → 1).
  * 2) Görgetés: a .reveal elemek finoman, egyszer jelennek meg (inView).
  * prefers-reduced-motion esetén semmi nem mozog; a végállapot a HTML-ben van.
  */
@@ -48,6 +46,9 @@
   var cp = document.querySelector('.compass'), needle = document.querySelector('.needle');
   if (cp) { cp.style.opacity = '1'; svgAnimate(cp, { opacity: [0, 1] }, { duration: 0.6, delay: 0.5 }); }
   if (needle) svgAnimate(needle, { transform: ['rotate(118deg)', 'rotate(-10deg)', 'rotate(4deg)', 'rotate(0deg)'] }, { duration: 1.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] });
+  // Nyitókép: finom „fókuszba állás” (csak méretarány, az átlátszóság nem változik – az LCP-t nem késlelteti)
+  var himg = document.querySelector('.hero__img');
+  if (himg) animate(himg, { transform: ['scale(1.035)', 'scale(1)'] }, { duration: 1.4, ease: [0.22, 1, 0.36, 1] });
   // A szöveg (LCP) szándékosan nem animált: azonnal olvasható.
   setTimeout(done, 2600);
 

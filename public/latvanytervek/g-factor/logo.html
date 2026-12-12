@@ -44,6 +44,16 @@
   .sw b { display: block; height: 64px; }
   .sw span { display: block; padding: 8px 10px; font-size: .82rem; }
   .doc__body--wide { max-width: 1100px; }
+  .duo { display: grid; gap: 28px; margin-top: 28px; }
+  .duo__item { margin: 0; display: grid; gap: 10px; align-content: start; }
+  .duo__board { display: grid; place-items: center; height: 170px; padding: 24px; background: var(--white); border: 1px solid var(--line); }
+  .duo__board--dark { background: var(--navy); border-color: var(--navy); }
+  .duo__board img { height: 84px; width: auto; max-width: 100%; }
+  .duo__item figcaption { font-size: .95rem; color: var(--muted); max-width: 30rem; }
+  .duo__item figcaption strong { display: block; margin-bottom: 2px; font: 600 1.15rem/1.3 var(--serif); color: var(--navy); }
+  .duo__more { margin-top: 22px; font-size: .9rem; color: var(--muted); }
+  @media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .duo__board { height: 120px; } .duo__board img { height: 56px; } }
 </style>
 </head>
 <body>
@@ -54,11 +64,25 @@
     <a class="back" href="./">← Vissza a látványtervhez</a>
     <p class="eyebrow">Logó és arculat</p>
     <h1>Két logóváltozat a G-Factornak</h1>
-    <p class="lg-intro">Mindkét változat az Ön ötletéből indul: a G betűből, amely a kivezető, megoldás felé vezető utat jelképezi. Az A változat klasszikus, ünnepélyesebb jel; a B változat letisztult, modern monogram. Mindkettőben ott áll, mivel és hol foglalkozik: <strong>KÖNYVELÉS · GÖDÖLLŐ</strong>.</p>
+    <p class="lg-intro">Mindkét változat az Ön ötletéből indul: a G betűből, amely a kivezető, megoldás felé vezető utat jelképezi.</p>
+
+    <div class="duo" aria-label="A két logóváltozat egymás mellett">
+      <figure class="duo__item">
+        <div class="duo__board"><img src="arculat/a-iranytu/fekvo-vilagos.svg" alt="A változat – Iránytű, fekvő logó"></div>
+        <div class="duo__board duo__board--dark"><img src="arculat/a-iranytu/fekvo-sotet.svg" alt="A változat – Iránytű, fekvő logó sötét háttéren"></div>
+        <figcaption><strong>A · Iránytű</strong> Klasszikus, ünnepélyes. A G egy iránytű közepén áll, a hosszabb arany ág a kiút irányát mutatja.</figcaption>
+      </figure>
+      <figure class="duo__item">
+        <div class="duo__board"><img src="arculat/b-kiut/fekvo-vilagos.svg" alt="B változat – Kiút, fekvő logó"></div>
+        <div class="duo__board duo__board--dark"><img src="arculat/b-kiut/fekvo-sotet.svg" alt="B változat – Kiút, fekvő logó sötét háttéren"></div>
+        <figcaption><strong>B · Kiút</strong> Letisztult, modern. A G szára arany útként vezet ki a betűből.</figcaption>
+      </figure>
+    </div>
+    <p class="duo__more">A részletes változatok lent: álló logó, embléma, egyszínű változat és ikon.</p>
 
     <section class="lg-sec" aria-labelledby="a-cim">
       <div class="lg-sec__head">
-        <p class="lg-tag">A változat · ezt mutatja most a weboldal</p>
+        <p class="lg-tag">A változat · ez látható most a weboldalon</p>
         <h2 id="a-cim">Iránytű</h2>
       </div>
       <ul class="story">
@@ -66,7 +90,7 @@
         <li><strong>Az iránytű ágai</strong> a rendet és a tájékozódást jelentik: a vállalkozó mindig tudja, hol tart.</li>
         <li><strong>Egy hosszabb arany ág kifelé, felfelé mutat:</strong> ez a kivezető út, a megoldás iránya.</li>
       </ul>
-      <h3>Fekvő logó</h3><div class="boards"><figure class="board board--light"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-vilagos.svg" alt="A változat fekvő logó, világos háttéren" loading="lazy"><figcaption>világos háttérre</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-sotet.svg" alt="A változat fekvő logó, sötét háttéren" loading="lazy"><figcaption>sötét háttérre</figcaption></figure></div><h3>Álló logó és önálló embléma</h3><div class="boards boards--4"><figure class="board board--light"><img class="w-allo" src="arculat/a-iranytu/allo-vilagos.svg" alt="A változat álló logó, világos" loading="lazy"><figcaption>álló, világos</figcaption></figure><figure class="board board--dark"><img class="w-allo" src="arculat/a-iranytu/allo-sotet.svg" alt="A változat álló logó, sötét" loading="lazy"><figcaption>álló, sötét</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/a-iranytu/jel-vilagos.svg" alt="A változat embléma, világos" loading="lazy"><figcaption>embléma, világos</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/a-iranytu/jel-sotet.svg" alt="A változat embléma, sötét" loading="lazy"><figcaption>embléma, sötét</figcaption></figure></div><h3>Egyszínű változatok</h3><p class="files">Pecsételéshez, gravírozáshoz, egyszínű nyomtatáshoz.</p><div class="boards boards--4"><figure class="board board--light"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-egyszinu-sotetkek.svg" alt="A változat fekvő logó, egyszínű sötétkék" loading="lazy"><figcaption>fekvő, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-egyszinu-feher.svg" alt="A változat fekvő logó, egyszínű fehér" loading="lazy"><figcaption>fekvő, fehér</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/a-iranytu/jel-egyszinu-sotetkek.svg" alt="A változat embléma, egyszínű sötétkék" loading="lazy"><figcaption>embléma, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/a-iranytu/jel-egyszinu-feher.svg" alt="A változat embléma, egyszínű fehér" loading="lazy"><figcaption>embléma, fehér</figcaption></figure></div><h3>Favicon és alkalmazásikon</h3><div class="boards"><figure class="board board--light"><span class="icons"><img class="i96" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 96 pixelen"><img class="i48" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 48 pixelen"><img class="i32" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 32 pixelen"><img class="i16" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 16 pixelen"></span><figcaption>96 · 48 · 32 · 16 px</figcaption></figure></div>
+      <h3>Fekvő logó</h3><div class="boards"><figure class="board board--light"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-vilagos.svg" alt="A változat fekvő logó, világos háttéren" loading="lazy"><figcaption>világos háttérre</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-sotet.svg" alt="A változat fekvő logó, sötét háttéren" loading="lazy"><figcaption>sötét háttérre</figcaption></figure></div><h3>Álló logó és önálló embléma</h3><div class="boards boards--4"><figure class="board board--light"><img class="w-allo" src="arculat/a-iranytu/allo-vilagos.svg" alt="A változat álló logó, világos" loading="lazy"><figcaption>álló, világos</figcaption></figure><figure class="board board--dark"><img class="w-allo" src="arculat/a-iranytu/allo-sotet.svg" alt="A változat álló logó, sötét" loading="lazy"><figcaption>álló, sötét</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/a-iranytu/jel-vilagos.svg" alt="A változat embléma, világos" loading="lazy"><figcaption>embléma, világos</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/a-iranytu/jel-sotet.svg" alt="A változat embléma, sötét" loading="lazy"><figcaption>embléma, sötét</figcaption></figure></div><h3>Egyszínű változatok</h3><p class="files">Pecséthez, gravírozáshoz, egyszínű nyomtatáshoz.</p><div class="boards boards--4"><figure class="board board--light"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-egyszinu-sotetkek.svg" alt="A változat fekvő logó, egyszínű sötétkék" loading="lazy"><figcaption>fekvő, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/a-iranytu/fekvo-egyszinu-feher.svg" alt="A változat fekvő logó, egyszínű fehér" loading="lazy"><figcaption>fekvő, fehér</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/a-iranytu/jel-egyszinu-sotetkek.svg" alt="A változat embléma, egyszínű sötétkék" loading="lazy"><figcaption>embléma, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/a-iranytu/jel-egyszinu-feher.svg" alt="A változat embléma, egyszínű fehér" loading="lazy"><figcaption>embléma, fehér</figcaption></figure></div><h3>Favicon és alkalmazásikon</h3><div class="boards"><figure class="board board--light"><span class="icons"><img class="i96" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 96 pixelen"><img class="i48" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 48 pixelen"><img class="i32" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 32 pixelen"><img class="i16" src="arculat/a-iranytu/favicon.svg" alt="A változat ikon 16 pixelen"></span><figcaption>96 · 48 · 32 · 16 px</figcaption></figure></div>
     </section>
 
     <section class="lg-sec" aria-labelledby="b-cim">
@@ -75,11 +99,11 @@
         <h2 id="b-cim">Kiút</h2>
       </div>
       <ul class="story">
-        <li><strong>Egyetlen, határozott G betű:</strong> a bal oldala erősebb, a jobb oldala könnyedebb, mint egy klasszikus betűmetszeten.</li>
-        <li><strong>A G vízszintes szára maga az út:</strong> a betű belsejéből indul, és a G nyílásán túl kiszélesedve kivezet a jelből.</li>
-        <li><strong>Az út felezővonala a háttérből van kivágva:</strong> így kis méretben, egy színnel nyomtatva is megmarad a gondolat.</li>
+        <li><strong>Egyetlen, határozott G betű</strong>, klasszikus vastag-vékony ritmussal.</li>
+        <li><strong>A G vízszintes szára maga az út:</strong> a betű belsejében keskenyen indul, majd kifelé szélesedve kivezet.</li>
+        <li><strong>Egy színnel nyomtatva is működik</strong>, és kis méretben is felismerhető.</li>
       </ul>
-      <h3>Fekvő logó</h3><div class="boards"><figure class="board board--light"><img class="w-fekvo" src="arculat/b-kiut/fekvo-vilagos.svg" alt="B változat fekvő logó, világos háttéren" loading="lazy"><figcaption>világos háttérre</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/b-kiut/fekvo-sotet.svg" alt="B változat fekvő logó, sötét háttéren" loading="lazy"><figcaption>sötét háttérre</figcaption></figure></div><h3>Álló logó és önálló embléma</h3><div class="boards boards--4"><figure class="board board--light"><img class="w-allo" src="arculat/b-kiut/allo-vilagos.svg" alt="B változat álló logó, világos" loading="lazy"><figcaption>álló, világos</figcaption></figure><figure class="board board--dark"><img class="w-allo" src="arculat/b-kiut/allo-sotet.svg" alt="B változat álló logó, sötét" loading="lazy"><figcaption>álló, sötét</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/b-kiut/jel-vilagos.svg" alt="B változat embléma, világos" loading="lazy"><figcaption>embléma, világos</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/b-kiut/jel-sotet.svg" alt="B változat embléma, sötét" loading="lazy"><figcaption>embléma, sötét</figcaption></figure></div><h3>Egyszínű változatok</h3><p class="files">Pecsételéshez, gravírozáshoz, egyszínű nyomtatáshoz.</p><div class="boards boards--4"><figure class="board board--light"><img class="w-fekvo" src="arculat/b-kiut/fekvo-egyszinu-sotetkek.svg" alt="B változat fekvő logó, egyszínű sötétkék" loading="lazy"><figcaption>fekvő, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/b-kiut/fekvo-egyszinu-feher.svg" alt="B változat fekvő logó, egyszínű fehér" loading="lazy"><figcaption>fekvő, fehér</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/b-kiut/jel-egyszinu-sotetkek.svg" alt="B változat embléma, egyszínű sötétkék" loading="lazy"><figcaption>embléma, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/b-kiut/jel-egyszinu-feher.svg" alt="B változat embléma, egyszínű fehér" loading="lazy"><figcaption>embléma, fehér</figcaption></figure></div><h3>Favicon és alkalmazásikon</h3><div class="boards"><figure class="board board--light"><span class="icons"><img class="i96" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 96 pixelen"><img class="i48" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 48 pixelen"><img class="i32" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 32 pixelen"><img class="i16" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 16 pixelen"></span><figcaption>96 · 48 · 32 · 16 px</figcaption></figure></div>
+      <h3>Fekvő logó</h3><div class="boards"><figure class="board board--light"><img class="w-fekvo" src="arculat/b-kiut/fekvo-vilagos.svg" alt="B változat fekvő logó, világos háttéren" loading="lazy"><figcaption>világos háttérre</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/b-kiut/fekvo-sotet.svg" alt="B változat fekvő logó, sötét háttéren" loading="lazy"><figcaption>sötét háttérre</figcaption></figure></div><h3>Álló logó és önálló embléma</h3><div class="boards boards--4"><figure class="board board--light"><img class="w-allo" src="arculat/b-kiut/allo-vilagos.svg" alt="B változat álló logó, világos" loading="lazy"><figcaption>álló, világos</figcaption></figure><figure class="board board--dark"><img class="w-allo" src="arculat/b-kiut/allo-sotet.svg" alt="B változat álló logó, sötét" loading="lazy"><figcaption>álló, sötét</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/b-kiut/jel-vilagos.svg" alt="B változat embléma, világos" loading="lazy"><figcaption>embléma, világos</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/b-kiut/jel-sotet.svg" alt="B változat embléma, sötét" loading="lazy"><figcaption>embléma, sötét</figcaption></figure></div><h3>Egyszínű változatok</h3><p class="files">Pecséthez, gravírozáshoz, egyszínű nyomtatáshoz.</p><div class="boards boards--4"><figure class="board board--light"><img class="w-fekvo" src="arculat/b-kiut/fekvo-egyszinu-sotetkek.svg" alt="B változat fekvő logó, egyszínű sötétkék" loading="lazy"><figcaption>fekvő, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-fekvo" src="arculat/b-kiut/fekvo-egyszinu-feher.svg" alt="B változat fekvő logó, egyszínű fehér" loading="lazy"><figcaption>fekvő, fehér</figcaption></figure><figure class="board board--light"><img class="w-jel" src="arculat/b-kiut/jel-egyszinu-sotetkek.svg" alt="B változat embléma, egyszínű sötétkék" loading="lazy"><figcaption>embléma, sötétkék</figcaption></figure><figure class="board board--dark"><img class="w-jel" src="arculat/b-kiut/jel-egyszinu-feher.svg" alt="B változat embléma, egyszínű fehér" loading="lazy"><figcaption>embléma, fehér</figcaption></figure></div><h3>Favicon és alkalmazásikon</h3><div class="boards"><figure class="board board--light"><span class="icons"><img class="i96" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 96 pixelen"><img class="i48" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 48 pixelen"><img class="i32" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 32 pixelen"><img class="i16" src="arculat/b-kiut/favicon.svg" alt="B változat ikon 16 pixelen"></span><figcaption>96 · 48 · 32 · 16 px</figcaption></figure></div>
     </section>
 
     <section class="lg-sec" aria-labelledby="ossz-cim">
@@ -89,9 +113,9 @@
           <thead><tr><th scope="col">Szempont</th><th scope="col">A · Iránytű</th><th scope="col">B · Kiút</th></tr></thead>
           <tbody>
             <tr><th scope="row">Hangulat</th><td>Klasszikus, ünnepélyes, „pecsétszerű”</td><td>Letisztult, modern, határozott</td></tr>
-            <tr><th scope="row">A kivezető út</th><td>Kifelé, felfelé mutató arany iránytűág</td><td>A G szárából kivezető, szélesedő arany út</td></tr>
+            <tr><th scope="row">A kivezető út</th><td>Kifelé, felfelé mutató arany iránytűág</td><td>A G szárából kivezető arany út</td></tr>
             <tr><th scope="row">Kis méretben</th><td>A faviconhoz egyszerűsített ikon tartozik</td><td>A jel maga is egyszerű, kis méretben is jól felismerhető</td></tr>
-            <tr><th scope="row">Javasolt használat</th><td>Weboldal, névjegy, iroda tábla, ahol a jel nagyobb méretben is látszik</td><td>Közösségi profilkép, e-mail-aláírás, nyomtatványok, ahol sokszor kicsi a hely</td></tr>
+            <tr><th scope="row">Javasolt használat</th><td>Weboldal, névjegy, irodatábla, ahol a jel nagyobb méretben is látszik</td><td>Közösségi profilkép, e-mail-aláírás, nyomtatványok, ahol sokszor kicsi a hely</td></tr>
           </tbody>
         </table>
       </div>
@@ -105,8 +129,8 @@
         <div><b style="background:#C2A578"></b><span>Pezsgőarany #C2A578</span></div>
         <div><b style="background:#FFFFFF"></b><span>Fehér #FFFFFF</span></div>
       </div>
-      <p>A „G-Factor” felirat Lora, a „KÖNYVELÉS · GÖDÖLLŐ” sor Manrope, az A változat G betűje Bodoni Moda; mindhárom szabadon használható betűtípus (SIL Open Font License 1.1). A logók valódi vektoros SVG-fájlok, a betűk körvonalazva, így bármekkora méretben pontosak.</p>
-      <p class="files">Legkisebb ajánlott méret: a fekvő logó 120 px (nyomtatásban 30 mm) széles legyen; ennél kisebb helyre az embléma vagy az ikon kerüljön. Fájlok: <code>arculat/a-iranytu/</code> és <code>arculat/b-kiut/</code>.</p>
+      <p>A „G-Factor” felirat Lora, a „KÖNYVELÉS · GÖDÖLLŐ” sor Manrope betűtípussal készült; mindkettő szabadon használható. A logók bármekkora méretben élesek maradnak, a névjegytől az irodatábláig.</p>
+      <p class="files">A fekvő logó legalább 30 mm (képernyőn 120 px) széles legyen; ennél kisebb helyre az embléma vagy az ikon kerüljön.</p>
     </section>
   </div>
 </main>
