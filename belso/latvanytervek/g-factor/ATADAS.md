@@ -1,3 +1,9 @@
+# V10 (2026.12.12.) – az A (Iránytű) logó a végleges
+- DAEKON döntése: az A · Iránytű logó (Spectral felirat) a végleges. A logo.html már csak ezt mutatja: a tetején a fekvő, álló és embléma változat sötétkék háttéren, letöltések (PNG kék/fehér, SVG sötét/világos: `arculat/a-iranytu/png/`, `arculat/a-iranytu/*.svg`), alkalmazási minta, változatok, színek.
+- A B (Kiút) fájljai megmaradtak (`arculat/b-kiut/`, archív generátorok), de nyilvánosan nem szerepelnek.
+- A weboldal fejléce, lábléce, faviconja, portré-helyőrzője és og-képe az A logót használja.
+
+---
 # V9 (2026.12.12.) – betűpárosítás az ügyfél választása szerint (2. „Elegáns”)
 - Weboldal: címek **Spectral** (Regular/Medium), szöveg **IBM Plex Sans** (Regular/SemiBold) – helyben, OFL. Plus Jakarta Sans, Manrope, Lora-dőlt kivezetve.
 - Logó: „G-FACTOR” Spectral Medium, nagybetűs, ritkított (0,10 em); „KÖNYVELÉS · GÖDÖLLŐ” IBM Plex Sans SemiBold. Álló változatokban kisebb felirat (a jel domináljon). Minden A/B változat, favicon, og.jpg újragenerálva.
