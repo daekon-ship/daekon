@@ -86,8 +86,8 @@
   var navLinks = $$('.nav__list a');
   var secs = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   function markActive() {
-    var y = window.scrollY + (hdr.offsetHeight || 80) + 120, cur = 0;
-    secs.forEach(function (sec, i) { if (sec && sec.offsetTop <= y) cur = i; });
+    var y = window.scrollY + (hdr.offsetHeight || 80) + 120, cur = 0, best = -1;
+    secs.forEach(function (sec, i) { if (sec && sec.offsetTop <= y && sec.offsetTop > best) { best = sec.offsetTop; cur = i; } });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = -1;
     navLinks.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
