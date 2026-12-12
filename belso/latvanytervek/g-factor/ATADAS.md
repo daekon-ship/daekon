@@ -1,3 +1,7 @@
+# V8 (2026.12.12.) – új logófelirat
+- A „G-Factor” felirat Lora helyett **Plus Jakarta Sans 700, nagybetűs, ritkított: „G-FACTOR”** (6 betűtípus-próba közül: `_forras/felirat_probak.py`). A „KÖNYVELÉS · GÖDÖLLŐ” sor is Plus Jakarta Sans 600. Minden A és B változat (fekvő, álló) újragenerálva; a weboldal és az og.jpg frissítve.
+
+---
 # V7 (2026.12.12. délután) – ügyfél-visszajelzés: „túl csicsás”, kompaktabb mobil
 - Betű: Lora + Manrope helyett egyetlen, letisztult **Plus Jakarta Sans** (OFL, `fonts/plusjakarta-var.woff`, magyar ékezetekkel). A logó betűi (Lora/Bodoni körvonalként) változatlanok.
 - Dőlt, arany sorok normál stílusra; gyémánt felsorolójelek pontra; a könyvelőváltás vízjel-iránytűje és a lábléc dísze kivéve; a nyitókép eltolt arany kerete kivéve (kicsúszott hatású volt).

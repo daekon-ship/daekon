@@ -5,9 +5,10 @@ Futtatás: python3 logos_v4.py
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from koncepciok20 import P, glyph, BODONI
-from glyphs import text_path
+from glyphs import text_path, bounds
 
-LORA='lora-var.woff'; MAN='manrope-var.woff'
+LORA='lora-var.woff'; MAN='plusjakarta-var.woff'
+WM_FONT='plusjakarta-var.woff'
 ROOT='/home/claude/daekon/public/latvanytervek/g-factor/'
 NAVY='#132A45'; DEEP='#0E1F35'; WHITE='#FFFFFF'; GOLD='#C2A578'
 
@@ -45,6 +46,12 @@ def a_mark(mode, u, s=1.0, c=(50,50)):
     d,_=glyph(BODONI,760,'G',r*1.38,cx=c[0]+.4*s,cy=c[1]+.3*s)
     return o+f'<path d="{d}" fill="{fg}"/>'
 
+def wordmark(x, base, cap, fg):
+    """„G-FACTOR” felirat: Plus Jakarta Sans 700, nagybetűs, ritkított (2026.12.12.). cap = versalmagasság."""
+    capr=-bounds(WM_FONT,700,'F',100)[1]/100; size=cap/capr
+    d,w=text_path(WM_FONT,700,'G-FACTOR',size,x,base,tracking=size*0.071)
+    return f'<path d="{d}" fill="{fg}"/>', w
+
 def tagline(x, base, width, size, fg, text='KÖNYVELÉS · GÖDÖLLŐ', font=MAN, w=600):
     _,w0=text_path(font,w,text,size,0,0)
     tr=(width-w0)/(len(text)-1)
@@ -54,16 +61,16 @@ def tagline(x, base, width, size, fg, text='KÖNYVELÉS · GÖDÖLLŐ', font=MAN
 def a_fekvo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
     s=.56; R=37*s; o=a_mark(mode,u,s,(R,0))
-    x0=2*R+7.5; d,w=text_path(LORA,600,'G-Factor',15.5,x0,1.6)
-    o+=f'<path d="{d}" fill="{fg}"/><rect x="{x0+.3:.2f}" y="5.6" width="{w-.3:.2f}" height=".6" fill="{A}"/>'
+    x0=2*R+7.5; p_,w=wordmark(x0,1.6,10.9,fg)
+    o+=p_+f'<rect x="{x0+.3:.2f}" y="5.6" width="{w-.3:.2f}" height=".6" fill="{A}"/>'
     o+=tagline(x0+.3,13.4,w-.3,4.4,fg)
     return o,(-1.2,-R-1.2,x0+w+1.6,2*R+2.4)
 
 def a_allo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
     s=.8; R=37*s; o=a_mark(mode,u,s,(50,R))
-    _,w=text_path(LORA,600,'G-Factor',17,0,0); d,_=text_path(LORA,600,'G-Factor',17,50-w/2,2*R+19)
-    o+=f'<path d="{d}" fill="{fg}"/><rect x="{50-w/2:.2f}" y="{2*R+23.4:.2f}" width="{w:.2f}" height=".7" fill="{A}"/>'
+    _,w=wordmark(0,0,12,fg); p_,_=wordmark(50-w/2,2*R+19,12,fg)
+    o+=p_+f'<rect x="{50-w/2:.2f}" y="{2*R+23.4:.2f}" width="{w:.2f}" height=".7" fill="{A}"/>'
     o+=tagline(50-w/2,2*R+31.8,w,4.8,fg)
     return o,(50-w/2-3,-1.5,w+6,2*R+35)
 
@@ -123,8 +130,8 @@ def b_fekvo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
     k=.6; x_0,y_0,x_1,y_1=B_BOX
     o=b_mark(mode,u,-x_0*k,-50*k,k)            # bal szél 0, függőleges közép 0
-    x0=(x_1-x_0)*k+8; d,w=text_path(LORA,600,'G-Factor',15.5,x0,1.6)
-    o+=f'<path d="{d}" fill="{fg}"/><rect x="{x0+.3:.2f}" y="5.6" width="{w-.3:.2f}" height=".6" fill="{A}"/>'
+    x0=(x_1-x_0)*k+8; p_,w=wordmark(x0,1.6,10.9,fg)
+    o+=p_+f'<rect x="{x0+.3:.2f}" y="5.6" width="{w-.3:.2f}" height=".6" fill="{A}"/>'
     o+=tagline(x0+.3,13.4,w-.3,4.4,fg)
     return o,(-1.4,-21.9,x0+w+1.6,43.8)
 
@@ -132,9 +139,9 @@ def b_allo(mode, u):
     fg,bg,sub,A,Ad,_=scheme(mode,u)
     k=.78; x_0,y_0,x_1,y_1=B_BOX; cxm=(x_0+x_1)/2
     o=b_mark(mode,u,50-cxm*k,-y_0*k,k)
-    _,w=text_path(LORA,600,'G-Factor',17,0,0); base=(y_1-y_0)*k+19
-    d,_=text_path(LORA,600,'G-Factor',17,50-w/2,base)
-    o+=f'<path d="{d}" fill="{fg}"/><rect x="{50-w/2:.2f}" y="{base+4.4:.2f}" width="{w:.2f}" height=".7" fill="{A}"/>'
+    _,w=wordmark(0,0,12,fg); base=(y_1-y_0)*k+19
+    p_,_=wordmark(50-w/2,base,12,fg)
+    o+=p_+f'<rect x="{50-w/2:.2f}" y="{base+4.4:.2f}" width="{w:.2f}" height=".7" fill="{A}"/>'
     o+=tagline(50-w/2,base+12.8,w,4.8,fg)
     lft=min(50-w/2, 50-cxm*k+x_0*k)-3; rgt=max(50+w/2, 50-cxm*k+x_1*k)+3
     return o,(lft,-2,rgt-lft,base+16)

@@ -337,7 +337,7 @@ html:not(.js) .acc__panel { grid-template-rows: 1fr; visibility: visible; }
 /* ---------- Lábléc ---------- */
 .ftr { background: var(--navy-deep); color: var(--on-dark-2); padding: clamp(56px, 7vw, 88px) 0 28px; font-size: .92rem; }
 .ftr__grid { display: grid; gap: 36px; }
-.ftr__brand img { width: 200px; height: auto; }
+.ftr__brand img { width: 230px; height: auto; }
 .ftr__brand p { margin-top: 16px; max-width: 18rem; }
 .ftr__tel { display: inline-block; margin-top: 14px; color: var(--on-dark); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); padding: 4px 0 2px; }
 .ftr__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
