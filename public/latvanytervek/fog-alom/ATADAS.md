@@ -2,7 +2,7 @@
 
 **Ügyfél:** FOG-ALOM Kft. (márkanév: **Fog-alom**) – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** **V1.3** – prémium finomítás (2026.12.14.) · nincs élesítve, nincs domain vásárolva
+**Állapot:** **V1.4** – teljes vizuális finomítás (2026.12.14.) · nincs élesítve, nincs domain vásárolva
 **Belső anyagok:** `belso/latvanytervek/fog-alom/` – élesítési csomag (`eles/`), képernyőképek, logó- és vektorgenerátor (`_forras/`)
 
 > **Hozzáférés:** az előnézet GitHub Pagesen fut, **nincs jelszavas védelme** – a link birtokában bárki megnyithatja. Csak a keresők elől van elrejtve (`noindex, nofollow, noarchive`, nincs sitemap). Valódi hozzáférés-védelem a DAEKON VPS-en, izolált beállításként adható – csak Roland jóváhagyásával.
@@ -15,6 +15,14 @@
 - **Jelmondat:** „A minőség nem feltűnik, **működik!**” – Munkamódszer szekció vége, lábléc, OG-kép, JSON-LD `slogan`.
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Instrument Serif** (címek, jelmondat – szerkesztett, nem informatikai hatás) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
+
+## 2/a. V1.4 vizuális finomítás (Roland visszajelzése: „nem elég jó”)
+Az ügyfél által kért elemek változatlanok (fekete táskás irány, eredeti logó, Fog-alom név, jelmondat, fekete–fehér–grafit–ezüst alap, logókék csak kiegészítő). Minden más:
+1. **Nyitókép:** nagyobb, kifutó modell fémes (fehér→ezüst) színátmenetes vonalakkal, finom fényudvarral és szaggatott körrel; lekerekedő rágófelszín négy csücsökkel (a korábbi „szemszerű” gyűrűk helyett); a csillag kék fényt kap. Alul tényezősor: *2015 óta · Németország · Digitális*. **Mobilon** a modell halványan a szöveg mögé kerül, így a főcím azonnal látszik.
+2. **Ábrák:** tónusos, atlasz-hatású rajzok – áttűnő fogíny- és csontterület a doboz széléig, kitöltött fog, korona és primer korona, vastagabb vonalak, nagyobb feliratok; a dobozok enyhe fényt kapnak.
+3. **Fotóhelyek:** az üres sötét dobozok helyett márkázott keretek – halvány eredeti logójel, finom színátmenet; a portré világos, a labor/gép grafit; a két doboz nem takarja egymást.
+4. **Németország:** a gyenge ív helyett letisztult útvonal-kompozíció (Gyula → Németország, mozgó pont, négy pont a négy mesternek), keretben.
+5. Mobil és tablet: tördelés, ábrák levágása, betűméretek ellenőrizve 360–1920 px között.
 
 ## 2. V1.3 javítások
 1. Márkanév javítása (lásd fent) – 0 db „FOG-ALOM/Fog-Alom” márkanévként a látható szövegben (automatikus ellenőrzés).
@@ -42,13 +50,13 @@
 
 `prefers-reduced-motion`: semmi nem mozog, minden végállapotban. Nincs betöltőképernyő, nincs görgetéseltérítés. GSAP/Three.js/WebGL nem kell.
 
-## 4. Ellenőrzés (Playwright, valódi Chrome – 2026.12.14.)
+## 4. Ellenőrzés (Playwright, valódi Chrome – 2026.12.14., V1.4-en megismételve)
 - Szélességek: **360, 390, 768, 1024, 1440, 1920 px**; 4 oldal (főoldal, impresszum, adatvédelem, arculat); a főoldal mozgással és csökkentett mozgással is.
 - **0 px vízszintes túlcsordulás, 0 konzolhiba, 0 hibás kérés, 0 halott horgony**, minden megjelenő elem görgetés után látható. (A mobilos fülsor szándékosan vízszintesen görgethető a saját dobozában.)
 - Interakciók: mobilmenü nyit/zár (Esc is), menüpont után bezár; fülek egérrel és nyilakkal; mobil gyorssáv csak a nyitókép után, és eltűnik a kapcsolat-gomboknál; jelöléskapcsoló.
 - SEO: 1 H1, H2/H3 hierarchia rendben; title, description (199 karakter), OG (1200×630) rendben; JSON-LD **Organization** (nem Dentist/MedicalClinic/LocalBusiness); minden képen alt; előnézet noindex.
 - Kontraszt (WCAG AA): minden szöveg ≥ 4,5:1 (a legalacsonyabb: másodlagos szürke grafiton 5,87; egyeztetési címke 5,93; logókék feketén 7,44).
-- Betöltés (390 px, helyi szerver, hideg gyorsítótár): **14 kérés, ~312 KB** összesen, külső kérés 0, DOMContentLoaded ~0,16 s. Motion `defer`, betűk preloadolva.
+- Betöltés (390 px, helyi szerver, hideg gyorsítótár, V1.4): **16 kérés, ~349 KB** összesen, külső kérés 0, DOMContentLoaded ~0,18 s. Motion `defer`, betűk preloadolva.
 
 ## 5. Hiányzó ügyfélanyagok
 1. Portréfotó Tamásról

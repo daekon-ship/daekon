@@ -11,41 +11,34 @@
   if (!svg) return;
   var NS = 'http://www.w3.org/2000/svg';
   var gV = document.getElementById('modellVonal');
-  var CX = 300, CY = 300, S = 170;            // vetítési középpont és lépték
+  var CX = 300, CY = 296, S = 192;            // vetítési középpont és lépték
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TAU = Math.PI * 2, SEG = 72;
 
   /* --- Geometria: gyűrűk (zárt metszetek) és a csavarmenet --- */
   function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
   var HZ = 1.12;                       // a korona magassági nyújtása
-  function crownR(th, z) {             // a korona metszetének sugara adott szögnél és magasságban
-    var bulge = 0.86 + 0.14 * Math.sin(Math.min(1, z / 0.86) * Math.PI * 0.72);
-    var top = smooth(0.55, 0.86, z);
-    var lobe = 1 + 0.07 * top * Math.cos(4 * (th - Math.PI / 4)) + 0.025 * Math.cos(2 * th);
-    var k = bulge * lobe * (1 - 0.12 * top);
+  function crownR(th, z) {             // a korona metszetének sugara adott szögnél és magasságban (z: 0 = fogíny-szél, 1 = rágófelszín)
+    var bulge = 0.86 + 0.14 * Math.sin(Math.min(1, z / 0.8) * Math.PI * 0.7);
+    var top = smooth(0.5, 1.0, z);
+    var dome = z > 0.74 ? Math.sqrt(Math.max(0.02, 1 - Math.pow((z - 0.74) / 0.27, 2))) : 1;   // lekerekedő rágófelszín
+    var lobe = 1 + 0.16 * top * Math.cos(4 * (th - Math.PI / 4)) + 0.025 * Math.cos(2 * th);  // négy rágócsücsök
+    var k = bulge * lobe * dome;
     return [0.98 * k * Math.cos(th), 0.84 * k * Math.sin(th)];
   }
   function circle(r, n, z) { var o = []; for (var i = 0; i < n; i++) { var t = TAU * i / n; o.push([r * Math.cos(t), r * Math.sin(t)]); } return { z: z, pts: o }; }
-  var crownRings = [], NK = 12;
+  var crownRings = [], NK = 15, ZT = 0.99;
   for (var i = 0; i < NK; i++) {
-    var z = 0.86 * i / (NK - 1), pts = [];
+    var z = ZT * i / (NK - 1), pts = [];
     for (var k = 0; k < SEG; k++) pts.push(crownR(TAU * k / SEG, z));
     crownRings.push({ z: z * HZ, pts: pts });
   }
-  var cuspRings = [], cusps = [0.97, 0.945, 0.93, 0.955];
-  for (var c = 0; c < 4; c++) {
-    var ang = Math.PI / 4 + c * Math.PI / 2, ccx = 0.46 * Math.cos(ang), ccy = 0.46 * 0.84 * Math.sin(ang);
-    for (var j = 0; j < 3; j++) {
-      var u = (j + 1) / 4, zz = 0.86 + (cusps[c] - 0.86) * u, rr = 0.34 * Math.sqrt(1 - u), cp = [];
-      for (var k2 = 0; k2 < 36; k2++) { var t2 = TAU * k2 / 36; cp.push([ccx + rr * Math.cos(t2), ccy + rr * 0.9 * Math.sin(t2)]); }
-      cuspRings.push({ z: zz * HZ, pts: cp });
-    }
-  }
+  var cuspRings = [];
   // Hosszanti vonalak (meridiánok) – ettől lesz térbeli háló a metszetekből
   var MER = 12, meridians = [];
   for (var m = 0; m < MER; m++) {
     var thm = TAU * m / MER + 0.13, line = [];
-    for (var q = 0; q <= 40; q++) { var zq = 0.86 * q / 40, pq = crownR(thm, zq); line.push([pq[0], pq[1], zq * HZ]); }
+    for (var q = 0; q <= 48; q++) { var zq = ZT * q / 48, pq = crownR(thm, zq); line.push([pq[0], pq[1], zq * HZ]); }
     meridians.push(line);
   }
   // Felépítmény: kúpos csonk, 3 metszet + 6 alkotó
@@ -73,7 +66,7 @@
   order.push({ kind: 'group', list: meridians, weight: 3 });
 
   /* --- Vetítés --- */
-  var rot = 0.55, tilt = 0.40, tiltT = 0.40, progress = reduce ? 1 : 0;
+  var rot = 0.55, tilt = 0.30, tiltT = 0.30, progress = reduce ? 1 : 0;
   function proj(x, y, z) {
     var c = Math.cos(rot), s = Math.sin(rot);
     var xr = x * c - y * s, yr = x * s + y * c;   // yr > 0 → hátsó oldal
@@ -142,7 +135,7 @@
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       document.querySelector('.hero').addEventListener('pointermove', function (e) {
         var r = svg.getBoundingClientRect(); var ny = (e.clientY - (r.top + r.height / 2)) / r.height;
-        tiltT = 0.40 + Math.max(-0.5, Math.min(0.5, ny)) * 0.22;
+        tiltT = 0.30 + Math.max(-0.5, Math.min(0.5, ny)) * 0.22;
       }, { passive: true });
     }
   }
