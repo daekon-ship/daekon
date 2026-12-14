@@ -1,0 +1,4 @@
+# ÉLES változat – csak élesítéskor, Roland jóváhagyása után másolandó a domain gyökerébe.
+User-agent: *
+Allow: /
+Sitemap: https://DOMAIN.hu/sitemap.xml

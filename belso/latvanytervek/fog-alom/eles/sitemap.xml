@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ÉLES változat. A DOMAIN helyére a jóváhagyott domain kerül. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://DOMAIN.hu/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://DOMAIN.hu/impresszum.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://DOMAIN.hu/adatvedelem.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+</urlset>
