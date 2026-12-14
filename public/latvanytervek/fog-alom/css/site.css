@@ -306,3 +306,24 @@ html.motion-done [data-rv]{opacity:1}
 .u-gyuru{transform-box:fill-box;transform-origin:center}
 .wrap p.kicker{font-size:.75rem;max-width:none;color:var(--mute-d)}
 .kinek p.kicker,.rolam p.kicker,.nemet p.kicker{color:var(--mute-l)}
+
+/* V1.2 – a fekete táskás referencia alapján: az eredeti logó kékje visszafogott kiegészítő szín (csak sötét felületen) */
+:root{--kek:#5AABDA}
+.hero .kicker::before,.megold .kicker::before,.digit .kicker::before,.kapcs .kicker::before{background:var(--kek);opacity:1}
+.dot{background:var(--kek)}
+.megold__lista button[aria-selected=true] .num{color:var(--kek)}
+.folyamat li::before{transition:background .4s,border-color .4s}
+.folyamat li.is-lit::before{background:var(--kek);border-color:var(--kek)}
+.m-csillag{fill:#FFFFFF;opacity:.9}
+:focus-visible{outline-color:var(--kek)}
+.szlogen{margin:clamp(48px,6vw,80px) 0 0;padding:clamp(28px,4vw,44px) 0;border-top:1px solid rgba(185,189,195,.22);border-bottom:1px solid rgba(185,189,195,.22)}
+.szlogen blockquote{margin:0}
+.szlogen p{margin:0;font-size:clamp(1.35rem,1.05rem + 1.1vw,1.95rem);line-height:1.25;letter-spacing:-.012em;color:#E9EAEC}
+.szlogen b{font-weight:700;color:var(--white)}
+.szlogen figcaption{margin-top:12px;font:400 .7rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9A9EA6}
+.lab__szlogen{color:#C9CBCF!important;font-size:.95rem!important;margin-top:14px!important}
+.lab__szlogen b{color:var(--white)}
+html:not(.mo) .folyamat li::before{background:var(--kek);border-color:var(--kek)}
+.m-csillag{transform-box:fill-box;transform-origin:center}
+html.mo .m-csillag{opacity:0;transform:scale(.2) rotate(-30deg);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.mo .m-csillag.is-on{opacity:.9;transform:none}

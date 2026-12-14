@@ -50,7 +50,7 @@
 
 <div class="demo" role="note">
   <div class="wrap demo__in">
-    <p><b>Látványterv V1.1</b> · DAEKON előnézet<span class="demo__long"> – nem nyilvános, kereső nem indexeli</span></p>
+    <p><b>Látványterv V1.2</b> · DAEKON előnézet<span class="demo__long"> – nem nyilvános, kereső nem indexeli</span></p>
     <button type="button" class="demo__btn" id="jelKapcsolo" aria-pressed="true">Jelölések: <span>be</span></button>
   </div>
 </div>
@@ -58,7 +58,7 @@
 <header class="hdr" id="hdr">
   <div class="wrap hdr__in">
     <a class="brand" href="#top" aria-label="FOG-ALOM – vissza az oldal tetejére">
-      <img src="arculat/logo-fekvo-sotet.svg" width="212" height="48" alt="FOG-ALOM – fogtechnikai labor, Gyula">
+      <img src="arculat/logo-fekvo-eredeti.svg" width="225" height="48" alt="FOG-ALOM – fogtechnikai labor, Gyula">
     </a>
     <nav class="nav" id="nav" aria-label="Fő navigáció">
       <ul>
@@ -95,6 +95,7 @@
         <svg id="modell" viewBox="0 0 600 720" role="img" aria-hidden="true" focusable="false">
           <g id="modellRacs" class="m-grid"></g>
           <g id="modellVonal"></g>
+          <path class="m-csillag" id="modellCsillag" d="M462 92l3.2 22.8 19.8-11.8-13.6 18.6 22.6 3.4-22.6 3.4 13.6 18.6-19.8-11.8L462 158l-3.2-22.8-19.8 11.8 13.6-18.6-22.6-3.4 22.6-3.4-13.6-18.6 19.8 11.8z"/>
           <g class="m-labels" id="modellCimkek">
             <line x1="478" y1="214" x2="560" y2="214"/><text x="560" y="206" text-anchor="end">korona</text>
             <line x1="364" y1="352" x2="560" y2="352"/><text x="560" y="344" text-anchor="end">felépítmény</text>
@@ -303,6 +304,10 @@
       <div data-rv><dt>Együttműködés a fogorvossal</dt><dd>Kérdés esetén nem találgatok: egyeztetek a kezelőorvossal, mielőtt a munka a következő fázisba lép.</dd></div>
       <div data-rv><dt>Szakmai igényesség</dt><dd>Egy fogpótlás akkor jó, ha a páciens szájában évekig észrevétlenül működik. Ehhez a részletek számítanak.</dd></div>
     </dl>
+    <figure class="szlogen" data-rv>
+      <blockquote><p>A minőség nem feltűnik, <b>működik!</b></p></blockquote>
+      <figcaption>a FOG-ALOM jelmondata</figcaption>
+    </figure>
     <p class="digit__megj"><span class="jel">a géppark, a szoftverek, az anyagok és a tanúsítványok bemutatása csak az ügyfél adatai alapján kerül be</span></p>
   </div>
 </section>
@@ -389,7 +394,8 @@
 
 <footer class="lab">
   <div class="wrap lab__in">
-    <img src="arculat/logo-fekvo-sotet.svg" width="212" height="48" alt="FOG-ALOM" loading="lazy">
+    <div class="lab__marka"><img src="arculat/logo-fekvo-eredeti.svg" width="225" height="48" alt="FOG-ALOM" loading="lazy">
+    <p class="lab__szlogen">A minőség nem feltűnik, <b>működik!</b></p></div>
     <p>Digitális fogtechnikai laboratórium Gyulán. Fogorvosi megrendelésre dolgozom, közvetlen páciensellátást nem végzek.</p>
     <ul class="lab__linkek">
       <li><a href="impresszum.html">Impresszum</a></li>

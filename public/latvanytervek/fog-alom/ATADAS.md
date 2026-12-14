@@ -2,10 +2,19 @@
 
 **Ügyfél:** FOG-ALOM Kft. – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** V1.1, telefonos egyeztetés után (2026.12.14.) · noindex · nincs élesítve, nincs domain vásárolva
+**Állapot:** V1.2 – eredeti logó és fekete táskás referencia beépítve (2026.12.14.) · noindex · nincs élesítve, nincs domain vásárolva
 **Belső anyagok:** `belso/latvanytervek/fog-alom/` (élesítési csomag, képernyőképek, logógeneráló) – nem publikus
 
 > „Védett előnézet”: a GitHub Pages jelszót nem tud adni. Az előnézet `noindex, nofollow, noarchive`, nincs sitemapben és robots-engedélyben, kereső nem indexeli, de a link birtokában megnyitható. Valódi jelszavas védelem a DAEKON VPS-en (külön, izolált beállításként) adható – csak Roland jóváhagyásával.
+
+## 0/b. V1.2 – a fekete táskás referencia (fogalom_v4 nyomdai PDF) alapján
+- Az eredeti logó a PDF-be ágyazott PNG-ből (1499×1480 px, átlátszó háttér) **változatlanul** mentve: `arculat/eredeti/fog-alom-eredeti-logo.png`; a táska-mockup: `arculat/eredeti/fekete-taska-referencia.jpg`.
+- A jel vektorizálva (OpenCV, két színréteg), a forma az eredeti: `arculat/jel-eredeti|sotet|vilagos.svg`, `logo-fekvo-*.svg`, favicon. Generátor: `belso/latvanytervek/fog-alom/_forras/vektor.py`, `logo.py`. Ha van eredeti vektorfájl, arra cserélendő.
+- Fejléc és lábléc: eredeti színű jel (kék fog, fehér elemek) + FOG-ALOM felirat.
+- Paletta: a táska szerint mélyfekete alap + fehér; a logókék (#5AABDA) csak kiegészítő, kizárólag sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz). Kontraszt #101114-en: 7,9:1.
+- Jelmondat a táskáról: „A minőség nem feltűnik, működik!” – a Digitális munka végén és a láblécben.
+- A nyitókép modelljén a felépülés végén megjelenik a logó csillaga (Motion).
+- Eltérés: a táskán „Fog-alom Kft.” áll, de az ügyfél telefonon kifejezetten a csupa nagybetűs **FOG-ALOM** írásmódot kérte – ezt követjük.
 
 ## 0. V1.1 – a 2026.12.14-i telefonos egyeztetés alapján
 - A név mindenhol **FOG-ALOM** (nagybetűvel), a logó szövege is.
@@ -33,9 +42,9 @@
 **Választott: A + B anyagérzete + C narratívája** – „Precíziós műhely”. A nyitóképen egy saját rajzolású, rétegenként felépülő vonalas modell (implantátum → felépítmény → korona) – a „fogtechnika új dimenziója” szó szerint, AI-kép és stockfotó nélkül. Mélyfekete/grafit és törtfehér szekciók váltakoznak, ezüst csak hajszálvonalakban.
 
 ## 3. Arculat
-- **Logó:** az eredeti logó NEM állt rendelkezésre. A leírt elemekből (fog, implantátum, ívelt vonal, csillag) **monokróm koncepciójel** készült: `arculat/jel*.svg`, `arculat/logo-fekvo-sotet.svg`, `logo-fekvo-vilagos.svg`, bemutató: `logo.html`. Az eredeti logó beérkezése után az eredeti **változatlanul, külön** kerül be, a monokróm változat pedig az eredeti formavilágához igazodik.
+- **Logó:** lásd 0/b. Bemutató: `logo.html` (eredeti, táska, eredeti színű, monokróm sötét és világos változat).
 - **Írásmód:** az ügyfél kérésére mindenhol csupa nagybetű: **FOG-ALOM** (mint a logóban és a cégjegyzékben).
-- **Színek (ideiglenes):** #101114 · #292B30 · #F5F5F3 · #FFFFFF · #B9BDC3. Egyeztetési címkék: #F3E7C6 / #7a5a12 (élesben eltűnnek).
+- **Színek:** #101114 · #292B30 · #F5F5F3 · #FFFFFF · #B9BDC3 + logókék #5AABDA (kiegészítő). Egyeztetési címkék: #F3E7C6 / #7a5a12 (élesben eltűnnek).
 - **Betűk:** Instrument Sans 400/700 (szöveg, címek), Geist Mono 400 (műszaki feliratok). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs. Címek mérsékelt méretűek (H1 max. 3,35 rem).
 
 ## 4. Szerkezet
@@ -74,8 +83,8 @@
 - Méret: CSS ~22 KB, saját JS ~21 KB, Motion ~69 KB (defer), betűk 3×~20 KB WOFF.
 
 ## 8. Hiányzó ügyfélanyagok
-1. Eredeti logó (vektoros: SVG/AI/PDF) – az ügyfél küldi
-2. A „fekete táskás” látványterv – az ügyfél küldi
+1. Eredeti logó vektoros fájlban (AI/SVG/PDF), ha létezik – a mostani változat a táska nyomdai anyagából készült
+2. ~~Fekete táskás referencia~~ – megérkezett (2026.12.14.)
 3. Valódi portréfotó Tamásról
 4. Saját munkafotók (a Munkáim szekcióhoz), anonimizálva, hozzájárulással
 5. A vállalt fogpótlás-típusok végleges listája

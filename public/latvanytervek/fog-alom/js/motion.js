@@ -28,6 +28,8 @@
   }
   var cimkek = document.getElementById('modellCimkek');
   if (cimkek) animate(cimkek, { opacity: [0, 1] }, { duration: 0.8, delay: 2.4 });
+  var csillag = document.getElementById('modellCsillag');
+  if (csillag) setTimeout(function () { csillag.classList.add('is-on'); }, 2650);   // CSS-átmenet: SVG-n megbízhatóbb
 
   /* 2. Görgetésre megjelenő elemek */
   $('[data-rv]').forEach(function (el) {
@@ -48,6 +50,7 @@
     pontok.forEach(function (li) { li.style.opacity = '.25'; });
     inView('.folyamat', function () {
       animate(fv, { transform: [tengely + '(0)', tengely + '(1)'] }, { duration: 1.6, ease: [0.65, 0, 0.35, 1] });
+      pontok.forEach(function (li, i) { setTimeout(function () { li.classList.add('is-lit'); }, 150 + i * 240); });
       animate(pontok, { opacity: [0.25, 1] }, { duration: 0.5, delay: stagger(0.24, { startDelay: 0.15 }) });
     }, { margin: '0px 0px -20% 0px' });
   }
