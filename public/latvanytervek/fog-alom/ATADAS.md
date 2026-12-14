@@ -1,11 +1,22 @@
-# Fog-Alom – látványterv V1 · átadás
+# FOG-ALOM – látványterv V1 · átadás
 
 **Ügyfél:** FOG-ALOM Kft. – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** V1, ügyfélnek bemutatható (2026.12.14.) · noindex · nincs élesítve, nincs domain vásárolva
+**Állapot:** V1.1, telefonos egyeztetés után (2026.12.14.) · noindex · nincs élesítve, nincs domain vásárolva
 **Belső anyagok:** `belso/latvanytervek/fog-alom/` (élesítési csomag, képernyőképek, logógeneráló) – nem publikus
 
 > „Védett előnézet”: a GitHub Pages jelszót nem tud adni. Az előnézet `noindex, nofollow, noarchive`, nincs sitemapben és robots-engedélyben, kereső nem indexeli, de a link birtokában megnyitható. Valódi jelszavas védelem a DAEKON VPS-en (külön, izolált beállításként) adható – csak Roland jóváhagyásával.
+
+## 0. V1.1 – a 2026.12.14-i telefonos egyeztetés alapján
+- A név mindenhol **FOG-ALOM** (nagybetűvel), a logó szövege is.
+- Logó: az ügyfél elküldi az eredetit; a **formája marad, csak a színei** igazodnak az új arculathoz. A „fekete táskás” látványtervet is elküldi.
+- Munkafolyamat (ügyfél szavaival): a fogorvos leveszi a lenyomatot, ő megtervezi és elkészíti rá a fogpótlást. **Kizárólag digitális** munka, régi technika nincs. → „Digitális tervezés” megerősítve.
+- „A fogtechnikus nem nyúlhat a páciens szájába” – ez most kétszer is szerepel (Kinek dolgozom, Pácienseknek).
+- Németország: **egy barátja németországi laborjába** jár ki, **négy fogtechnikus mestertől** tanul, ott képzi magát, ott ismeri meg az új technológiákat. Végzettséget, címet továbbra sem állítunk.
+- A fogorvosai szinte hetente várnak tőle újítást; a pénzét gépekbe és fejlesztésbe fekteti. Az „úttörő a környéken” kijelentését szuperlatívuszként nem tettem ki, csak a heti újításokat.
+- Nincs időpontfoglalás, nincs ügyfélfogadás. Google-ben szeretne megjelenni, de nem rendelőként → Cégprofil csak szolgáltatási területtel, rejtett címmel, élesítéskor.
+- **Munkáim:** most rejtett marad, később teleszkópos és más munkákkal bővül; profi fényképezőgépe nincs, 3–4 használható képet keres. Admin nem kell: a változtatásokat a DAEKON végzi (havi karbantartási díj).
+- Ütemezés: a héten kész legyen apróbb javításokkal, hogy decemberben (még 2026-ban) számlázható legyen.
 
 ## 1. Elemzés röviden
 - Célcsoport: fogorvosok, fogászati rendelők (B2B). Páciens csak tájékozódik → az oldal minden fontos ponton kimondja: **nincs közvetlen páciensellátás, a székhely nem rendelő**.
@@ -23,7 +34,7 @@
 
 ## 3. Arculat
 - **Logó:** az eredeti logó NEM állt rendelkezésre. A leírt elemekből (fog, implantátum, ívelt vonal, csillag) **monokróm koncepciójel** készült: `arculat/jel*.svg`, `arculat/logo-fekvo-sotet.svg`, `logo-fekvo-vilagos.svg`, bemutató: `logo.html`. Az eredeti logó beérkezése után az eredeti **változatlanul, külön** kerül be, a monokróm változat pedig az eredeti formavilágához igazodik.
-- **Írásmód:** a szövegben „Fog-Alom” (a megbízás szerint), a cégnévben „FOG-ALOM Kft.” (cégjegyzék). Az eredeti arculati anyagból ellenőrizendő.
+- **Írásmód:** az ügyfél kérésére mindenhol csupa nagybetű: **FOG-ALOM** (mint a logóban és a cégjegyzékben).
 - **Színek (ideiglenes):** #101114 · #292B30 · #F5F5F3 · #FFFFFF · #B9BDC3. Egyeztetési címkék: #F3E7C6 / #7a5a12 (élesben eltűnnek).
 - **Betűk:** Instrument Sans 400/700 (szöveg, címek), Geist Mono 400 (műszaki feliratok). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs. Címek mérsékelt méretűek (H1 max. 3,35 rem).
 
@@ -63,8 +74,8 @@
 - Méret: CSS ~22 KB, saját JS ~21 KB, Motion ~69 KB (defer), betűk 3×~20 KB WOFF.
 
 ## 8. Hiányzó ügyfélanyagok
-1. Eredeti logó (vektoros: SVG/AI/PDF) és a márkanév pontos írásmódja
-2. A „fekete táskás” arculati referencia (fotó vagy fájl)
+1. Eredeti logó (vektoros: SVG/AI/PDF) – az ügyfél küldi
+2. A „fekete táskás” látványterv – az ügyfél küldi
 3. Valódi portréfotó Tamásról
 4. Saját munkafotók (a Munkáim szekcióhoz), anonimizálva, hozzájárulással
 5. A vállalt fogpótlás-típusok végleges listája
@@ -76,12 +87,13 @@
 ## 9. Jóváhagyásra váró szakmai állítások
 | Állítás | Forrás | Állapot |
 |---|---|---|
-| 2015 óta a szakmában | ügyfél elmondása | szövegben – megerősítendő |
-| Rendszeres németországi tanulás fogtechnikus mesterektől | ügyfél elmondása | szövegben – végzettség/cím NINCS állítva |
+| 2015 óta a szakmában (2027-ben 12 éve) | ügyfél, telefonon is megerősítve | szövegben |
+| Rendszeres tanulás egy barát németországi laborjában, négy fogtechnikus mestertől | ügyfél, telefonon | szövegben – végzettség/cím NINCS állítva |
 | Teleszkópos fogpótlások | ügyfél említette | jelölve: „az ügyfél által említett” |
 | Fogkoronák, hidak, implantátumos és kivehető pótlások, digitális tervezés | javasolt kategória | jelölve: „jóváhagyásra vár” |
-| „Kizárólag digitális megoldásokra épít”, digitális tervezés számítógépen | ügyfél leírása | megerősítendő (milyen lépések digitálisak) |
-| Lenyomat vagy digitális (szkennelt) adat fogadása | szakmai általánosítás | megerősítendő |
+| Kizárólag digitális munka, a pótlást ő tervezi meg | ügyfél, telefonon | megerősítve |
+| A fogorvos veszi le a lenyomatot, erre készül a pótlás | ügyfél, telefonon | megerősítve |
+| Szinte heti újítások a fogorvos partnereknek | ügyfél, telefonon | szövegben |
 | Gyula és Békés megye, rendelőnkénti átadás | javasolt | jelölve: „egyeztetendő” |
 | Cégadatok (név, cím, adószám, cégjegyzékszám, telefon, e-mail) | nyilvános cégadatbázis | jelölve: „ellenőrizendő” |
 

@@ -1,4 +1,4 @@
-/* Fog-Alom – alapműködés (Motion nélkül is teljes): menü, fülek, jelölések, Munkáim, mobilsáv. */
+/* FOG-ALOM – alapműködés (Motion nélkül is teljes): menü, fülek, jelölések, Munkáim, mobilsáv. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;

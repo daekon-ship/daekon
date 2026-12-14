@@ -1,5 +1,5 @@
 /*
- * Fog-Alom – nyitókép: rétegenként felépülő vonalas modell (korona + felépítmény + implantátum).
+ * FOG-ALOM – nyitókép: rétegenként felépülő vonalas modell (korona + felépítmény + implantátum).
  * Saját, függőség nélküli SVG-rajzoló. Szintvonalakból áll, mint egy szkennelt felület metszetei.
  *  - setProgress(0..1): alulról felfelé rajzolja ki a rétegeket (a Motion hajtja, lásd motion.js)
  *  - lassú forgás a függőleges tengely körül, csak ha látszik és a lap aktív; egérrel enyhe döntés

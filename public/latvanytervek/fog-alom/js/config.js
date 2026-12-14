@@ -1,5 +1,5 @@
 /*
- * Fog-Alom – tartalmi beállítások (DAEKON tölti fel, admin nincs).
+ * FOG-ALOM – tartalmi beállítások (DAEKON tölti fel, admin nincs).
  *
  * MUNKÁIM – alapértelmezetten REJTETT. Csak akkor jelenik meg (menüponttal együtt),
  * ha MUNKAIM_LATHATO = true ÉS van legalább egy munka. Üres galéria soha nem látszik.

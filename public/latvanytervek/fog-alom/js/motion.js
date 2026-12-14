@@ -1,5 +1,5 @@
 /*
- * Fog-Alom – Motion (motion.dev, MIT, helyben kiszolgálva)
+ * FOG-ALOM – Motion (motion.dev, MIT, helyben kiszolgálva)
  * 1) Betöltés: a nyitókép szövegei egymás után finoman beúsznak; a modell alulról felfelé,
  *    rétegenként felépül (implantátum → felépítmény → korona), majd lassan forog (modell.js).
  * 2) Görgetés: a [data-rv] elemek egyszer, finoman jelennek meg (inView).
