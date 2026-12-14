@@ -1,0 +1,71 @@
+# Osman Kebab – látványterv V1.0 · átadás
+
+**Mappa:** `public/latvanytervek/osman-kebab/` · **Tervezett cím:** https://daekon-ship.github.io/daekon/latvanytervek/osman-kebab/ (**még nincs publikálva – jóváhagyásra vár**)
+**Logókoncepciók:** `logo/index.html` (5 irány, PNG-k: `logo/png/`, SVG-k: `logo/`)
+**Állapot:** 2026-12-14 · `noindex, nofollow` · build nélküli statikus oldal · Motion 11.18.2 (helyben)
+
+> Őszinte állapot: működő front-end látványterv. A rendelés **bemutató**: nem küld rendelést, SMS-t, e-mailt, nem indít fizetést, nem kér és nem tárol személyes adatot. A kosár csak a böngésző `localStorage`-ében él (`osman-kosar-v1`).
+
+## 1. Kreatív irányok (3 → 1)
+| Irány | Ötlet | Értékelés |
+|---|---|---|
+| A) **Nyárs és boltív** ✔ | Sötét szerkesztőségi ételdesign; az oszmán csúcsív a hero-fotó kerete, a forgó nyárs függőleges aranyvonala a vezérmotívum; csirke/borjú kapcsoló az étlaptábla két oszlopából | Kiválasztva: a márka saját jelére (nyárs) épül, a két valódi ételfotót nagyon jól kezeli, nem sablonos |
+| B) Isztambuli csempe | Krém alap, Iznik-kék csempeminta, világos, napfényes | Elvetve: a brief sötét palettájától eltér, a kék idegen az ügyfél barna–arany logójától |
+| C) Street food plakát | Erős tipó, ferde sávok, nagy számok | Elvetve: túl hangos, nagy betűs – a DAEKON-szabályok kerülik; „prémium” érzetet nem ad |
+
+## 2. Designrendszer
+- **Színek:** #15110E szénfekete · #D8AC69 arany · #F6EBDD krém · #85452D réz · #63432E barna (+ #1C1713 / #251E19 / #3A2F26 tónusok). Kontraszt: arany/krém a sötéten ≥ 8:1, réz a krémen ≈ 6:1.
+- **Betűk:** Cormorant Garamond (címek, magyar karakterkészletre szűkítve, `fonts/*-hu.woff`) + Manrope (UI). Fraunces nincs. Mérsékelt méretek: H1 max 66 px, H2 max 46 px. Címekben lining számjegyek.
+- **Motívumok:** csúcsív (`img/arch-mask.svg`, `arch-line.svg`), anatóliai nyolcágú csillag halk háttérmintaként, szaggatott étlapsorok, rombusz felsorolásjel.
+- **Ritmus:** sötét hero → sötétbarna váltakozó kiemelt fogások → étlap → krém baklava-szekció → történet idővonallal → aszimmetrikus galéria → vélemények → réz színű házhozszállítás → kapcsolat.
+- **Gombok:** szögletes (2 px), min. 44–50 px magas. Mobilon alsó sáv: Étlap / **Hívás** (kiemelt) / Kosár.
+
+## 3. Mozgás (Motion, `js/app.js`)
+1. Betöltés: a hero-fotó a boltívben felfelé kinyílik (clip-path, 0,9 s), a szöveg lépcsőzetesen beúszik (90 ms), a nyárs aranyvonala lefut. A H1 nem animált (LCP).
+2. Görgetés: szekciófejek, sorok, galériaképek finom felúszása (inView, 0,7 s, egyszer).
+3. Modalok/kosár: háttér-áttűnés + kártya felcsúszás (mobilon alulról).
+4. `prefers-reduced-motion`: minden azonnal látható, nincs animáció. Nincs scroll-hijacking.
+
+## 4. Implementált funkciók
+- Sticky, görgetéskor kompakt fejléc; aktív menüpont-jelzés; mobil teljes képernyős menü.
+- Étlap a `js/data/menu.js`-ből: 6 kategória, keresés (ékezetfüggetlen), kategóriaszűrő, **csirke/borjú árkapcsoló**, státuszcímkék (étlapfotó / 2026-os bejegyzés / egyeztetendő).
+- Termékválasztó: hús (igazolt), köret / szósz / extrák (**demó** jelöléssel), mennyiség, megjegyzés, élő ár.
+- Kosár: mennyiség, törlés, extrák és megjegyzés kiírása, részösszeg, végösszeg (ár nélküli tételek külön jelezve), localStorage-megőrzés.
+- Bemutató rendelés 3 lépésben: átvételi mód → összesítés → „Ez egy bemutató rendelés. Valódi rendelés nem kerül továbbításra.”
+- Galéria: 3 valódi kép + 3 jelölt fotóhely; lightbox nyilakkal, billentyűzettel (←/→/Esc), mobilon húzással, bezárás gombbal.
+- Nyitvatartás-rendszer (`js/data/business.js`): heti rend, ünnepnapok, rendkívüli zárás, rendelési időablak, közlemény, Europe/Budapest. **`confirmed:false` → nincs nyitva/zárva jelzés.** A `window.OSMAN_openState()` már kész az éles használatra.
+- Házhozszállítás-konfiguráció: zónák, díj, minimum, idő – most mind „egyeztetés alatt”.
+- SEO: title/description, szemantikus szekciók, 1 db H1, alt szövegek, OG-kép (`img/og-osman-kebab.jpg`), faviconok (eredeti logóból), `noindex, nofollow`.
+
+## 5. Valós vs. helyőrző tartalom
+- **Valós:** név, cím, telefon, 2020, logó (eredeti, változatlan), 2 ételfotó, étlapfotó, árak az étlapfotóról, történet a 2021-es Péceli Hírek-interjúból, 2026. júliusi felújítás, 3 baklava, FB 94%/54, Google 4,5.
+- **Demó / jelölt:** szószok, extrák és demóárak, köretválasztás, rajzolt illusztrációk (nyárs, tortilla, tálca, ital), fotóhelyek (belső tér, pult, nyárs), térképvázlat.
+- **Nem került be:** hamburger, falafel (nem igazolt), Falatozz-link (már nem fogad rendelést), „saját fűszerezés” (a forrásban nem olvasható), vendégnevek/idézetek, strukturált értékelési adat.
+
+## 6. Tesztek (2026-12-14, Playwright/Chromium, helyi szerver)
+- `_tesztek/qa-eredmeny.json`: **55/55 OK** – 320, 360, 390, 412, 430, 768, 1024, 1440, 1920 px: nincs vízszintes túlcsordulás, konzolhiba, hibás kép, 4xx; menüpontok, szűrés, keresés, árkapcsoló, termékválasztó, árképzés ((3690+900)×2 = 9180 Ft), kosár, csökkentés, megőrzés újratöltés után, törlés, rendelési demó, Esc, lightbox, tel:/FB/IG/térkép linkek, noindex, alt, érintési felületek ≥ 44 px, alsó sáv nem takar, reduced-motion.
+- Képernyőképek: `_tesztek/kepernyo-390x844*.jpg`, `768x1024`, `1440x900`, `1920x1080` (+ teljes oldal), funkcióképek (`funkcio-*.jpg`).
+- **Teljesítmény** (`_tesztek/teljesitmeny.json`, Playwright-mérés – Lighthouse ebben a környezetben nem futtatható): mobil, lassú 4G (1,6 Mbps, 150 ms) + 4× CPU: **LCP ≈ 1,4 s, CLS ≈ 0,0002**, ~365 KB, 15 kérés. Asztali: LCP ≈ 0,15 s, CLS 0. A Lighthouse-pontszámot publikálás után, a GitHub Pages címen kell lemérni.
+- Javított hibák a QA során: Motion „none” végértéke 0 méretűre zsugorította a modalokat; 320 px-en a bizalmi lista túllógott; toast takarta a kosár végösszegét mobilon; AVIF-méretek csökkentve (LCP 2,9 s → 1,4 s).
+
+## 7. Később szükséges – éles rendelési rendszer
+1. Ügyféladatok véglegesítése (lásd `_kutatas/ugyfeltol-bekerendo.md`), `confirmed:true` a nyitvatartásnál.
+2. Backend: rendelésfogadó API (pl. a DAEKON VPS-en **külön, izolált** szolgáltatásként), adatbázis, konyhai felület (értesítés, elfogadás, becsült idő), SMS/e-mail visszaigazolás.
+3. Jogi: ÁSZF, adatkezelési tájékoztató, süti-tájékoztató; GDPR szerinti adatkezelés, megőrzési idő.
+4. Fizetés (ha kell): bankkártya-szolgáltató (pl. SimplePay/Barion) – csak külön döntés és szerződés után.
+5. Szállítási zónák (irányítószám/térkép), díjak, minimum, rendelési időablak; telefonos rendelés megtartása.
+6. Saját domain, Restaurant schema (értékelés nélkül), Google Cégprofil összekötése, indexelés engedélyezése.
+7. Valódi fotózás: belső tér, pult, nyárs, pita, dürüm, baklava (a fotóhelyek cserélhetők: `PHOTOS` / `data-illu`).
+
+## 8. Restaurant schema – tervezet (élesítéskor)
+```json
+{"@context":"https://schema.org","@type":"Restaurant","name":"Osman Kebab",
+ "address":{"@type":"PostalAddress","streetAddress":"Rákos utca 1.","postalCode":"2119","addressLocality":"Pécel","addressCountry":"HU"},
+ "telephone":"+36300953880","servesCuisine":["török","kebab","gyros"],"foundingDate":"2020",
+ "sameAs":["https://www.facebook.com/Osman-Kebab-105543134655996","https://www.instagram.com/osmankebabpecel/"],
+ "openingHoursSpecification":"(megerősített nyitvatartás után)","hasMenu":"(saját domain)/#etlap"}
+```
+Értékelési (aggregateRating) adatot nem teszünk bele.
+
+## 9. Logókoncepciók
+`logo/index.html` – 5 irány a nyárs-motívumra: 01 Nyárs-O, 02 Isztambuli pecsét, 03 Boltív, 04 Szeletelt betűkép, 05 Jelvény újrarajzolva. Mindegyikhez sötét és világos jel, fekvő változat, alkalmazási minták (kraft doboz, homlokzati tábla, zárómatrica, favicon). A weboldalon **az eredeti logó maradt**, a csere csak tulajdonosi jóváhagyás után. Végleges logónál: betűk körvonalazása, arculati kézikönyv.

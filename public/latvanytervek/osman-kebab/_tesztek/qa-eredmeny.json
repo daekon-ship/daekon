@@ -1,0 +1,277 @@
+[
+ [
+  "320px: nincs vízszintes túlcsordulás",
+  true,
+  "scrollWidth=320 []"
+ ],
+ [
+  "320px: nincs konzolhiba / hibás kép / 4xx",
+  true,
+  "[[], [], []]"
+ ],
+ [
+  "360px: nincs vízszintes túlcsordulás",
+  true,
+  "scrollWidth=360 []"
+ ],
+ [
+  "360px: nincs konzolhiba / hibás kép / 4xx",
+  true,
+  "[[], [], []]"
+ ],
+ [
+  "390px: nincs vízszintes túlcsordulás",
+  true,
+  "scrollWidth=390 []"
+ ],
+ [
+  "390px: nincs konzolhiba / hibás kép / 4xx",
+  true,
+  "[[], [], []]"
+ ],
+ [
+  "412px: nincs vízszintes túlcsordulás",
+  true,
+  "scrollWidth=412 []"
+ ],
+ [
+  "412px: nincs konzolhiba / hibás kép / 4xx",
+  true,
+  "[[], [], []]"
+ ],
+ [
+  "430px: nincs vízszintes túlcsordulás",
+  true,
+  "scrollWidth=430 []"
+ ],
+ [
+  "430px: nincs konzolhiba / hibás kép / 4xx",
+  true,
+  "[[], [], []]"
+ ],
+ [
+  "768px: nincs vízszintes túlcsordulás",
+  true,
+  "scrollWidth=768 []"
+ ],
+ [
+  "768px: nincs konzolhiba / hibás kép / 4xx",
+  true,
+  "[[], [], []]"
+ ],
+ [
+  "1024px: nincs vízszintes túlcsordulás",
+  true,
+  "scrollWidth=1024 []"
+ ],
+ [
+  "1024px: nincs konzolhiba / hibás kép / 4xx",
+  true,
+  "[[], [], []]"
+ ],
+ [
+  "1440px: nincs vízszintes túlcsordulás",
+  true,
+  "scrollWidth=1440 []"
+ ],
+ [
+  "1440px: nincs konzolhiba / hibás kép / 4xx",
+  true,
+  "[[], [], []]"
+ ],
+ [
+  "1920px: nincs vízszintes túlcsordulás",
+  true,
+  "scrollWidth=1920 []"
+ ],
+ [
+  "1920px: nincs konzolhiba / hibás kép / 4xx",
+  true,
+  "[[], [], []]"
+ ],
+ [
+  "menüpont cél létezik: Főoldal",
+  true,
+  "#fooldal"
+ ],
+ [
+  "menüpont cél létezik: Étlap",
+  true,
+  "#etlap"
+ ],
+ [
+  "menüpont cél létezik: Rólunk",
+  true,
+  "#rolunk"
+ ],
+ [
+  "menüpont cél létezik: Galéria",
+  true,
+  "#galeria"
+ ],
+ [
+  "menüpont cél létezik: Házhozszállítás",
+  true,
+  "#hazhoz"
+ ],
+ [
+  "menüpont cél létezik: Kapcsolat",
+  true,
+  "#kapcsolat"
+ ],
+ [
+  "kategóriaszűrés (tálak = 4)",
+  true,
+  "17->4"
+ ],
+ [
+  "keresés „baklava” = 3",
+  true,
+  ""
+ ],
+ [
+  "ékezetes keresés „dürüm” talál",
+  true,
+  ""
+ ],
+ [
+  "üres találat üzenet",
+  true,
+  ""
+ ],
+ [
+  "borjú ár váltás (Pita Sima 2690)",
+  true,
+  ""
+ ],
+ [
+  "termékablak megnyílik",
+  true,
+  ""
+ ],
+ [
+  "ár számítás: (3690+900)*2 = 9180",
+  true,
+  "2 DB\n9180 Ft"
+ ],
+ [
+  "kosár darabszám 2",
+  true,
+  ""
+ ],
+ [
+  "kosár mutatja extrákat és megjegyzést",
+  true,
+  ""
+ ],
+ [
+  "végösszeg 9 180 Ft + egyeztetendő tétel jelzés",
+  true,
+  ""
+ ],
+ [
+  "mennyiség csökkentés -> 4 590 Ft",
+  true,
+  ""
+ ],
+ [
+  "localStorage megőrzés újratöltés után (2 db)",
+  true,
+  ""
+ ],
+ [
+  "törlés működik",
+  true,
+  ""
+ ],
+ [
+  "összesítő: házhozszállítás + díj egyeztetés alatt",
+  true,
+  ""
+ ],
+ [
+  "nincs személyesadat-mező",
+  true,
+  ""
+ ],
+ [
+  "záró üzenet: bemutató rendelés",
+  true,
+  ""
+ ],
+ [
+  "Esc bezárja a modalt",
+  true,
+  ""
+ ],
+ [
+  "lightbox nyíl jobbra/balra (körbe)",
+  true,
+  "Terasz – az Osman saját fotója · 2 / 3 | Étlaptábla – az ügyféltől kapott fotó · 3 / 3"
+ ],
+ [
+  "lightbox Esc",
+  true,
+  ""
+ ],
+ [
+  "telefonlinkek: mind tel:+36300953880",
+  true,
+  "7"
+ ],
+ [
+  "Facebook/Instagram/térkép link",
+  true,
+  ""
+ ],
+ [
+  "nincs Falatozz link",
+  true,
+  ""
+ ],
+ [
+  "meta robots noindex,nofollow",
+  true,
+  ""
+ ],
+ [
+  "egy h1",
+  true,
+  ""
+ ],
+ [
+  "minden képnek van alt",
+  true,
+  ""
+ ],
+ [
+  "nincs JS hiba a folyamat alatt",
+  true,
+  "[]"
+ ],
+ [
+  "hamburger menü nyílik",
+  true,
+  ""
+ ],
+ [
+  "mobil menü bezár linkre",
+  true,
+  ""
+ ],
+ [
+  "érintési felületek ≥44px",
+  true,
+  "[]"
+ ],
+ [
+  "alsó sáv nem takarja a láblécet",
+  true,
+  ""
+ ],
+ [
+  "prefers-reduced-motion: tartalom azonnal látható",
+  true,
+  "1"
+ ]
+]
