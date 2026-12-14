@@ -1,120 +1,88 @@
-# FOG-ALOM – látványterv V1 · átadás
+# Fog-alom – látványterv · átadás
 
-**Ügyfél:** FOG-ALOM Kft. – Hámori Tamás, digitális fogtechnikai labor, Gyula
+**Ügyfél:** FOG-ALOM Kft. (márkanév: **Fog-alom**) – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** V1.2 – eredeti logó és fekete táskás referencia beépítve (2026.12.14.) · noindex · nincs élesítve, nincs domain vásárolva
-**Belső anyagok:** `belso/latvanytervek/fog-alom/` (élesítési csomag, képernyőképek, logógeneráló) – nem publikus
+**Állapot:** **V1.3** – prémium finomítás (2026.12.14.) · nincs élesítve, nincs domain vásárolva
+**Belső anyagok:** `belso/latvanytervek/fog-alom/` – élesítési csomag (`eles/`), képernyőképek, logó- és vektorgenerátor (`_forras/`)
 
-> „Védett előnézet”: a GitHub Pages jelszót nem tud adni. Az előnézet `noindex, nofollow, noarchive`, nincs sitemapben és robots-engedélyben, kereső nem indexeli, de a link birtokában megnyitható. Valódi jelszavas védelem a DAEKON VPS-en (külön, izolált beállításként) adható – csak Roland jóváhagyásával.
+> **Hozzáférés:** az előnézet GitHub Pagesen fut, **nincs jelszavas védelme** – a link birtokában bárki megnyithatja. Csak a keresők elől van elrejtve (`noindex, nofollow, noarchive`, nincs sitemap). Valódi hozzáférés-védelem a DAEKON VPS-en, izolált beállításként adható – csak Roland jóváhagyásával.
 
-## 0/b. V1.2 – a fekete táskás referencia (fogalom_v4 nyomdai PDF) alapján
-- Az eredeti logó a PDF-be ágyazott PNG-ből (1499×1480 px, átlátszó háttér) **változatlanul** mentve: `arculat/eredeti/fog-alom-eredeti-logo.png`; a táska-mockup: `arculat/eredeti/fekete-taska-referencia.jpg`.
-- A jel vektorizálva (OpenCV, két színréteg), a forma az eredeti: `arculat/jel-eredeti|sotet|vilagos.svg`, `logo-fekvo-*.svg`, favicon. Generátor: `belso/latvanytervek/fog-alom/_forras/vektor.py`, `logo.py`. Ha van eredeti vektorfájl, arra cserélendő.
-- Fejléc és lábléc: eredeti színű jel (kék fog, fehér elemek) + FOG-ALOM felirat.
-- Paletta: a táska szerint mélyfekete alap + fehér; a logókék (#5AABDA) csak kiegészítő, kizárólag sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz). Kontraszt #101114-en: 7,9:1.
-- Jelmondat a táskáról: „A minőség nem feltűnik, működik!” – a Digitális munka végén és a láblécben.
-- A nyitókép modelljén a felépülés végén megjelenik a logó csillaga (Motion).
-- Eltérés: a táskán „Fog-alom Kft.” áll, de az ügyfél telefonon kifejezetten a csupa nagybetűs **FOG-ALOM** írásmódot kérte – ezt követjük.
+## 1. Arculat
+- **Márkanév:** az eredeti fekete hátterű nyomdai logó szerint **Fog-alom** (fejléc, lábléc, logóváltozatok, title, meta, Open Graph, JSON-LD `name`, minden szöveges előfordulás). **Hivatalos cégnév** a cégnyilvántartás szerint: **FOG-ALOM Kft.** (impresszum, adatvédelem, cégadatok, © sor, JSON-LD `legalName`).
+  - Előzmény: a V1.1–V1.2 a telefonos egyeztetés értelmezése alapján csupa nagybetűt használt; a V1.3 ezt az eredeti logó szerint javította.
+- **Logó:** az eredeti a fekete táska nyomdai PDF-jéből **változatlanul** mentve: `arculat/eredeti/fog-alom-eredeti-logo.png` (+ `fekete-taska-referencia.jpg`). A jel vektorizálva, a forma nem változott, csak a színváltozatok: `arculat/jel-eredeti|sotet|vilagos.svg`, `logo-fekvo-eredeti|sotet|vilagos.svg`, favicon. Bemutató: `logo.html`.
+  - A fekvő változat felirata „Fog-alom” Instrument Serifben – az eredeti logó talpas feliratához igazodik. Ha előkerül az eredeti vektorfájl és betűtípus, arra cserélendő.
+- **Jelmondat:** „A minőség nem feltűnik, **működik!**” – Munkamódszer szekció vége, lábléc, OG-kép, JSON-LD `slogan`.
+- **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
+- **Betűk:** **Instrument Serif** (címek, jelmondat – szerkesztett, nem informatikai hatás) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 
-## 0. V1.1 – a 2026.12.14-i telefonos egyeztetés alapján
-- A név mindenhol **FOG-ALOM** (nagybetűvel), a logó szövege is.
-- Logó: az ügyfél elküldi az eredetit; a **formája marad, csak a színei** igazodnak az új arculathoz. A „fekete táskás” látványtervet is elküldi.
-- Munkafolyamat (ügyfél szavaival): a fogorvos leveszi a lenyomatot, ő megtervezi és elkészíti rá a fogpótlást. **Kizárólag digitális** munka, régi technika nincs. → „Digitális tervezés” megerősítve.
-- „A fogtechnikus nem nyúlhat a páciens szájába” – ez most kétszer is szerepel (Kinek dolgozom, Pácienseknek).
-- Németország: **egy barátja németországi laborjába** jár ki, **négy fogtechnikus mestertől** tanul, ott képzi magát, ott ismeri meg az új technológiákat. Végzettséget, címet továbbra sem állítunk.
-- A fogorvosai szinte hetente várnak tőle újítást; a pénzét gépekbe és fejlesztésbe fekteti. Az „úttörő a környéken” kijelentését szuperlatívuszként nem tettem ki, csak a heti újításokat.
-- Nincs időpontfoglalás, nincs ügyfélfogadás. Google-ben szeretne megjelenni, de nem rendelőként → Cégprofil csak szolgáltatási területtel, rejtett címmel, élesítéskor.
-- **Munkáim:** most rejtett marad, később teleszkópos és más munkákkal bővül; profi fényképezőgépe nincs, 3–4 használható képet keres. Admin nem kell: a változtatásokat a DAEKON végzi (havi karbantartási díj).
-- Ütemezés: a héten kész legyen apróbb javításokkal, hogy decemberben (még 2026-ban) számlázható legyen.
+## 2. V1.3 javítások
+1. Márkanév javítása (lásd fent) – 0 db „FOG-ALOM/Fog-Alom” márkanévként a látható szövegben (automatikus ellenőrzés).
+2. **Kevesebb technikai díszítés:** eltűnt a mono betű, a sorszámozás (01–06), az „Ábra 01” felirat, a mérőrács, a vágójelek és a modellcímkék. Szekciócímke: egy rövid vonal + egyszerű felirat.
+3. **Szerkezet, váltakozó szekciók, mind egyértelmű céllal:** Nyitókép (sötét) → Rólam (világos) → Fogpótlások (sötét) → Teleszkópos kiemelés (fehér) → Munkamódszer (grafit) → Németország (világos) → Együttműködés (sötét).
+4. **Szövegek:** rövid, személyes bemutatkozás; eltűnt minden leminősítő megfogalmazás a régi technikáról („Nálam nincs régi technika” → „Minden munkám digitális munkafolyamatban készül”); kevesebb ismétlés; a páciens-tájékoztatás **egyszer**, visszafogottan (Együttműködés szekció) + a fogpótlások bevezetőjében a fogorvos szerepe.
+5. **Fogpótlások:** hat típus, mindegyikhez új, szakmailag pontos oldalnézeti ábra (fogíny, gyökér, csiszolt fog, pillér/hídtag, primer/szekunder korona, implantátum–felépítmény–korona csonttal, kapcsos részleges pótlás, digitális terv határvonallal) és „Mi ez? / Hogyan készül?” felépítésű leírás (a dent-team.hu érthető magyarázó szerkezetét követve, saját szöveggel).
+6. **Teleszkópos fogpótlás külön szekcióban:** háromlépéses ábrasor (belső korona a fogon → külső korona a pótlásban → összeillesztve), előnyök, „illusztráció, nem saját munka” jelzés.
+7. **Emberközpontú helyek:** portré (Rólam), laborfotó és gépfotó (Munkamódszer) – elegáns, egységes fotóhelyek; nincs generált portré, nincs kitalált gép.
+8. **Munkáim:** a főoldalon és a menüben **nincs benne a DOM-ban sem**; `js/config.js` bekapcsolásakor a `site.js` építi fel a szekciót és a menüpontot.
+9. **Együttműködési felhívás:** mit kap a fogorvos (bemutatkozás, megrendelés/átadás egyeztetése, közvetlen kapcsolat), hívás + e-mail, cégadatok.
+10. **Előnézeti sáv:** nem állítja, hogy az oldal „nem nyilvános” – „keresők elől rejtve”.
+11. OG-kép újra (logó, főcím, jelmondat), favicon az eredeti jelből.
 
-## 1. Elemzés röviden
-- Célcsoport: fogorvosok, fogászati rendelők (B2B). Páciens csak tájékozódik → az oldal minden fontos ponton kimondja: **nincs közvetlen páciensellátás, a székhely nem rendelő**.
-- Referencia (dent-team.hu/fogpotlasok): pótlástípusonkénti rövid magyarázat, csoportosítás (egy fog / több fog / teljes fogatlanság). Ebből csak a **szerkezeti elvet** vettem át: típusonként rövid, közérthető leírás, csoportokba rendezve (rögzített / kombinált és kivehető / implantáció és tervezés). Szöveg, kép, dizájn nem átvett.
-- Cégadatok: nyilvános cégadatbázis (CompanyWall) – a cég 2025-ben alakult; a 2015 óta tartó szakmai múlt Tamás személyes pályája.
-
-## 2. Három irány → választás
-| Irány | Lényeg | Értékelés |
-|---|---|---|
-| A) **Mérőlap** | Monokróm műszaki rajz, szintvonalas 3D modell, mono feliratok | Technológiai, egyedi, kép nélkül is erős; hidegnek hathat |
-| B) **Fekete táska** | Luxuscsomagolás-hangulat, mélyfekete + ezüst, dombornyomás-érzet | Prémium, de fotó nélkül üres; a referencia még nem érkezett meg |
-| C) **Rétegről rétegre** | A digitális munkafolyamat mint narratíva | Érthető, de önmagában sablonos „lépéssor” |
-
-**Választott: A + B anyagérzete + C narratívája** – „Precíziós műhely”. A nyitóképen egy saját rajzolású, rétegenként felépülő vonalas modell (implantátum → felépítmény → korona) – a „fogtechnika új dimenziója” szó szerint, AI-kép és stockfotó nélkül. Mélyfekete/grafit és törtfehér szekciók váltakoznak, ezüst csak hajszálvonalakban.
-
-## 3. Arculat
-- **Logó:** lásd 0/b. Bemutató: `logo.html` (eredeti, táska, eredeti színű, monokróm sötét és világos változat).
-- **Írásmód:** az ügyfél kérésére mindenhol csupa nagybetű: **FOG-ALOM** (mint a logóban és a cégjegyzékben).
-- **Színek:** #101114 · #292B30 · #F5F5F3 · #FFFFFF · #B9BDC3 + logókék #5AABDA (kiegészítő). Egyeztetési címkék: #F3E7C6 / #7a5a12 (élesben eltűnnek).
-- **Betűk:** Instrument Sans 400/700 (szöveg, címek), Geist Mono 400 (műszaki feliratok). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs. Címek mérsékelt méretűek (H1 max. 3,35 rem).
-
-## 4. Szerkezet
-1. Nyitókép – megadott főcím, alcím, kiegészítő szöveg, két gomb (nincs időpontfoglalás), „pácienseket közvetlenül nem fogadok” sor
-2. Kinek dolgozom – fogorvosok / páciensek / Gyula és Békés megye
-3. Rólam – a megadott első személyű szöveg, portréhely (nincs generált portré)
-4. Fogtechnikai megoldások – 6 fül, saját vonalrajzokkal, állapotcímkével
-5. Digitális munka – 6 lépéses folyamat + 5 elv (géptípus, gyártó, szoftver, anyag nincs)
-6. Tanulás Németországban – végzettség/cím/tanúsítvány állítás nélkül
-7. Munkáim – **rejtett**, lásd 6. pont
-8. Szakmai kapcsolatfelvétel – telefon, e-mail (előtöltött tárggyal), cégadatok, páciens-tájékoztatás; nincs űrlap, nincs adatbekérés
-9. Lábléc – impresszum, adatvédelmi tájékoztató (tervezetek), arculati változatok
-
-## 5. Mozgás (Motion 11.18.2, helyben, MIT)
+## 3. Mozgás (Motion 11.18.2, helyben)
 | Elem | Mit csinál | Indító |
 |---|---|---|
-| Nyitókép szövegei | 8 lépéses, 80 ms-os eltolású beúszás (14 px, 0,9 s) | betöltés |
-| Modell | alulról felfelé rétegenként felépül (2,6 s), utána lassú forgás (0,16 rad/s); egérrel enyhe döntés | betöltés; csak látható és aktív lapon fut |
-| Szekciók | egyszeri, 18 px-es felúszás | görgetés (inView) |
-| Folyamatvonal | balról jobbra (mobilon felülről lefelé) kirajzolódik, pontok sorban kigyúlnak | görgetés |
-| Megoldás-rajzok | fülváltáskor újrarajzolódnak, szöveg felúszik | kattintás / billentyű |
-| Útvonal | a pont oda-vissza jár Gyula és Németország között | görgetés; képernyőn kívül megáll |
+| Nyitókép szövegei | finom, egymás utáni beúszás (14 px, 0,9 s) | betöltés |
+| Modell | rétegenként felépül (2,6 s), majd lassan forog; a végén megjelenik a logó csillaga | betöltés; csak látható, aktív lapon fut |
+| Szekciók | egyszeri, 18 px-es felúszás | görgetés |
+| Fogpótlás-ábrák | a fő vonalak kirajzolódnak (fülváltáskor újra); a segédvonalak állnak | görgetés / fülváltás |
+| Teleszkópos lépések | a három ábra egymás után rajzolódik ki | görgetés |
+| Munka útja | a pontok sorban logókékre váltanak | görgetés |
+| Németország | egy pont lassan oda-vissza halad az íven | görgetés; képernyőn kívül megáll |
 
-`prefers-reduced-motion`: semmi nem mozog, a modell teljes, álló képként jelenik meg. Nincs betöltőképernyő, nincs görgetéseltérítés. JS nélkül is teljes tartalom (a rejtés csak JS + mozgás esetén, 2,5 s-os biztonsági hálóval).
-**Nem szükséges:** GSAP, Three.js, WebGL, React Bits, HorizonX – a modell saját, kb. 6 KB-os SVG-rajzoló (`js/modell.js`).
+`prefers-reduced-motion`: semmi nem mozog, minden végállapotban. Nincs betöltőképernyő, nincs görgetéseltérítés. GSAP/Three.js/WebGL nem kell.
 
-## 6. Munkáim – bővítés (DAEKON)
-`js/config.js` → `MUNKAIM_LATHATO: true` + `MUNKAK` tömb (cím, leírás, több kép). A szekció és a menüpont **csak akkor** jelenik meg, ha be van kapcsolva ÉS van legalább egy munka – üres galéria nem látszik. Képek: `img/munkak/`, 1600 px WebP. Csak saját, jogszerűen felhasználható, anonimizált fotó; a fogorvos partner hozzájárulása rögzítendő.
+## 4. Ellenőrzés (Playwright, valódi Chrome – 2026.12.14.)
+- Szélességek: **360, 390, 768, 1024, 1440, 1920 px**; 4 oldal (főoldal, impresszum, adatvédelem, arculat); a főoldal mozgással és csökkentett mozgással is.
+- **0 px vízszintes túlcsordulás, 0 konzolhiba, 0 hibás kérés, 0 halott horgony**, minden megjelenő elem görgetés után látható. (A mobilos fülsor szándékosan vízszintesen görgethető a saját dobozában.)
+- Interakciók: mobilmenü nyit/zár (Esc is), menüpont után bezár; fülek egérrel és nyilakkal; mobil gyorssáv csak a nyitókép után, és eltűnik a kapcsolat-gomboknál; jelöléskapcsoló.
+- SEO: 1 H1, H2/H3 hierarchia rendben; title, description (199 karakter), OG (1200×630) rendben; JSON-LD **Organization** (nem Dentist/MedicalClinic/LocalBusiness); minden képen alt; előnézet noindex.
+- Kontraszt (WCAG AA): minden szöveg ≥ 4,5:1 (a legalacsonyabb: másodlagos szürke grafiton 5,87; egyeztetési címke 5,93; logókék feketén 7,44).
+- Betöltés (390 px, helyi szerver, hideg gyorsítótár): **14 kérés, ~312 KB** összesen, külső kérés 0, DOMContentLoaded ~0,16 s. Motion `defer`, betűk preloadolva.
 
-## 7. Ellenőrzés (Playwright, valódi Chrome)
-- 1440 / 768 / 390 / 360 px, 4 oldal (főoldal, impresszum, adatvédelem, arculat), mozgással és csökkentett mozgással: **0 px vízszintes túlcsordulás, 0 konzolhiba, 0 hibás kérés, 0 halott horgony**, minden megjelenő elem görgetés után látható.
-- Interakciók: mobilmenü nyit/zár (Esc is), menüpont után bezár; fülek kattintással és nyilakkal; mobil gyorssáv a nyitóképen és a kapcsolatnál rejtve (nem takar CTA-t); jelöléskapcsoló; Munkáim rejtve.
-- SEO: 1 db H1, logikus H2-rend, minden képen alt, meta title/description, OG-kép (1200×630, `img/og.jpg`), Organization JSON-LD (nem LocalBusiness – nincs ügyfélfogadás). Előnézet: noindex.
-- Kontraszt (WCAG AA, normál szöveg ≥ 4,5): törtfehér/fekete 17,3; szürke feliratok 4,96–8,8; egyeztetési címke 5,17.
-- Külső kérés: nincs (betűk, Motion helyben; CSP tiltja a külső kapcsolatot és az adatküldést). Követőkód, süti nincs.
-- Méret: CSS ~22 KB, saját JS ~21 KB, Motion ~69 KB (defer), betűk 3×~20 KB WOFF.
+## 5. Hiányzó ügyfélanyagok
+1. Portréfotó Tamásról
+2. Laborfotó(k) és gépfotó(k) – telefonnal is elég (nappali fény, rendezett háttér)
+3. Saját munkafotók a Munkáimhoz – anonimizálva, a fogorvos partner hozzájárulásával
+4. A vállalt pótlástípusok jóváhagyása (koronák, hidak, implantátumos, kivehető – jelenleg „jóváhagyásra vár”)
+5. Ha bemutatná: gépek, szoftverek, anyagok pontos megnevezése
+6. Eredeti logó vektorfájlban (AI/SVG/PDF) és a felirat betűtípusa, ha van
+7. Működési terület, a megrendelések eljuttatásának és az átadásnak a módja, rendelői látogatás vállalása
 
-## 8. Hiányzó ügyfélanyagok
-1. Eredeti logó vektoros fájlban (AI/SVG/PDF), ha létezik – a mostani változat a táska nyomdai anyagából készült
-2. ~~Fekete táskás referencia~~ – megérkezett (2026.12.14.)
-3. Valódi portréfotó Tamásról
-4. Saját munkafotók (a Munkáim szekcióhoz), anonimizálva, hozzájárulással
-5. A vállalt fogpótlás-típusok végleges listája
-6. Géppark, szoftverek, alapanyagok – csak ha szeretné bemutatni
-7. Működési terület és logisztika (szállítás / átvétel rendelőknek)
-8. Tárhely és nyilvántartó bíróság (impresszumhoz), megőrzési idők (adatvédelemhez)
-9. Facebook / Instagram / Google Cégprofil, ha van
+## 6. Impresszum és adatvédelem – hiányzó adatok
+| Hol | Hiányzó adat |
+|---|---|
+| Impresszum | nyilvántartó cégbíróság; tárhelyszolgáltató neve, címe, elérhetősége (élesítéskor) |
+| Impresszum | cégadatok ügyféllel való visszaigazolása (nyilvános adatbázisból) |
+| Adatvédelem | jogalap véglegesítése; megőrzési idő; tárhely-naplózás; NAIH aktuális elérhetősége; a megrendelésekhez kapcsolódó adatkezelés rendje |
+| Mindkettő | jogi átnézés javasolt élesítés előtt |
 
-## 9. Jóváhagyásra váró szakmai állítások
+## 7. Jóváhagyásra váró szakmai állítások
 | Állítás | Forrás | Állapot |
 |---|---|---|
-| 2015 óta a szakmában (2027-ben 12 éve) | ügyfél, telefonon is megerősítve | szövegben |
-| Rendszeres tanulás egy barát németországi laborjában, négy fogtechnikus mestertől | ügyfél, telefonon | szövegben – végzettség/cím NINCS állítva |
-| Teleszkópos fogpótlások | ügyfél említette | jelölve: „az ügyfél által említett” |
-| Fogkoronák, hidak, implantátumos és kivehető pótlások, digitális tervezés | javasolt kategória | jelölve: „jóváhagyásra vár” |
-| Kizárólag digitális munka, a pótlást ő tervezi meg | ügyfél, telefonon | megerősítve |
-| A fogorvos veszi le a lenyomatot, erre készül a pótlás | ügyfél, telefonon | megerősítve |
-| Szinte heti újítások a fogorvos partnereknek | ügyfél, telefonon | szövegben |
-| Gyula és Békés megye, rendelőnkénti átadás | javasolt | jelölve: „egyeztetendő” |
-| Cégadatok (név, cím, adószám, cégjegyzékszám, telefon, e-mail) | nyilvános cégadatbázis | jelölve: „ellenőrizendő” |
+| 2015 óta fogtechnikus | ügyfél | szövegben |
+| Rendszeres tanulás egy barát németországi laborjában, négy fogtechnikus mestertől | ügyfél, telefon | szövegben – végzettség/cím NINCS állítva |
+| Kizárólag digitális munkafolyamat; a pótlást ő tervezi | ügyfél, telefon | megerősítve |
+| Szinte heti újítások a partnereknek | ügyfél, telefon | szövegben |
+| Teleszkópos fogpótlás | ügyfél | megerősítve, kiemelve |
+| Koronák, hidak, implantátumos, kivehető pótlások | javaslat | jóváhagyásra vár |
+| „Személyes bemutatkozás … a rendelőben” | javaslat | egyeztetendő |
+| Cégadatok | nyilvános cégadatbázis | ellenőrizendő |
 
-## 10. Domainjavaslatok (2026.12.14.)
-Ellenőrzés: DNS (NS-rekord) lekérdezés. A domain.hu webes whois-a programból nem volt olvasható, ezért **vásárlás előtt a domain.hu-n újraellenőrizendő**. Vásárlás csak Roland jóváhagyásával.
-| Domain | Eredmény | Megjegyzés |
-|---|---|---|
-| fogalom.hu | **foglalt** (névszerverei vannak) | – |
-| **fogalomlabor.hu** | nem létezik a DNS-ben → valószínűleg szabad | **ajánlott**: cégnév + egyértelműen labor |
-| fog-alom.hu | nem létezik a DNS-ben → valószínűleg szabad | pontos márkanév, de kötőjeles |
-| fogalom-labor.hu | nem létezik a DNS-ben → valószínűleg szabad | tartalék |
-| fogtechnikagyula.hu | nem létezik a DNS-ben → valószínűleg szabad | kulcsszavas kiegészítő (átirányításnak) |
+## 8. Domainjavaslatok (DNS-előszűrés 2026.12.14.; vásárlás előtt domain.hu-n ellenőrizendő)
+fogalom.hu – **foglalt** · **fogalomlabor.hu – ajánlott, valószínűleg szabad** · fog-alom.hu, fogalom-labor.hu, fogtechnikagyula.hu – valószínűleg szabad. Vásárlás csak Roland jóváhagyásával.
 
-## 11. Élesítés
-Lépések: `belso/latvanytervek/fog-alom/eles/ELESITES.md` (+ `robots.txt`, `sitemap.xml`). Élesítés, domainvásárlás, fizetős szolgáltatás **csak Roland külön jóváhagyása után**.
+## 9. Bővítés, élesítés
+- Munkáim bekapcsolása: `js/config.js` → `MUNKAIM_LATHATO: true` + `MUNKAK` (cím, leírás, több kép, alt-szöveg); képek `img/munkak/`, 1600 px WebP.
+- Fotóhelyek cseréje: `.foto__hely` → `<img>` (portré 4:5, labor 4:3, gép 16:10).
+- Élesítés lépései: `belso/latvanytervek/fog-alom/eles/ELESITES.md` – csak Roland külön jóváhagyásával (domain, tárhely, robots/sitemap, jelölések és előnézeti sáv eltávolítása).

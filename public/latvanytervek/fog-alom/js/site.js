@@ -1,4 +1,4 @@
-/* FOG-ALOM – alapműködés (Motion nélkül is teljes): menü, fülek, jelölések, Munkáim, mobilsáv. */
+/* Fog-alom – alapműködés (Motion nélkül is teljes): menü, fülek, jelölések, Munkáim, mobilsáv. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;
@@ -60,7 +60,7 @@
         linkek.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top', 'megoldasok', 'digitalis', 'nemetorszag', 'rolam', 'munkaim', 'kapcsolat'].forEach(function (id) { var s = d.getElementById(id); if (s) io.observe(s); });
+    ['top', 'rolam', 'fogpotlasok', 'teleszkopos', 'munkamodszer', 'munkaim', 'kapcsolat'].forEach(function (id) { var s = d.getElementById(id); if (s) io.observe(s); });
 
     /* Mobil gyorssáv: a nyitókép után jelenik meg, a kapcsolat szekciónál eltűnik (nem takar CTA-t) */
     var sav = d.getElementById('mobilsav'), heroLatszik = true, kapcsLatszik = false;
@@ -69,12 +69,16 @@
     new IntersectionObserver(function (es) { kapcsLatszik = es[0].isIntersecting; savFrissit(); }, { rootMargin: '0px 0px -10% 0px' }).observe(d.querySelector('.kapcs__gombok'));
   }
 
-  /* Munkáim – csak ha be van kapcsolva ÉS van tartalom */
+  /* Munkáim – a főoldalon és a menüben NINCS. Csak akkor épül fel (szekció + menüpont),
+     ha js/config.js: MUNKAIM_LATHATO = true ÉS van legalább egy jóváhagyott munka. */
   var cfg = window.FOGALOM || {};
   var munkak = (cfg.MUNKAK || []).filter(function (m) { return m && m.cim && m.kepek && m.kepek.length; });
   if (cfg.MUNKAIM_LATHATO && munkak.length) {
-    var lista = d.getElementById('munkaimLista');
-    munkak.forEach(function (m, i) {
+    var sec = d.createElement('section'); sec.className = 'munkaim'; sec.id = 'munkaim'; sec.setAttribute('aria-labelledby', 'munkaim-cim');
+    sec.innerHTML = '<div class="wrap"><div class="fej"><p class="cimke">Munkáim</p><h2 id="munkaim-cim">Elkészült munkák a laborból.</h2>' +
+      '<p class="fej__lead">Saját munkáimról készült fotók, a fogorvos partner hozzájárulásával, a páciens azonosítása nélkül.</p></div><div class="munkaim__lista"></div></div>';
+    var lista = sec.querySelector('.munkaim__lista');
+    munkak.forEach(function (m) {
       var el = d.createElement('article'); el.className = 'munka';
       var fig = d.createElement('figure');
       var fo = d.createElement('div'); fo.className = 'munka__fo';
@@ -98,7 +102,8 @@
       var p = d.createElement('p'); p.textContent = m.leiras || '';
       el.appendChild(fig); el.appendChild(h); el.appendChild(p); lista.appendChild(el);
     });
-    d.getElementById('munkaim').hidden = false;
-    d.querySelector('.nav__munkaim').hidden = false;
+    var hely = d.getElementById('munkaimHely'); hely.parentNode.insertBefore(sec, hely);
+    var li = d.createElement('li'); li.innerHTML = '<a href="#munkaim">Munkáim</a>';
+    d.getElementById('navLista').appendChild(li);
   }
 })();

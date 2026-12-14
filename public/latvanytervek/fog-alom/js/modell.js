@@ -1,5 +1,5 @@
 /*
- * FOG-ALOM – nyitókép: rétegenként felépülő vonalas modell (korona + felépítmény + implantátum).
+ * Fog-alom – nyitókép: rétegenként felépülő vonalas modell (korona + felépítmény + implantátum).
  * Saját, függőség nélküli SVG-rajzoló. Szintvonalakból áll, mint egy szkennelt felület metszetei.
  *  - setProgress(0..1): alulról felfelé rajzolja ki a rétegeket (a Motion hajtja, lásd motion.js)
  *  - lassú forgás a függőleges tengely körül, csak ha látszik és a lap aktív; egérrel enyhe döntés
@@ -10,14 +10,10 @@
   var svg = document.getElementById('modell');
   if (!svg) return;
   var NS = 'http://www.w3.org/2000/svg';
-  var gV = document.getElementById('modellVonal'), gR = document.getElementById('modellRacs');
+  var gV = document.getElementById('modellVonal');
   var CX = 300, CY = 300, S = 170;            // vetítési középpont és lépték
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TAU = Math.PI * 2, SEG = 72;
-
-  /* Halvány mérőrács a háttérben */
-  for (var gx = 60; gx <= 540; gx += 40) { var l = document.createElementNS(NS, 'line'); l.setAttribute('x1', gx); l.setAttribute('x2', gx); l.setAttribute('y1', 20); l.setAttribute('y2', 700); gR.appendChild(l); }
-  for (var gy = 20; gy <= 700; gy += 40) { var l2 = document.createElementNS(NS, 'line'); l2.setAttribute('x1', 40); l2.setAttribute('x2', 560); l2.setAttribute('y1', gy); l2.setAttribute('y2', gy); gR.appendChild(l2); }
 
   /* --- Geometria: gyűrűk (zárt metszetek) és a csavarmenet --- */
   function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }

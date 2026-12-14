@@ -1,11 +1,11 @@
 /*
- * FOG-ALOM – Motion (motion.dev, MIT, helyben kiszolgálva)
+ * Fog-alom – Motion (motion.dev, MIT, helyben kiszolgálva)
  * 1) Betöltés: a nyitókép szövegei egymás után finoman beúsznak; a modell alulról felfelé,
  *    rétegenként felépül (implantátum → felépítmény → korona), majd lassan forog (modell.js).
  * 2) Görgetés: a [data-rv] elemek egyszer, finoman jelennek meg (inView).
- * 3) Digitális munka: a folyamatvonal balról jobbra (mobilon fentről lefelé) kirajzolódik, a pontok sorban kigyúlnak.
- * 4) Megoldások: fülváltáskor a rajz vonalai újrarajzolódnak, a szöveg felúszik.
- * 5) Németország: a szaggatott útvonal Gyulától indulva kirajzolódik.
+ * 3) Munkamódszer: a munka útjának pontjai sorban, logókékkel kigyúlnak.
+ * 4) Fogpótlások és teleszkópos lépések: az ábrák fő vonalai kirajzolódnak (fülváltáskor újra), a szöveg felúszik.
+ * 5) Németország: egy pont lassan oda-vissza utazik Gyula és Németország között (csak láthatóan).
  * prefers-reduced-motion: semmi nem mozog, minden végállapotban látszik.
  */
 (function () {
@@ -41,32 +41,35 @@
   });
   done();
 
-  /* 3. Folyamatvonal */
-  var fv = document.getElementById('folyamatVonal');
-  if (fv) {
-    var mobil = window.matchMedia('(max-width: 860px)').matches, tengely = mobil ? 'scaleY' : 'scaleX';
-    fv.style.transform = tengely + '(0)';
-    var pontok = $('.folyamat li');
-    pontok.forEach(function (li) { li.style.opacity = '.25'; });
-    inView('.folyamat', function () {
-      animate(fv, { transform: [tengely + '(0)', tengely + '(1)'] }, { duration: 1.6, ease: [0.65, 0, 0.35, 1] });
-      pontok.forEach(function (li, i) { setTimeout(function () { li.classList.add('is-lit'); }, 150 + i * 240); });
-      animate(pontok, { opacity: [0.25, 1] }, { duration: 0.5, delay: stagger(0.24, { startDelay: 0.15 }) });
-    }, { margin: '0px 0px -20% 0px' });
-  }
+  /* 3. Munka útja: pontok sorban kigyúlnak */
+  var utPontok = $('.ut li');
+  if (utPontok.length) inView('.ut', function () {
+    utPontok.forEach(function (li, i) { setTimeout(function () { li.classList.add('is-lit'); }, 200 + i * 260); });
+  }, { margin: '0px 0px -25% 0px' });
 
-  /* 4. Megoldások – rajz újrarajzolása fülváltáskor */
+  /* 4. Ábrák kirajzolása (fülváltáskor és a teleszkópos lépéseknél).
+     CSS-átmenettel – SVG-n megbízhatóbb; a szaggatott segédvonalak nem rajzolódnak, csak a fő vonalak. */
+  var SZAGG = /ab-(rejt|vezeto|szagg|csont|iny)/;
+  function kirajzol(root, kesleltetes) {
+    var vonalak = $('.ab path', root).filter(function (p) { return !SZAGG.test(p.getAttribute('class') || ''); });
+    vonalak.forEach(function (p, i) {
+      p.setAttribute('pathLength', '1');
+      p.style.transition = 'none'; p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1';
+      p.getBoundingClientRect();
+      p.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1) ' + ((kesleltetes || 0) + i * 0.06) + 's';
+      requestAnimationFrame(function () { p.style.strokeDashoffset = '0'; });
+    });
+  }
   function rajzol(panel) {
-    var paths = $('.ab path, .ab circle', panel);
-    paths.forEach(function (p) { p.setAttribute('pathLength', '1'); });
-    var solid = paths.filter(function (p) { return !/ab-(halo|vek|szagg)/.test(p.getAttribute('class') || ''); });
-    solid.forEach(function (p) { p.style.strokeDasharray = '1'; });
-    animate(solid, { strokeDashoffset: [1, 0] }, { duration: 1.1, delay: stagger(0.05), ease: EASE });
+    kirajzol(panel, 0);
     animate($('.panel__txt > *', panel), { opacity: [0, 1], transform: ['translateY(10px)', 'none'] }, { duration: 0.6, delay: stagger(0.05), ease: EASE });
   }
   document.addEventListener('fa:panel', function (e) { rajzol(e.detail); });
   var elso = document.querySelector('.panel:not([hidden])');
-  if (elso) inView(elso, function () { rajzol(elso); }, { margin: '0px 0px -20% 0px' });
+  if (elso) inView(elso, function () { kirajzol(elso, 0.1); }, { margin: '0px 0px -20% 0px' });
+  $('.tele__lepesek li').forEach(function (li, i) {
+    inView(li, function () { kirajzol(li, 0.15 + i * 0.25); }, { margin: '0px 0px -15% 0px' });
+  });
 
   /* 5. Útvonal Gyula → Németország: a pont oda-vissza utazik az íven (csak láthatóan) */
   var iv = document.getElementById('utIv'), mozgo = document.getElementById('utMozgo');

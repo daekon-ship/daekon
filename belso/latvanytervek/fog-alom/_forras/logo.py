@@ -1,4 +1,4 @@
-"""FOG-ALOM logóváltozatok az ügyfél eredeti jeléből (vektorizált forma, változatlan) + FOG-ALOM felirat görbékkel.
+"""Fog-alom logóváltozatok az ügyfél eredeti jeléből (vektorizált forma, változatlan) + Fog-alom felirat görbékkel.
 Futtatás: python3 logo.py <fog-alom mappa> <jel-paths.txt>"""
 import sys
 from fontTools.ttLib import TTFont
@@ -23,14 +23,14 @@ VARI={ # név: (fog, fehér elemek, felirat, alfelirat)
 }
 for n,(cf,cw,ct,cs) in VARI.items():
     mark=f'<path fill="{cf}" fill-rule="evenodd" d="{pb}"/><path fill="{cw}" fill-rule="evenodd" d="{pw}"/>'
-    open(f'{D}/arculat/jel-{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{int(w/10)}" height="{int(h/10)}" role="img" aria-label="FOG-ALOM jel">{mark}</svg>')
+    open(f'{D}/arculat/jel-{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{int(w/10)}" height="{int(h/10)}" role="img" aria-label="Fog-alom jel">{mark}</svg>')
     # fekvő: jel 48 px magas
     sc=48/h; mw=w*sc; tx=mw+10
-    name,w1=text_path(S+'InstrumentSans-Regular.ttf','FOG-ALOM',tx,25,18.5,0.9)
-    sub,w2=text_path(S+'GeistMono-Regular.ttf','FOGTECHNIKAI LABOR · GYULA',tx+.5,39,7.6,1.3)
+    name,w1=text_path(S+'InstrumentSerif-Regular.ttf','Fog-alom',tx,26,25,0.2)
+    sub,w2=text_path(S+'InstrumentSans-Regular.ttf','fogtechnikai labor · Gyula',tx+.6,40,9.2,0.25)
     W=int(max(w1,w2)+2)
     open(f'{D}/arculat/logo-fekvo-{n}.svg','w').write(
-      f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 48" width="{W}" height="48" role="img" aria-label="FOG-ALOM – fogtechnikai labor, Gyula">'
+      f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 48" width="{W}" height="48" role="img" aria-label="Fog-alom – fogtechnikai labor, Gyula">'
       f'<g transform="scale({sc:.5f}) translate({-x0} {-y0})">{mark}</g>'
       f'<path fill="{ct}" d="{name}"/><path fill="{cs}" d="{sub}"/></svg>')
 # favicon: eredeti színek sötét négyzeten
