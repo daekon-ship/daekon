@@ -1,4 +1,15 @@
-# Osman Kebab – látványterv V3.2 · átadás
+# Osman Kebab – látványterv V4.0 · átadás
+
+## V4.0 (2026-12-15) – személyre szabva a Facebook-oldal alapján
+Forrás: https://www.facebook.com/profile.php?id=100063631058041 (bejelentkezve, nyilvános tartalom).
+- **Új saját fotók** (`_forras/facebook/`, 4K-változatok `img/`): szakács a nyárssal és friss tortillával (nyitókép), tál fémtálcán (kínálat), nyárs + elviteles doboz (Rólunk), homlokzat „Afiyet olsun! Osman Kebab” cégtáblával (Kapcsolat), tál sötétkék háttéren (galéria). A képek a Facebook-oldal fényképnézőjéből, eredeti felbontásban kerültek ki. **Felhasználási engedély az üzlettől kérendő.**
+- **Adatok a bejegyzésekből:** 1,6 E követő, 94% (54 vélemény); házhozszállítás 2026. február 18. óta Pécel egész területén; szombaton is nyitva; H–P 11–20, Szo 11–17 (egy későbbi napi poszt 11–19-et ír); Istanbul = paprika, kukorica, feta; Mix = csirke és borjú; a tortilla helyben, frissen készül; „titkos szósz”; a Yilmaz testvérek nyitották meg a teraszt; megújult üzlet 2026-ban.
+- A Facebook-link a megadott oldalra mutat.
+- Nem került be: időszakos akciók (ajándék baklava), álláshirdetés, régi telefonszám (06 30 019 4748), egy régebbi pultfotón látott falafel és eltérő árak.
+- QA 56/56 OK.
+
+---
+
 
 ## V3.2 (2026-12-15) – 4K képek, természetes hatással
 - A 3 saját fotó (gyrostál, terasz, étlaptábla) 3840 px széles változatban, `srcset` 640–3840 px – nagy kijelzőn 4K, telefonon kisebb fájl.

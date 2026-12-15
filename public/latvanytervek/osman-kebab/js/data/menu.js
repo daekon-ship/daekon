@@ -35,19 +35,19 @@ window.OSMAN_MENU = {
     { id: 'pita-feta', cat: 'pita', name: 'Pita – Feta', status: 'etlap', prices: { csirke: 2590, borju: 2790 }, opts: ['meat'],
       desc: 'Fetával kiegészített pita, csirke- vagy borjúhússal.' },
     { id: 'pita-istanbul', cat: 'pita', name: 'Pita – Istanbul', status: 'etlap', prices: { csirke: 2790, borju: 2990 }, opts: ['meat'],
-      desc: 'A ház Istanbul-változata. Pontos összetétele egyeztetendő.' },
+      desc: 'A csapat kedvence: paprika, kukorica és feta kerül a hús mellé.' },
     { id: 'pita-mix', cat: 'pita', name: 'Pita – Mix', status: 'etlap', prices: { csirke: 2590, borju: 2590 }, opts: ['meat'],
-      desc: 'Mix-változat egységes áron. Pontos összetétele egyeztetendő.' },
+      desc: 'Vegyes hús: csirke és borjú együtt, egységes áron.' },
 
     /* TORTILLA / DÜRÜM */
     { id: 'tortilla-sima', cat: 'tortilla', name: 'Tortilla – Sima', status: 'etlap', prices: { csirke: 2390, borju: 2590 }, opts: ['meat'],
-      desc: 'Tortillába tekerve, útközbe is kézbe illik.' },
+      desc: 'Helyben, frissen készült tortillába tekerve – útközbe is kézbe illik.' },
     { id: 'tortilla-feta', cat: 'tortilla', name: 'Tortilla – Feta', status: 'etlap', prices: { csirke: 2490, borju: 2690 }, opts: ['meat'],
       desc: 'Fetás tortilla, csirke- vagy borjúhússal.' },
     { id: 'tortilla-istanbul', cat: 'tortilla', name: 'Tortilla – Istanbul', status: 'etlap', prices: { csirke: 2690, borju: 2890 }, opts: ['meat'],
-      desc: 'A ház Istanbul-változata tortillában. Összetétele egyeztetendő.' },
+      desc: 'Az Osman-csapat kedvence: paprika, kukorica, feta – friss tortillában.' },
     { id: 'tortilla-mix', cat: 'tortilla', name: 'Tortilla – Mix', status: 'etlap', prices: { csirke: 2490, borju: 2490 }, opts: ['meat'],
-      desc: 'Mix-változat egységes áron. Összetétele egyeztetendő.' },
+      desc: 'Csirke és borjú vegyesen, friss tortillában.' },
 
     /* TÁLAK */
     { id: 'tal-sima', cat: 'tal', name: 'Tál – Sima', status: 'etlap', photo: 'tal-sotet', prices: { csirke: 3290, borju: 3690 }, opts: ['meat'],
@@ -55,9 +55,9 @@ window.OSMAN_MENU = {
     { id: 'tal-feta', cat: 'tal', name: 'Tál – Feta', status: 'etlap', photo: 'tal-terasz', prices: { csirke: 3490, borju: 3890 }, opts: ['meat'],
       desc: 'A tál fetával kiegészítve.' },
     { id: 'tal-istanbul', cat: 'tal', name: 'Tál – Istanbul', status: 'etlap', prices: { csirke: 3590, borju: 3990 }, opts: ['meat'],
-      desc: 'A ház Istanbul-tála. Pontos összetétele egyeztetendő.' },
+      desc: 'Tál paprikával, kukoricával és fetával.' },
     { id: 'tal-mix', cat: 'tal', name: 'Tál – Mix', status: 'etlap', prices: { csirke: 3590, borju: 3590 }, opts: ['meat'],
-      desc: 'Mix-tál egységes áron. Összetétele egyeztetendő.' },
+      desc: 'Csirke és borjú egy tálon, egységes áron.' },
 
     /* KÖRETEK */
     { id: 'koret-hasab', cat: 'koret', name: 'Hasábburgonya', status: 'egyeztetendo', price: null, opts: [],
@@ -67,11 +67,11 @@ window.OSMAN_MENU = {
 
     /* DESSZERTEK – 2026. júniusi saját bejegyzés: pisztáciás, csokis, diós baklava */
     { id: 'baklava-pisztacia', cat: 'desszert', name: 'Pisztáciás baklava', status: 'igazolt', price: null, opts: [], tone: 'pistachio',
-      desc: 'Az egyik a három baklava közül, amit az Osman 2026 nyarán újra kínált.' },
+      desc: 'Ropogós tészta, gazdag pisztáciás töltelék, szirupban.' },
     { id: 'baklava-dio', cat: 'desszert', name: 'Diós baklava', status: 'igazolt', price: null, opts: [], tone: 'walnut',
-      desc: 'Diós töltelékkel. Napi elérhetőségéről érdemes telefonon érdeklődni.' },
+      desc: 'A megunhatatlan klasszikus. Gyorsan fogy – érdemes telefonon rákérdezni.' },
     { id: 'baklava-csoki', cat: 'desszert', name: 'Csokis baklava', status: 'igazolt', price: null, opts: [], tone: 'choco',
-      desc: 'Csokis változat azoknak, akik a klasszikus mellé mást is kipróbálnának.' }
+      desc: 'A legkényeztetőbb a hármas fogatból.' }
 
     /* ITALOK – nincs igazolt adat, a kategória üres állapotot mutat. */
   ]

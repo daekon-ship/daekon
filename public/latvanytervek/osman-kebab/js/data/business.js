@@ -9,13 +9,13 @@ window.OSMAN_BUSINESS = {
   phone: { display: '+36 30 095 3880', href: 'tel:+36300953880' },
   links: {
     maps: 'https://www.google.com/maps/dir/?api=1&destination=Osman%20Kebab%2C%202119%20P%C3%A9cel%2C%20R%C3%A1kos%20utca%201.',
-    facebook: 'https://www.facebook.com/Osman-Kebab-105543134655996',
+    facebook: 'https://www.facebook.com/profile.php?id=100063631058041',
     instagram: 'https://www.instagram.com/osmankebabpecel/'
   },
 
   /* Értékelések – platformonként külön, soha nem összevonva. */
   ratings: [
-    { platform: 'Facebook', value: '94%', label: 'ajánlja', count: 54, countLabel: 'vélemény alapján', checked: 'a megbízó adata, 2026. december – élesítés előtt újraellenőrizendő' },
+    { platform: 'Facebook', value: '94%', label: 'ajánlja', count: 54, countLabel: 'vélemény alapján · 1,6 E követő', checked: 'Facebook-oldal, 2026. december 15.' },
     { platform: 'Google', value: '4,5 / 5', label: 'átlag', count: null, countLabel: 'kb. 130–140 értékelés (külső összesítés)', checked: 'külső összesítésből – a pontos szám élesítés előtt ellenőrizendő' }
   ],
 
@@ -29,7 +29,8 @@ window.OSMAN_BUSINESS = {
       4: [['11:00', '20:00']], 5: [['11:00', '20:00']], 6: [['11:00', '17:00']], 0: []
     },
     sources: [
-      { label: 'Saját Facebook-bejegyzés, 2026. július (megújult belső tér)', text: 'H–P 11:00–20:00 · Szo 11:00–17:00' },
+      { label: 'Saját Facebook-bejegyzés (megújult üzlet, 2026)', text: 'H–P 11:00–20:00 · Szo 11:00–17:00' },
+      { label: 'Egy későbbi napi bejegyzés', text: 'aznap 11:00–19:00 – lehet napi eltérés' },
       { label: 'Címtár (FoodYas)', text: 'H–P 11:00–19:00' },
       { label: 'Vasárnap', text: 'zárva – megerősítendő' }
     ],
@@ -42,10 +43,10 @@ window.OSMAN_BUSINESS = {
   /* Házhozszállítás – semmit nem találunk ki, minden egyeztetendő. */
   delivery: {
     phoneOrder: true,
-    zones: [ /* { name: 'Pécel', fee: null, minOrder: null, eta: null } */ ],
+    zones: [{ name: 'Pécel egész területe', since: '2026-02-18', fee: null, minOrder: null, eta: null }],
     fee: null,
     minOrder: null,
     eta: null,
-    note: 'A kiszállítási terület, díj, minimális rendelési érték és időtartam egyeztetés alatt.'
+    note: 'Terület az Osman Facebook-bejegyzése szerint (2026. február). Díj, minimális rendelési érték és idő egyeztetés alatt.'
   }
 };

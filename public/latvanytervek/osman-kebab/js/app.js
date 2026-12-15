@@ -325,9 +325,12 @@
 
   /* ---------- Galéria lightbox ---------- */
   const LB = [
-    { src: 'img/tal-sotet-2560.webp', alt: 'Gyrostál', cap: 'Gyrostál – az Osman saját fotója' },
-    { src: 'img/tal-terasz-2560.webp', alt: 'Tál a teraszon', cap: 'Terasz – az Osman saját fotója' },
-    { src: 'img/etlap-2560.webp', alt: 'Az Osman Kebab étlaptáblája', cap: 'Étlaptábla – az ügyféltől kapott fotó' }
+    { src: 'img/tal-kek-2560.webp', alt: 'Gyrostál: hús, hasábburgonya, répa, lilakáposzta, saláta', cap: 'Gyrostál – az Osman saját fotója' },
+    { src: 'img/tal-sotet-2560.webp', alt: 'Gyrostál fűszerrel megszórt hússal', cap: 'Tál közelről – az Osman saját fotója' },
+    { src: 'img/nyars-osman-2560.webp', alt: 'Gyrosnyárs és frissen töltött doboz a pultnál', cap: 'A nyárs – az Osman saját fotója' },
+    { src: 'img/tal-terasz-2560.webp', alt: 'Gyrostál a teraszon', cap: 'Terasz – az Osman saját fotója' },
+    { src: 'img/homlokzat-2560.webp', alt: 'Az Osman Kebab homlokzata', cap: 'Rákos utca 1. – az Osman saját fotója' },
+    { src: 'img/etlap-2560.webp', alt: 'Az Osman Kebab étlaptáblája', cap: 'Étlaptábla – az üzlettől kapott fotó' }
   ];
   const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
   let li = 0;
