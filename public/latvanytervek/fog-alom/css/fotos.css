@@ -5,7 +5,7 @@
 
 /* Nyitókép: teljes magasságú fotó jobbra, a szöveg felé sötétedő átmenettel */
 .hero--foto{padding:0;background:var(--ink)}
-.hero--foto .hero__grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:min(620px,calc(100svh - 104px));padding:clamp(36px,5vw,72px) 0 clamp(20px,3vw,32px)}
+.hero--foto .hero__grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:min(620px,calc(100svh - 104px));padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(20px,3vw,32px)}
 .hero__foto{position:absolute;top:0;right:0;bottom:0;width:58%;margin:0;z-index:0}
 .hero__foto img{width:100%;height:100%;object-fit:cover;object-position:58% 55%}
 .hero__foto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(16,17,20,.82) 22%,rgba(16,17,20,.15) 60%,rgba(16,17,20,0) 100%),linear-gradient(0deg,var(--ink) 0%,rgba(16,17,20,0) 28%);z-index:1}
@@ -14,7 +14,7 @@
 .hero--foto .hero__tenyek{margin-top:0}
 .hero--foto .hero__tenyek li{padding-bottom:20px}
 @media (max-width:900px){
-  .hero--foto .hero__grid{grid-template-columns:1fr;min-height:0;padding-top:0}
+  .hero--foto .hero__grid{grid-template-columns:1fr;min-height:0;padding-top:0;padding-bottom:8px}
   .hero__foto{position:relative;width:auto;height:auto;margin:0 calc(var(--pad) * -1) 6px;aspect-ratio:16/11}
   .hero__foto::before{background:linear-gradient(0deg,var(--ink) 0%,rgba(16,17,20,.2) 45%,rgba(16,17,20,0) 70%)}
   .hero--foto .hero__txt{margin-top:-18px}
