@@ -16,6 +16,14 @@
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 
+## 2/0000000. V2.1 (2026.12.15.)
+- **Új jelmondat** Roland kérésére a „A minőség nem feltűnik, működik!” helyett: **„Amit a páciens észre sem vesz, azt csináltam jól.”** (a fotós sávban Hámori Tamás aláírásával, a láblécben, a meta-leírásban és a JSON-LD-ben). Megjegyzés: a régi mondat az ügyfél táskáján is szerepel – az új jelmondatot érdemes vele jóváhagyatni. Az og.jpg megosztási kép még a régit mutatja (a rajzos változattal közös).
+- **Portréhely törölve** a Rólam részből.
+- **Mérsékeltebb betűméretek:** főcím max. 3,1rem (mobilon 1,95rem), szekciócímek max. 2,15rem (mobilon 1,5rem), jelmondat max. 2,3rem.
+- **Képkivágások:** a kis képek négyzetesek, a fókuszpont a fogpótláson van (a fogsoros képen jobbra-fel, az implantátumos képen felül) – nem vágódik le a lényeg.
+- **Köztes szélességek:** 601–860 px-en a teleszkópos lépések három oszlopban, nagy ábrával; 601–1100 px-en a nyitókép két gombja egyforma széles; nagy kijelzőn a gombfelirat nem törik.
+- Átnézve: 360, 390, 768, 1024, 1440, 1920 px – nincs túlcsordulás, nincs kilógó elem.
+
 ## 2/000000. V2.0 – mobil rendbetétel (2026.12.15.)
 Roland visszajelzése: mobilon el vannak csúszva a dolgok. 360 és 390 px-en szakaszonként átnézve és javítva:
 - Nyitókép: a két gomb egyforma, teljes szélességű; 400 px alatt rövidebb felső címke (nem törik két sorba); a tényezősor tiszta kéthasábos sorokból áll.

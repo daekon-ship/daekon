@@ -190,3 +190,42 @@ html.motion-done [data-kep]{clip-path:none}
 }
 @media (max-width:400px){.csak-szeles{display:none}.hero--foto .cimke{text-transform:uppercase}}
 @media (max-width:600px){.tele__abra{max-width:190px}}
+
+/* ===== V2.1 – mérsékeltebb betűméretek, képkivágások ===== */
+.hero--foto h1{font-size:clamp(2.1rem,1.55rem + 1.9vw,3.1rem)}
+.fej h2,.mod h2,.kapcs h2,.rolam h2,.tele h2{font-size:clamp(1.6rem,1.3rem + 1vw,2.15rem)}
+.panel__txt h3{font-size:clamp(1.3rem,1.15rem + .4vw,1.5rem)}
+.rolam--szoveg .rolam__lead{font-size:clamp(1.12rem,1.02rem + .3vw,1.28rem)}
+.sav blockquote p{font-size:clamp(1.55rem,1.2rem + 1.3vw,2.3rem);max-width:18ch}
+.tele__elonyok li{font-size:1.05rem}
+.hero--foto .hero__tenyek b{font-size:1.18rem}
+.kapcs__adat h3{font-size:1.25rem}
+/* Képkivágások: a lényeg (fogpótlás) mindig a képen marad */
+.kep--kicsi img[src*="1776406987595"]{object-position:64% 38%}
+.kep--kicsi img[src*="1771442873035"]{object-position:50% 22%}
+.kep--tele img{object-position:55% 50%}
+.kep--nagy img{object-position:50% 55%}
+.hero__foto img{object-position:58% 50%}
+@media (max-width:600px){
+  .hero--foto h1{font-size:1.95rem}
+  .fej h2,.mod h2,.kapcs h2,.rolam h2,.tele h2{font-size:1.5rem}
+  .panel__txt h3{font-size:1.25rem}
+  .rolam--szoveg .rolam__lead{font-size:1.08rem}
+  .sav blockquote p{font-size:1.45rem}
+  .tele__lepesek h3{font-size:1.1rem}
+  .hero__tenyek b{font-size:1.05rem}
+
+}
+.kep--kicsi{aspect-ratio:1/1}
+/* V2.1 – tablet és köztes szélességek */
+.hero__cta .btn{flex:0 0 auto;white-space:nowrap;justify-content:center}
+@media (max-width:600px){.hero__cta .btn{flex:none;width:100%;white-space:normal}}
+@media (min-width:601px) and (max-width:860px){
+  .tele__lepesek{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tele__lepesek li,.tele__lepesek li:first-child,.tele__lepesek li:last-child{display:block;padding:20px 14px 8px;border-bottom:0;border-left:1px solid var(--line-l)}
+  .tele__lepesek li:first-child{border-left:0;padding-left:0}
+  .tele__lepesek li:last-child{padding-right:0}
+  .tele__abra{max-width:100%;margin:0 0 12px;overflow:visible}
+  .mod__kepek2{max-width:640px}
+}
+@media (min-width:601px) and (max-width:1100px){.hero__cta{display:grid;grid-template-columns:max-content;justify-items:stretch}.hero__cta .btn{width:auto}}
