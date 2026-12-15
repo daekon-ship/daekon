@@ -1,109 +1,156 @@
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-from fontTools.pens.boundsPen import BoundsPen
 from fontTools.varLib import instancer
 import os, math
 D='/home/claude/daekon/public/latvanytervek/vigyazat-kurtoskalacs/'
 OUT=D+'logo/'
 SRC=D+'fonts/archivo-var.woff'
-def inst(w,wd): return instancer.instantiateVariableFont(TTFont(SRC),{'wght':w,'wdth':wd})
 F={}
 def font(w,wd):
-    k=(w,wd)
-    if k not in F: F[k]=inst(w,wd)
-    return F[k]
-RED='#C8161D'; INK='#141212'; WHITE='#FFFFFF'; PAPER='#F4F2EE'
-def measure(f,txt,size,track=0):
+    if (w,wd) not in F: F[(w,wd)]=instancer.instantiateVariableFont(TTFont(SRC),{'wght':w,'wdth':wd})
+    return F[(w,wd)]
+RED='#D0141B'; INK='#111111'; WHITE='#FFFFFF'; YEL='#FFC107'
+def adv(f,txt,size,track=0):
     gs=f.getGlyphSet(); cmap=f.getBestCmap(); s=size/f['head'].unitsPerEm
-    w=sum(gs[cmap[ord(c)]].width*s+track for c in txt)-track
-    bp=BoundsPen(gs); x=0
-    for c in txt:
-        tp=TransformPen(bp,(s,0,0,-s,x,0)); gs[cmap[ord(c)]].draw(tp); x+=gs[cmap[ord(c)]].width*s+track
-    return w,bp.bounds  # bounds: xmin,ymin(top, negative),xmax,ymax
-def path(f,txt,x,y,size,track=0):
+    return sum(gs[cmap[ord(c)]].width*s+track for c in txt)-track
+def text(f,txt,x,y,size,track=0,fill=INK,anchor='start'):
     gs=f.getGlyphSet(); cmap=f.getBestCmap(); s=size/f['head'].unitsPerEm
+    if anchor=='middle': x-=adv(f,txt,size,track)/2
     pen=SVGPathPen(gs); cx=x
     for c in txt:
         g=cmap[ord(c)]; gs[g].draw(TransformPen(pen,(s,0,0,-s,cx,y))); cx+=gs[g].width*s+track
-    return pen.getCommands()
-def svg(w,h,body,bg=None,vb=None):
+    return f'<path d="{pen.getCommands()}" fill="{fill}"/>'
+def arc_text(f,txt,cx,cy,R,size,center_deg,track=0,fill=WHITE,bottom=False):
+    gs=f.getGlyphSet(); cmap=f.getBestCmap(); s=size/f['head'].unitsPerEm
+    tot=adv(f,txt,size,track); pen=SVGPathPen(gs)
+    span=tot/R; pos=-tot/2
+    for c in txt:
+        g=cmap[ord(c)]; a=gs[g].width*s
+        mid=pos+a/2; t=mid/R
+        th= center_deg*math.pi/180 + (t if not bottom else -t)
+        rot= th if not bottom else th-math.pi
+        co,si=math.cos(rot),math.sin(rot)
+        tx=cx+R*math.sin(th); ty=cy-R*math.cos(th)
+        gs[g].draw(TransformPen(pen,(co*s,si*s,si*s,-co*s,tx-co*a/2,ty-si*a/2)))
+        pos+=a+track
+    return f'<path d="{pen.getCommands()}" fill="{fill}"/>'
+uid=[0]
+def kurtos(cx,top,h,fill=INK,gap=WHITE,steam=True,spit=True,dot=False,dotfill=None,sugar=False,low=True):
+    """flat pictogram: hollow kürtős tube on a spit. top=topmost y. h=body height"""
+    uid[0]+=1; u=f'k{uid[0]}'
+    w1=h*0.46; w2=h*0.54; ry=w1*0.17; r=h*0.05
+    out=''; y0=top
+    if steam:
+        sh=h*0.32; sw=h*0.042
+        for dx in (-w1*0.42,0,w1*0.42):
+            x=cx+dx; yb=y0+sh
+            if dx==0: x=cx+w1*0.0; yb=y0+sh*0.78
+            out+=(f'<path d="M{x:.1f},{yb:.1f} C{x-h*.09:.1f},{yb-sh*.22:.1f} {x+h*.09:.1f},{yb-sh*.42:.1f} {x:.1f},{yb-sh*.62:.1f} '
+                  f'S{x+h*.05:.1f},{yb-sh*.9:.1f} {x+h*.02:.1f},{yb-sh:.1f}" fill="none" stroke="{fill}" stroke-width="{sw:.1f}" stroke-linecap="round"/>')
+        y0+=sh+h*0.04
+    spit_top=y0
+    if spit: y0+=h*0.14
+    b=y0+ry; e=y0+h
+    # body: top ellipse edge, tapered sides, rounded bottom corners
+    body=(f'M{cx-w1/2:.1f},{b:.1f} A{w1/2:.1f},{ry:.1f} 0 0 1 {cx+w1/2:.1f},{b:.1f} '
+          f'L{cx+w2/2:.1f},{e-r:.1f} Q{cx+w2/2:.1f},{e:.1f} {cx+w2/2-r:.1f},{e:.1f} H{cx-w2/2+r:.1f} '
+          f'Q{cx-w2/2:.1f},{e:.1f} {cx-w2/2:.1f},{e-r:.1f} Z')
+    n=5; L=e-b; st=L/n; gw=max(1.4,h*0.042)
+    stripes=''.join(f'<path d="M{cx-w2:.1f},{b+st*(i+0.62)+w2*0.42:.1f} L{cx+w2:.1f},{b+st*(i+0.62)-w2*0.42:.1f}" fill="none" stroke="{gap}" stroke-width="{gw:.1f}"/>' for i in range(-1,n+1))
+    # sugar crystals: short light ticks on each band
+    import random; random.seed(uid[0]*7)
+    crys=''.join(f'<circle cx="{cx+random.uniform(-w1*0.38,w1*0.38):.1f}" cy="{b+ry+random.uniform(0,L-ry-h*0.04):.1f}" r="{h*0.011:.1f}" fill="{gap}" opacity=".55"/>' for _ in range(int(14)))
+    pass
+    out+=f'<defs><clipPath id="{u}"><path d="{body}"/></clipPath></defs><path d="{body}" fill="{fill}"/><g clip-path="url(#{u})">{stripes}</g>'
+    # hollow opening
+    out+=f'<ellipse cx="{cx:.1f}" cy="{b:.1f}" rx="{w1/2-gw*1.6:.1f}" ry="{ry-gw*0.9:.1f}" fill="{gap}"/>'
+    if spit:
+        sw2=h*0.07
+        out+=f'<rect x="{cx-sw2/2:.1f}" y="{spit_top:.1f}" width="{sw2:.1f}" height="{b-spit_top+ry*0.2:.1f}" rx="{sw2/2:.1f}" fill="{fill}"/>'
+        if not dot and low: out+=f'<rect x="{cx-sw2/2:.1f}" y="{e-1:.1f}" width="{sw2:.1f}" height="{h*0.12:.1f}" rx="{sw2/2:.1f}" fill="{fill}"/>'; e2=e+h*0.12
+    if sugar:
+        import random; random.seed(uid[0])
+        for _ in range(8):
+            out+=f'<circle cx="{cx+random.uniform(-w2*0.8,w2*0.8):.1f}" cy="{e+h*random.uniform(0.06,0.13):.1f}" r="{h*0.017:.1f}" fill="{fill}"/>'
+    bottom=e
+    if dot:
+        dr=w2*0.28; out+=f'<circle cx="{cx:.1f}" cy="{e+h*0.09+dr:.1f}" r="{dr:.1f}" fill="{dotfill or fill}"/>'; bottom=e+h*0.09+2*dr
+    return out,bottom
+def svg(w,h,body,bg=None):
     b=f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ''
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb or f"0 0 {w} {h}"}" width="{w}" height="{h}">{b}{body}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{b}{body}</svg>'
 def save(n,s): open(OUT+n+'.svg','w').write(s)
+def poly(cx,cy,R,n,rot):
+    return ' '.join(f'{cx+R*math.cos(rot+2*math.pi*i/n):.2f},{cy+R*math.sin(rot+2*math.pi*i/n):.2f}' for i in range(n))
+H900=font(900,62); H800=font(800,75); M600=font(650,100); H800w=font(800,100)
 
-# ---------- A) TÁBLA: refined version of their own sign ----------
-def tabla(n='a-tabla', mono=None):
-    W=640; band=24
-    fH=font(800,74); fS=font(600,100)
-    t='Vigyázat!'; size=118; tw,_=measure(fH,t,size,track=-1)
-    sub='KÜRTŐSKALÁCS'; ss=25; sw,_=measure(fS,sub,ss,track=7)
-    tb=band+126; sb=tb+54; ay=sb+38; H=int(ay+22+band)
-    fg = WHITE if mono else RED
-    body=f'<rect x="0" y="0" width="{W}" height="{H}" rx="12" fill="{RED}"/>'
-    if not mono: body+=f'<rect x="0" y="{band}" width="{W}" height="{H-2*band}" fill="{WHITE}"/>'
-    body+=f'<path d="{path(fH,t,(W-tw)/2,tb,size,track=-1)}" fill="{fg}"/>'
-    body+=f'<path d="{path(fS,sub,(W-sw)/2,sb,ss,track=7)}" fill="{fg}"/>'
-    body+=f'<path d="M{W/2-64},{ay} h128 M{W/2-64},{ay} l15,-11 M{W/2-64},{ay} l15,11" stroke="{fg}" stroke-width="5.5" stroke-linecap="square" fill="none"/>'
-    save(n,svg(W,H,body))
-# ---------- B) SZALAG: wordmark + caution tape ----------
-def szalag(n='b-szalag', inv=False):
-    W=760
-    f=font(850,66); fs=font(600,100)
-    t='VIGYÁZAT!'; size=128; tw,b=measure(f,t,size,track=2)
-    x0=(W-tw)/2; base=146
-    col = WHITE if inv else INK
-    ty=base+20; th=26
-    stripes=''.join(f'<path d="M{x},{ty} h16 l-14,{th} h-16z" fill="{RED}"/>' for x in range(int(x0)-20,int(x0+tw)+40,32))
-    body=f'<defs><clipPath id="tp{int(inv)}"><rect x="{x0}" y="{ty}" width="{tw}" height="{th}"/></clipPath></defs>'
-    body+=f'<rect x="{x0}" y="{ty}" width="{tw}" height="{th}" fill="{WHITE}"/><g clip-path="url(#tp{int(inv)})">{stripes}</g>'
-    body+=f'<path d="{path(f,t,x0,base,size,track=2)}" fill="{col}"/>'
-    sub='KÜRTŐSKALÁCS · ALBERTIRSA'; ss=22; sw,_=measure(fs,sub,ss,track=6)
-    body+=f'<path d="{path(fs,sub,(W-sw)/2,ty+th+42,ss,track=6)}" fill="{RED if not inv else WHITE}"/>'
-    save(n,svg(W,int(ty+th+70),body,bg=(INK if inv else None)))
-# ---------- C) JEL: flat geometric kürtős-exclamation + wordmark ----------
-def jelmark(x,y,h,col=RED,cut=WHITE):
-    # tall rounded bar with diagonal spiral cuts + square-ish dot
-    w=h*0.30; bh=h*0.72; r=w*0.5
-    bar=f'M{x-w/2},{y+r} a{r},{r} 0 0 1 {w},0 V{y+bh-r*0.35} q0,{r*0.35} {-r*0.35},{r*0.35} H{x-w/2+r*0.35} q{-r*0.35},0 {-r*0.35},{-r*0.35}Z'
-    cuts=''.join(f'<path d="M{x-w/2-2},{y+bh*(0.30+i*0.2)+w*0.18} L{x+w/2+2},{y+bh*(0.30+i*0.2)-w*0.18}" stroke="{cut}" stroke-width="{h*0.028}"/>' for i in range(4))
-    stick=f'<rect x="{x-h*0.025}" y="{y-h*0.09}" width="{h*0.05}" height="{h*0.12}" fill="{col}"/>'
-    dot=f'<circle cx="{x}" cy="{y+bh+h*0.17}" r="{w*0.45}" fill="{col}"/>'
-    return f'{stick}<path d="{bar}" fill="{col}"/>{cuts}{dot}'
-def jel(n='c-jel', inv=False):
-    W,H=720,240
-    f=font(800,80); fs=font(600,100)
-    t='Vigyázat'; size=128; tw,_=measure(f,t,size,track=-1)
-    base=160; x0=40
-    col= WHITE if inv else INK
-    body=f'<path d="{path(f,t,x0,base,size,track=-1)}" fill="{col}"/>'
-    mh=150; mx=x0+tw+40
-    body+=jelmark(mx,base-mh*0.93,mh,RED,(INK if inv else WHITE))
-    sub='KÜRTŐSKALÁCS · ALBERTIRSA'; ss=21; 
-    body+=f'<path d="{path(fs,sub,x0+4,base+50,ss,track=6)}" fill="{RED if not inv else "#E9E4DE"}"/>'
-    Wt=int(mx+mh*0.3/2+40)
-    save(n,svg(Wt,H,body,bg=(INK if inv else None)))
-def icon(n='ikon', style='c'):
-    S=512
-    if style=='c':
-        body=f'<rect width="{S}" height="{S}" rx="0" fill="{RED}"/>'+jelmark(S/2,120,300,WHITE,RED)
+# 1 STOP-tábla
+def stop(n='1-stop', inv=False):
+    S=600; c=S/2
+    body=f'<polygon points="{poly(c,c,296,8,math.pi/8)}" fill="{WHITE}"/>'
+    body+=f'<polygon points="{poly(c,c,282,8,math.pi/8)}" fill="{RED}"/>'
+    body+=f'<polygon points="{poly(c,c,264,8,math.pi/8)}" fill="none" stroke="{WHITE}" stroke-width="5"/>'
+    k,_=kurtos(c,76,146,WHITE,RED,steam=True,low=False)
+    body+=k
+    size=118; tw=adv(H900,'VIGYÁZAT!',size,1); sc=min(1,430/tw)
+    body+=text(H900,'VIGYÁZAT!',c,400,size*sc,1,WHITE,'middle')
+    body+=text(M600,'KÜRTŐSKALÁCS',c,460,30,7,WHITE,'middle')
     save(n,svg(S,S,body))
-tabla(); tabla('a-tabla-piros',mono=WHITE)
-szalag(); szalag('b-szalag-sotet',inv=True)
-jel(); jel('c-jel-sotet',inv=True)
-icon('ikon-piros')
-# header wordmarks for the site (compact)
-def head_mark(n='fejlec'):
-    f=font(800,74); t='Vigyázat!'; size=100; tw,_=measure(f,t,size,track=-1)
-    body=f'<path d="{path(f,t,0,82,size,track=-1)}" fill="{RED}"/>'
-    save(n,svg(int(tw+2),104,body))
-
-def jel_head(n='c-jel-fejlec',ink=INK,cut=WHITE):
-    f=font(800,80); t='Vigyázat'; size=128; tw,_=measure(f,t,size,track=-1)
-    base=150; body=f'<path d="{path(f,t,0,base,size,track=-1)}" fill="{ink}"/>'
-    mh=150; mx=tw+36; body+=jelmark(mx,base-mh*0.93,mh,RED,cut)
-    W=int(mx+mh*0.15+4); top=base-mh*0.93-mh*0.09-2; bot=base+0.24*size; H=bot-top
-    open(OUT+n+'.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {top:.0f} {W} {H:.0f}" width="{W}" height="{H:.0f}">{body}</svg>')
-jel_head()
-jel_head('c-jel-sotet-fejlec',WHITE,INK)
+# 2 KRESZ figyelmeztető háromszög
+def tri_icon(cx,top,size,border=RED):
+    h=size*math.sqrt(3)/2; x0=cx-size/2; y0=top+h
+    pts=f'{cx},{top} {cx+size/2},{y0} {cx-size/2},{y0}'
+    sw=size*0.085
+    out=f'<polygon points="{pts}" fill="{WHITE}" stroke="{border}" stroke-width="{sw:.1f}" stroke-linejoin="round"/>'
+    k,_=kurtos(cx,top+h*0.27,h*0.40,INK,WHITE,steam=False,spit=True,dot=True,dotfill=INK)
+    return out+k, y0+sw/2
+def triangle(n='2-haromszog', inv=False):
+    W,Hh=900,300
+    ic,_=tri_icon(150,30,270)
+    ink=WHITE if inv else INK
+    body=ic+text(H900,'VIGYÁZAT!',318,168,128,1,ink)+text(M600,'KÜRTŐSKALÁCS',323,226,30,9.5,RED if not inv else WHITE)
+    save(n,svg(W,Hh,body,bg=(INK if inv else None)))
+def triangle_icon(n='2-haromszog-ikon'):
+    ic,_=tri_icon(256,40,430); save(n,svg(512,512,ic))
+# 3 Veszély-rombusz (forró!)
+def diamond(n='3-rombusz'):
+    W=600; c=W/2; cy=262; R=240
+    pts=lambda r: f'{c},{cy-r} {c+r},{cy} {c},{cy+r} {c-r},{cy}'
+    body=f'<polygon points="{pts(R)}" fill="{YEL}" stroke="{INK}" stroke-width="18" stroke-linejoin="round"/>'
+    body+=f'<polygon points="{pts(R-34)}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+    k,_=kurtos(c,112,170,INK,YEL,steam=True)
+    body+=k
+    body+=text(H900,'VIGYÁZAT, FORRÓ!',c,580,60,1,INK,'middle')
+    body+=text(M600,'KÜRTŐSKALÁCS',c,628,26,8,INK,'middle')
+    save(n,svg(W,650,body))
+# 4 Kordon-tábla (a saját táblájuk továbbgondolva)
+def barricade(n='4-kordon'):
+    W,Hh=760,340; band=46
+    pat=f'<defs><pattern id="st4" width="56" height="{band}" patternUnits="userSpaceOnUse" patternTransform="skewX(-40)"><rect width="28" height="{band}" fill="{RED}"/><rect x="28" width="28" height="{band}" fill="{WHITE}"/></pattern></defs>'
+    body=pat+f'<rect x="0" y="0" width="{W}" height="{Hh}" rx="16" fill="{WHITE}" stroke="{INK}" stroke-width="6"/>'
+    body+=f'<rect x="3" y="3" width="{W-6}" height="{band}" rx="13" fill="url(#st4)"/><rect x="3" y="{Hh-3-band}" width="{W-6}" height="{band}" rx="13" fill="url(#st4)"/>'
+    body+=f'<rect x="3" y="{band-10}" width="{W-6}" height="10" fill="url(#st4)"/><rect x="3" y="{Hh-3-band}" width="{W-6}" height="10" fill="url(#st4)"/>'
+    body+=f'<path d="M3,{band+3} H{W-3} M3,{Hh-3-band} H{W-3}" stroke="{INK}" stroke-width="4"/>'
+    k,_=kurtos(104,band+20,138,RED,WHITE,steam=True,low=False)
+    body+=k
+    body+=text(H900,'VIGYÁZAT!',188,212,134,1,RED)
+    body+=text(M600,'KÜRTŐSKALÁCS',192,262,30,8,INK)
+    save(n,svg(W,Hh,body))
+# 5 Kör tábla / pecsét
+def roundel(n='5-kor', inv=False):
+    S=600; c=S/2
+    body=f'<circle cx="{c}" cy="{c}" r="296" fill="{RED}"/><circle cx="{c}" cy="{c}" r="200" fill="{WHITE}"/>'
+    body+=f'<circle cx="{c}" cy="{c}" r="284" fill="none" stroke="{WHITE}" stroke-width="4"/>'
+    body+=arc_text(H900,'VIGYÁZAT!',c,c,226,62,0,4,WHITE)
+    body+=arc_text(M600,'KÜRTŐSKALÁCS',c,c,264,32,180,7,WHITE,bottom=True)
+    for a in (-90,90):
+        x=c+248*math.sin(math.radians(a)); y=c-248*math.cos(math.radians(a))
+        body+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{WHITE}"/>'
+    k,_=kurtos(c,128,200,INK,WHITE,steam=True,sugar=False)
+    body+=k
+    save(n,svg(S,S,body))
+for f in os.listdir(OUT):
+    if f.endswith(('.svg','.png')): os.remove(OUT+f)
+stop(); triangle(); triangle('2-haromszog-sotet',inv=True); triangle_icon(); diamond(); barricade(); roundel()
 print(sorted(os.listdir(OUT)))

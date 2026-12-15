@@ -1,4 +1,16 @@
-# Vigyázat Kürtöskalács – látványterv V2.0 · átadás
+# Vigyázat Kürtöskalács – látványterv V3.0 · átadás
+
+## V3.0 (2026-12-15 éjjel) – logó elölről, képek nagy része le
+Megbízói kérés: először a logó; 5 nagyon jó „vigyázatos” logó, ami tényleg figyelmeztető tábla (STOP-tábla jellegű), benne a kürtős; a képek többsége le.
+- **5 új logó** (`logo/`, SVG + 2400 px PNG, generátor `_forras/logo.py`, Archivo görbékben):
+  1. `1-stop` – nyolcszögű STOP-tábla, gőzölgő kürtős + VIGYÁZAT!
+  2. `2-haromszog` (+ `-ikon`, `-sotet`) – KRESZ figyelmeztető háromszög, a „!” szára a nyárson álló kürtős
+  3. `3-rombusz` – sárga-fekete veszélyjelző, „VIGYÁZAT, FORRÓ!”
+  4. `4-kordon` – a saját táblájuk: piros-fehér kordonszalag-sávok, kürtős a nyíl helyén
+  5. `5-kor` – kerek tábla/pecsét, körbefutó felirat
+- Közös kürtős-piktogram: üreges tetejű, enyhén szűkülő henger, ferde csavarvonalak, nyárs, gőz.
+- **Weboldal:** a büfékocsi-, krétatábla- és táblafotó lekerült (fájlok törölve); csak a hero kürtős-fotó maradt. A fejlécben ideiglenesen a 2-es (háromszög) logó van, amíg nincs döntés.
+- Az előző (V2) logók törölve.
 
 ## V2.0 (2026-12-15) – teljes újrakezdés
 Megbízói visszajelzés a V1-re: „nagyon AI az egész”, rossz a betűtípus, rossz az irány, sokkal jobb logó kell. Ezért V1-ből semmi nem maradt:

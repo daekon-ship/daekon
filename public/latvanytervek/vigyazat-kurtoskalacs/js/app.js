@@ -39,8 +39,7 @@ if (canMove) {
   /* biztonsági háló: ha bármi miatt nem futna le a beúszás, 2,5 mp múlva minden látható */
   setTimeout(() => $$('[data-rv]').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && +getComputedStyle(el).opacity < .05) { el.style.opacity = 1; el.style.transform = 'none'; } }), 2500);
   /* parallax on the two big photos (transform only) */
-  const kimg = $('.kocsi__img img');
-  if (kimg) M.scroll(M.animate(kimg, {y:['-6%','6%'], scale:[1.12,1.12]}, {ease:'linear'}), {target:$('.kocsi__img'), offset:['start end','end start']});
+
   const lis = $$('.izek__list li');
   M.inView('.izek__list', () => { M.animate(lis, {opacity:[0,1], x:[-12,0]}, {delay:M.stagger(.07), duration:.45}); }, {amount:.3});
   /* flow line: steps light up one after another */
@@ -216,7 +215,7 @@ function renderOwner(fresh){
   const now = new Date();
   $('#phTime').textContent = `${now.getHours()}:${pad(now.getMinutes())}`;
   $('#phDate').textContent = `${DAYS[now.getDay()]}, ${MONTHS[now.getMonth()]} ${now.getDate()}.`;
-  $('#phNotifs').innerHTML = pend.slice(0,3).map(r => `<div class="notif"><div class="notif__h"><img src="logo/ikon-piros.svg" alt="">SMS · Vigyázat oldal<span>${r.mine?'most':'3 órája'}</span></div><b>Új rendezvénykérés: ${esc(fmtLong(r.date).split(',')[0])}</b><p>${esc(r.type)}, ${esc(r.place)}, ${esc(r.guests)}. ${esc(r.name)} – hívd: ${esc(r.phone)}</p></div>`).join('') || '<div class="notif"><b>Nincs új kérés</b><p>Küldj egyet a naptárból, és itt megjelenik.</p></div>';
+  $('#phNotifs').innerHTML = pend.slice(0,3).map(r => `<div class="notif"><div class="notif__h"><img src="logo/2-haromszog-ikon.svg" alt="">SMS · Vigyázat oldal<span>${r.mine?'most':'3 órája'}</span></div><b>Új rendezvénykérés: ${esc(fmtLong(r.date).split(',')[0])}</b><p>${esc(r.type)}, ${esc(r.place)}, ${esc(r.guests)}. ${esc(r.name)} – hívd: ${esc(r.phone)}</p></div>`).join('') || '<div class="notif"><b>Nincs új kérés</b><p>Küldj egyet a naptárból, és itt megjelenik.</p></div>';
   $('#reqList').innerHTML = list.map(r => {
     const st = r.status === 'pending' ? '<span class="st st--pend">Egyeztetés alatt</span>' : r.status === 'booked' ? '<span class="st st--ok">Foglalt</span>' : '<span class="st st--no">Elutasítva</span>';
     const minta = r.minta ? '<span class="st st--minta">Minta</span>' : (r.mine ? '<span class="st st--mine">A te kérésed</span>' : '');

@@ -90,10 +90,11 @@ p{margin:0}
 .sec--ink .head p{color:#BDB6B2}
 
 /* trailer photo band */
-.kocsi{position:relative}
+.kocsi{position:relative;background:var(--paper);padding:88px 0 0}
 .kocsi__img{width:100%;aspect-ratio:16/8.4;overflow:hidden;background:#cfcac5}
 .kocsi__img img{width:100%;height:100%;object-fit:cover;object-position:60% 35%}
-.kocsi__box{position:absolute;left:max(24px,calc((100vw - var(--wrap))/2));bottom:-48px;background:#fff;width:min(440px,90%);padding:32px;border-top:6px solid var(--red)}
+.kocsi__box{position:relative;margin:0 auto;background:#fff;width:min(var(--wrap),100% - 48px);padding:40px;border-top:6px solid var(--red);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 56px}
+.kocsi__box>.kocsi__facts{grid-column:2;grid-row:1/span 3;margin:0}
 .kocsi__box>*+*{margin-top:12px}
 .kocsi__box p{color:var(--ink-2)}
 .kocsi__facts{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -267,7 +268,7 @@ p{margin:0}
   .head,.izek,.contact{grid-template-columns:1fr;gap:28px}
   .head{margin-bottom:32px}
   .kocsi__img{aspect-ratio:4/3}
-  .kocsi__box{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:-40px 20px 0;padding:24px}
+  .kocsi{padding-top:56px}.kocsi__box{display:block;width:auto;margin:0 20px;padding:24px}.kocsi__box>.kocsi__facts{margin-top:18px}
   .izek__photo{padding:20px}.izek__photo picture{max-width:260px}
   .contact__photo{aspect-ratio:4/3;order:-1}
   .mbar{display:grid;grid-template-columns:1fr 1.3fr;gap:6px;position:fixed;left:8px;right:8px;bottom:8px;z-index:50;padding:6px;background:var(--ink);transition:transform .3s,opacity .3s}
@@ -291,3 +292,7 @@ p{margin:0}
   .flowline span+span::before{display:none}
 }
 #bookPanel,#foglalas,#izek,#kocsi,#kapcsolat{scroll-margin-top:80px}
+
+.contact__sign{display:grid;place-items:center;background:var(--paper);aspect-ratio:1/1;padding:12%}
+.contact__sign img{width:100%;height:auto}
+@media (max-width:880px){.contact__sign{aspect-ratio:auto;padding:40px;order:-1}.contact__sign img{max-width:200px}}

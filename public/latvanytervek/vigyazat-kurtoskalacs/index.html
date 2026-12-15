@@ -7,7 +7,7 @@
 <title>Vigyázat Kürtöskalács – Albertirsa (látványterv)</title>
 <meta name="description" content="Kürtőskalács Albertirsáról. Keddenként a piacon, rendezvényre kitelepülünk a büfékocsival – nézd meg a szabad napokat.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="logo/ikon-piros.svg" type="image/svg+xml">
+<link rel="icon" href="logo/2-haromszog-ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" as="image" href="img/kurtos-1456.webp" imagesrcset="img/kurtos-640.webp 640w, img/kurtos-1000.webp 1000w, img/kurtos-1456.webp 1456w" imagesizes="(max-width:880px) 100vw, 54vw">
@@ -27,7 +27,7 @@
 
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="hdr__logo" href="#" aria-label="Vigyázat Kürtöskalács – az oldal teteje"><img src="logo/c-jel-fejlec.svg" alt="Vigyázat Kürtöskalács" width="160" height="38"></a>
+    <a class="hdr__logo" href="#" aria-label="Vigyázat Kürtöskalács – az oldal teteje"><img src="logo/2-haromszog.svg" alt="Vigyázat Kürtöskalács" width="122" height="40"></a>
     <nav class="hdr__nav" aria-label="Fő menü">
       <a href="#kocsi">A kocsi</a><a href="#izek">Ízek</a><a href="#foglalas">Rendezvényre</a><a href="#kapcsolat">Kapcsolat</a>
     </nav>
@@ -40,7 +40,7 @@
 </header>
 
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menü">
-  <div class="mnav__top"><img src="logo/c-jel-fejlec.svg" alt="Vigyázat Kürtöskalács"><button class="mnav__x" aria-label="Menü bezárása">×</button></div>
+  <div class="mnav__top"><img src="logo/2-haromszog.svg" alt="Vigyázat Kürtöskalács"><button class="mnav__x" aria-label="Menü bezárása">×</button></div>
   <nav><a href="#kocsi">A kocsi</a><a href="#izek">Ízek</a><a href="#foglalas">Rendezvényre</a><a href="#kapcsolat">Kapcsolat</a></nav>
   <div class="mnav__foot">
     <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Időpontot kérek rendezvényre</a>
@@ -74,12 +74,6 @@
 <div class="tape tape--anim" aria-hidden="true"></div>
 
 <section class="kocsi" id="kocsi">
-  <div class="kocsi__img">
-    <picture>
-      <source type="image/webp" srcset="img/bufekocsi-640.webp 640w, img/bufekocsi-1000.webp 1000w, img/bufekocsi-1456.webp 1456w" sizes="100vw">
-      <img src="img/bufekocsi-1456.jpg" srcset="img/bufekocsi-640.jpg 640w, img/bufekocsi-1000.jpg 1000w, img/bufekocsi-1456.jpg 1456w" sizes="100vw" width="1456" height="1072" loading="lazy" alt="A Vigyázat Kürtöskalács fa burkolatú büfékocsija, mellette a piros Vigyázat! tábla és a kordonszalag">
-    </picture>
-  </div>
   <div class="kocsi__box" data-rv>
     <p class="kicker">A kocsi</p>
     <h2>Ezzel jövünk a piacra, és ezzel jövünk hozzád is.</h2>
@@ -93,16 +87,15 @@
   </div>
 </section>
 
-<section class="sec" id="izek" style="padding-top:160px">
+<section class="sec" id="izek">
   <div class="wrap izek">
-    <figure class="izek__photo" data-rv>
-      <picture><source type="image/webp" srcset="img/kretatabla.webp"><img src="img/kretatabla.jpg" width="240" height="360" loading="lazy" alt="A büfékocsi melletti krétatábla: vaníliás, fahéjas, kakaós, kókuszos, színes cukros, diós kürtőskalács; vegán termék – tej-, tojás- és laktózmentes"></picture>
-      <figcaption>A krétatábla a kocsi mellett</figcaption>
-    </figure>
-    <div data-rv>
+    <div class="izek__intro" data-rv>
       <p class="kicker">Ízek</p>
       <h2 style="margin-top:14px">Ami a krétatáblán van</h2>
-      <ul class="izek__list">
+      <p style="margin-top:14px;color:var(--ink-2)">A kocsi melletti krétatábláról, ahogy most árulják.</p>
+    </div>
+    <div data-rv>
+      <ul class="izek__list" style="margin-top:0">
         <li><span class="n">01</span><h3>Vaníliás</h3><span class="src">Krétatábla</span><p>Vaníliás cukorral.</p></li>
         <li><span class="n">02</span><h3>Fahéjas</h3><span class="src">Krétatábla</span><p>Fahéjas cukorban forgatva.</p></li>
         <li><span class="n">03</span><h3>Kakaós</h3><span class="src">Krétatábla</span><p>Kakaós cukorral.</p></li>
@@ -150,7 +143,7 @@
   <div class="wrap contact">
     <div data-rv>
       <p class="kicker">Kapcsolat</p>
-      <h2 style="margin-top:14px">Ezt a táblát keresd.</h2>
+      <h2 style="margin-top:14px">Hívj, vagy keress a piacon.</h2>
       <p style="margin-top:14px;color:var(--ink-2);max-width:46ch">Kedden a piacon vagyunk. Rendezvény ügyben hívj nyugodtan – ha épp sütünk és nem vesszük fel, visszahívunk.</p>
       <a class="contact__tel" href="tel:+36703829426">+36 70 382 9426</a>
       <ul class="contact__list">
@@ -160,13 +153,7 @@
       </ul>
       <div class="contact__ctas"><a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Rendezvény időpont</a><a class="btn btn--line" href="https://m.me/61597710442243" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>Messenger</a></div>
     </div>
-    <figure class="contact__photo" data-rv>
-      <picture>
-        <source type="image/webp" srcset="img/tabla-640.webp 640w, img/tabla-1000.webp 1000w" sizes="(max-width:880px) 100vw, 46vw">
-        <img src="img/tabla-1000.jpg" srcset="img/tabla-640.jpg 640w, img/tabla-1000.jpg 1000w" sizes="(max-width:880px) 100vw, 46vw" width="1000" height="1125" loading="lazy" alt="A piros-fehér Vigyázat! Kürtőskalács tábla, balra mutató nyíllal">
-      </picture>
-      <figcaption>A tábla a piacon – innen a név</figcaption>
-    </figure>
+    <div class="contact__sign" data-rv><img src="logo/2-haromszog-ikon.svg" alt="" width="320" height="320"></div>
   </div>
 </section>
 </main>
@@ -174,8 +161,8 @@
 <div class="tape" aria-hidden="true"></div>
 <footer class="ftr">
   <div class="wrap ftr__in">
-    <img src="logo/c-jel-sotet-fejlec.svg" alt="Vigyázat Kürtöskalács">
-    <p>Albertirsa · <a href="logo/">Logóváltozatok</a> · <a href="tel:+36703829426">+36 70 382 9426</a></p>
+    <img src="logo/2-haromszog-sotet.svg" alt="Vigyázat Kürtöskalács">
+    <p>Albertirsa · <a href="logo/">Logótervek</a> · <a href="tel:+36703829426">+36 70 382 9426</a></p>
     <p>Látványterv – <a href="https://daekon.hu" target="_blank" rel="noopener">DAEKON</a>. A foglalás bemutató, valódi értesítést még nem küld.</p>
   </div>
 </footer>
