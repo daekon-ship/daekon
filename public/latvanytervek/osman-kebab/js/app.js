@@ -197,7 +197,7 @@
     const cat = M.categories.find(c => c.id === it.cat);
     const optsHtml = it.opts.map(key => {
       const o = M.options[key], multi = key === 'extras';
-      const chip = o.verified ? '' : '<span class="chip demo">demó</span>';
+      const chip = '';
       const def = key === 'meat' ? state.meat : key === 'side' ? 'hasab' : key === 'sauce' ? 'feher' : null;
       return `<fieldset class="opt"><legend>${esc(o.label)} ${chip}</legend>${o.note ? `<p class="opt-note">${esc(o.note)}</p>` : ''}<div class="choices">${o.choices.map(c => {
         const extra = key === 'meat' && it.prices ? ` <small>${ft(it.prices[c.id])}</small>` : c.price ? ` <small>+${ft(c.price)}</small>` : '';
@@ -211,7 +211,7 @@
         <p>${esc(it.desc)} ${statusChip(it)}</p>
         ${optsHtml}
         <fieldset class="opt"><legend>Mennyiség</legend><div class="qty"><button type="button" data-q="-1" aria-label="Kevesebb">−</button><output name="qty">1</output><button type="button" data-q="1" aria-label="Több">+</button></div></fieldset>
-        <fieldset class="opt"><legend><label for="pm-note">Megjegyzés</label></legend><textarea id="pm-note" class="note-in" name="note" maxlength="160" placeholder="Pl. hagyma nélkül, extra szósszal…"></textarea></fieldset>
+        <fieldset class="opt"><legend><label for="pm-note">Megjegyzés</label></legend><textarea id="pm-note" class="note-in" name="note" maxlength="160" placeholder="Pl. hagyma nélkül…"></textarea></fieldset>
       </form>
       <div class="pm-foot"><span class="pm-total" data-pm-total></span><button class="btn btn-gold" type="button" data-pm-add>Kosárba</button></div>`;
     const form = $('form', pmCard);
@@ -235,7 +235,7 @@
   function unitPrice(l) {
     const it = M.items.find(i => i.id === l.id); const base = it.prices ? it.prices[l.meat || 'csirke'] : it.price;
     if (base == null) return null;
-    return base + (l.extras || []).reduce((s, x) => s + (M.options.extras.choices.find(c => c.id === x)?.price || 0), 0);
+    return base ;
   }
   const sig = l => [l.id, l.meat, l.side, l.sauce, (l.extras || []).slice().sort().join('+'), l.note].join('|');
   function addToCart(l) {
@@ -247,9 +247,6 @@
   function lineDetails(l) {
     const it = M.items.find(i => i.id === l.id), d = [];
     if (it.prices && l.meat) d.push(optName('meat', l.meat));
-    if (l.side) d.push('Köret: ' + optName('side', l.side) + ' (demó)');
-    if (l.sauce) d.push('Szósz: ' + optName('sauce', l.sauce) + ' (demó)');
-    if (l.extras?.length) d.push('Extra: ' + l.extras.map(x => optName('extras', x)).join(', ') + ' (demó)');
     if (l.note) d.push('Megjegyzés: ' + l.note);
     return d;
   }
@@ -277,7 +274,7 @@
     foot.innerHTML = `<div class="sum"><span>Részösszeg</span><span>${ft(sub)}</span></div>
       <div class="sum"><span>Szállítási díj</span><span>egyeztetés alatt</span></div>
       <div class="sum total"><span>Végösszeg</span><span>${ft(sub)}</span></div>
-      <p class="sum-note">${pending ? `${pending} tétel ára egyeztetés alatt, ezek nincsenek a végösszegben. ` : ''}Árak az étlapfotó alapján, demó extrákkal.</p>
+      <p class="sum-note">${pending ? `${pending} tétel ára egyeztetés alatt, ezek nincsenek a végösszegben. ` : ''}Árak az étlaptábla alapján.</p>
       <button class="btn btn-gold btn-block" type="button" data-checkout>Tovább az átvételhez</button>`;
   }
   $('#cart').addEventListener('click', e => {

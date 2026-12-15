@@ -7,7 +7,6 @@
  *           'igazolt'      – friss (2026) saját Facebook-bejegyzés említi
  *           'egyeztetendo' – korábbi forrás említi, jelenlegi elérhetősége nem igazolt
  * price:    null = ár egyeztetés alatt (a végösszegbe nem számít bele)
- * demo:     true = bemutató opció, nem igazolt éttermi kínálat
  */
 window.OSMAN_MENU = {
   priceNote: 'Árak az ügyféltől kapott étlapfotó alapján – aktualitásuk egyeztetés alatt.',
@@ -20,58 +19,44 @@ window.OSMAN_MENU = {
     { id: 'ital', name: 'Italok', illu: 'glass' }
   ],
 
-  /* Közös opciók. verified:false → a felületen „demó” jelölést kap. */
+  /* Közös opciók – csak igazolt adat. */
   options: {
     meat: {
       label: 'Hús', verified: true, source: 'étlapfotó: csirke és borjú oszlop',
       choices: [{ id: 'csirke', name: 'Csirke' }, { id: 'borju', name: 'Borjú' }]
-    },
-    side: {
-      label: 'Köret a tálhoz', verified: false,
-      note: 'A hasábburgonya a saját ételfotókon látszik, a bulgurt egy 2021-es interjú említi – a választhatóság egyeztetendő.',
-      choices: [{ id: 'hasab', name: 'Hasábburgonya' }, { id: 'bulgur', name: 'Bulgur' }]
-    },
-    sauce: {
-      label: 'Szósz', verified: false,
-      note: 'Bemutató lista – a valódi szószkínálat egyeztetendő.',
-      choices: [{ id: 'feher', name: 'Fehér szósz' }, { id: 'csipos', name: 'Csípős szósz' }, { id: 'mindketto', name: 'Mindkettő' }, { id: 'nelkul', name: 'Szósz nélkül' }]
-    },
-    extras: {
-      label: 'Extra feltét', verified: false,
-      note: 'Bemutató feltétek demóárral – a valódi feltétek és áraik egyeztetendők.',
-      choices: [{ id: 'xhus', name: 'Extra hús', price: 900 }, { id: 'xfeta', name: 'Extra feta', price: 350 }, { id: 'xhagyma', name: 'Extra lilahagyma', price: 150 }]
     }
+    /* Köret, szósz, extra feltét: az ügyféltől bekérendő, utána ide vehető fel (label, choices, price). */
   },
 
   items: [
     /* PITA */
-    { id: 'pita-sima', cat: 'pita', name: 'Pita – Sima', status: 'etlap', prices: { csirke: 2490, borju: 2690 }, opts: ['meat', 'sauce', 'extras'],
+    { id: 'pita-sima', cat: 'pita', name: 'Pita – Sima', status: 'etlap', prices: { csirke: 2490, borju: 2690 }, opts: ['meat'],
       desc: 'Az alapváltozat: friss pitában, csirke- vagy borjúhússal.' },
-    { id: 'pita-feta', cat: 'pita', name: 'Pita – Feta', status: 'etlap', prices: { csirke: 2590, borju: 2790 }, opts: ['meat', 'sauce', 'extras'],
+    { id: 'pita-feta', cat: 'pita', name: 'Pita – Feta', status: 'etlap', prices: { csirke: 2590, borju: 2790 }, opts: ['meat'],
       desc: 'Fetával kiegészített pita, csirke- vagy borjúhússal.' },
-    { id: 'pita-istanbul', cat: 'pita', name: 'Pita – Istanbul', status: 'etlap', prices: { csirke: 2790, borju: 2990 }, opts: ['meat', 'sauce', 'extras'],
+    { id: 'pita-istanbul', cat: 'pita', name: 'Pita – Istanbul', status: 'etlap', prices: { csirke: 2790, borju: 2990 }, opts: ['meat'],
       desc: 'A ház Istanbul-változata. Pontos összetétele egyeztetendő.' },
-    { id: 'pita-mix', cat: 'pita', name: 'Pita – Mix', status: 'etlap', prices: { csirke: 2590, borju: 2590 }, opts: ['meat', 'sauce', 'extras'],
+    { id: 'pita-mix', cat: 'pita', name: 'Pita – Mix', status: 'etlap', prices: { csirke: 2590, borju: 2590 }, opts: ['meat'],
       desc: 'Mix-változat egységes áron. Pontos összetétele egyeztetendő.' },
 
     /* TORTILLA / DÜRÜM */
-    { id: 'tortilla-sima', cat: 'tortilla', name: 'Tortilla – Sima', status: 'etlap', prices: { csirke: 2390, borju: 2590 }, opts: ['meat', 'sauce', 'extras'],
+    { id: 'tortilla-sima', cat: 'tortilla', name: 'Tortilla – Sima', status: 'etlap', prices: { csirke: 2390, borju: 2590 }, opts: ['meat'],
       desc: 'Tortillába tekerve, útközbe is kézbe illik.' },
-    { id: 'tortilla-feta', cat: 'tortilla', name: 'Tortilla – Feta', status: 'etlap', prices: { csirke: 2490, borju: 2690 }, opts: ['meat', 'sauce', 'extras'],
+    { id: 'tortilla-feta', cat: 'tortilla', name: 'Tortilla – Feta', status: 'etlap', prices: { csirke: 2490, borju: 2690 }, opts: ['meat'],
       desc: 'Fetás tortilla, csirke- vagy borjúhússal.' },
-    { id: 'tortilla-istanbul', cat: 'tortilla', name: 'Tortilla – Istanbul', status: 'etlap', prices: { csirke: 2690, borju: 2890 }, opts: ['meat', 'sauce', 'extras'],
+    { id: 'tortilla-istanbul', cat: 'tortilla', name: 'Tortilla – Istanbul', status: 'etlap', prices: { csirke: 2690, borju: 2890 }, opts: ['meat'],
       desc: 'A ház Istanbul-változata tortillában. Összetétele egyeztetendő.' },
-    { id: 'tortilla-mix', cat: 'tortilla', name: 'Tortilla – Mix', status: 'etlap', prices: { csirke: 2490, borju: 2490 }, opts: ['meat', 'sauce', 'extras'],
+    { id: 'tortilla-mix', cat: 'tortilla', name: 'Tortilla – Mix', status: 'etlap', prices: { csirke: 2490, borju: 2490 }, opts: ['meat'],
       desc: 'Mix-változat egységes áron. Összetétele egyeztetendő.' },
 
     /* TÁLAK */
-    { id: 'tal-sima', cat: 'tal', name: 'Tál – Sima', status: 'etlap', photo: 'tal-sotet', prices: { csirke: 3290, borju: 3690 }, opts: ['meat', 'side', 'sauce', 'extras'],
+    { id: 'tal-sima', cat: 'tal', name: 'Tál – Sima', status: 'etlap', photo: 'tal-sotet', prices: { csirke: 3290, borju: 3690 }, opts: ['meat'],
       desc: 'Egy dobozban hús, hasábburgonya, friss zöldség és szósz – ilyen tálak láthatók a saját fotóikon. Pontos összetétel egyeztetendő.' },
-    { id: 'tal-feta', cat: 'tal', name: 'Tál – Feta', status: 'etlap', photo: 'tal-terasz', prices: { csirke: 3490, borju: 3890 }, opts: ['meat', 'side', 'sauce', 'extras'],
+    { id: 'tal-feta', cat: 'tal', name: 'Tál – Feta', status: 'etlap', photo: 'tal-terasz', prices: { csirke: 3490, borju: 3890 }, opts: ['meat'],
       desc: 'A tál fetával kiegészítve.' },
-    { id: 'tal-istanbul', cat: 'tal', name: 'Tál – Istanbul', status: 'etlap', prices: { csirke: 3590, borju: 3990 }, opts: ['meat', 'side', 'sauce', 'extras'],
+    { id: 'tal-istanbul', cat: 'tal', name: 'Tál – Istanbul', status: 'etlap', prices: { csirke: 3590, borju: 3990 }, opts: ['meat'],
       desc: 'A ház Istanbul-tála. Pontos összetétele egyeztetendő.' },
-    { id: 'tal-mix', cat: 'tal', name: 'Tál – Mix', status: 'etlap', prices: { csirke: 3590, borju: 3590 }, opts: ['meat', 'side', 'sauce', 'extras'],
+    { id: 'tal-mix', cat: 'tal', name: 'Tál – Mix', status: 'etlap', prices: { csirke: 3590, borju: 3590 }, opts: ['meat'],
       desc: 'Mix-tál egységes áron. Összetétele egyeztetendő.' },
 
     /* KÖRETEK */

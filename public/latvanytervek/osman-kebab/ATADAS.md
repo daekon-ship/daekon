@@ -1,4 +1,13 @@
-# Osman Kebab – látványterv V3.0 · átadás
+# Osman Kebab – látványterv V3.1 · átadás
+
+## V3.1 (2026-12-15)
+- **Demó opciók levéve:** szósz, extra feltét (demóárakkal) és köretválasztás törölve, „demó” feliratok sehol. A termékválasztóban csak az igazolt hús (csirke/borjú), mennyiség és megjegyzés maradt. Új opció a `js/data/menu.js` `options` részébe vehető fel, ha az ügyfél megadja.
+- **Képkeretek javítva:** a nyitókép csúcsíves kerete most pontosan a kép szélén fut (azonos alakzat és pozíció), a kínálatfotó eltolt kerete helyett vékony szegély közvetlenül a képen.
+- Megmaradt (a brief kötelező eleme): a rendelés végén „Ez egy bemutató rendelés. Valódi rendelés nem kerül továbbításra.”
+- QA: 56/56 OK.
+
+---
+
 
 ## V3.0 (2026-12-15) – kompakt kör (megbízói visszajelzés: túl nagy minden, rossz betű, „AI-képek” nem kellenek)
 - **Betű:** Cormorant Garamond kivéve → **Archivo** (címek, 650–700) + Manrope (szöveg). Dőlt betű nincs.

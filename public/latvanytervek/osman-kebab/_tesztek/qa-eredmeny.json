@@ -150,9 +150,14 @@
   ""
  ],
  [
-  "ár számítás: (3690+900)*2 = 9180",
+  "ár számítás: borjú tál 3690*2 = 7380",
   true,
-  "2 DB\n9180 Ft"
+  "2 DB\n7380 Ft"
+ ],
+ [
+  "nincs demó opció / felirat",
+  true,
+  ""
  ],
  [
   "kosár darabszám 2",
@@ -160,17 +165,17 @@
   ""
  ],
  [
-  "kosár mutatja extrákat és megjegyzést",
+  "kosár mutatja húst és megjegyzést",
   true,
   ""
  ],
  [
-  "végösszeg 9 180 Ft + egyeztetendő tétel jelzés",
+  "végösszeg 7380 Ft + egyeztetendő tétel jelzés",
   true,
   ""
  ],
  [
-  "mennyiség csökkentés -> 4 590 Ft",
+  "mennyiség csökkentés -> 3690 Ft",
   true,
   ""
  ],
