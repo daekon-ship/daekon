@@ -36,46 +36,42 @@ def arc_text(f,txt,cx,cy,R,size,center_deg,track=0,fill=WHITE,bottom=False):
         pos+=a+track
     return f'<path d="{pen.getCommands()}" fill="{fill}"/>'
 uid=[0]
-def kurtos(cx,top,h,fill=INK,gap=WHITE,steam=True,spit=True,dot=False,dotfill=None,sugar=False,low=True):
-    """flat pictogram: hollow kürtős tube on a spit. top=topmost y. h=body height"""
+def kurtos(cx,top,h,fill=INK,gap=WHITE,steam=True,spit=False,dot=False,dotfill=None,sugar=False,low=True,tilt=0):
+    """flat pictogram: HOLLOW kürtőskalács tube (no spit), helical dough ribbon, open top. top=topmost y, h=tube height"""
     uid[0]+=1; u=f'k{uid[0]}'
-    w1=h*0.46; w2=h*0.54; ry=w1*0.17; r=h*0.05
-    out=''; y0=top
+    w=h*0.50; rx=w/2; ry=rx*0.36; out=''; y0=top
     if steam:
-        sh=h*0.32; sw=h*0.042
-        for dx in (-w1*0.42,0,w1*0.42):
-            x=cx+dx; yb=y0+sh
-            if dx==0: x=cx+w1*0.0; yb=y0+sh*0.78
-            out+=(f'<path d="M{x:.1f},{yb:.1f} C{x-h*.09:.1f},{yb-sh*.22:.1f} {x+h*.09:.1f},{yb-sh*.42:.1f} {x:.1f},{yb-sh*.62:.1f} '
-                  f'S{x+h*.05:.1f},{yb-sh*.9:.1f} {x+h*.02:.1f},{yb-sh:.1f}" fill="none" stroke="{fill}" stroke-width="{sw:.1f}" stroke-linecap="round"/>')
-        y0+=sh+h*0.04
-    spit_top=y0
-    if spit: y0+=h*0.14
-    b=y0+ry; e=y0+h
-    # body: top ellipse edge, tapered sides, rounded bottom corners
-    body=(f'M{cx-w1/2:.1f},{b:.1f} A{w1/2:.1f},{ry:.1f} 0 0 1 {cx+w1/2:.1f},{b:.1f} '
-          f'L{cx+w2/2:.1f},{e-r:.1f} Q{cx+w2/2:.1f},{e:.1f} {cx+w2/2-r:.1f},{e:.1f} H{cx-w2/2+r:.1f} '
-          f'Q{cx-w2/2:.1f},{e:.1f} {cx-w2/2:.1f},{e-r:.1f} Z')
-    n=5; L=e-b; st=L/n; gw=max(1.4,h*0.042)
-    stripes=''.join(f'<path d="M{cx-w2:.1f},{b+st*(i+0.62)+w2*0.42:.1f} L{cx+w2:.1f},{b+st*(i+0.62)-w2*0.42:.1f}" fill="none" stroke="{gap}" stroke-width="{gw:.1f}"/>' for i in range(-1,n+1))
-    # sugar crystals: short light ticks on each band
-    import random; random.seed(uid[0]*7)
-    crys=''.join(f'<circle cx="{cx+random.uniform(-w1*0.38,w1*0.38):.1f}" cy="{b+ry+random.uniform(0,L-ry-h*0.04):.1f}" r="{h*0.011:.1f}" fill="{gap}" opacity=".55"/>' for _ in range(int(14)))
-    pass
-    out+=f'<defs><clipPath id="{u}"><path d="{body}"/></clipPath></defs><path d="{body}" fill="{fill}"/><g clip-path="url(#{u})">{stripes}</g>'
-    # hollow opening
-    out+=f'<ellipse cx="{cx:.1f}" cy="{b:.1f}" rx="{w1/2-gw*1.6:.1f}" ry="{ry-gw*0.9:.1f}" fill="{gap}"/>'
-    if spit:
-        sw2=h*0.07
-        out+=f'<rect x="{cx-sw2/2:.1f}" y="{spit_top:.1f}" width="{sw2:.1f}" height="{b-spit_top+ry*0.2:.1f}" rx="{sw2/2:.1f}" fill="{fill}"/>'
-        if not dot and low: out+=f'<rect x="{cx-sw2/2:.1f}" y="{e-1:.1f}" width="{sw2:.1f}" height="{h*0.12:.1f}" rx="{sw2/2:.1f}" fill="{fill}"/>'; e2=e+h*0.12
-    if sugar:
-        import random; random.seed(uid[0])
-        for _ in range(8):
-            out+=f'<circle cx="{cx+random.uniform(-w2*0.8,w2*0.8):.1f}" cy="{e+h*random.uniform(0.06,0.13):.1f}" r="{h*0.017:.1f}" fill="{fill}"/>'
-    bottom=e
+        sh=h*0.30; sw=h*0.04
+        for dx,k in ((-rx*0.45,0.85),(0,1.0),(rx*0.45,0.85)):
+            x=cx+dx; yb=y0+sh; hh=sh*k
+            out+=(f'<path d="M{x:.1f},{yb:.1f} C{x-h*.08:.1f},{yb-hh*.25:.1f} {x+h*.08:.1f},{yb-hh*.45:.1f} {x:.1f},{yb-hh*.65:.1f} '
+                  f'S{x+h*.04:.1f},{yb-hh*.92:.1f} {x+h*.01:.1f},{yb-hh:.1f}" fill="none" stroke="{fill}" stroke-width="{sw:.1f}" stroke-linecap="round"/>')
+        y0+=sh+h*0.05
+    ty=y0+ry; by=y0+h-ry   # centres of top and bottom ellipses
+    body=(f'M{cx-rx:.1f},{ty:.1f} A{rx:.1f},{ry:.1f} 0 0 1 {cx+rx:.1f},{ty:.1f} L{cx+rx:.1f},{by:.1f} '
+          f'A{rx:.1f},{ry:.1f} 0 0 1 {cx-rx:.1f},{by:.1f} Z')
+    # helical seams: each turn crosses the front face sloping up to the right, curved like the cylinder
+    n=4; L=by-ty; pitch=L/n; gw=max(1.4,h*0.045); seams=''
+    for i in range(-1,n+2):
+        yl=ty+pitch*(i+0.5)+pitch*0.30; yr=yl-pitch*0.60
+        seams+=(f'<path d="M{cx-rx-2:.1f},{yl:.1f} C{cx-rx*0.55:.1f},{yl+ry*1.15:.1f} {cx+rx*0.55:.1f},{yr+ry*1.15:.1f} {cx+rx+2:.1f},{yr:.1f}" '
+                f'fill="none" stroke="{gap}" stroke-width="{gw:.1f}"/>')
+    notches=''
+    for i in range(-1,n+2):
+        yl=ty+pitch*(i+0.5)+pitch*0.30; yr=yl-pitch*0.60
+        for x,y in ((cx-rx,yl),(cx+rx,yr)):
+            if ty+ry*0.6 < y < by+ry*0.4: notches+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{gw*1.35:.1f}" fill="{gap}"/>'
+    out+=f'<defs><clipPath id="{u}"><path d="{body}"/></clipPath></defs><g>'
+    out+=f'<path d="{body}" fill="{fill}"/><g clip-path="url(#{u})">{seams}</g>{notches}'
+    # open top: rim (gap colour) + dark hole -> reads as a tube
+    rim=max(1.6,h*0.055)
+    out+=f'<ellipse cx="{cx:.1f}" cy="{ty:.1f}" rx="{rx-gw*0.4:.1f}" ry="{ry-gw*0.25:.1f}" fill="{gap}"/>'
+    out+=f'<ellipse cx="{cx:.1f}" cy="{ty+ry*0.08:.1f}" rx="{rx-gw*0.4-rim:.1f}" ry="{ry-gw*0.25-rim*0.55:.1f}" fill="{fill}"/>'
+    out+='</g>'
+    if tilt: out=out.replace('<g>',f'<g transform="rotate({tilt} {cx:.1f} {(ty+by)/2:.1f})">',1)
+    bottom=by+ry
     if dot:
-        dr=w2*0.28; out+=f'<circle cx="{cx:.1f}" cy="{e+h*0.09+dr:.1f}" r="{dr:.1f}" fill="{dotfill or fill}"/>'; bottom=e+h*0.09+2*dr
+        dr=rx*0.55; out+=f'<circle cx="{cx:.1f}" cy="{bottom+h*0.10+dr:.1f}" r="{dr:.1f}" fill="{dotfill or fill}"/>'; bottom+=h*0.10+2*dr
     return out,bottom
 def svg(w,h,body,bg=None):
     b=f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ''
@@ -91,7 +87,7 @@ def stop(n='1-stop', inv=False):
     body=f'<polygon points="{poly(c,c,296,8,math.pi/8)}" fill="{WHITE}"/>'
     body+=f'<polygon points="{poly(c,c,282,8,math.pi/8)}" fill="{RED}"/>'
     body+=f'<polygon points="{poly(c,c,264,8,math.pi/8)}" fill="none" stroke="{WHITE}" stroke-width="5"/>'
-    k,_=kurtos(c,76,146,WHITE,RED,steam=True,low=False)
+    k,_=kurtos(c,74,148,WHITE,RED,steam=True,tilt=-12)
     body+=k
     size=118; tw=adv(H900,'VIGYÁZAT!',size,1); sc=min(1,430/tw)
     body+=text(H900,'VIGYÁZAT!',c,400,size*sc,1,WHITE,'middle')
@@ -119,7 +115,7 @@ def diamond(n='3-rombusz'):
     pts=lambda r: f'{c},{cy-r} {c+r},{cy} {c},{cy+r} {c-r},{cy}'
     body=f'<polygon points="{pts(R)}" fill="{YEL}" stroke="{INK}" stroke-width="18" stroke-linejoin="round"/>'
     body+=f'<polygon points="{pts(R-34)}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
-    k,_=kurtos(c,112,170,INK,YEL,steam=True)
+    k,_=kurtos(c,108,172,INK,YEL,steam=True,tilt=-12)
     body+=k
     body+=text(H900,'VIGYÁZAT, FORRÓ!',c,580,60,1,INK,'middle')
     body+=text(M600,'KÜRTŐSKALÁCS',c,628,26,8,INK,'middle')
@@ -132,7 +128,7 @@ def barricade(n='4-kordon'):
     body+=f'<rect x="3" y="3" width="{W-6}" height="{band}" rx="13" fill="url(#st4)"/><rect x="3" y="{Hh-3-band}" width="{W-6}" height="{band}" rx="13" fill="url(#st4)"/>'
     body+=f'<rect x="3" y="{band-10}" width="{W-6}" height="10" fill="url(#st4)"/><rect x="3" y="{Hh-3-band}" width="{W-6}" height="10" fill="url(#st4)"/>'
     body+=f'<path d="M3,{band+3} H{W-3} M3,{Hh-3-band} H{W-3}" stroke="{INK}" stroke-width="4"/>'
-    k,_=kurtos(104,band+20,138,RED,WHITE,steam=True,low=False)
+    k,_=kurtos(104,band+18,140,RED,WHITE,steam=True,tilt=-12)
     body+=k
     body+=text(H900,'VIGYÁZAT!',188,212,134,1,RED)
     body+=text(M600,'KÜRTŐSKALÁCS',192,262,30,8,INK)
@@ -147,7 +143,7 @@ def roundel(n='5-kor', inv=False):
     for a in (-90,90):
         x=c+248*math.sin(math.radians(a)); y=c-248*math.cos(math.radians(a))
         body+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{WHITE}"/>'
-    k,_=kurtos(c,128,200,INK,WHITE,steam=True,sugar=False)
+    k,_=kurtos(c,124,204,INK,WHITE,steam=True,tilt=-12)
     body+=k
     save(n,svg(S,S,body))
 for f in os.listdir(OUT):

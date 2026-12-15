@@ -8,7 +8,7 @@ Megbízói kérés: először a logó; 5 nagyon jó „vigyázatos” logó, ami
   3. `3-rombusz` – sárga-fekete veszélyjelző, „VIGYÁZAT, FORRÓ!”
   4. `4-kordon` – a saját táblájuk: piros-fehér kordonszalag-sávok, kürtős a nyíl helyén
   5. `5-kor` – kerek tábla/pecsét, körbefutó felirat
-- Közös kürtős-piktogram: üreges tetejű, enyhén szűkülő henger, ferde csavarvonalak, nyárs, gőz.
+- Közös kürtős-piktogram (V3.1): **nyárs nélkül** (a nyárs + szűkülő forma gyros-nyársnak hatott – ügyfél-visszajelzés), üreges cső látható nyílással, a hengeren körbefutó ívelt spirálvarratok, recés (bevágott) körvonal a tésztacsík széleinél, −12°-os döntés (a háromszögben egyenes), gőz.
 - **Weboldal:** a büfékocsi-, krétatábla- és táblafotó lekerült (fájlok törölve); csak a hero kürtős-fotó maradt. A fejlécben ideiglenesen a 2-es (háromszög) logó van, amíg nincs döntés.
 - Az előző (V2) logók törölve.
 
