@@ -16,6 +16,12 @@
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 
+## 2/0000. V1.8 – Roland visszajelzése (2026.12.15.)
+- **Csak hívás:** a fejlécben, a nyitóképen, a kapcsolat-résznél és a mobilos alsó sávban egyetlen „Hívás” gomb van; az e-mail gombok kikerültek (az e-mail-cím az elérhetőségek között szövegként megmaradt).
+- **Tisztább felület:** az „Illusztráció” feliratok, az ügyfél-egyeztetési címkék és a jelölés-kapcsoló kikerült az oldalról. A nyitott kérdések (szolgáltatások jóváhagyása, cégadatok ellenőrzése) továbbra is ebben az átadóban, a 7. pontban szerepelnek – ezeket a véglegesítés előtt az ügyféllel le kell zárni.
+- **Szövegek:** természetesebb, személyesebb hang a Fogpótlások, Munkamódszer és Együttműködés részben (konkrét lépések, „hívjon fel”, „végig velem beszél”).
+- **Új fotók (Unsplash License, ellenőrizve):** fogsoron dolgozó kéz – Adrian Sulyok – unsplash.com/photos/6dvjlBU3pQQ (a gipszmodelles kép helyett) · marógép – Alexander Pütter – unsplash.com/photos/WRv6Rl_nUes (a jelmondat-sávban, a homályos polírozós kép helyett). A szerzők a láblécben „Fotók: Unsplash” alatt szerepelnek.
+
 ## 2/000. V1.7 – prémium vizuális finomítás (a `fotos/` változaton, ugyanazon a címen)
 Roland kérése: „teljes vizuális javítás prémiumabb hatás érdekében”.
 - **Jelmondat-sáv:** a „A minőség nem feltűnik, működik!” (az ügyfél saját szlogenje a fekete táskáról) önálló, teljes szélességű fotós sávot kapott sötét átmenettel, mértéktartó serif betűvel (max. 3rem).

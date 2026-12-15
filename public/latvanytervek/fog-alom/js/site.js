@@ -20,8 +20,8 @@
 
   /* Jelölések kapcsoló (ügyfél-egyeztetési címkék) */
   var jk = d.getElementById('jelKapcsolo');
-  function jelAllapot() { var ki = root.classList.contains('jel-ki'); jk.setAttribute('aria-pressed', String(!ki)); jk.querySelector('span').textContent = ki ? 'ki' : 'be'; }
-  jk.addEventListener('click', function () {
+  function jelAllapot() { if (!jk) return; var ki = root.classList.contains('jel-ki'); jk.setAttribute('aria-pressed', String(!ki)); jk.querySelector('span').textContent = ki ? 'ki' : 'be'; }
+  if (jk) jk.addEventListener('click', function () {
     root.classList.toggle('jel-ki');
     try { localStorage.setItem('fa-jel', root.classList.contains('jel-ki') ? 'ki' : 'be'); } catch (e) {}
     jelAllapot();

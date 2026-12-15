@@ -26,8 +26,8 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/crimson-pro-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=19">
-<link rel="stylesheet" href="../css/fotos.css?v=19">
+<link rel="stylesheet" href="../css/site.css?v=20">
+<link rel="stylesheet" href="../css/fotos.css?v=20">
 <link rel="preconnect" href="https://images.unsplash.com">
 <script src="../js/early.js"></script>
 <!-- Strukturált adat: Organization (NEM Dentist / MedicalClinic / LocalBusiness) – a labor nem fogad pácienst.
@@ -59,8 +59,7 @@
 
 <div class="demo" role="note">
   <div class="wrap demo__in">
-    <p><b>Látványterv V1.7 – fotós változat</b><span class="demo__long"> · <a href="../">rajzos változat</a> · keresők elől rejtve</span></p>
-    <button type="button" class="demo__btn" id="jelKapcsolo" aria-pressed="true">Egyeztetési jelölések: <span>be</span></button>
+    <p><b>Látványterv V1.8</b><span class="demo__long"> · <a href="../">rajzos változat</a> · keresők elől rejtve</span></p>
   </div>
 </div>
 
@@ -76,7 +75,7 @@
         <li><a href="#teleszkopos">Teleszkópos</a></li>
         <li><a href="#munkamodszer">Munkamódszer</a></li>
       </ul>
-      <a class="btn btn--line nav__cta" href="#kapcsolat">Együttműködés</a>
+      <a class="btn btn--line nav__cta nav__tel" href="tel:+36302660604"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4A2 2 0 0 1 18.6 19C10.5 18.6 5.4 13.5 5 5.4a2 2 0 0 1 1.6-1.9Z"/></svg>+36 30 266 0604</a>
     </nav>
     <button class="menu" id="menuGomb" type="button" aria-expanded="false" aria-controls="nav"><span class="menu__txt">Menü</span><span class="menu__bars" aria-hidden="true"></span></button>
   </div>
@@ -94,12 +93,11 @@
       <p class="hero__sub" data-rv>Modern fogtechnikai laboratórium Gyulán, fogorvosokkal és fogászati rendelőkkel együttműködve.</p>
       <div class="hero__cta" data-rv>
         <a class="btn btn--solid btn--nyil" href="#fogpotlasok">Fogtechnikai megoldások <span aria-hidden="true">→</span></a>
-        <a class="btn btn--line" href="#kapcsolat">Szakmai kapcsolatfelvétel</a>
+        <a class="btn btn--line" href="tel:+36302660604">Hívás: +36 30 266 0604</a>
       </div>
     </div>
     <figure class="hero__foto">
       <img src="https://images.unsplash.com/photo-1609918438269-9a4c5f8fe3a4?auto=format&fit=crop&q=74&w=1200" srcset="https://images.unsplash.com/photo-1609918438269-9a4c5f8fe3a4?auto=format&fit=crop&q=74&w=640 640w, https://images.unsplash.com/photo-1609918438269-9a4c5f8fe3a4?auto=format&fit=crop&q=74&w=1000 1000w, https://images.unsplash.com/photo-1609918438269-9a4c5f8fe3a4?auto=format&fit=crop&q=74&w=1400 1400w, https://images.unsplash.com/photo-1609918438269-9a4c5f8fe3a4?auto=format&fit=crop&q=74&w=2000 2000w" sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="1067" alt="Fogkorona implantátumon, sötét fogmodellben" fetchpriority="high" decoding="async">
-      <figcaption>Illusztráció</figcaption>
     </figure>
   </div>
   <div class="wrap">
@@ -116,7 +114,6 @@
   <div class="wrap rolam__grid">
     <figure class="kep kep--allo" data-kep>
       <img src="https://images.unsplash.com/photo-1675516161546-1894798c71de?auto=format&fit=crop&q=74&w=1200" srcset="https://images.unsplash.com/photo-1675516161546-1894798c71de?auto=format&fit=crop&q=74&w=640 640w, https://images.unsplash.com/photo-1675516161546-1894798c71de?auto=format&fit=crop&q=74&w=1000 1000w, https://images.unsplash.com/photo-1675516161546-1894798c71de?auto=format&fit=crop&q=74&w=1400 1400w, https://images.unsplash.com/photo-1675516161546-1894798c71de?auto=format&fit=crop&q=74&w=2000 2000w" sizes="(max-width: 760px) 100vw, 38vw" width="1000" height="1500" alt="Fogtechnikus csipesszel és ecsettel kerámiát rétegez egy koronára" loading="lazy" decoding="async">
-      <figcaption>Illusztráció</figcaption>
     </figure>
     <div class="rolam__txt">
       <p class="cimke" data-rv>Rólam</p>
@@ -137,7 +134,7 @@
     <div class="fej">
       <p class="cimke" data-rv>Fogtechnikai megoldások</p>
       <h2 id="potlas-cim" data-rv>Fogpótlások, érthetően.</h2>
-      <p class="fej__lead" data-rv>Rövid áttekintés kollégáknak – és azoknak a pácienseknek is, akiket a fogorvosuk ide irányít tájékozódni. A kezelési tervet mindig a fogorvos állítja össze; a fogpótlást az ő megrendelése alapján készítem el.</p>
+      <p class="fej__lead" data-rv>Röviden arról, milyen munkákat készítek. A kezelési tervet mindig a fogorvos állítja össze – én az ő megrendelése alapján dolgozom, és ha kell, közben vele egyeztetek.</p>
     </div>
 
     <div class="potlas__ui">
@@ -178,7 +175,6 @@
             <h3>Fogkoronák</h3>
             <p><b>Mi ez?</b> A korona a sérült vagy erősen megviselt fog teljes látható részét fedi és pótolja. Visszaadja a fog formáját, rágófelszínét és megjelenését.</p>
             <p><b>Hogyan készül?</b> A fogorvos előkészíti (lecsiszolja) a fogat és lenyomatot vesz; erre tervezem meg és készítem el a koronát, a szomszédos fogakhoz és a harapáshoz igazítva.</p>
-            <p class="statusz"><span class="jel">ügyfél-jóváhagyásra vár</span></p>
           </div>
         </article>
 
@@ -202,7 +198,6 @@
             <h3>Fogászati hidak</h3>
             <p><b>Mi ez?</b> A híd egy vagy több hiányzó fogat pótol: a hiány két oldalán álló fogakra (vagy implantátumokra) támaszkodik, a köztes tag pedig a hiányzó fog helyére kerül.</p>
             <p><b>Mire figyelek?</b> Rögzített pótlás, a páciens nem veszi ki. Tervezésénél a terhelés elosztása, a tisztíthatóság és a természetes megjelenés egyformán fontos.</p>
-            <p class="statusz"><span class="jel">ügyfél-jóváhagyásra vár</span></p>
           </div>
         </article>
 
@@ -224,7 +219,6 @@
             <h3>Teleszkópos fogpótlások</h3>
             <p><b>Mi ez?</b> Kettős koronás, kombinált fogpótlás: a megmaradt fogakra belső (primer) korona kerül, erre pontosan ráillik a kivehető pótlásba épített külső (szekunder) korona.</p>
             <p><b>Miért különleges?</b> Stabilan tart, mégis kivehető, így jól tisztítható. Minden az illesztés pontosságán múlik. <a class="szoveglink" href="#teleszkopos">Részletesen lent →</a></p>
-            <p class="statusz"><span class="jel jel--ok">az ügyfél által említett szolgáltatás</span></p>
           </div>
         </article>
 
@@ -248,7 +242,6 @@
             <h3>Implantátumra készülő fogpótlások</h3>
             <p><b>Mi ez?</b> Korona, híd vagy kivehető pótlás, amely nem a saját fogon, hanem az implantátumhoz kapcsolódó felépítményen rögzül.</p>
             <p><b>Hogyan készül?</b> A tervezés mindig a fogorvos, illetve a szájsebész által meghatározott implantátumpozícióhoz és -rendszerhez igazodik.</p>
-            <p class="statusz"><span class="jel">ügyfél-jóváhagyásra vár · rendszerek, felépítmények</span></p>
           </div>
         </article>
 
@@ -270,7 +263,6 @@
             <h3>Kivehető fogpótlások</h3>
             <p><b>Mi ez?</b> Részleges vagy teljes fogpótlás, amelyet viselője maga vesz ki és helyez vissza. Akkor jó választás, ha rögzített megoldás nem lehetséges vagy nem indokolt.</p>
             <p><b>Mire figyelek?</b> A kényelmes viselet és a stabil illeszkedés a pontos lenyomaton és a gondos tervezésen múlik.</p>
-            <p class="statusz"><span class="jel">ügyfél-jóváhagyásra vár</span></p>
           </div>
         </article>
 
@@ -290,7 +282,6 @@
             <h3>Digitális fogtechnikai tervezés</h3>
             <p><b>Mi ez?</b> A fogpótlás formáját számítógépen tervezem meg, mielőtt elkészülne: a fog alakját, a csatlakozást és a harapáshoz való viszonyt.</p>
             <p><b>Mit ad a fogorvosnak?</b> A digitális terv pontosan dokumentálható, egyeztethető, és szükség esetén még elkészítés előtt módosítható.</p>
-            <p class="statusz"><span class="jel jel--ok">ügyfél megerősítette · szoftver nincs megnevezve</span></p>
           </div>
         </article>
       </div>
@@ -309,7 +300,6 @@
       </div>
       <figure class="kep kep--tele" data-kep>
         <img src="https://images.unsplash.com/photo-1468493858157-0da44aaf1d13?auto=format&fit=crop&q=74&w=1200" srcset="https://images.unsplash.com/photo-1468493858157-0da44aaf1d13?auto=format&fit=crop&q=74&w=640 640w, https://images.unsplash.com/photo-1468493858157-0da44aaf1d13?auto=format&fit=crop&q=74&w=1000 1000w, https://images.unsplash.com/photo-1468493858157-0da44aaf1d13?auto=format&fit=crop&q=74&w=1400 1400w, https://images.unsplash.com/photo-1468493858157-0da44aaf1d13?auto=format&fit=crop&q=74&w=2000 2000w" sizes="(max-width: 860px) 100vw, 44vw" width="1500" height="1000" alt="Kivehető fogpótlás egy kézben" loading="lazy" decoding="async">
-        <figcaption>Illusztráció</figcaption>
       </figure>
     </div>
 
@@ -359,7 +349,7 @@
         <li>Stabil, biztos tartás</li>
         <li>Kivehető, könnyen tisztítható</li>
       </ul>
-      <p class="tele__megj" data-rv>Az ábrák illusztrációk, nem saját munkáról készültek. <span class="jel jel--ok">az ügyfél által említett szolgáltatás</span></p>
+      
     </div>
   </div>
 </section>
@@ -371,34 +361,30 @@
       <div class="mod__txt">
         <p class="cimke" data-rv>Munkamódszer</p>
         <h2 id="mod-cim" data-rv>Digitális pontosság, személyes figyelem.</h2>
-        <p data-rv>Minden munkám digitális munkafolyamatban készül, a tervezéstől a kidolgozásig. A digitális eszközök nem helyettesítik a szakmai figyelmet – abban segítenek, hogy minden lépés pontos és követhető legyen.</p>
+        <p data-rv>Minden munkám digitálisan készül, a tervezéstől a kidolgozásig. A számítógép pontosságot ad – a figyelmet, a türelmet és a végső simításokat viszont nem lehet rábízni. Azt én teszem hozzá.</p>
         <ol class="ut" aria-label="Egy munka útja">
-          <li data-rv><b>Lenyomat a fogorvostól</b><span>A fogorvos előkészíti a fogat, lenyomatot vesz, és leadja a megrendelést.</span></li>
-          <li data-rv><b>Digitális tervezés</b><span>A pótlás formáját számítógépen tervezem meg.</span></li>
-          <li data-rv><b>Egyeztetés</b><span>Ha kérdés merül fel, a kezelőorvossal egyeztetek, mielőtt továbblépnék.</span></li>
-          <li data-rv><b>Elkészítés és kidolgozás</b><span>A terv alapján elkészül, majd gondos kézi kidolgozást kap.</span></li>
-          <li data-rv><b>Átadás a fogorvosnak</b><span>Az elkészült munka a kezelőorvoshoz kerül.</span></li>
+          <li data-rv><b>Megrendelés</b><span>A fogorvos előkészíti a fogat, lenyomatot vesz, és elküldi a megrendelést.</span></li>
+          <li data-rv><b>Digitális tervezés</b><span>Számítógépen megtervezem a pótlás formáját, a harapáshoz és a szomszédos fogakhoz igazítva.</span></li>
+          <li data-rv><b>Egyeztetés</b><span>Ha bármi kérdéses, előbb felhívom a kezelőorvost – csak utána megyek tovább.</span></li>
+          <li data-rv><b>Elkészítés</b><span>A terv alapján elkészül a pótlás, a végső formát és felületet kézzel adom meg.</span></li>
+          <li data-rv><b>Átadás</b><span>A kész munka visszakerül a fogorvoshoz, behelyezésre készen.</span></li>
         </ol>
       </div>
       <div class="mod__kepek2">
         <figure class="kep kep--nagy" data-kep>
           <img src="https://images.unsplash.com/photo-1660300110556-fa3ccf6f4eb1?auto=format&fit=crop&q=74&w=1200" srcset="https://images.unsplash.com/photo-1660300110556-fa3ccf6f4eb1?auto=format&fit=crop&q=74&w=640 640w, https://images.unsplash.com/photo-1660300110556-fa3ccf6f4eb1?auto=format&fit=crop&q=74&w=1000 1000w, https://images.unsplash.com/photo-1660300110556-fa3ccf6f4eb1?auto=format&fit=crop&q=74&w=1400 1400w, https://images.unsplash.com/photo-1660300110556-fa3ccf6f4eb1?auto=format&fit=crop&q=74&w=2000 2000w" sizes="(max-width: 900px) 100vw, 46vw" width="1600" height="1063" alt="Kerámia fogpótlások gipszmodellen" loading="lazy" decoding="async">
-          <figcaption>Illusztráció</figcaption>
         </figure>
         <figure class="kep kep--kicsi" data-kep>
-          <img src="https://images.unsplash.com/photo-1612736777093-461fb48101d7?auto=format&fit=crop&q=74&w=1200" srcset="https://images.unsplash.com/photo-1612736777093-461fb48101d7?auto=format&fit=crop&q=74&w=640 640w, https://images.unsplash.com/photo-1612736777093-461fb48101d7?auto=format&fit=crop&q=74&w=1000 1000w, https://images.unsplash.com/photo-1612736777093-461fb48101d7?auto=format&fit=crop&q=74&w=1400 1400w, https://images.unsplash.com/photo-1612736777093-461fb48101d7?auto=format&fit=crop&q=74&w=2000 2000w" sizes="(max-width: 900px) 50vw, 20vw" width="1000" height="1500" alt="Gipszből készült fogmodell egy kézben" loading="lazy" decoding="async">
-          <figcaption>Illusztráció</figcaption>
+          <img src="https://images.unsplash.com/photo-1776406987595-ba14f3510c07?auto=format&fit=crop&q=74&w=1200" srcset="https://images.unsplash.com/photo-1776406987595-ba14f3510c07?auto=format&fit=crop&q=74&w=640 640w, https://images.unsplash.com/photo-1776406987595-ba14f3510c07?auto=format&fit=crop&q=74&w=1000 1000w, https://images.unsplash.com/photo-1776406987595-ba14f3510c07?auto=format&fit=crop&q=74&w=1400 1400w, https://images.unsplash.com/photo-1776406987595-ba14f3510c07?auto=format&fit=crop&q=74&w=2000 2000w" sizes="(max-width: 900px) 50vw, 20vw" width="1000" height="1500" alt="Fogtechnikus csipesszel dolgozik egy fogsoron" loading="lazy" decoding="async">
         </figure>
         <figure class="kep kep--kicsi" data-kep>
           <img src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&q=74&w=1200" srcset="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&q=74&w=640 640w, https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&q=74&w=1000 1000w, https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&q=74&w=1400 1400w, https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&q=74&w=2000 2000w" sizes="(max-width: 900px) 50vw, 20vw" width="1000" height="1500" alt="Implantátum és korona kesztyűs kézben" loading="lazy" decoding="async">
-          <figcaption>Illusztráció</figcaption>
         </figure>
-        <p class="mod__megj"><span class="jel">illusztrációs fotók (Unsplash) – a labor saját fotóira cserélendők</span></p>
       </div>
     </div>
 
     <div class="fejlodes" data-rv>
-      <p>A labor fejlesztésébe folyamatosan fektetek: új eszközökbe és új eljárásokba. A partnereim tudják, hogy szinte hetente hozok valami újat a munkába.</p>
+      <p>Folyamatosan fejlesztem a labort – új eszközökkel és új eljárásokkal. Amit Németországban tanulok, azt hazahozom, és beépítem a mindennapi munkába.</p>
     </div>
 
 
@@ -408,8 +394,7 @@
 <!-- JELMONDAT-SÁV: teljes szélességű fotó (korona polírozása), sötét áttűnéssel -->
 <section class="sav" aria-label="Jelmondat">
   <figure class="sav__kep" data-kep>
-    <img src="https://images.unsplash.com/photo-1590424693420-634a0b0b782c?auto=format&fit=crop&q=74&w=1200" srcset="https://images.unsplash.com/photo-1590424693420-634a0b0b782c?auto=format&fit=crop&q=74&w=640 640w, https://images.unsplash.com/photo-1590424693420-634a0b0b782c?auto=format&fit=crop&q=74&w=1000 1000w, https://images.unsplash.com/photo-1590424693420-634a0b0b782c?auto=format&fit=crop&q=74&w=1400 1400w, https://images.unsplash.com/photo-1590424693420-634a0b0b782c?auto=format&fit=crop&q=74&w=2000 2000w" sizes="100vw" width="1600" height="1063" alt="Kesztyűs kéz polírozza a koronát a laborban" loading="lazy" decoding="async">
-    <figcaption>Illusztráció</figcaption>
+    <img src="https://images.unsplash.com/photo-1555085575-47bd89db1be4?auto=format&fit=crop&q=74&w=1200" srcset="https://images.unsplash.com/photo-1555085575-47bd89db1be4?auto=format&fit=crop&q=74&w=640 640w, https://images.unsplash.com/photo-1555085575-47bd89db1be4?auto=format&fit=crop&q=74&w=1000 1000w, https://images.unsplash.com/photo-1555085575-47bd89db1be4?auto=format&fit=crop&q=74&w=1400 1400w, https://images.unsplash.com/photo-1555085575-47bd89db1be4?auto=format&fit=crop&q=74&w=2000 2000w" sizes="100vw" width="1600" height="1063" alt="Fogtechnikai marógép munka közben" loading="lazy" decoding="async">
   </figure>
   <div class="wrap sav__txt">
     <blockquote data-rv><p>A minőség nem feltűnik, <b>működik!</b></p></blockquote>
@@ -426,17 +411,16 @@
     <div class="kapcs__txt">
       <p class="cimke" data-rv>Szakmai kapcsolatfelvétel</p>
       <h2 id="kapcs-cim" data-rv>Együttműködés fogorvosoknak és rendelőknek.</h2>
-      <p data-rv>Ha megbízható, digitálisan dolgozó fogtechnikai partnert keres, keressen bizalommal. Egy rövid beszélgetésben átbeszéljük, milyen munkákban dolgozhatnánk együtt, és hogyan jutnak el hozzám a megrendelések.</p>
+      <p data-rv>Ha megbízható, digitálisan dolgozó fogtechnikust keres, hívjon fel. Pár perc alatt átbeszéljük, milyen munkákban tudok segíteni, és hogyan jut el hozzám a megrendelés.</p>
       <ul class="kapcs__mit" data-rv>
-        <li>Személyes bemutatkozás – telefonon vagy a rendelőben</li>
-        <li>A megrendelés és az átadás menetének egyeztetése</li>
-        <li>Közvetlen kapcsolat velem a munka minden szakaszában</li>
+        <li>Bemutatkozás telefonon, vagy személyesen a rendelőben</li>
+        <li>Megbeszéljük, hogyan érkezik a munka, és hogyan kapja vissza</li>
+        <li>Végig velem beszél – nincs közvetítő, nincs ügyintéző</li>
       </ul>
       <div class="kapcs__gombok" data-rv>
-        <a class="btn btn--solid" href="tel:+36302660604">Hívás: +36 30 266 0604</a>
-        <a class="btn btn--line" href="mailto:fogalomkft@gmail.com?subject=Szakmai%20egy%C3%BCttm%C5%B1k%C3%B6d%C3%A9s">E-mail küldése</a>
+        <a class="btn btn--solid btn--nagy" href="tel:+36302660604">Hívás: +36 30 266 0604</a>
       </div>
-      <p class="kapcs__paciens" data-rv>Pácienseket közvetlenül nem fogadok – fogpótlással kapcsolatban kérem, forduljon fogorvosához. <span class="jel">egyeztetendő: rendelői látogatás, átadás módja</span></p>
+      <p class="kapcs__paciens" data-rv>Pácienseket nem fogadok – fogpótlással kapcsolatban kérem, keresse fogorvosát.</p>
     </div>
     <div class="kapcs__adat" data-rv>
       <h3>Elérhetőség</h3>
@@ -445,11 +429,10 @@
         <div><dt>E-mail</dt><dd><a href="mailto:fogalomkft@gmail.com">fogalomkft@gmail.com</a></dd></div>
         <div><dt>Cégnév</dt><dd>FOG-ALOM Kft.</dd></div>
         <div><dt>Ügyvezető</dt><dd>Hámori Tamás</dd></div>
-        <div><dt>Székhely</dt><dd>5700 Gyula, Cinka Panna utca 35.<small>Cégszékhely, nem ügyfélfogadási hely.</small></dd></div>
+        <div><dt>Székhely</dt><dd>5700 Gyula, Cinka Panna utca 35.<small>Cégszékhely, ügyfélfogadás nincs.</small></dd></div>
         <div><dt>Adószám</dt><dd>32967625-1-04</dd></div>
         <div><dt>Cégjegyzékszám</dt><dd>04-09-018011</dd></div>
       </dl>
-      <p><span class="jel">nyilvános cégadatbázis alapján – ügyféllel ellenőrizendő</span></p>
     </div>
   </div>
 </section>
@@ -468,19 +451,18 @@
       <li><a href="../adatvedelem.html">Adatvédelmi tájékoztató</a></li>
       <li><a href="../logo.html">Arculati változatok</a></li>
     </ul>
-    <p class="lab__copy">© 2026 FOG-ALOM Kft. · Látványterv: DAEKON · Illusztrációs fotók: Unsplash – Bogdan Condr, Quang Tri Nguyen, Ozkan Guner, Peter Kasprzyk, Elena Mozhvilo, Amr Taha, Katarzyna Zygnerska (Unsplash License)</p>
+    <p class="lab__copy">© 2026 FOG-ALOM Kft. · Látványterv: DAEKON · Fotók: Unsplash – Bogdan Condr, Quang Tri Nguyen, Ozkan Guner, Peter Kasprzyk, Adrian Sulyok, Alexander Pütter, Katarzyna Zygnerska</p>
   </div>
 </footer>
 
 <div class="mobilsav" id="mobilsav" aria-label="Gyors kapcsolatfelvétel">
-  <a href="tel:+36302660604">Hívás</a>
-  <a href="mailto:fogalomkft@gmail.com?subject=Szakmai%20egy%C3%BCttm%C5%B1k%C3%B6d%C3%A9s">E-mail</a>
+  <a href="tel:+36302660604">Hívás: +36 30 266 0604</a>
 </div>
 
 <script src="../js/config.js"></script>
 <script src="../js/site.js"></script>
 <script src="../js/vendor/motion-11.18.2.min.js" defer></script>
 <script src="../js/motion.js" defer></script>
-<script src="../js/fotos.js?v=19" defer></script>
+<script src="../js/fotos.js?v=20" defer></script>
 </body>
 </html>
