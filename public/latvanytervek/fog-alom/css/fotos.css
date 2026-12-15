@@ -85,7 +85,7 @@ html.motion-done [data-kep]{clip-path:none}
 
 /* Rólam: eltolt hajszálkeret a fotó mögött */
 .rolam .kep--allo{overflow:visible;background:none}
-.rolam .kep--allo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(16,17,20,.18);z-index:-1}
+.rolam .kep--allo::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid rgba(16,17,20,.38);z-index:-1}
 .rolam .kep--allo img{position:relative}
 @media (hover:hover){.rolam .kep--allo:hover img{transform:none}}
 .rolam .kep--allo::after{border-color:rgba(16,17,20,.06)}
