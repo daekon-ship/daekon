@@ -1,0 +1,51 @@
+/* Fog-alom – V1.6 fotós változat (a site.css-re épül).
+   Illusztrációs fotók: Unsplash License (szabad, kereskedelmi célra is; nem a labor saját munkái).
+   Egyszerűbb, kompaktabb elrendezés. */
+:root{--sec:clamp(52px,6vw,92px)}
+
+/* Nyitókép: teljes magasságú fotó jobbra, a szöveg felé sötétedő átmenettel */
+.hero--foto{padding:0;background:var(--ink)}
+.hero--foto .hero__grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:min(620px,calc(100svh - 104px));padding:clamp(36px,5vw,72px) 0 clamp(20px,3vw,32px)}
+.hero__foto{position:absolute;top:0;right:0;bottom:0;width:58%;margin:0;z-index:0}
+.hero__foto img{width:100%;height:100%;object-fit:cover;object-position:58% 55%}
+.hero__foto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(16,17,20,.82) 22%,rgba(16,17,20,.15) 60%,rgba(16,17,20,0) 100%),linear-gradient(0deg,var(--ink) 0%,rgba(16,17,20,0) 28%);z-index:1}
+.hero__foto figcaption,.kep figcaption{position:absolute;right:12px;bottom:10px;z-index:2;font:italic 400 .8rem/1 var(--serif);color:rgba(245,245,243,.78);letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.hero--foto .wrap:last-child{position:relative;z-index:2}
+.hero--foto .hero__tenyek{margin-top:0}
+.hero--foto .hero__tenyek li{padding-bottom:20px}
+@media (max-width:900px){
+  .hero--foto .hero__grid{grid-template-columns:1fr;min-height:0;padding-top:0}
+  .hero__foto{position:relative;width:auto;height:auto;margin:0 calc(var(--pad) * -1) 6px;aspect-ratio:16/11}
+  .hero__foto::before{background:linear-gradient(0deg,var(--ink) 0%,rgba(16,17,20,.2) 45%,rgba(16,17,20,0) 70%)}
+  .hero--foto .hero__txt{margin-top:-18px}
+  .hero--foto h1{margin-top:0}
+}
+
+/* Fotókeretek */
+.kep{position:relative;margin:0;overflow:hidden;background:#1A1B1F}
+.kep img{display:block;width:100%;height:100%;object-fit:cover}
+.kep--allo{aspect-ratio:4/5}
+.kep--allo img{object-position:50% 30%}
+
+/* Rólam: fotó + kis portréhely az aláírásnál */
+.rolam .rolam__grid{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);align-items:center}
+.alairas2{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line-l)}
+.alairas2 p{margin:0;font-family:var(--serif);font-size:1.3rem;line-height:1.2;color:var(--ink)}
+.alairas2 p span{display:block;font-family:var(--sans);font-size:.84rem;color:var(--mute-l);margin-top:4px}
+.portre-kis{flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,#E4E5E2,#D3D5D2);border:1px solid var(--line-l);display:flex;align-items:center;justify-content:center;font-size:.66rem;color:var(--mute-l);text-align:center;line-height:1.1}
+@media (max-width:760px){.rolam .rolam__grid{grid-template-columns:1fr}.kep--allo{aspect-ratio:16/11}}
+
+/* Munkamódszer: egy nagy és két kisebb fotó */
+.mod__kepek2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;position:sticky;top:92px}
+.kep--nagy{grid-column:1/-1;aspect-ratio:3/2}
+.kep--kicsi{aspect-ratio:4/5}
+.kep--kicsi img{object-position:50% 40%}
+.mod__kepek2 .mod__megj{grid-column:1/-1;margin:4px 0 0}
+@media (max-width:900px){.mod__kepek2{position:static}}
+
+/* Kompaktabb fogpótlás- és teleszkópos rész ebben a változatban */
+.potlas .fej{margin-bottom:24px}
+.tele__fej{margin-bottom:28px}
+.hero--foto .hero__grid{position:static}
+.hero--foto .hero__txt{position:relative;z-index:2}
+@media (max-width:900px){.hero__foto{order:-1}}
