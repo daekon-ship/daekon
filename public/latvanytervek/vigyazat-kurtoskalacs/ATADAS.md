@@ -8,7 +8,8 @@ Megbízói kérés: először a logó; 5 nagyon jó „vigyázatos” logó, ami
   3. `3-rombusz` – sárga-fekete veszélyjelző, „VIGYÁZAT, FORRÓ!”
   4. `4-kordon` – a saját táblájuk: piros-fehér kordonszalag-sávok, kürtős a nyíl helyén
   5. `5-kor` – kerek tábla/pecsét, körbefutó felirat
-- Közös kürtős-piktogram (V3.1): **nyárs nélkül** (a nyárs + szűkülő forma gyros-nyársnak hatott – ügyfél-visszajelzés), üreges cső látható nyílással, a hengeren körbefutó ívelt spirálvarratok, recés (bevágott) körvonal a tésztacsík széleinél, −12°-os döntés (a háromszögben egyenes), gőz.
+- **V3.2:** az egyszínű piktogram (V3.1) csavarnak/szerszámnak hatott, előtte (V3.0) gyrosnyársnak – ügyfél-visszajelzés. Helyette **színes étel-illusztráció** (`_forras/kicon.py`): aranybarna csavart tészta világos és sötét spirálsávval, cukorkristályok, üreges teteje sötét belsővel, alul fehér papírszalvéta piros csíkkal, vékony gőz; −10° döntés (háromszögben egyenes, szalvéta nélkül, mint a „!” szára).
+- (Elvetett) közös kürtős-piktogram (V3.1): **nyárs nélkül** (a nyárs + szűkülő forma gyros-nyársnak hatott – ügyfél-visszajelzés), üreges cső látható nyílással, a hengeren körbefutó ívelt spirálvarratok, recés (bevágott) körvonal a tésztacsík széleinél, −12°-os döntés (a háromszögben egyenes), gőz.
 - **Weboldal:** a büfékocsi-, krétatábla- és táblafotó lekerült (fájlok törölve); csak a hero kürtős-fotó maradt. A fejlécben ideiglenesen a 2-es (háromszög) logó van, amíg nincs döntés.
 - Az előző (V2) logók törölve.
 

@@ -2,7 +2,9 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.varLib import instancer
-import os, math
+import os, math, sys
+sys.path.insert(0,'/home/claude/scripts')
+from kicon import kurtos_food
 D='/home/claude/daekon/public/latvanytervek/vigyazat-kurtoskalacs/'
 OUT=D+'logo/'
 SRC=D+'fonts/archivo-var.woff'
@@ -87,7 +89,7 @@ def stop(n='1-stop', inv=False):
     body=f'<polygon points="{poly(c,c,296,8,math.pi/8)}" fill="{WHITE}"/>'
     body+=f'<polygon points="{poly(c,c,282,8,math.pi/8)}" fill="{RED}"/>'
     body+=f'<polygon points="{poly(c,c,264,8,math.pi/8)}" fill="none" stroke="{WHITE}" stroke-width="5"/>'
-    k,_=kurtos(c,74,148,WHITE,RED,steam=True,tilt=-12)
+    k,_=kurtos_food(c,58,180,tilt=-10,steam=WHITE,uid='st')
     body+=k
     size=118; tw=adv(H900,'VIGYÁZAT!',size,1); sc=min(1,430/tw)
     body+=text(H900,'VIGYÁZAT!',c,400,size*sc,1,WHITE,'middle')
@@ -99,7 +101,7 @@ def tri_icon(cx,top,size,border=RED):
     pts=f'{cx},{top} {cx+size/2},{y0} {cx-size/2},{y0}'
     sw=size*0.085
     out=f'<polygon points="{pts}" fill="{WHITE}" stroke="{border}" stroke-width="{sw:.1f}" stroke-linejoin="round"/>'
-    k,_=kurtos(cx,top+h*0.27,h*0.40,INK,WHITE,steam=False,spit=True,dot=True,dotfill=INK)
+    k,_=kurtos_food(cx,top+h*0.30,h*0.40,steam=None,sleeve=False,uid=f'tr{int(size)}',dot=INK)
     return out+k, y0+sw/2
 def triangle(n='2-haromszog', inv=False):
     W,Hh=900,300
@@ -115,7 +117,7 @@ def diamond(n='3-rombusz'):
     pts=lambda r: f'{c},{cy-r} {c+r},{cy} {c},{cy+r} {c-r},{cy}'
     body=f'<polygon points="{pts(R)}" fill="{YEL}" stroke="{INK}" stroke-width="18" stroke-linejoin="round"/>'
     body+=f'<polygon points="{pts(R-34)}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
-    k,_=kurtos(c,108,172,INK,YEL,steam=True,tilt=-12)
+    k,_=kurtos_food(c,80,196,tilt=-10,steam=INK,uid='rb')
     body+=k
     body+=text(H900,'VIGYÁZAT, FORRÓ!',c,580,60,1,INK,'middle')
     body+=text(M600,'KÜRTŐSKALÁCS',c,628,26,8,INK,'middle')
@@ -128,7 +130,7 @@ def barricade(n='4-kordon'):
     body+=f'<rect x="3" y="3" width="{W-6}" height="{band}" rx="13" fill="url(#st4)"/><rect x="3" y="{Hh-3-band}" width="{W-6}" height="{band}" rx="13" fill="url(#st4)"/>'
     body+=f'<rect x="3" y="{band-10}" width="{W-6}" height="10" fill="url(#st4)"/><rect x="3" y="{Hh-3-band}" width="{W-6}" height="10" fill="url(#st4)"/>'
     body+=f'<path d="M3,{band+3} H{W-3} M3,{Hh-3-band} H{W-3}" stroke="{INK}" stroke-width="4"/>'
-    k,_=kurtos(104,band+18,140,RED,WHITE,steam=True,tilt=-12)
+    k,_=kurtos_food(104,band+14,150,tilt=-10,steam=INK,uid='ko')
     body+=k
     body+=text(H900,'VIGYÁZAT!',188,212,134,1,RED)
     body+=text(M600,'KÜRTŐSKALÁCS',192,262,30,8,INK)
@@ -143,7 +145,7 @@ def roundel(n='5-kor', inv=False):
     for a in (-90,90):
         x=c+248*math.sin(math.radians(a)); y=c-248*math.cos(math.radians(a))
         body+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{WHITE}"/>'
-    k,_=kurtos(c,124,204,INK,WHITE,steam=True,tilt=-12)
+    k,_=kurtos_food(c,104,236,tilt=-10,steam=INK,uid='kr')
     body+=k
     save(n,svg(S,S,body))
 for f in os.listdir(OUT):
