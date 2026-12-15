@@ -2,7 +2,7 @@
 
 **Ügyfél:** FOG-ALOM Kft. (márkanév: **Fog-alom**) – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** **V1.5** – kompaktabb, új címbetű, körbe lapozható fogpótlás-választó (2026.12.15.) · nincs élesítve, nincs domain vásárolva
+**Állapot:** **V1.5** (rajzos) + **V1.6 fotós változat**: https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ · – kompaktabb, új címbetű, körbe lapozható fogpótlás-választó (2026.12.15.) · nincs élesítve, nincs domain vásárolva
 **Belső anyagok:** `belso/latvanytervek/fog-alom/` – élesítési csomag (`eles/`), képernyőképek, logó- és vektorgenerátor (`_forras/`)
 
 > **Hozzáférés:** az előnézet GitHub Pagesen fut, **nincs jelszavas védelme** – a link birtokában bárki megnyithatja. Csak a keresők elől van elrejtve (`noindex, nofollow, noarchive`, nincs sitemap). Valódi hozzáférés-védelem a DAEKON VPS-en, izolált beállításként adható – csak Roland jóváhagyásával.
@@ -15,6 +15,21 @@
 - **Jelmondat:** „A minőség nem feltűnik, **működik!**” – Munkamódszer szekció vége, lábléc, OG-kép, JSON-LD `slogan`.
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
+
+## 2/00. V1.6 – fotós, egyszerűbb, kompaktabb változat (külön címen: `fotos/`)
+Roland kérésére szabadon felhasználható fotókkal. A rajzos V1.5 változatlanul megmaradt összehasonlításra.
+- **Szerkezet:** nyitókép teljes magasságú fotóval · Rólam fotóval és kis portréhellyel · Fogpótlások (körbe lapozható, ábrák) · Teleszkópos · Munkamódszer három fotóval · Együttműködés. A Németország-szekció kimaradt (a bemutatkozás és a tényezősor tartalmazza) → rövidebb oldal.
+- **Fotók – mind „Free to use under the Unsplash License” (2026.12.15-én a fotó oldalán ellenőrizve; Unsplash+ prémium kép nincs köztük):**
+  | Hol | Fotó | Szerző | Unsplash-oldal |
+  |---|---|---|---|
+  | Nyitókép | korona implantátumon, sötét modellben | Bogdan Condr | unsplash.com/photos/q1KLbswF70Y |
+  | Rólam | kerámiarétegezés csipesszel | Quang Tri Nguyen | unsplash.com/photos/c4Do2U4W2nM |
+  | Munkamódszer | korona polírozása | Elena Mozhvilo | unsplash.com/photos/YzyvxfzddzA |
+  | Munkamódszer | gipszmodell kézben | Amr Taha | unsplash.com/photos/FMcKJXPQtY0 |
+  | Munkamódszer | implantátum + korona | Katarzyna Zygnerska | unsplash.com/photos/eHwRLpfHSKY |
+- **Jogi megjegyzés:** az Unsplash License ingyenes, kereskedelmi célra is szabad felhasználást ad, forrásmegjelölés nélkül is (mi mégis feltüntetjük a láblécben). Nem engedi a képek önálló, változatlan eladását. Modell- vagy tulajdonosi hozzájárulást az Unsplash nem garantál – ezért **arcot mutató képet nem választottam**. A képek mindenhol „Illusztráció” jelölést kapnak, és nem a labor saját munkáiként szerepelnek (a megbízás tiltja a stockfotó saját munkaként való feltüntetését).
+- **Tárolás:** az előnézetben az `images.unsplash.com` CDN-ről töltődnek be (méretre szabott `srcset`, a CSP csak ezt a külső képforrást engedi). **Élesítéskor** letöltjük és a saját tárhelyre tesszük őket WebP-ben; ekkor a külső kérés megszűnik.
+- **Ellenőrzés:** valódi Chrome-ban (Claude in Chrome) asztali és 390 px-es nézetben – minden kép betölt, nincs vízszintes túlcsordulás; a mobilos nyitókép margóhibáját javítottam. Oldalhossz asztalin ~5 300 px (V1.5: ~5 950 px).
 
 ## 2/0. V1.5 (Roland visszajelzése: választó körbe lapozható legyen, kisebb betű, jobb betűtípus, kompaktabb, jobban követni az ügyfélkéréseket)
 1. **Fogpótlás-választó:** vízszintes fülsor rövid nevekkel (Koronák, Hidak, Teleszkópos, Implantátumos, Kivehető, Digitális tervezés) + **← → nyilak, amelyek körbe lapoznak** (az utolsó után az első jön); mobilon a rajzon **húzással** is lapozható; a kiválasztott fül automatikusan középre gördül, az oldal nem ugrik. Billentyűzettel is körbe megy.
