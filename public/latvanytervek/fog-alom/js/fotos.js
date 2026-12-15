@@ -7,7 +7,8 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-kep]'), function (el) {
     el.style.clipPath = 'inset(0 0 100% 0)';
     M.inView(el, function () {
-      M.animate(el, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'] }, { duration: 1.1, ease: [0.65, 0, 0.35, 1] });
+      M.animate(el, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'] }, { duration: 1.1, ease: [0.65, 0, 0.35, 1] })
+        .then(function () { el.style.clipPath = 'none'; });
     }, { margin: '0px 0px -12% 0px' });
   });
 })();

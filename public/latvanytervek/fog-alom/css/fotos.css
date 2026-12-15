@@ -87,6 +87,7 @@ html.motion-done [data-kep]{clip-path:none}
 .rolam .kep--allo{overflow:visible;background:none}
 .rolam .kep--allo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(16,17,20,.18);z-index:-1}
 .rolam .kep--allo img{position:relative}
+@media (hover:hover){.rolam .kep--allo:hover img{transform:none}}
 .rolam .kep--allo::after{border-color:rgba(16,17,20,.06)}
 @media (max-width:760px){.rolam .kep--allo::before{inset:12px -10px -12px 10px}}
 
