@@ -51,13 +51,13 @@
   $$('[data-baklava]').forEach(el => el.innerHTML = illu('baklava', el.dataset.baklava));
 
   const PHOTOS = {
-    'tal-sotet': { w: 3840, h: 3821, ws: [640, 960, 1440, 1920, 2560, 3840], alt: 'Gyrostál hússal, hasábburgonyával és zöldségekkel' },
-    'tal-terasz': { w: 3840, h: 5120, ws: [640, 960, 1440, 1920, 2560, 3840], alt: 'Gyrostál a péceli teraszon' }
+    'tal-sotet': { w: 1242, h: 1236, ws: [480, 800, 1242], alt: 'Gyrostál hússal, hasábburgonyával és zöldségekkel' },
+    'tal-terasz': { w: 1080, h: 1440, ws: [480, 800, 1080], alt: 'Gyrostál a péceli teraszon' }
   };
   const pic = (k, sizes = '(max-width:760px) 100vw, 640px', lazy = true) => {
     const p = PHOTOS[k];
     const set = ext => p.ws.map(w => `img/${k}-${w}.${ext} ${w}w`).join(', ');
-    return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="img/${k}-1440.jpg" width="${p.w}" height="${p.h}" alt="${p.alt}" ${lazy ? 'loading="lazy" decoding="async"' : ''}></picture>`;
+    return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="img/${k}-800.jpg" width="${p.w}" height="${p.h}" alt="${p.alt}" ${lazy ? 'loading="lazy" decoding="async"' : ''}></picture>`;
   };
 
   /* ---------- Fejléc, navigáció ---------- */
@@ -328,12 +328,9 @@
 
   /* ---------- Galéria lightbox ---------- */
   const LB = [
-    { src: 'img/tal-sotet-2560.webp', alt: 'Gyrostál', cap: 'Gyrostál – az Osman saját fotója' },
-    { src: 'img/reszlet-hus-1920.webp', alt: 'Hús és szósz közelről', cap: 'Részlet: hús és szósz – az Osman saját fotójából' },
-    { src: 'img/reszlet-hasab-1920.webp', alt: 'Hasábburgonya közelről', cap: 'Részlet: hasábburgonya – az Osman saját fotójából' },
-    { src: 'img/tal-terasz-2560.webp', alt: 'Tál a teraszon', cap: 'Terasz – az Osman saját fotója' },
-    { src: 'img/reszlet-zoldseg-1920.webp', alt: 'Friss zöldség közelről', cap: 'Részlet: friss zöldség – az Osman saját fotójából' },
-    { src: 'img/etlap-2560.webp', alt: 'Az Osman Kebab étlaptáblája', cap: 'Étlaptábla – az ügyféltől kapott fotó' }
+    { src: 'img/tal-sotet-1242.webp', alt: 'Gyrostál', cap: 'Gyrostál – az Osman saját fotója' },
+    { src: 'img/tal-terasz-1080.webp', alt: 'Tál a teraszon', cap: 'Terasz – az Osman saját fotója' },
+    { src: 'img/etlap-1242.webp', alt: 'Az Osman Kebab étlaptáblája', cap: 'Étlaptábla – az ügyféltől kapott fotó' }
   ];
   const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
   let li = 0;
@@ -360,11 +357,10 @@
     // 1) a boltív felfelé „kinyílik” a fotóra (a kép nagy része azonnal látszik → jó LCP)  2) a szöveg lépcsőzetesen beúszik  3) a nyárs aranyvonala lefut
     animate(pictureEl, { clipPath: ['inset(18% 0 0 0)', 'inset(0% 0 0 0)'] }, { duration: .9, easing: [.5, 0, .2, 1] });
     animate(hero, { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] }, { delay: stagger(.09, { start: .25 }), duration: .7, easing: [.2, .7, .2, 1] });
-    animate($('[data-hero-img] img'), { transform: ['scale(1.07)', 'scale(1)'] }, { duration: 2.4, easing: [.2, .7, .2, 1] });
     // fotósáv: lassú parallaxis a görgetéssel (csak transform, nincs scroll-hijacking)
     const band = $('[data-parallax]');
     if (band && Motion.scroll) Motion.scroll(animate(band, { transform: ['translateY(-6%)', 'translateY(6%)'] }, { easing: 'linear' }), { target: band.parentElement, offset: ['start end', 'end start'] });
-    $$('.sec-h, .sweet-copy, .tray, .about-copy, .timeline li, .g, .rev-head, .rev-scores, .rev-themes, .deliv-grid > *, .con-grid > *, .band-copy').forEach(e => e.setAttribute('data-reveal', ''));
+    $$('.sec-h, .sweet-copy, .tray, .about-copy, .timeline li, .g, .rev-head, .rev-scores, .rev-themes, .deliv-grid > *, .con-grid > *').forEach(e => e.setAttribute('data-reveal', ''));
     reveal();
   }
 

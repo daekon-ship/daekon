@@ -1,4 +1,15 @@
-# Osman Kebab – látványterv V2.0 · átadás
+# Osman Kebab – látványterv V3.0 · átadás
+
+## V3.0 (2026-12-15) – kompakt kör (megbízói visszajelzés: túl nagy minden, rossz betű, „AI-képek” nem kellenek)
+- **Betű:** Cormorant Garamond kivéve → **Archivo** (címek, 650–700) + Manrope (szöveg). Dőlt betű nincs.
+- **Méretek:** H1 max 42 px, H2 max 30 px, alapszöveg 15 px; szekciótávolság 44–72 px; nyitókép nem teljes képernyős; az oldal 9 900 px-ről ~6 350 px-re rövidült (1440 px-en).
+- **Képek:** a felskálázott / „javított” 4K-s képek, részletkivágások és a fotósáv **törölve**. Csak a 3 eredeti saját fotó, módosítás nélkül (csak átméretezés, max. eredeti méret: 1242 / 1080 px).
+- Galéria: 3 eredeti kép egy sorban. Mobilon az érintési felületek ≥ 44 px maradtak.
+- QA: 55/55 OK. Mérés (mobil lassú 4G + 4× CPU): LCP ≈ 1,9 s, CLS 0.
+
+---
+
+# V2.0 (felülírva a V3-mal)
 
 ## V2.0 (2026-12-15) – prémium kör + 4K képek
 - **4K képek:** a 3 saját fotó helyben, Real-ESRGAN (realesr-general-x4v3) modellel 4×-esre nagyítva, majd finom javítás (helyi kontraszt, élénkség, élesítés): `_forras/sr.py`, `_forras/media4k.py`. Változatok 640–3840 px, AVIF + WebP + JPG, `srcset`-tel – telefonon nem tölt 4K-t. **A felskálázás nem pótolja az eredeti nagy felbontású fájlt**: ha az üzlet megadja az eredeti fotókat, azokra cserélendők.
