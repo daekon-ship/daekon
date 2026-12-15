@@ -1,4 +1,17 @@
-# Osman Kebab – látványterv V1.0 · átadás
+# Osman Kebab – látványterv V2.0 · átadás
+
+## V2.0 (2026-12-15) – prémium kör + 4K képek
+- **4K képek:** a 3 saját fotó helyben, Real-ESRGAN (realesr-general-x4v3) modellel 4×-esre nagyítva, majd finom javítás (helyi kontraszt, élénkség, élesítés): `_forras/sr.py`, `_forras/media4k.py`. Változatok 640–3840 px, AVIF + WebP + JPG, `srcset`-tel – telefonon nem tölt 4K-t. **A felskálázás nem pótolja az eredeti nagy felbontású fájlt**: ha az üzlet megadja az eredeti fotókat, azokra cserélendők.
+- **Új részletképek ugyanazokból a fotókból:** hús és szósz, hasábburgonya, friss zöldség, és egy teljes szélességű fotósáv a húsról. Nincs új, idegen vagy generált kép.
+- **Nyitókép:** teljes magasságú, filmszerű; nagy csúcsíves fotó a jobb oldalon, lassú „ken burns” közelítés, tények 2×2-es rácsban.
+- **Kínálat:** rajzos dobozok helyett nagy saját fotó + számozott, szerkesztőségi „index” lista (tál, pita, dürüm, baklava).
+- **Étlap:** illusztrációs csempék helyett számozott kategóriafejek. **Galéria:** csak valódi képek (6), üres fotóhelyek kivéve.
+- Finom filmszemcse, vékonyabb címbetű (Cormorant 500), parallaxis fotósáv (Motion scroll, csak transform).
+- QA újra: 55/55 OK (320–1920 px). Mérés: mobil lassú 4G + 4× CPU: LCP ≈ 1,8 s, CLS 0; asztali LCP ≈ 0,26 s.
+
+---
+
+# V1.0 átadás
 
 **Mappa:** `public/latvanytervek/osman-kebab/` · **Tervezett cím:** https://daekon-ship.github.io/daekon/latvanytervek/osman-kebab/ (**még nincs publikálva – jóváhagyásra vár**)
 **Logókoncepciók:** `logo/index.html` (5 irány, PNG-k: `logo/png/`, SVG-k: `logo/`)

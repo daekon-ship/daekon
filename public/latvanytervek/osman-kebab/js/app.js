@@ -51,13 +51,13 @@
   $$('[data-baklava]').forEach(el => el.innerHTML = illu('baklava', el.dataset.baklava));
 
   const PHOTOS = {
-    'tal-sotet': { w: 1242, h: 1236, alt: 'Gyrostál hússal, hasábburgonyával és zöldségekkel' },
-    'tal-terasz': { w: 1080, h: 1440, alt: 'Gyrostál a péceli teraszon' }
+    'tal-sotet': { w: 3840, h: 3821, ws: [640, 960, 1440, 1920, 2560, 3840], alt: 'Gyrostál hússal, hasábburgonyával és zöldségekkel' },
+    'tal-terasz': { w: 3840, h: 5120, ws: [640, 960, 1440, 1920, 2560, 3840], alt: 'Gyrostál a péceli teraszon' }
   };
-  const pic = (k, sizes = '(max-width:760px) 100vw, 300px', lazy = true) => {
-    const p = PHOTOS[k], ws = k === 'tal-sotet' ? [480, 800, 1242] : [480, 800, 1080];
-    const set = ext => ws.map(w => `img/${k}-${w}.${ext} ${w}w`).join(', ');
-    return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="img/${k}-800.jpg" width="${p.w}" height="${p.h}" alt="${p.alt}" ${lazy ? 'loading="lazy" decoding="async"' : ''}></picture>`;
+  const pic = (k, sizes = '(max-width:760px) 100vw, 640px', lazy = true) => {
+    const p = PHOTOS[k];
+    const set = ext => p.ws.map(w => `img/${k}-${w}.${ext} ${w}w`).join(', ');
+    return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="img/${k}-1440.jpg" width="${p.w}" height="${p.h}" alt="${p.alt}" ${lazy ? 'loading="lazy" decoding="async"' : ''}></picture>`;
   };
 
   /* ---------- Fejléc, navigáció ---------- */
@@ -131,7 +131,7 @@
     const html = M.categories.filter(c => state.cat === 'all' || state.cat === c.id).map(c => {
       const items = M.items.filter(i => i.cat === c.id && (!q || norm(i.name + ' ' + i.desc + ' ' + c.name).includes(q)));
       if (q && !items.length) return '';
-      const art = c.photo ? pic(c.photo, '(max-width:980px) 104px, 280px') : illu(c.illu);
+      const num = String(M.categories.indexOf(c) + 1).padStart(2, '0');
       const rows = items.length ? items.map(it => {
         const p = priceOf(it, state.meat);
         return `<li class="mrow"><button class="mrow-name" type="button" data-open="${it.id}">${esc(it.name)}</button>
@@ -140,7 +140,7 @@
           <button class="mrow-add" type="button" data-open="${it.id}" aria-label="${esc(it.name)} – testreszabás és kosárba"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></button></li>`;
       }).join('') : `<li class="empty">${c.id === 'ital' ? 'Az italkínálatot még egyeztetjük – addig helyben vagy telefonon érdeklődj.' : 'Nincs találat.'}</li>`;
       const sub = c.id === 'ital' ? 'Egyeztetés alatt' : c.id === 'koret' ? 'Elérhetőség egyeztetendő' : c.id === 'desszert' ? 'Ár egyeztetés alatt' : 'Csirke vagy borjú';
-      return `<section class="mcat" data-reveal><div class="mcat-side"><div class="mcat-art">${art}</div><div><h3>${esc(c.name)}</h3><p>${sub}</p></div></div><ul class="mrows">${rows}</ul></section>`;
+      return `<section class="mcat" data-reveal><div class="mcat-side"><div><span class="mcat-n">${num}</span><h3>${esc(c.name)}</h3><p>${sub}</p></div></div><ul class="mrows">${rows}</ul></section>`;
     }).join('');
     listEl.innerHTML = html || `<p class="empty">Nincs találat erre: „${esc(state.q)}”. Próbáld így: tál, feta, baklava.</p>`;
     reveal(listEl);
@@ -328,9 +328,12 @@
 
   /* ---------- Galéria lightbox ---------- */
   const LB = [
-    { src: 'img/tal-sotet-1242.webp', alt: 'Gyrostál közelről', cap: 'Elkészült ételek – az Osman saját fotója' },
-    { src: 'img/tal-terasz-1080.webp', alt: 'Gyrostál a teraszon', cap: 'Terasz – az Osman saját fotója' },
-    { src: 'img/etlap-1242.webp', alt: 'Az Osman Kebab étlaptáblája', cap: 'Étlaptábla – az ügyféltől kapott fotó' }
+    { src: 'img/tal-sotet-2560.webp', alt: 'Gyrostál', cap: 'Gyrostál – az Osman saját fotója' },
+    { src: 'img/reszlet-hus-1920.webp', alt: 'Hús és szósz közelről', cap: 'Részlet: hús és szósz – az Osman saját fotójából' },
+    { src: 'img/reszlet-hasab-1920.webp', alt: 'Hasábburgonya közelről', cap: 'Részlet: hasábburgonya – az Osman saját fotójából' },
+    { src: 'img/tal-terasz-2560.webp', alt: 'Tál a teraszon', cap: 'Terasz – az Osman saját fotója' },
+    { src: 'img/reszlet-zoldseg-1920.webp', alt: 'Friss zöldség közelről', cap: 'Részlet: friss zöldség – az Osman saját fotójából' },
+    { src: 'img/etlap-2560.webp', alt: 'Az Osman Kebab étlaptáblája', cap: 'Étlaptábla – az ügyféltől kapott fotó' }
   ];
   const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
   let li = 0;
@@ -357,8 +360,11 @@
     // 1) a boltív felfelé „kinyílik” a fotóra (a kép nagy része azonnal látszik → jó LCP)  2) a szöveg lépcsőzetesen beúszik  3) a nyárs aranyvonala lefut
     animate(pictureEl, { clipPath: ['inset(18% 0 0 0)', 'inset(0% 0 0 0)'] }, { duration: .9, easing: [.5, 0, .2, 1] });
     animate(hero, { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] }, { delay: stagger(.09, { start: .25 }), duration: .7, easing: [.2, .7, .2, 1] });
-    animate('.spit', { transform: ['scaleY(0)', 'scaleY(1)'] }, { delay: .9, duration: .8 });
-    $$('.sec-h, .fe, .sweet-copy, .sweet-trio li, .about-copy, .timeline li, .g, .rev-head, .rev-scores, .rev-themes, .deliv-grid > *, .con-grid > *').forEach(e => e.setAttribute('data-reveal', ''));
+    animate($('[data-hero-img] img'), { transform: ['scale(1.07)', 'scale(1)'] }, { duration: 2.4, easing: [.2, .7, .2, 1] });
+    // fotósáv: lassú parallaxis a görgetéssel (csak transform, nincs scroll-hijacking)
+    const band = $('[data-parallax]');
+    if (band && Motion.scroll) Motion.scroll(animate(band, { transform: ['translateY(-6%)', 'translateY(6%)'] }, { easing: 'linear' }), { target: band.parentElement, offset: ['start end', 'end start'] });
+    $$('.sec-h, .sweet-copy, .tray, .about-copy, .timeline li, .g, .rev-head, .rev-scores, .rev-themes, .deliv-grid > *, .con-grid > *, .band-copy').forEach(e => e.setAttribute('data-reveal', ''));
     reveal();
   }
 
