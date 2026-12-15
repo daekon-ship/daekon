@@ -1,4 +1,18 @@
-# Vigyázat Kürtöskalács – látványterv V1.0 · átadás
+# Vigyázat Kürtöskalács – látványterv V2.0 · átadás
+
+## V2.0 (2026-12-15) – teljes újrakezdés
+Megbízói visszajelzés a V1-re: „nagyon AI az egész”, rossz a betűtípus, rossz az irány, sokkal jobb logó kell. Ezért V1-ből semmi nem maradt:
+- **Rajzolt illusztrációk törölve.** Helyettük a Facebook-oldal 3 valódi fotója (kürtősök a piacon, büfékocsi a táblával, a piros tábla), a böngészőben megnyitva, eredeti felbontásból (1456–1100 px széles kivágások), átméretezve, egyéb módosítás nélkül. A büfékocsi fotón az autók rendszáma elmosva. A krétatábla külön kivágás ugyanarról a fotóról.
+- **Betű:** Young Serif + Hanken Grotesk helyett egyetlen család: **Archivo** (változó, keskeny 80% címekhez, 100% szöveghez). H1 max 44 px, H2 max 34 px.
+- **Irány: „A tábla”** – a saját piros-fehér táblájuk színei (#C8161D, fehér, krétatábla-fekete), szögletes gombok, kordonszalag-csík (animált) a szekcióhatárokon. Krém/karamell paletta, lekerekített kártyák, ikonsorok, „4 lépés” blokk, alkalmak-rács törölve.
+- **Rövidebb oldal:** Hero (fotó + szöveg + következő piacnap) → A kocsi (teljes szélességű fotó + adatdoboz) → Ízek (krétatábla + lista) → Rendezvényre (naptár + kérőpanel + tulajdonosi demó) → Kapcsolat (tábla fotó) → lábléc.
+- **Ízek a krétatábláról:** vaníliás, fahéjas, kakaós, kókuszos, színes cukros, diós; „Vegán termék – tej-, tojás- és laktózmentes”. A kocsin: kürtőskalács, hideg ital, kávé, tea (Segafredo). Ár: a pult mögötti papíron van egy ár, de olvashatatlan/bizonytalan → nem írtuk ki.
+- **Logó: 3 új irány** (`logo/`): A) a tábla letisztítva, B) kordonszalag, C) kürtős-felkiáltójel (ez van a weboldalon). Mind Archivo, görbékké alakítva, SVG + 2400 px PNG. Generátor: `_forras/logo.py`.
+- Motion: hero fotó függönyszerű feltárása + lassú zoom, büfékocsi fotó parallax, ízlista lépcsőzetes beúszás, folyamatsor felvillanása, naptár lapozás, tulajdonosi panel; `prefers-reduced-motion` alatt minden kikapcsol.
+- QA: 360–1920 px, nincs vízszintes görgetés, nincs konzolhiba; foglalási folyamat automatikusan végigtesztelve (asztali + mobil).
+
+---
+## Korábbi: V1.0 (elvetve)
 
 Élő: https://daekon-ship.github.io/daekon/latvanytervek/vigyazat-kurtoskalacs/ · Logó: `logo/` (https://daekon-ship.github.io/daekon/latvanytervek/vigyazat-kurtoskalacs/logo/)
 

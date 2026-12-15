@@ -22,35 +22,45 @@ const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 const burger = $('.burger'), mnav = $('#mnav');
 const setMenu = open => { mnav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : '';
-  if (open) { $('.mnav__close').focus(); if (canMove) M.animate($$('#mnav nav a'), {opacity:[0,1], y:[14,0]}, {delay:M.stagger(.05), duration:.4}); } else burger.focus(); };
+  if (open) { $('.mnav__x').focus(); if (canMove) M.animate($$('#mnav nav a'), {opacity:[0,1], y:[14,0]}, {delay:M.stagger(.05), duration:.4}); } else burger.focus(); };
 burger.addEventListener('click', () => setMenu(true));
-$('.mnav__close').addEventListener('click', () => setMenu(false));
+$('.mnav__x').addEventListener('click', () => setMenu(false));
 $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 const navLinks = $$('.hdr__nav a');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#'+e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-['kurtos','izek','hol','foglalas','kapcsolat'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+['kocsi','izek','foglalas','kapcsolat'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 /* ---------- motion: hero + reveals ---------- */
 if (canMove) {
   M.animate($$('[data-hero]'), {opacity:[0,1], y:[16,0]}, {delay:M.stagger(.08, {startDelay:.1}), duration:.7, ease:[.22,1,.36,1]});
-  const art = $('.hero__art svg');
-  if (art) M.animate(art, {opacity:[0,1], scale:[.96,1]}, {duration:.9, ease:[.22,1,.36,1]});
+  const ph = $('.hero__photo img');
+  if (ph) { M.animate('.hero__photo', {clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']}, {duration:1, ease:[.7,0,.2,1]}); M.animate(ph, {scale:[1.12,1]}, {duration:1.6, ease:[.22,1,.36,1]}); }
   M.inView('[data-rv]', el => { M.animate(el, {opacity:1, y:0}, {duration:.7, ease:[.22,1,.36,1]}); }, {amount:.15});
-  /* hero: art drifts slower than page while scrolling out (transform only) */
-  if (art) M.scroll(M.animate(art, {y:[0,60]}, {ease:'linear'}), {target:$('.hero'), offset:['start start','end start']});
-  /* flow bars fill one after another as the section enters */
-  const bars = $$('.flow__bar');
-  M.inView('#flow', () => { M.animate(bars, {scaleX:[0,1]}, {delay:M.stagger(.35), duration:.6, ease:'easeOut'}); }, {amount:.4});
-} else {
-  $$('.flow__bar').forEach(b => b.style.transform = 'scaleX(1)');
+  /* parallax on the two big photos (transform only) */
+  const kimg = $('.kocsi__img img');
+  if (kimg) M.scroll(M.animate(kimg, {y:['-6%','6%'], scale:[1.12,1.12]}, {ease:'linear'}), {target:$('.kocsi__img'), offset:['start end','end start']});
+  const lis = $$('.izek__list li');
+  M.inView('.izek__list', () => { M.animate(lis, {opacity:[0,1], x:[-12,0]}, {delay:M.stagger(.07), duration:.45}); }, {amount:.3});
+  /* flow line: steps light up one after another */
+  M.inView('.flowline', () => { M.animate($$('.flowline span'), {opacity:[.25,1]}, {delay:M.stagger(.35), duration:.5}); }, {amount:.6});
 }
+
+/* next market day (keddenként) */
+(function(){
+  const t = new Date(); t.setHours(0,0,0,0);
+  const d = new Date(t); const add = (2 - d.getDay() + 7) % 7; d.setDate(d.getDate() + add);
+  $('#nextDay').textContent = d.getDate();
+  $('#nextMon').textContent = MON_S[d.getMonth()];
+  $('#nextTitle').textContent = add === 0 ? 'Ma piacnap van' : (add === 1 ? 'Holnap piacnap' : 'Legközelebb a piacon');
+  $('#nextText').textContent = `${DAYS[d.getDay()]}, Albertirsa. A heti ajánlatot a Facebookon írjuk ki.`;
+})();
 
 /* ---------- mobile sticky bar: hide over booking form, contact & when typing ---------- */
 const mbar = $('#mbar'), heroCtas = $('.hero__ctas');
 const hideZones = new Set();
 const updBar = () => { const pastHero = heroCtas.getBoundingClientRect().bottom < 0; mbar.classList.toggle('is-hidden', !pastHero || hideZones.size > 0); };
 const mio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? hideZones.add(e.target) : hideZones.delete(e.target)); updBar(); }, {threshold:0});
-[$('#bookPanel'), $('.contact__card'), $('.ftr')].forEach(el => el && mio.observe(el));
+[$('#bookPanel'), $('.contact__ctas'), $('.ftr')].forEach(el => el && mio.observe(el));
 addEventListener('scroll', updBar, {passive:true}); updBar();
 
 /* ---------- data (demo, localStorage) ---------- */
@@ -116,9 +126,9 @@ const TYPES = ['Lagzi, eljegyzés','Céges nap','Falunap, fesztivál','Születé
 let form = {type:'', call:'Bármikor'};
 function emptyPanel(){
   panel.innerHTML = `<div class="form__empty">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="10" fill="#EFE3D0"/><rect x="8" y="12" width="48" height="12" rx="6" fill="#C42B26"/><rect x="18" y="6" width="5" height="12" rx="2.5" fill="#2B1A12"/><rect x="41" y="6" width="5" height="12" rx="2.5" fill="#2B1A12"/><circle cx="24" cy="36" r="3" fill="#C98A3D"/><circle cx="34" cy="36" r="3" fill="#C98A3D"/><circle cx="44" cy="36" r="3" fill="#2B1A12"/><circle cx="24" cy="46" r="3" fill="#C98A3D"/></svg>
-    <h3>Először válassz egy napot</h3>
-    <p>Kattints egy szabad napra a naptárban. A sárga napokon már folyik egyeztetés – ilyenkor is kérhetsz, de lehet, hogy mást ajánlunk.</p>
+    <p class="kicker">1. lépés</p>
+    <h3>Válassz egy napot a naptárban</h3>
+    <p>A sárga napokon már folyik egyeztetés – ilyenkor is kérhetsz, de lehet, hogy mást ajánlunk. A pöttyös keddeken napközben a piacon vagyunk.</p>
     <p class="note"><svg><use href="#i-phone"/></svg><span>Sürgős? Hívj: <a href="tel:+36703829426">+36 70 382 9426</a></span></p></div>`;
 }
 function renderForm(){
@@ -184,10 +194,10 @@ function done(day, r){
     </div>
     <div class="done__actions">
       <button class="btn btn--red btn--sm" type="button" id="seeOwner"><svg><use href="#i-phone"/></svg>Nézd meg, mit lát a tulajdonos</button>
-      <button class="btn btn--ghost btn--sm" type="button" id="newReq">Másik nap</button>
+      <button class="btn btn--line btn--sm" type="button" id="newReq">Másik nap</button>
     </div>
     <p class="note"><svg><use href="#i-info"/></svg><span>Bemutató: valódi SMS/e-mail most nem megy ki, minden adat csak a te böngésződben marad.</span></p></div>`;
-  if (canMove) M.animate('.done__ic', {scale:[.4,1], opacity:[0,1]}, {type:'spring', bounce:.45, duration:.6});
+  if (canMove) M.animate('.done__ic', {scale:[.5,1], opacity:[0,1]}, {type:'spring', bounce:.35, duration:.6});
   $('#seeOwner').addEventListener('click', openOwner);
   $('#newReq').addEventListener('click', () => { selected = null; renderCal(); emptyPanel(); });
 }
@@ -204,16 +214,16 @@ function renderOwner(fresh){
   const now = new Date();
   $('#phTime').textContent = `${now.getHours()}:${pad(now.getMinutes())}`;
   $('#phDate').textContent = `${DAYS[now.getDay()]}, ${MONTHS[now.getMonth()]} ${now.getDate()}.`;
-  $('#phNotifs').innerHTML = pend.slice(0,3).map(r => `<div class="notif"><div class="notif__h"><img src="logo/vigyazat-jel-piros.svg" alt="">SMS · Vigyázat oldal<span>${r.mine?'most':'3 órája'}</span></div><b>Új rendezvénykérés: ${esc(fmtLong(r.date).split(',')[0])}</b><p>${esc(r.type)}, ${esc(r.place)}, ${esc(r.guests)}. ${esc(r.name)} – hívd: ${esc(r.phone)}</p></div>`).join('') || '<div class="notif"><b>Nincs új kérés</b><p>Küldj egyet a naptárból, és itt megjelenik.</p></div>';
+  $('#phNotifs').innerHTML = pend.slice(0,3).map(r => `<div class="notif"><div class="notif__h"><img src="logo/ikon-piros.svg" alt="">SMS · Vigyázat oldal<span>${r.mine?'most':'3 órája'}</span></div><b>Új rendezvénykérés: ${esc(fmtLong(r.date).split(',')[0])}</b><p>${esc(r.type)}, ${esc(r.place)}, ${esc(r.guests)}. ${esc(r.name)} – hívd: ${esc(r.phone)}</p></div>`).join('') || '<div class="notif"><b>Nincs új kérés</b><p>Küldj egyet a naptárból, és itt megjelenik.</p></div>';
   $('#reqList').innerHTML = list.map(r => {
-    const st = r.status === 'pending' ? '<span class="tag" style="background:var(--wait-soft);color:#7A4E10">Egyeztetés alatt</span>' : r.status === 'booked' ? '<span class="tag tag--ok">Foglalt</span>' : '<span class="tag">Elutasítva</span>';
-    const minta = r.minta ? '<span class="tag tag--minta">Minta</span>' : (r.mine ? '<span class="tag tag--terv">A te kérésed</span>' : '');
+    const st = r.status === 'pending' ? '<span class="st st--pend">Egyeztetés alatt</span>' : r.status === 'booked' ? '<span class="st st--ok">Foglalt</span>' : '<span class="st st--no">Elutasítva</span>';
+    const minta = r.minta ? '<span class="st st--minta">Minta</span>' : (r.mine ? '<span class="st st--mine">A te kérésed</span>' : '');
     const tel = r.phone.replace(/[^\d+]/g,'');
     const act = r.status === 'pending' ? `<div class="req__act">
-        <a class="btn btn--ghost btn--sm" href="tel:${esc(tel)}"><svg><use href="#i-phone"/></svg>Hívás: ${esc(r.phone)}</a>
+        <a class="btn btn--line btn--sm" href="tel:${esc(tel)}"><svg><use href="#i-phone"/></svg>Hívás: ${esc(r.phone)}</a>
         <button class="btn btn--red btn--sm" data-acc="${esc(r.key)}"><svg><use href="#i-check"/></svg>Elfogadom</button>
-        <button class="btn btn--sm" style="border-color:var(--line)" data-dec="${esc(r.key)}">Nem vállalom</button></div>` : '';
-    const sms = r.status === 'booked' && !r.minta ? `<div class="req__sms"><small>Az ügyfél ezt az SMS-t kapta</small>${smsAccept(r)}</div>` : r.status === 'declined' ? `<div class="req__sms" style="background:#F4ECE4;color:#5B4334"><small style="color:#7E6553">Az ügyfél ezt az SMS-t kapta</small>${smsDecline(r)}</div>` : '';
+        <button class="btn btn--sm" style="border-color:var(--line);background:#fff" data-dec="${esc(r.key)}">Nem vállalom</button></div>` : '';
+    const sms = r.status === 'booked' && !r.minta ? `<div class="req__sms"><small>Az ügyfél ezt az SMS-t kapta</small>${smsAccept(r)}</div>` : r.status === 'declined' ? `<div class="req__sms is-no"><small>Az ügyfél ezt az SMS-t kapta</small>${smsDecline(r)}</div>` : '';
     return `<article class="req" data-k="${esc(r.key)}"><div class="req__h"><h3>${esc(fmtLong(r.date))}</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${minta}${st}</div></div>
       <div class="req__meta"><div><span>Alkalom</span><b>${esc(r.type)}</b></div><div><span>Helyszín</span><b>${esc(r.place)}</b></div><div><span>Vendégek</span><b>${esc(r.guests)}</b></div>
       <div><span>Kezdés</span><b>${esc(r.time)}</b></div><div><span>Időtartam</span><b>${esc(r.len)}</b></div><div><span>Visszahívás</span><b>${esc(r.call || 'Bármikor')}</b></div></div>
@@ -228,7 +238,7 @@ $('#reqList').addEventListener('click', e => {
   r.status = a ? 'booked' : 'declined';
   save(); renderCal(); renderOwner();
   const card = $(`.req[data-k="${CSS.escape(k)}"]`) || $('.req');
-  if (canMove && card) M.animate(card, {backgroundColor:['#DDEBDD','#FCF8F1']}, {duration:1.2});
+  if (canMove && card) M.animate(card, {backgroundColor:['#E2F0E7','#FFFFFF']}, {duration:1.2});
 });
 function openOwner(){
   lastFocus = document.activeElement; renderOwner(); ow.classList.add('is-open'); document.body.style.overflow = 'hidden';
