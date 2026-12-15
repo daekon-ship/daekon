@@ -16,6 +16,15 @@
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 
+## 2/000. V1.7 – prémium vizuális finomítás (a `fotos/` változaton, ugyanazon a címen)
+Roland kérése: „teljes vizuális javítás prémiumabb hatás érdekében”.
+- **Jelmondat-sáv:** a „A minőség nem feltűnik, működik!” (az ügyfél saját szlogenje a fekete táskáról) önálló, teljes szélességű fotós sávot kapott sötét átmenettel, mértéktartó serif betűvel (max. 3rem).
+- **Teleszkópos fejléc fotóval:** kivehető fogpótlás kézben (illusztráció) – így a kiemelt szolgáltatás vizuálisan is súlyt kap.
+- **Munkamódszer nagy képe:** kerámia fogpótlások gipszmodellen (élesebb, „laboros” kép); a polírozós kép a jelmondat-sávba került.
+- **Részletek:** ritkított, kis kapitális szekciócímkék · hajszálkeretek a fotókon, eltolt keret a Rólam-fotó mögött · finom filmszemcse a sötét szekciókon · nyíl a fő gombon · lassú ráközelítés a nyitóképen · görgetésre felülről lefelé felfedő fotók (Motion), egérrel ráközelítés · a tényezősor kék hajszálvonalat kapott.
+- **Új fotók (Unsplash License, 2026.12.15-én a fotó oldalán ellenőrizve):** kerámia fogpótlások gipszmodellen – Ozkan Guner – unsplash.com/photos/kL6LP2olEds · kivehető fogpótlás kézben – Peter Kasprzyk – unsplash.com/photos/U1gvhqVQ2kQ (arc nincs rajta). A lábléc forrásmegjelölése frissítve.
+- **Ellenőrzés:** Playwright 360–1920 px: nincs túlcsordulás, nincs JS-hiba; minden fotó felfedődik görgetéskor, csökkentett mozgásnál azonnal látszik.
+
 ## 2/00. V1.6 – fotós, egyszerűbb, kompaktabb változat (külön címen: `fotos/`)
 Roland kérésére szabadon felhasználható fotókkal. A rajzos V1.5 változatlanul megmaradt összehasonlításra.
 - **Szerkezet:** nyitókép teljes magasságú fotóval · Rólam fotóval és kis portréhellyel · Fogpótlások (körbe lapozható, ábrák) · Teleszkópos · Munkamódszer három fotóval · Együttműködés. A Németország-szekció kimaradt (a bemutatkozás és a tényezősor tartalmazza) → rövidebb oldal.

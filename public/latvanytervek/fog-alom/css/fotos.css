@@ -49,3 +49,70 @@
 .hero--foto .hero__grid{position:static}
 .hero--foto .hero__txt{position:relative;z-index:2}
 @media (max-width:900px){.hero__foto{order:-1}}
+
+/* ===== V1.7 – prémium finomítás ===== */
+/* Finom filmszemcse a sötét felületeken (tapintható, „nyomdai” hatás) */
+.hero--foto::after,.potlas::after,.mod::after,.kapcs::after,.sav::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.potlas,.mod,.kapcs,.sav{position:relative}
+.potlas>.wrap,.mod>.wrap,.kapcs>.wrap{position:relative;z-index:2}
+
+/* Szekciócímkék: kis kapitális, ritkított – szerkesztett hatás */
+.wrap .cimke{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.cimke::before{width:28px}
+
+/* Nyitókép: lassú, alig érzékelhető ráközelítés; finomabb tényezősor */
+@media (prefers-reduced-motion:no-preference){
+  .hero__foto img{animation:kozelit 14s cubic-bezier(.22,1,.36,1) both}
+  @keyframes kozelit{from{transform:scale(1.07)}to{transform:scale(1)}}
+}
+.hero--foto h1{font-size:clamp(2.4rem,1.6rem + 2.6vw,3.7rem);letter-spacing:-.018em}
+.hero--foto .hero__tenyek{border-top-color:rgba(185,189,195,.22)}
+.hero--foto .hero__tenyek b{font-size:1.35rem}
+.hero--foto .hero__tenyek b::after{content:"";display:block;width:18px;height:1px;background:var(--kek);margin-top:8px}
+
+/* Gomb nyíllal */
+.btn--nyil span{display:inline-block;transition:transform .35s var(--ease)}
+.btn--nyil:hover span{transform:translateX(4px)}
+
+/* Fotók: lágy sarok nélkül, hajszálkeret, hover-ráközelítés asztalin */
+.kep{isolation:isolate}
+.kep::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.08);pointer-events:none;z-index:1}
+.kep img{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.kep:hover img{transform:scale(1.035)}}
+html.mo [data-kep]{clip-path:inset(0 0 100% 0)}
+html.motion-done [data-kep]{clip-path:none}
+
+/* Rólam: eltolt hajszálkeret a fotó mögött */
+.rolam .kep--allo{overflow:visible;background:none}
+.rolam .kep--allo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(16,17,20,.18);z-index:-1}
+.rolam .kep--allo img{position:relative}
+.rolam .kep--allo::after{border-color:rgba(16,17,20,.06)}
+@media (max-width:760px){.rolam .kep--allo::before{inset:12px -10px -12px 10px}}
+
+/* Teleszkópos fejléc fotóval */
+.tele__fej--foto{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center}
+.tele__fej--foto .tele__lead{margin-top:18px}
+.kep--tele{aspect-ratio:3/2}
+.kep--tele img{object-position:50% 45%}
+@media (max-width:860px){.tele__fej--foto{grid-template-columns:1fr}}
+
+/* Jelmondat-sáv: teljes szélességű fotó, sötét átmenet, középre zárt idézet */
+.sav{position:relative;min-height:clamp(320px,42vw,520px);display:flex;align-items:center;overflow:hidden;background:var(--ink)}
+.sav__kep{position:absolute;inset:0;margin:0}
+.sav__kep img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.sav__kep::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(16,17,20,.92) 0%,rgba(16,17,20,.72) 45%,rgba(16,17,20,.35) 100%)}
+.sav__kep figcaption{position:absolute;right:12px;bottom:10px;z-index:2;font:italic 400 .8rem/1 var(--serif);color:rgba(245,245,243,.78)}
+.sav__txt{position:relative;z-index:2;width:100%}
+.sav blockquote{margin:0}
+.sav blockquote p{margin:0;font-family:var(--serif);font-size:clamp(1.9rem,1.3rem + 2vw,3rem);line-height:1.12;letter-spacing:-.015em;color:#E9EAEC;max-width:16ch}
+.sav blockquote b{font-weight:400;font-style:italic;color:var(--white)}
+.sav__alairas{margin:18px 0 0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#A3A7AE;display:flex;align-items:center;gap:12px}
+.sav__alairas::before{content:"";width:28px;height:1px;background:var(--kek)}
+@media (max-width:600px){.sav blockquote p{font-size:1.85rem}}
+
+/* Munkamódszer: a szlogen nélkül a fejlődés-sor zárja a szekciót */
+.mod .fejlodes{margin-bottom:0}
+
+/* Kapcsolat-kártya finomabb */
+.kapcs__adat{background:linear-gradient(180deg,#17181C,#131417)}
