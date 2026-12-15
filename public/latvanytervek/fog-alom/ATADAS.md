@@ -16,6 +16,11 @@
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 
+## 2/00000. V1.9 (2026.12.15.)
+- Rólam: a fotó kikerült (Roland kérése). Kéthasábos szöveges elrendezés: bal oldalon cím és aláírás a portréhellyel, jobb oldalon az ügyfél bemutatkozó szövege, az első bekezdés kiemelve. A Quang Tri Nguyen-fotó és a forrásmegjelölése kikerült.
+- Teleszkópos lépések: a „szekunder” címke nem ér rá a vezetővonalra; a lépéscímek serif betűt kaptak.
+- Együttműködés: a cím két sorba fér asztalin.
+
 ## 2/0000. V1.8 – Roland visszajelzése (2026.12.15.)
 - **Csak hívás:** a fejlécben, a nyitóképen, a kapcsolat-résznél és a mobilos alsó sávban egyetlen „Hívás” gomb van; az e-mail gombok kikerültek (az e-mail-cím az elérhetőségek között szövegként megmaradt).
 - **Tisztább felület:** az „Illusztráció” feliratok, az ügyfél-egyeztetési címkék és a jelölés-kapcsoló kikerült az oldalról. A nyitott kérdések (szolgáltatások jóváhagyása, cégadatok ellenőrzése) továbbra is ebben az átadóban, a 7. pontban szerepelnek – ezeket a véglegesítés előtt az ügyféllel le kell zárni.
