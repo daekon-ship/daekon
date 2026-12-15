@@ -139,3 +139,7 @@ html.motion-done [data-kep]{clip-path:none}
   .rolam--szoveg .alairas2{margin-top:20px}
   .rolam--szoveg .rolam__lead{font-size:1.18rem}
 }
+/* V1.9 finomítás */
+.kapcs h2{max-width:24ch}
+.kapcs__txt>p:not(.cimke):not(.kapcs__paciens){max-width:52ch}
+.tele__lepesek h3{font-family:var(--serif);font-size:1.18rem;font-weight:400;letter-spacing:-.005em}
