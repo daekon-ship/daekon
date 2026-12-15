@@ -103,7 +103,7 @@ h2{font-size:24px}
 <script src="../js/vendor/motion-11.18.2.min.js"></script>
 <script>
 (function(){var M=window.Motion;if(!M||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('js');
-M.inView('[data-rv]',function(el){M.animate(el,{opacity:1,y:0},{duration:.6,ease:[.22,1,.36,1]})},{amount:.15});})();
+M.inView('[data-rv]',function(e){var el=e.target||e;M.animate(el,{opacity:[0,1],y:[14,0]},{duration:.6,ease:[.22,1,.36,1]})},{amount:0,margin:'0px 0px -10% 0px'});})();
 </script>
 </body>
 </html>

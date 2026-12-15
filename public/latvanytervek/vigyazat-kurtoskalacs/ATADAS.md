@@ -11,6 +11,9 @@ Megbízói visszajelzés a V1-re: „nagyon AI az egész”, rossz a betűtípus
 - Motion: hero fotó függönyszerű feltárása + lassú zoom, büfékocsi fotó parallax, ízlista lépcsőzetes beúszás, folyamatsor felvillanása, naptár lapozás, tulajdonosi panel; `prefers-reduced-motion` alatt minden kikapcsol.
 - QA: 360–1920 px, nincs vízszintes görgetés, nincs konzolhiba; foglalási folyamat automatikusan végigtesztelve (asztali + mobil).
 
+### V2.1 javítás (2026-12-15 este)
+Hiba: mozgással (nem csökkentett módban) a görgetésre beúszó blokkok szövegei láthatatlanok maradtak. Ok: a Motion 11.18 `inView` visszahívása `IntersectionObserverEntry`-t kap, nem elemet – az animáció az eseményre ment, nem a blokkra. Javítás: `e.target || e`, `amount:0` + alsó margó, és 2,5 mp-es biztonsági háló (ami látótérben van, de még átlátszó, azonnal megjelenik). Ugyanez a logóoldalon. Ellenőrzés: valódi görgetés mozgással 360/390/1024/1440 px, mindkét oldalon 0 láthatatlan elem, 0 konzolhiba. **Tanulság: a QA-t mozgással is futtatni kell, nem csak reduced-motion módban.**
+
 ---
 ## Korábbi: V1.0 (elvetve)
 

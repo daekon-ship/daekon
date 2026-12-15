@@ -35,7 +35,9 @@ if (canMove) {
   M.animate($$('[data-hero]'), {opacity:[0,1], y:[16,0]}, {delay:M.stagger(.08, {startDelay:.1}), duration:.7, ease:[.22,1,.36,1]});
   const ph = $('.hero__photo img');
   if (ph) { M.animate('.hero__photo', {clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']}, {duration:1, ease:[.7,0,.2,1]}); M.animate(ph, {scale:[1.12,1]}, {duration:1.6, ease:[.22,1,.36,1]}); }
-  M.inView('[data-rv]', el => { M.animate(el, {opacity:1, y:0}, {duration:.7, ease:[.22,1,.36,1]}); }, {amount:.15});
+  M.inView('[data-rv]', e => { const el = e.target || e; M.animate(el, {opacity:[0,1], y:[16,0]}, {duration:.7, ease:[.22,1,.36,1]}); }, {amount:0, margin:'0px 0px -10% 0px'});
+  /* biztonsági háló: ha bármi miatt nem futna le a beúszás, 2,5 mp múlva minden látható */
+  setTimeout(() => $$('[data-rv]').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && +getComputedStyle(el).opacity < .05) { el.style.opacity = 1; el.style.transform = 'none'; } }), 2500);
   /* parallax on the two big photos (transform only) */
   const kimg = $('.kocsi__img img');
   if (kimg) M.scroll(M.animate(kimg, {y:['-6%','6%'], scale:[1.12,1.12]}, {ease:'linear'}), {target:$('.kocsi__img'), offset:['start end','end start']});
