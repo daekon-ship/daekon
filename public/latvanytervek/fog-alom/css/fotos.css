@@ -143,3 +143,50 @@ html.motion-done [data-kep]{clip-path:none}
 .kapcs h2{max-width:24ch}
 .kapcs__txt>p:not(.cimke):not(.kapcs__paciens){max-width:52ch}
 .tele__lepesek h3{font-family:var(--serif);font-size:1.18rem;font-weight:400;letter-spacing:-.005em}
+
+/* ===== V2.0 – mobil rendbetétel (≤600px) ===== */
+@media (max-width:600px){
+  /* Nyitókép: egyforma, teljes szélességű gombok */
+  .hero__cta{flex-direction:column;gap:10px}
+  .hero__cta .btn{width:100%;justify-content:center;min-height:52px}
+  /* Tényezősor: tiszta kéthasábos sorok, díszvonal nélkül */
+  .hero--foto .hero__tenyek b::after{display:none}
+  .hero__tenyek li,.hero__tenyek li+li{display:grid;grid-template-columns:8.2em 1fr;gap:12px;align-items:baseline;padding:13px 0}
+  .hero__tenyek b{min-width:0;font-size:1.12rem}
+  .hero__tenyek span{font-size:.88rem}
+
+  /* Fogpótlás-választó: minden típus látszik, semmi nem lóg le (2×3 rács); lapozás a panelen húzással, körbe */
+  .potlas__nav{display:block;margin:0 0 22px;border-bottom:0}
+  .lapoz{display:none}
+  .potlas__lista{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .potlas__lista button{padding:11px 12px;font-size:.9rem;text-align:center;white-space:normal;border:1px solid var(--line-d);border-radius:2px;color:#C9CCD1}
+  .potlas__lista button::after{display:none}
+  .potlas__lista button[aria-selected=true]{background:var(--paper);border-color:var(--paper);color:var(--ink);font-weight:600}
+  .panel{gap:18px}
+  .panel__txt h3{font-size:1.35rem}
+
+  /* Teleszkópos lépések: ábra felül, szöveg alatta – nincs összenyomott mini-ábra */
+  .tele__lepesek li,.tele__lepesek li:first-child,.tele__lepesek li:last-child{display:block;padding:22px 0}
+  .tele__abra{display:block;max-width:210px;margin:0 auto 14px;overflow:visible}
+  .tele__lepesek h3{font-size:1.2rem}
+  .tele__alja{display:block}
+  .tele__elonyok{flex-direction:column;gap:10px}
+  .tele__elonyok li{font-size:1.08rem}
+
+  /* Elérhetőség: címke a sor fölött, így semmi nem csúszik egymásba */
+  .kapcs__adat{padding:22px 20px}
+  .kapcs__adat dl div,.kapcs__adat dl div:first-child{display:block;padding:11px 0}
+  .kapcs__adat dt{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+  .kapcs__adat dd{font-size:1rem}
+  .kapcs__gombok .btn{width:100%;justify-content:center}
+
+  /* Munkamódszer-képek: egyenletes rács */
+  .mod__kepek2{position:static;gap:8px}
+  .mod .fejlodes{margin-top:28px}
+
+  /* Jelmondat-sáv: alacsonyabb, sötétebb, olvasható */
+  .sav{min-height:300px}
+  .sav__kep::before{background:linear-gradient(180deg,rgba(16,17,20,.55) 0%,rgba(16,17,20,.85) 100%)}
+}
+@media (max-width:400px){.csak-szeles{display:none}.hero--foto .cimke{text-transform:uppercase}}
+@media (max-width:600px){.tele__abra{max-width:190px}}

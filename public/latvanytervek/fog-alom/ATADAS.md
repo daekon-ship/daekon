@@ -16,6 +16,14 @@
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 
+## 2/000000. V2.0 – mobil rendbetétel (2026.12.15.)
+Roland visszajelzése: mobilon el vannak csúszva a dolgok. 360 és 390 px-en szakaszonként átnézve és javítva:
+- Nyitókép: a két gomb egyforma, teljes szélességű; 400 px alatt rövidebb felső címke (nem törik két sorba); a tényezősor tiszta kéthasábos sorokból áll.
+- Fogpótlás-választó: mobilon 2×3-as rácsban minden típus látszik, nincs félig levágott fül; a panelek húzással továbbra is körbe lapozhatók.
+- Teleszkópos lépések: az ábra a szöveg fölé került, nagyobb méretben (nem összenyomott mini-ábra); kevesebb üres hely az ábrák felett.
+- Elérhetőség: a címke a sor fölé került – a „Cégjegyzékszám” már nem csúszik rá a számra.
+- Kapcsolat-gomb teljes szélességű, a jelmondat-sáv alacsonyabb és jobban olvasható.
+
 ## 2/00000. V1.9 (2026.12.15.)
 - Rólam: a fotó kikerült (Roland kérése). Kéthasábos szöveges elrendezés: bal oldalon cím és aláírás a portréhellyel, jobb oldalon az ügyfél bemutatkozó szövege, az első bekezdés kiemelve. A Quang Tri Nguyen-fotó és a forrásmegjelölése kikerült.
 - Teleszkópos lépések: a „szekunder” címke nem ér rá a vezetővonalra; a lépéscímek serif betűt kaptak.
