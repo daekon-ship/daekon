@@ -1,22 +1,22 @@
 {
  "mobil, lassú 4G + 4x CPU": {
-  "lcp": 1944,
+  "lcp": 2120,
   "el": "IMG.",
-  "imgEnd": 1900,
-  "cls": 0,
-  "fcp": 1728,
-  "dcl": 2335,
-  "kb": 441,
+  "imgEnd": 2083,
+  "cls": 0.0004,
+  "fcp": 1688,
+  "dcl": 2317,
+  "kb": 459,
   "requests": 14
  },
  "asztali, korlátozás nélkül": {
-  "lcp": 192,
+  "lcp": 172,
   "el": "IMG.",
-  "imgEnd": 33,
+  "imgEnd": 34,
   "cls": 0,
-  "fcp": 192,
-  "dcl": 128,
-  "kb": 441,
+  "fcp": 172,
+  "dcl": 108,
+  "kb": 426,
   "requests": 14
  }
 }

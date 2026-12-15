@@ -51,13 +51,13 @@
   $$('[data-baklava]').forEach(el => el.innerHTML = illu('baklava', el.dataset.baklava));
 
   const PHOTOS = {
-    'tal-sotet': { w: 1242, h: 1236, ws: [480, 800, 1242], alt: 'Gyrostál hússal, hasábburgonyával és zöldségekkel' },
-    'tal-terasz': { w: 1080, h: 1440, ws: [480, 800, 1080], alt: 'Gyrostál a péceli teraszon' }
+    'tal-sotet': { w: 3840, h: 3821, ws: [640, 960, 1440, 1920, 2560, 3840], alt: 'Gyrostál hússal, hasábburgonyával és zöldségekkel' },
+    'tal-terasz': { w: 3840, h: 5120, ws: [640, 960, 1440, 1920, 2560, 3840], alt: 'Gyrostál a péceli teraszon' }
   };
   const pic = (k, sizes = '(max-width:760px) 100vw, 640px', lazy = true) => {
     const p = PHOTOS[k];
     const set = ext => p.ws.map(w => `img/${k}-${w}.${ext} ${w}w`).join(', ');
-    return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="img/${k}-800.jpg" width="${p.w}" height="${p.h}" alt="${p.alt}" ${lazy ? 'loading="lazy" decoding="async"' : ''}></picture>`;
+    return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="img/${k}-1440.jpg" width="${p.w}" height="${p.h}" alt="${p.alt}" ${lazy ? 'loading="lazy" decoding="async"' : ''}></picture>`;
   };
 
   /* ---------- Fejléc, navigáció ---------- */
@@ -325,9 +325,9 @@
 
   /* ---------- Galéria lightbox ---------- */
   const LB = [
-    { src: 'img/tal-sotet-1242.webp', alt: 'Gyrostál', cap: 'Gyrostál – az Osman saját fotója' },
-    { src: 'img/tal-terasz-1080.webp', alt: 'Tál a teraszon', cap: 'Terasz – az Osman saját fotója' },
-    { src: 'img/etlap-1242.webp', alt: 'Az Osman Kebab étlaptáblája', cap: 'Étlaptábla – az ügyféltől kapott fotó' }
+    { src: 'img/tal-sotet-2560.webp', alt: 'Gyrostál', cap: 'Gyrostál – az Osman saját fotója' },
+    { src: 'img/tal-terasz-2560.webp', alt: 'Tál a teraszon', cap: 'Terasz – az Osman saját fotója' },
+    { src: 'img/etlap-2560.webp', alt: 'Az Osman Kebab étlaptáblája', cap: 'Étlaptábla – az ügyféltől kapott fotó' }
   ];
   const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
   let li = 0;

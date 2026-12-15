@@ -1,4 +1,13 @@
-# Osman Kebab – látványterv V3.1 · átadás
+# Osman Kebab – látványterv V3.2 · átadás
+
+## V3.2 (2026-12-15) – 4K képek, természetes hatással
+- A 3 saját fotó (gyrostál, terasz, étlaptábla) 3840 px széles változatban, `srcset` 640–3840 px – nagy kijelzőn 4K, telefonon kisebb fájl.
+- Módszer (`_forras/sr.py`, `_forras/natural4k.py`): Real-ESRGAN ×4 és sima Lanczos ×4 **keveréke** (55/45), enyhe élesítés és finom fotószemcse, hogy ne legyen „műanyag”, AI-s hatású. Színt, kontrasztot nem állítottunk. Nincs kivágás, nincs új kép.
+- A felnagyítás nem ad hozzá valódi részletet: ha az üzlet elküldi az eredeti, nagy felbontású fotókat, azokra érdemes cserélni.
+- QA: 56/56 OK. Mobil lassú 4G: LCP ≈ 2,1 s, CLS ≈ 0.
+
+---
+
 
 ## V3.1 (2026-12-15)
 - **Demó opciók levéve:** szósz, extra feltét (demóárakkal) és köretválasztás törölve, „demó” feliratok sehol. A termékválasztóban csak az igazolt hús (csirke/borjú), mennyiség és megjegyzés maradt. Új opció a `js/data/menu.js` `options` részébe vehető fel, ha az ügyfél megadja.
