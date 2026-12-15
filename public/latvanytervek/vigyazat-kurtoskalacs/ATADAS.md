@@ -1,4 +1,11 @@
-# Vigyázat Kürtöskalács – látványterv V3.0 · átadás
+# Vigyázat Kürtöskalács – látványterv V3.3 · átadás
+
+## V3.3 (2026-12-16) – STOP-tábla logócsalád
+Visszajelzés: az 5 irányból csak az 1-es (STOP-tábla) jó, a többi gyenge; ahhoz hasonlókat kér, sokkal jobban.
+- A 2–5. irány (háromszög, rombusz, kordon, kör) törölve. Új, csak STOP-táblás sorozat (`logo/`, SVG + 2400 px PNG, generátor `_forras/logo.py`, alap-segédek `_forras/logo-alap.py`, kürtős `_forras/kicon.py`):
+  1. `stop-1-klasszikus` · 2. `stop-2-felkialtojel` (a „!” szára a kürtős) · 3. `stop-3-oszlopon` (oszlop + fehér kiegészítő tábla „KÜRTŐSKALÁCS – keddenként a piacon”) · 4. `stop-4-kitoro` (a kürtős kilóg a tábla tetején) · 5. `stop-5-feher` (fehér alap, piros keret/felirat)
+  + `stop-fejlec`, `stop-fejlec-sotet` (vízszintes), `stop-ikon` (profilkép).
+- A weboldal fejléce/lábléce/ikonja most a `stop-fejlec` / `stop-ikon`.
 
 ## V3.0 (2026-12-15 éjjel) – logó elölről, képek nagy része le
 Megbízói kérés: először a logó; 5 nagyon jó „vigyázatos” logó, ami tényleg figyelmeztető tábla (STOP-tábla jellegű), benne a kürtős; a képek többsége le.

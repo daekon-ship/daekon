@@ -294,5 +294,5 @@ p{margin:0}
 #bookPanel,#foglalas,#izek,#kocsi,#kapcsolat{scroll-margin-top:80px}
 
 .contact__sign{display:grid;place-items:center;background:var(--paper);aspect-ratio:1/1;padding:12%}
-.contact__sign img{width:100%;height:auto}
+.contact__sign img{width:100%;height:auto;max-width:360px}
 @media (max-width:880px){.contact__sign{aspect-ratio:auto;padding:40px;order:-1}.contact__sign img{max-width:200px}}
