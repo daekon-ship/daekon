@@ -364,3 +364,4 @@ html:not(.mo) .ut li::before{background:var(--kek);border-color:var(--kek)}
   .fej__lead,.tele__lead,.rolam__txt p,.nemet__txt p{font-size:.97rem}
   .szlogen p{font-size:1.55rem}
 }
+.jel{display:none!important}

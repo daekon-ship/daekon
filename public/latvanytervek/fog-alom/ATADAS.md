@@ -16,6 +16,13 @@
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 
+## 2/00000000. V2.2 (2026.12.16.)
+Roland kérése: ne legyen „AI-szöveg”, és ne legyenek felesleges belső linkek.
+- Kikerült a láblécből az „Arculati változatok” link (a logo.html oldal megmaradt, csak nem linkeljük), a demósávból a „rajzos változat · keresők elől rejtve” szöveg.
+- Egyszerű, emberi címek: „Milyen fogpótlásokat készítek”, „Hogyan működik a teleszkópos fogpótlás?”, „Hogyan dolgozom”; a „Mi ez? / Mire figyelek? / Miért különleges?” kérdéscímkék helyett sima, rövid mondatok a fogpótlás-paneleken.
+- Kikerültek a töltelékmondatok (pl. „két korona, egy pontos illesztés”, „a figyelmet, a türelmet… nem lehet rábízni”, „nincs közvetítő, nincs ügyintéző”).
+- Az impresszum és az adatvédelmi tájékoztató sárga „egyeztetendő” címkéi rejtve; az üres sorok (nyilvántartó bíróság, megőrzési idő) kikerültek. A hiányzó jogi adatok listája továbbra is a 6. pontban van – élesítés előtt pótolni kell.
+
 ## 2/0000000. V2.1 (2026.12.15.)
 - **Új jelmondat** Roland kérésére a „A minőség nem feltűnik, működik!” helyett: **„Amit a páciens észre sem vesz, azt csináltam jól.”** (a fotós sávban Hámori Tamás aláírásával, a láblécben, a meta-leírásban és a JSON-LD-ben). Megjegyzés: a régi mondat az ügyfél táskáján is szerepel – az új jelmondatot érdemes vele jóváhagyatni. Az og.jpg megosztási kép még a régit mutatja (a rajzos változattal közös).
 - **Portréhely törölve** a Rólam részből.
