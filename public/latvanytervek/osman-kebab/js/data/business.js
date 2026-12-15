@@ -15,8 +15,8 @@ window.OSMAN_BUSINESS = {
 
   /* Értékelések – platformonként külön, soha nem összevonva. */
   ratings: [
-    { platform: 'Facebook', value: '94%', label: 'ajánlja', count: 54, countLabel: 'vélemény alapján · 1,6 E követő', checked: 'Facebook-oldal, 2026. december 15.' },
-    { platform: 'Google', value: '4,5 / 5', label: 'átlag', count: null, countLabel: 'kb. 130–140 értékelés (külső összesítés)', checked: 'külső összesítésből – a pontos szám élesítés előtt ellenőrizendő' }
+    { platform: 'Facebook', value: '94%', label: 'ajánlja', count: 54, countLabel: 'vélemény alapján · 1,6 E követő', checked: '' },
+    { platform: 'Google', value: '4,5 / 5', label: 'átlag', count: null, countLabel: 'Google-értékelések', checked: '' }
   ],
 
   /* Nyitvatartás. confirmed:false → nem jelenítünk meg nyitva/zárva állapotot. */
@@ -47,6 +47,6 @@ window.OSMAN_BUSINESS = {
     fee: null,
     minOrder: null,
     eta: null,
-    note: 'Terület az Osman Facebook-bejegyzése szerint (2026. február). Díj, minimális rendelési érték és idő egyeztetés alatt.'
+    note: ''
   }
 };

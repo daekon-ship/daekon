@@ -20,7 +20,7 @@
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-200_800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/tal-kek-640.avif 640w, img/tal-kek-960.avif 960w, img/tal-kek-1440.avif 1440w, img/tal-kek-1920.avif 1920w, img/tal-kek-2560.avif 2560w, img/tal-kek-3840.avif 3840w" imagesizes="100vw">
-<link rel="stylesheet" href="css/osman.css?v=6">
+<link rel="stylesheet" href="css/osman.css?v=7">
 <!-- Restaurant Schema: tervezet, élesítéskor kerül be (lásd ATADAS.md). Értékelési adatot NEM tartalmaz. -->
 </head>
 <body>
@@ -65,7 +65,6 @@
   <div class="pattern" aria-hidden="true"></div>
   <figure class="hero-media" data-hero-img>
     <picture><source type="image/avif" srcset="img/tal-kek-640.avif 640w, img/tal-kek-960.avif 960w, img/tal-kek-1440.avif 1440w, img/tal-kek-1920.avif 1920w, img/tal-kek-2560.avif 2560w, img/tal-kek-3840.avif 3840w" sizes="100vw"><source type="image/webp" srcset="img/tal-kek-640.webp 640w, img/tal-kek-960.webp 960w, img/tal-kek-1440.webp 1440w, img/tal-kek-1920.webp 1920w, img/tal-kek-2560.webp 2560w, img/tal-kek-3840.webp 3840w" sizes="100vw"><img src="img/tal-kek-1440.jpg" width="3840" height="2662" alt="Osman gyrostál: fűszeres hús, ropogós hasábburgonya, sárgarépa, lilakáposzta és friss saláta" fetchpriority="high"></picture>
-    <figcaption>Gyrostál · az Osman saját fotója</figcaption>
   </figure>
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -91,7 +90,6 @@
   <div class="wrap feat-grid">
     <figure class="feat-media" data-reveal>
       <picture><source type="image/avif" srcset="img/tal-talcan-640.avif 640w, img/tal-talcan-960.avif 960w, img/tal-talcan-1440.avif 1440w, img/tal-talcan-1920.avif 1920w, img/tal-talcan-2560.avif 2560w, img/tal-talcan-3072.avif 3072w" sizes="(max-width: 980px) 100vw, 40vw"><source type="image/webp" srcset="img/tal-talcan-640.webp 640w, img/tal-talcan-960.webp 960w, img/tal-talcan-1440.webp 1440w, img/tal-talcan-1920.webp 1920w, img/tal-talcan-2560.webp 2560w, img/tal-talcan-3072.webp 3072w" sizes="(max-width: 980px) 100vw, 40vw"><img src="img/tal-talcan-1440.jpg" width="3072" height="3840" alt="Gyrostál fémtálcán: csirkehús, sárgarépa, lilakáposzta, saláta, hasábburgonya, fehér és csípős szósz" loading="lazy" decoding="async"></picture>
-      <figcaption>Csirkés tál két szósszal · az Osman fotója</figcaption>
     </figure>
     <div class="feat-copy">
       <header class="sec-h">
@@ -103,9 +101,8 @@
         <li data-reveal><a href="#etlap" data-goto-cat="tal"><span class="ix-n">01</span><span class="ix-t"><b>Gyros- és kebabtálak</b><small>Hús, hasábburgonya, friss zöldség és szósz egy dobozban.</small></span><span class="ix-p">3290 Ft-tól</span></a></li>
         <li data-reveal><a href="#etlap" data-goto-cat="pita"><span class="ix-n">02</span><span class="ix-t"><b>Gyros pita</b><small>A klasszikus: meleg pita, bőven töltve, kézből enni.</small></span><span class="ix-p">2490 Ft-tól</span></a></li>
         <li data-reveal><a href="#etlap" data-goto-cat="tortilla"><span class="ix-n">03</span><span class="ix-t"><b>Dürüm / tortilla</b><small>Szorosan tekerve, hogy útközben is egyben maradjon.</small></span><span class="ix-p">2390 Ft-tól</span></a></li>
-        <li data-reveal><a href="#etlap" data-goto-cat="desszert"><span class="ix-n">04</span><span class="ix-t"><b>Baklava</b><small>Pisztáciás, diós és csokis – a tál után vagy kávé mellé.</small></span><span class="ix-p">ár egyeztetés alatt</span></a></li>
+        <li data-reveal><a href="#etlap" data-goto-cat="desszert"><span class="ix-n">04</span><span class="ix-t"><b>Baklava</b><small>Pisztáciás, diós és csokis – a tál után vagy kávé mellé.</small></span><span class="ix-p"></span></a></li>
       </ol>
-      <p class="feat-note">Árak az étlaptábla alapján, csirkehússal · borjúval +200–400 Ft</p>
     </div>
   </div>
 </section>
@@ -119,7 +116,6 @@
         <p class="kicker">Digitális étlap</p>
         <h2 id="menu-h">Étlap</h2>
       </div>
-      <p class="menu-note" data-price-note></p>
     </header>
 
     <div class="menu-tools">
@@ -156,12 +152,11 @@
         <a class="link-arrow ink" href="tel:+36300953880">+36 30 095 3880</a>
       </div>
     </div>
-    <figure class="tray">
-      <div class="tray-art" data-illu="tray"></div>
-      <figcaption><ul class="tray-key" aria-label="Baklava-fajták">
-        <li><i style="background:#7E8F45"></i>Pisztáciás</li><li><i style="background:#8A5A34"></i>Diós</li><li><i style="background:#4A2C1E"></i>Csokis</li>
-      </ul><small>Rajzolt illusztráció – a valódi baklavafotó az ügyféltől érkezik.</small></figcaption>
-    </figure>
+    <ul class="bk-list" aria-label="Baklava-fajták">
+      <li><span>01</span><b>Pisztáciás</b><small>ropogós és intenzív</small></li>
+      <li><span>02</span><b>Diós</b><small>a megunhatatlan klasszikus</small></li>
+      <li><span>03</span><b>Csokis</b><small>a legkényeztetőbb</small></li>
+    </ul>
   </div>
 </section>
 
@@ -174,10 +169,8 @@
       <p>A család Törökországból érkezett, és 2007 óta él Magyarországon. Pécel nem átmeneti állomás: Osman itt járt általános és középiskolába, itt nőtt fel.</p>
       <p>A vendéglátás otthonról jött. Az édesapa Belgiumban és Budapesten is vitt kebabos és pizzériás üzleteket, a négy testvér ebben a világban cseperedett. Osman ötlete volt, hogy legyen Pécelen is egy igazán jó gyrosos – az apja segítségével 2020-ban el is indult az Osman Kebab.</p>
       <p>Amit a kezdetektől hangsúlyoznak: jó alapanyagból lehet jó ételt adni, és a vendégnek örömet kell szerezni vele. Ma a „Yilmaz testvérek” és egy fiatal csapat áll a pult mögött; a tortillát helyben, frissen készítik, a szószok receptje pedig házi titok.</p>
-      <p class="src">Források: Péceli Hírek, 2021. április (interjú Osman Ali Yilmazzal, aki akkor az üzletet vezette); az Osman Kebab Facebook-oldalának bejegyzései.</p>
     </div>
     <div class="about-side">
-    <figure class="about-photo" data-reveal><picture><source type="image/avif" srcset="img/nyars-osman-640.avif 640w, img/nyars-osman-960.avif 960w, img/nyars-osman-1440.avif 1440w, img/nyars-osman-1920.avif 1920w, img/nyars-osman-2560.avif 2560w, img/nyars-osman-2880.avif 2880w" sizes="(max-width: 980px) 100vw, 36vw"><source type="image/webp" srcset="img/nyars-osman-640.webp 640w, img/nyars-osman-960.webp 960w, img/nyars-osman-1440.webp 1440w, img/nyars-osman-1920.webp 1920w, img/nyars-osman-2560.webp 2560w, img/nyars-osman-2880.webp 2880w" sizes="(max-width: 980px) 100vw, 36vw"><img src="img/nyars-osman-1440.jpg" width="2880" height="3840" alt="A nyárs mellől: frissen szedett gyros, hasábburgonya és saláta dobozban, elvitelre" style="object-position:50% 62%" loading="lazy" decoding="async"></picture><figcaption>Frissen a nyársról · az Osman Facebook-oldaláról</figcaption></figure>
     <ol class="timeline" aria-label="Az Osman Kebab története">
       <li><b>2007</b><span>A család Magyarországra költözik, Osman Pécelen nő fel.</span></li>
       <li><b>2020</b><span>Megnyílik az Osman Kebab Pécelen.</span></li>
@@ -196,15 +189,12 @@
         <p class="kicker">Galéria</p>
         <h2 id="gal-h">Megújult környezet, megszokott ízek.</h2>
       </div>
-      <p class="menu-note">Az Osman saját fotói – a Facebook-oldalukról és az üzlettől.</p>
     </header>
     <div class="gal">
-      <button class="g g1" type="button" data-lb="0" aria-label="Kép nagyítása: gyrostál"><picture><source type="image/avif" srcset="img/tal-kek-640.avif 640w, img/tal-kek-960.avif 960w, img/tal-kek-1440.avif 1440w, img/tal-kek-1920.avif 1920w, img/tal-kek-2560.avif 2560w, img/tal-kek-3840.avif 3840w" sizes="(max-width: 760px) 50vw, 33vw"><source type="image/webp" srcset="img/tal-kek-640.webp 640w, img/tal-kek-960.webp 960w, img/tal-kek-1440.webp 1440w, img/tal-kek-1920.webp 1920w, img/tal-kek-2560.webp 2560w, img/tal-kek-3840.webp 3840w" sizes="(max-width: 760px) 50vw, 33vw"><img src="img/tal-kek-1440.jpg" width="3840" height="2662" alt="Gyrostál: hús, hasábburgonya, répa, lilakáposzta, saláta" loading="lazy" decoding="async"></picture><span class="g-cap">Gyrostál</span></button>
-      <button class="g g2" type="button" data-lb="1" aria-label="Kép nagyítása: tál közelről"><picture><source type="image/avif" srcset="img/tal-sotet-640.avif 640w, img/tal-sotet-960.avif 960w, img/tal-sotet-1440.avif 1440w, img/tal-sotet-1920.avif 1920w, img/tal-sotet-2560.avif 2560w, img/tal-sotet-3840.avif 3840w" sizes="(max-width: 760px) 50vw, 33vw"><source type="image/webp" srcset="img/tal-sotet-640.webp 640w, img/tal-sotet-960.webp 960w, img/tal-sotet-1440.webp 1440w, img/tal-sotet-1920.webp 1920w, img/tal-sotet-2560.webp 2560w, img/tal-sotet-3840.webp 3840w" sizes="(max-width: 760px) 50vw, 33vw"><img src="img/tal-sotet-1440.jpg" width="3840" height="3821" alt="Gyrostál fűszerrel megszórt hússal" loading="lazy" decoding="async"></picture><span class="g-cap">Tál közelről</span></button>
-      <button class="g g3" type="button" data-lb="2" aria-label="Kép nagyítása: a nyárs"><picture><source type="image/avif" srcset="img/nyars-osman-640.avif 640w, img/nyars-osman-960.avif 960w, img/nyars-osman-1440.avif 1440w, img/nyars-osman-1920.avif 1920w, img/nyars-osman-2560.avif 2560w, img/nyars-osman-2880.avif 2880w" sizes="(max-width: 760px) 50vw, 33vw"><source type="image/webp" srcset="img/nyars-osman-640.webp 640w, img/nyars-osman-960.webp 960w, img/nyars-osman-1440.webp 1440w, img/nyars-osman-1920.webp 1920w, img/nyars-osman-2560.webp 2560w, img/nyars-osman-2880.webp 2880w" sizes="(max-width: 760px) 50vw, 33vw"><img src="img/nyars-osman-1440.jpg" width="2880" height="3840" alt="Gyrosnyárs és frissen töltött doboz a pultnál" loading="lazy" decoding="async"></picture><span class="g-cap">A nyárs</span></button>
-      <button class="g g4" type="button" data-lb="3" aria-label="Kép nagyítása: terasz"><picture><source type="image/avif" srcset="img/tal-terasz-640.avif 640w, img/tal-terasz-960.avif 960w, img/tal-terasz-1440.avif 1440w, img/tal-terasz-1920.avif 1920w, img/tal-terasz-2560.avif 2560w, img/tal-terasz-3840.avif 3840w" sizes="(max-width: 760px) 50vw, 33vw"><source type="image/webp" srcset="img/tal-terasz-640.webp 640w, img/tal-terasz-960.webp 960w, img/tal-terasz-1440.webp 1440w, img/tal-terasz-1920.webp 1920w, img/tal-terasz-2560.webp 2560w, img/tal-terasz-3840.webp 3840w" sizes="(max-width: 760px) 50vw, 33vw"><img src="img/tal-terasz-1440.jpg" width="3840" height="5120" alt="Gyrostál a teraszon" loading="lazy" decoding="async"></picture><span class="g-cap">Terasz</span></button>
-      <button class="g g5" type="button" data-lb="4" aria-label="Kép nagyítása: rákos utca 1."><picture><source type="image/avif" srcset="img/homlokzat-640.avif 640w, img/homlokzat-960.avif 960w, img/homlokzat-1440.avif 1440w, img/homlokzat-1920.avif 1920w, img/homlokzat-2560.avif 2560w, img/homlokzat-2880.avif 2880w" sizes="(max-width: 760px) 50vw, 33vw"><source type="image/webp" srcset="img/homlokzat-640.webp 640w, img/homlokzat-960.webp 960w, img/homlokzat-1440.webp 1440w, img/homlokzat-1920.webp 1920w, img/homlokzat-2560.webp 2560w, img/homlokzat-2880.webp 2880w" sizes="(max-width: 760px) 50vw, 33vw"><img src="img/homlokzat-1440.jpg" width="2880" height="5120" alt="Az Osman Kebab homlokzata" loading="lazy" decoding="async"></picture><span class="g-cap">Rákos utca 1.</span></button>
-      <button class="g g6" type="button" data-lb="5" aria-label="Kép nagyítása: étlaptábla"><picture><source type="image/avif" srcset="img/etlap-640.avif 640w, img/etlap-960.avif 960w, img/etlap-1440.avif 1440w, img/etlap-1920.avif 1920w, img/etlap-2560.avif 2560w, img/etlap-3840.avif 3840w" sizes="(max-width: 760px) 50vw, 33vw"><source type="image/webp" srcset="img/etlap-640.webp 640w, img/etlap-960.webp 960w, img/etlap-1440.webp 1440w, img/etlap-1920.webp 1920w, img/etlap-2560.webp 2560w, img/etlap-3840.webp 3840w" sizes="(max-width: 760px) 50vw, 33vw"><img src="img/etlap-1440.jpg" width="3840" height="5472" alt="Az Osman Kebab étlaptáblája" loading="lazy" decoding="async"></picture><span class="g-cap">Étlaptábla</span></button>
+      <button class="g" type="button" data-lb="0" aria-label="Kép nagyítása: Gyrostál"><picture><source type="image/avif" srcset="img/tal-sotet-640.avif 640w, img/tal-sotet-960.avif 960w, img/tal-sotet-1440.avif 1440w, img/tal-sotet-1920.avif 1920w, img/tal-sotet-2560.avif 2560w" sizes="(max-width: 760px) 50vw, 25vw"><source type="image/webp" srcset="img/tal-sotet-640.webp 640w, img/tal-sotet-960.webp 960w, img/tal-sotet-1440.webp 1440w, img/tal-sotet-1920.webp 1920w, img/tal-sotet-2560.webp 2560w" sizes="(max-width: 760px) 50vw, 25vw"><img src="img/tal-sotet-1440.jpg" width="3840" height="3821" alt="Gyrostál közelről, fűszeres hússal" loading="lazy" decoding="async"></picture><span class="g-cap">Gyrostál</span></button>
+      <button class="g" type="button" data-lb="1" aria-label="Kép nagyítása: Terasz"><picture><source type="image/avif" srcset="img/tal-terasz-640.avif 640w, img/tal-terasz-960.avif 960w, img/tal-terasz-1440.avif 1440w, img/tal-terasz-1920.avif 1920w, img/tal-terasz-2560.avif 2560w" sizes="(max-width: 760px) 50vw, 25vw"><source type="image/webp" srcset="img/tal-terasz-640.webp 640w, img/tal-terasz-960.webp 960w, img/tal-terasz-1440.webp 1440w, img/tal-terasz-1920.webp 1920w, img/tal-terasz-2560.webp 2560w" sizes="(max-width: 760px) 50vw, 25vw"><img src="img/tal-terasz-1440.jpg" width="3840" height="5120" alt="Gyrostál a teraszon" loading="lazy" decoding="async"></picture><span class="g-cap">Terasz</span></button>
+      <button class="g" type="button" data-lb="2" aria-label="Kép nagyítása: Rákos utca 1."><picture><source type="image/avif" srcset="img/homlokzat-640.avif 640w, img/homlokzat-960.avif 960w, img/homlokzat-1440.avif 1440w, img/homlokzat-1920.avif 1920w, img/homlokzat-2560.avif 2560w" sizes="(max-width: 760px) 50vw, 25vw"><source type="image/webp" srcset="img/homlokzat-640.webp 640w, img/homlokzat-960.webp 960w, img/homlokzat-1440.webp 1440w, img/homlokzat-1920.webp 1920w, img/homlokzat-2560.webp 2560w" sizes="(max-width: 760px) 50vw, 25vw"><img src="img/homlokzat-1440.jpg" width="2880" height="5120" alt="Az Osman Kebab homlokzata" loading="lazy" decoding="async"></picture><span class="g-cap">Rákos utca 1.</span></button>
+      <button class="g" type="button" data-lb="3" aria-label="Kép nagyítása: Étlap"><picture><source type="image/avif" srcset="img/etlap-640.avif 640w, img/etlap-960.avif 960w, img/etlap-1440.avif 1440w, img/etlap-1920.avif 1920w, img/etlap-2560.avif 2560w" sizes="(max-width: 760px) 50vw, 25vw"><source type="image/webp" srcset="img/etlap-640.webp 640w, img/etlap-960.webp 960w, img/etlap-1440.webp 1440w, img/etlap-1920.webp 1920w, img/etlap-2560.webp 2560w" sizes="(max-width: 760px) 50vw, 25vw"><img src="img/etlap-1440.jpg" width="3840" height="5472" alt="Az Osman Kebab étlaptáblája" loading="lazy" decoding="async"></picture><span class="g-cap">Étlap</span></button>
     </div>
   </div>
 </section>
@@ -215,7 +205,7 @@
     <header class="rev-head">
       <p class="kicker">Vélemények</p>
       <h2 id="rev-h">Vendégeink mondták.</h2>
-      <p>Platformonként külön mutatjuk, ahogy ott szerepel – nem vonjuk össze őket.</p>
+      
     </header>
     <div class="rev-scores" data-ratings></div>
     <div class="rev-themes">
@@ -225,7 +215,6 @@
         <li><b>Az ételek minősége</b><span>A vendégek az ízeket és a minőséget dicsérik.</span></li>
         <li><b>Udvarias, gyors kiszolgálás</b><span>A kiszolgálást udvariasnak és gyorsnak írják le.</span></li>
       </ul>
-      <p class="src">Összefoglaló a Gasztronómia Túrul profiloldala alapján. Szó szerinti vendégidézeteket csak a szerzők engedélyével, forrásmegjelöléssel teszünk ki.</p>
     </div>
   </div>
 </section>
@@ -254,7 +243,7 @@
         <span>2119 Pécel, Rákos utca 1.</span>
         <a href="tel:+36300953880">+36 30 095 3880</a>
       </address>
-      <figure class="facade"><picture><source type="image/avif" srcset="img/homlokzat-640.avif 640w, img/homlokzat-960.avif 960w, img/homlokzat-1440.avif 1440w, img/homlokzat-1920.avif 1920w, img/homlokzat-2560.avif 2560w, img/homlokzat-2880.avif 2880w" sizes="(max-width: 760px) 100vw, 360px"><source type="image/webp" srcset="img/homlokzat-640.webp 640w, img/homlokzat-960.webp 960w, img/homlokzat-1440.webp 1440w, img/homlokzat-1920.webp 1920w, img/homlokzat-2560.webp 2560w, img/homlokzat-2880.webp 2880w" sizes="(max-width: 760px) 100vw, 360px"><img src="img/homlokzat-1440.jpg" width="2880" height="5120" alt="Az Osman Kebab homlokzata a Rákos utcában: bordó ház, „Afiyet olsun! Osman Kebab” cégtábla, fehér keretes kirakatok" style="object-position:50% 40%" loading="lazy" decoding="async"></picture><figcaption>Így találsz ránk: bordó ház, „Afiyet olsun!” cégtábla</figcaption></figure>
+      
       <div class="con-links">
         <a class="btn btn-gold" href="#" data-maps target="_blank" rel="noopener">Útvonaltervezés</a>
         <a class="btn btn-line" href="#" data-fb target="_blank" rel="noopener">Facebook</a>
@@ -263,9 +252,7 @@
     </div>
     <div class="hours">
       <h3>Nyitvatartás</h3>
-      <p class="hours-flag">A források eltérnek – megerősítésig nem mutatunk „most nyitva / zárva” jelzést.</p>
       <table data-hours-table><caption class="sr">Javasolt heti nyitvatartás</caption></table>
-      <ul class="hours-src" data-hours-src></ul>
     </div>
   </div>
 </section>
@@ -319,9 +306,9 @@
 
 <div class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="js/data/menu.js?v=4"></script>
-<script src="js/data/business.js?v=2"></script>
+<script src="js/data/menu.js?v=5"></script>
+<script src="js/data/business.js?v=3"></script>
 <script src="js/vendor/motion-11.18.2.min.js" defer></script>
-<script src="js/app.js?v=6" defer></script>
+<script src="js/app.js?v=7" defer></script>
 </body>
 </html>

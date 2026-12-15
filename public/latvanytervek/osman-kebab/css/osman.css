@@ -772,3 +772,20 @@ address a{font-size:17px}
   .hero-media img{object-position:50% 56%}
   .hero-media::before{background:linear-gradient(90deg,rgba(21,17,14,1) 0%,rgba(21,17,14,.6) 14%,rgba(21,17,14,0) 38%),linear-gradient(180deg,rgba(21,17,14,.5) 0%,rgba(21,17,14,0) 20%,rgba(21,17,14,0) 74%,rgba(21,17,14,1) 100%)!important}
 }
+
+/* V4.2 – rendezett képrendszer: egységes galéria, nincs szórt kép */
+.gal{display:grid;grid-template-columns:repeat(4,1fr)!important;gap:12px}
+.gal .g{grid-column:auto!important;grid-row:auto!important;height:auto!important;aspect-ratio:3/4!important}
+.gal .g img{object-fit:cover;object-position:50% 50%}
+.gal .g:nth-child(4) img{object-position:50% 8%}
+.g-cap{background:linear-gradient(transparent,rgba(21,17,14,.88));left:0;right:0;padding:30px 14px 12px}
+.about-grid{align-items:center}
+.score .l{display:block}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,1fr)!important}.gal .g1{grid-column:auto!important}}
+
+.bk-list{list-style:none;margin:0;padding:0;border-top:1px solid #DCC6A8}
+.bk-list li{display:grid;grid-template-columns:40px 1fr auto;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px solid #DCC6A8}
+.bk-list span{font:600 12px/1 var(--sans);color:var(--copper);letter-spacing:.08em}
+.bk-list b{font:650 20px/1.2 var(--serif);color:var(--ink)}
+.bk-list small{font-size:13px;color:#6B5646}
+@media (max-width:760px){.bk-list li{grid-template-columns:32px 1fr}.bk-list small{grid-column:2}}

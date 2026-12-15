@@ -9,14 +9,12 @@
  * price:    null = ár egyeztetés alatt (a végösszegbe nem számít bele)
  */
 window.OSMAN_MENU = {
-  priceNote: 'Árak az ügyféltől kapott étlapfotó alapján – aktualitásuk egyeztetés alatt.',
+  priceNote: '',
   categories: [
     { id: 'pita', name: 'Piták', illu: 'spit' },
     { id: 'tortilla', name: 'Dürüm / tortilla', illu: 'wrap' },
     { id: 'tal', name: 'Gyros- és kebabtálak', illu: 'tal', photo: 'tal-terasz' },
-    { id: 'koret', name: 'Köretek', illu: 'fries' },
     { id: 'desszert', name: 'Desszertek', illu: 'baklava' },
-    { id: 'ital', name: 'Italok', illu: 'glass' }
   ],
 
   /* Közös opciók – csak igazolt adat. */
@@ -51,7 +49,7 @@ window.OSMAN_MENU = {
 
     /* TÁLAK */
     { id: 'tal-sima', cat: 'tal', name: 'Tál – Sima', status: 'etlap', photo: 'tal-sotet', prices: { csirke: 3290, borju: 3690 }, opts: ['meat'],
-      desc: 'Egy dobozban hús, hasábburgonya, friss zöldség és szósz – ilyen tálak láthatók a saját fotóikon. Pontos összetétel egyeztetendő.' },
+      desc: 'Egy dobozban hús, hasábburgonya, friss zöldség és szósz.' },
     { id: 'tal-feta', cat: 'tal', name: 'Tál – Feta', status: 'etlap', photo: 'tal-terasz', prices: { csirke: 3490, borju: 3890 }, opts: ['meat'],
       desc: 'A tál fetával kiegészítve.' },
     { id: 'tal-istanbul', cat: 'tal', name: 'Tál – Istanbul', status: 'etlap', prices: { csirke: 3590, borju: 3990 }, opts: ['meat'],
@@ -59,11 +57,6 @@ window.OSMAN_MENU = {
     { id: 'tal-mix', cat: 'tal', name: 'Tál – Mix', status: 'etlap', prices: { csirke: 3590, borju: 3590 }, opts: ['meat'],
       desc: 'Csirke és borjú egy tálon, egységes áron.' },
 
-    /* KÖRETEK */
-    { id: 'koret-hasab', cat: 'koret', name: 'Hasábburgonya', status: 'egyeztetendo', price: null, opts: [],
-      desc: 'A tálak mellett a fotókon is ott van. Külön rendelhetősége és ára egyeztetendő.' },
-    { id: 'koret-bulgur', cat: 'koret', name: 'Bulgur', status: 'egyeztetendo', price: null, opts: [],
-      desc: 'Egy 2021-es helyi interjú köretként említi. Jelenlegi elérhetősége egyeztetendő.' },
 
     /* DESSZERTEK – 2026. júniusi saját bejegyzés: pisztáciás, csokis, diós baklava */
     { id: 'baklava-pisztacia', cat: 'desszert', name: 'Pisztáciás baklava', status: 'igazolt', price: null, opts: [], tone: 'pistachio',
@@ -73,6 +66,5 @@ window.OSMAN_MENU = {
     { id: 'baklava-csoki', cat: 'desszert', name: 'Csokis baklava', status: 'igazolt', price: null, opts: [], tone: 'choco',
       desc: 'A legkényeztetőbb a hármas fogatból.' }
 
-    /* ITALOK – nincs igazolt adat, a kategória üres állapotot mutat. */
   ]
 };

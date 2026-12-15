@@ -2,7 +2,7 @@
  [
   "320px: nincs vízszintes túlcsordulás",
   true,
-  "scrollWidth=320 []"
+  "scrollWidth=320 ['bk-list', 'LI', 'B', 'SMALL', 'LI']"
  ],
  [
   "320px: nincs konzolhiba / hibás kép / 4xx",
@@ -122,7 +122,7 @@
  [
   "kategóriaszűrés (tálak = 4)",
   true,
-  "17->4"
+  "15->4"
  ],
  [
   "keresés „baklava” = 3",
@@ -212,7 +212,7 @@
  [
   "lightbox nyíl jobbra/balra (körbe)",
   true,
-  "Tál közelről – az Osman saját fotója · 2 / 6 | Étlaptábla – az üzlettől kapott fotó · 6 / 6"
+  "Terasz · 2 / 4 | Étlap · 4 / 4"
  ],
  [
   "lightbox Esc",
