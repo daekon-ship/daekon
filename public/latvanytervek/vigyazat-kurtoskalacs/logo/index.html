@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vigyázat Kürtöskalács – logó és arculat (látványterv)</title>
+<link rel="icon" href="vigyazat-jel-piros.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff) format("woff");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-var.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--cream:#F7EFE2;--paper:#FCF8F1;--line:#E2D3BC;--ink:#2B1A12;--ink2:#5B4334;--red:#C42B26;--car:#C98A3D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto;padding:56px 0 80px}
+a{color:inherit}
+.back{font-size:14px;color:var(--ink2)}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,3vw,38px);margin-top:18px}
+h2{font-size:24px;margin:64px 0 8px}
+.lead{color:var(--ink2);max-width:62ch;margin-top:12px}
+.hero{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,6vw,72px);display:grid;place-items:center}
+.hero img{width:min(560px,100%)}
+.idea{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.idea div{border-top:2px solid var(--red);padding-top:14px}
+.idea b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:18px}
+.idea p{color:var(--ink2);font-size:15px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.tile{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.tile .pv{aspect-ratio:4/3;display:grid;place-items:center;padding:28px}
+.tile .pv img{max-height:100%;max-width:100%}
+.tile .meta{padding:14px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px}
+.tile .meta span{color:var(--ink2)}
+.tile .meta a{font-weight:600;white-space:nowrap}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.sw div{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.sw i{display:block;height:88px}
+.sw p{margin:0;padding:10px 12px;font-size:13.5px}
+.sw b{display:block;font-weight:600}
+.apps{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:22px;align-items:start}
+.card{aspect-ratio:85/55;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(43,26,18,.4);padding:7%;display:flex;flex-direction:column;justify-content:space-between}
+.card img{width:58%}
+.card p{margin:0;font-size:clamp(11px,1.3vw,14px);color:var(--ink2);line-height:1.5}
+.card b{color:var(--ink);font-weight:600}
+.avatar{display:flex;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
+.avatar img{width:96px;height:96px;border-radius:50%}
+.avatar b{font-family:"Young Serif",serif;font-weight:400;font-size:19px;display:block}
+.avatar span{font-size:14px;color:var(--ink2)}
+.type{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.type div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
+.type .a{font-family:"Young Serif",serif;font-size:30px;line-height:1.2}
+.type .b{font-size:20px;font-weight:500}
+.type small{display:block;color:var(--ink2);margin-top:8px;font-size:13.5px}
+.note{margin-top:48px;font-size:14px;color:var(--ink2);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:820px){.grid,.idea{grid-template-columns:1fr 1fr}.apps,.type{grid-template-columns:1fr}.sw{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.grid,.idea{grid-template-columns:1fr}.sw{grid-template-columns:1fr 1fr}}
+.js [data-rv]{opacity:0;transform:translateY(14px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Vissza a weboldal-látványtervhez</a>
+  <h1>Vigyázat Kürtöskalács – logó</h1>
+  <p class="lead">A név már maga egy figyelmeztetés: <i>Vigyázat!</i> Ezt fordítottuk le jellé – a felkiáltójel szára egy nyárson álló kürtőskalács, a pontja a piros jelzés. Messziről is olvasható, és nem kell hozzá magyarázat.</p>
+
+  <div class="hero" data-rv><img src="vigyazat-logo-vizszintes.svg" alt="Vigyázat Kürtöskalács fő logó"></div>
+
+  <div class="idea">
+    <div data-rv><b>A felkiáltójel kürtős</b><p>A csavart sávok a feltekert tészta, a kis fa csonk a sütőhenger vége.</p></div>
+    <div data-rv><b>A piros pont a tábla</b><p>A piacon a piros „Vigyázat!” tábláról ismernek – a piros ezt viszi tovább.</p></div>
+    <div data-rv><b>Meleg, kézműves betű</b><p>Young Serif: kerek, barátságos, mégis komoly. Nem sablonos „street food” betű.</p></div>
+  </div>
+
+  <h2>Változatok</h2>
+  <p class="lead">Minden változat letölthető SVG-ben (nyomdának, bármekkorára nagyítható) és átlátszó PNG-ben.</p>
+  <div class="grid">
+    <div class="tile" data-rv><div class="pv"><img src="vigyazat-logo-vizszintes.svg" alt=""></div><div class="meta"><span>Fő logó, világos</span><span><a href="vigyazat-logo-vizszintes.svg" download>SVG</a> · <a href="vigyazat-logo-vizszintes.png" download>PNG</a></span></div></div>
+    <div class="tile" data-rv><div class="pv" style="background:#2B1A12"><img src="vigyazat-logo-vizszintes-sotet.svg" alt=""></div><div class="meta"><span>Fő logó, sötét</span><span><a href="vigyazat-logo-vizszintes-sotet.svg" download>SVG</a> · <a href="vigyazat-logo-vizszintes-sotet.png" download>PNG</a></span></div></div>
+    <div class="tile" data-rv><div class="pv"><img src="vigyazat-logo-szo.svg" alt=""></div><div class="meta"><span>Csak szóvédjegy (fejléc)</span><span><a href="vigyazat-logo-szo.svg" download>SVG</a> · <a href="vigyazat-logo-szo.png" download>PNG</a></span></div></div>
+    <div class="tile" data-rv><div class="pv"><img src="vigyazat-logo-allo.svg" alt=""></div><div class="meta"><span>Középre zárt</span><span><a href="vigyazat-logo-allo.svg" download>SVG</a> · <a href="vigyazat-logo-allo.png" download>PNG</a></span></div></div>
+    <div class="tile" data-rv><div class="pv" style="background:#C42B26"><img src="vigyazat-logo-allo-piros.svg" alt=""></div><div class="meta"><span>Piros tábla (kocsira)</span><span><a href="vigyazat-logo-allo-piros.svg" download>SVG</a> · <a href="vigyazat-logo-allo-piros.png" download>PNG</a></span></div></div>
+    <div class="tile" data-rv><div class="pv"><img src="vigyazat-jel-piros.svg" alt="" style="width:46%"></div><div class="meta"><span>Jel (profilkép, ikon)</span><span><a href="vigyazat-jel-piros.svg" download>SVG</a> · <a href="vigyazat-jel-piros.png" download>PNG</a></span></div></div>
+  </div>
+
+  <h2>Színek</h2>
+  <div class="sw">
+    <div data-rv><i style="background:#C42B26"></i><p><b>Tábla piros</b>#C42B26</p></div>
+    <div data-rv><i style="background:#C98A3D"></i><p><b>Karamell</b>#C98A3D</p></div>
+    <div data-rv><i style="background:#9C5A22"></i><p><b>Pirult kéreg</b>#9C5A22</p></div>
+    <div data-rv><i style="background:#2B1A12"></i><p><b>Kakaó</b>#2B1A12</p></div>
+    <div data-rv><i style="background:#F7EFE2"></i><p><b>Tészta krém</b>#F7EFE2</p></div>
+  </div>
+
+  <h2>Betűk</h2>
+  <div class="type">
+    <div data-rv><p class="a" style="margin:0">Forró, ropogós</p><small>Young Serif – címek, logó (SIL OFL licenc, ingyenes)</small></div>
+    <div data-rv><p class="b" style="margin:0">Keddenként az albertirsai piacon</p><small>Hanken Grotesk – szövegek, gombok (SIL OFL licenc, ingyenes)</small></div>
+  </div>
+
+  <h2>Használatban</h2>
+  <div class="apps">
+    <div class="card" data-rv><img src="vigyazat-logo-vizszintes.svg" alt=""><p><b>Vigyázat Kürtöskalács</b><br>Albertirsa · keddenként a piacon<br>+36 70 382 9426</p></div>
+    <div class="avatar" data-rv><img src="vigyazat-jel-piros.svg" alt=""><div><b>Vigyázat Kürtöskalács</b><span>Facebook-profilkép – kis méretben is olvasható</span></div></div>
+  </div>
+
+  <p class="note">Látványterv, DAEKON · 2026. december. A logó saját rajz, nem sablonból készült. Véglegesítés előtt az ügyféllel egyeztetendő a színárnyalat és a változatok köre.</p>
+</div>
+<script src="../js/vendor/motion-11.18.2.min.js"></script>
+<script>
+(function(){var M=window.Motion;if(!M||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('js');
+M.inView('[data-rv]',function(el){M.animate(el,{opacity:1,y:0},{duration:.6,ease:[.22,1,.36,1]})},{amount:.2});})();
+</script>
+</body>
+</html>

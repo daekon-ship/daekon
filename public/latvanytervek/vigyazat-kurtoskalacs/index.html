@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Vigyázat Kürtöskalács – Albertirsa · kürtőskalács piacon és rendezvényre (látványterv)</title>
+<meta name="description" content="Kézműves kürtőskalács Albertirsáról. Keddenként az albertirsai piacon, rendezvényre pedig kitelepülünk – nézd meg a szabad napokat és kérj időpontot.">
+<meta name="theme-color" content="#F7EFE2">
+<link rel="icon" href="logo/vigyazat-jel-piros.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/young-serif.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/vigyazat.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3h3.2l1.6 4.2-2.2 1.4a11 11 0 0 0 7.8 7.8l1.4-2.2L21 15.8V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.5c-5 0-9 3.7-9 8.2 0 2.5 1.2 4.7 3.2 6.2V21l3-1.6c.9.2 1.8.3 2.8.3 5 0 9-3.7 9-8.2s-4-8-9-8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></g></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5c0 1.2 1 1.3 1 2.5M12 3.5c0 1.2 1 1.3 1 2.5"/></g></symbol>
+  <symbol id="i-sign" viewBox="0 0 24 12"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 6H3M3 6l5-4M3 6l5 4"/></symbol>
+</svg>
+
+<div class="demo-strip"><b>Látványterv</b> – bemutató változat. A foglalás most a böngésződben működik, valódi értesítést még nem küld.</div>
+
+<header class="hdr" id="top">
+  <div class="wrap hdr__in">
+    <a class="hdr__logo" href="#top" aria-label="Vigyázat Kürtöskalács – kezdőlap"><img src="logo/vigyazat-logo-szo.svg" alt="Vigyázat Kürtöskalács" width="172" height="44"></a>
+    <nav class="hdr__nav" aria-label="Fő menü">
+      <a href="#kurtos">A kürtős</a>
+      <a href="#izek">Ízek</a>
+      <a href="#hol">Hol találsz</a>
+      <a href="#foglalas">Rendezvényre</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+    <div class="hdr__cta">
+      <a class="hdr__tel" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>+36 70 382 9426</a>
+      <a class="btn btn--red btn--sm" href="#foglalas">Időpontot kérek</a>
+    </div>
+    <button class="burger" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menü">
+  <div class="mnav__top"><img src="logo/vigyazat-logo-szo.svg" alt="Vigyázat Kürtöskalács" width="150"><button class="mnav__close" aria-label="Menü bezárása">×</button></div>
+  <nav>
+    <a href="#kurtos">A kürtős</a><a href="#izek">Ízek</a><a href="#hol">Hol találsz</a><a href="#foglalas">Rendezvényre</a><a href="#kapcsolat">Kapcsolat</a>
+  </nav>
+  <div class="mnav__foot">
+    <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Időpontot kérek rendezvényre</a>
+    <a class="btn btn--ghost" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>Hívás: +36 70 382 9426</a>
+  </div>
+</div>
+
+<main>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow" data-hero><svg><use href="#i-sign"/></svg>Kézműves kürtőskalács · Albertirsa</span>
+      <h1 data-hero>Vigyázat: <em>forró</em>, ropogós, és egynél nehéz megállni.</h1>
+      <p class="lead" data-hero>Hagyományos kürtőskalácsot sütünk nyárson, frissen, helyben. Kedden megtalálsz minket az albertirsai piacon, a rendezvényedre pedig kitelepülünk a büfékocsival.</p>
+      <div class="hero__ctas" data-hero>
+        <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Szabad napok megnézése</a>
+        <a class="btn btn--ghost" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>Hívás most</a>
+      </div>
+      <div class="hero__facts" data-hero>
+        <span><svg><use href="#i-pin"/></svg>Albertirsa és környéke</span>
+        <span><svg><use href="#i-cal"/></svg>Keddenként a piacon</span>
+        <span><svg><use href="#i-cup"/></svg>Kávé, tea a kocsinál</span>
+      </div>
+    </div>
+    <div class="hero__art">
+      <svg viewBox="0 0 540 540" role="img" aria-label="Rajzolt illusztráció: nyárson forgó kürtőskalács és egy színes cukorszórásos kürtős">
+<defs>
+ <radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F29A3A" stop-opacity=".75"/><stop offset=".55" stop-color="#E06A2A" stop-opacity=".25"/><stop offset="1" stop-color="#E06A2A" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+ <linearGradient id="cylv" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+ <clipPath id="kc"><path d="M148,206 H388 Q402,206 402,220 V286 Q402,300 388,300 H148 Q118,300 118,270 V236 Q118,206 148,206Z"/></clipPath>
+ <clipPath id="vc"><path d="M392,334 a28,28 0 0 1 56,0 L452,470 q0,10 -10,10 h-44 q-10,0 -10,-10Z"/></clipPath>
+</defs>
+<circle cx="270" cy="282" r="236" fill="#EFE3D0"/>
+<circle cx="270" cy="282" r="236" fill="none" stroke="#E2D3BC" stroke-width="1.5" stroke-dasharray="2 9"/>
+<!-- hanging sign: nod to their real red sign -->
+<g transform="rotate(-4 168 92)">
+ <path d="M120,40 L150,70 M214,40 L186,70" stroke="#2B1A12" stroke-width="2" opacity=".5"/>
+ <rect x="104" y="68" width="128" height="62" rx="8" fill="#FFFDF8" stroke="#E2D3BC"/>
+ <text x="168" y="95" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="19" fill="#C42B26">Vigyázat!</text>
+ <path d="M190,113 H146 M146,113 l8,-6 M146,113 l8,6" stroke="#C42B26" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</g>
+<ellipse class="glow" cx="262" cy="350" rx="190" ry="54" fill="url(#hg)"/>
+<!-- stand -->
+<rect x="84" y="236" width="12" height="160" rx="6" fill="#2B1A12"/>
+<rect x="432" y="236" width="12" height="70" rx="6" fill="#2B1A12"/>
+<rect x="70" y="390" width="40" height="10" rx="5" fill="#2B1A12"/>
+<rect x="74" y="247" width="384" height="7" rx="3.5" fill="#6B4A33"/>
+<circle cx="462" cy="250" r="11" fill="#6B4A33"/><circle cx="462" cy="250" r="4" fill="#EFE3D0"/>
+<!-- rotating kurtos -->
+<path d="M148,206 H388 Q402,206 402,220 V286 Q402,300 388,300 H148 Q118,300 118,270 V236 Q118,206 148,206Z" fill="#C98A3D"/>
+<g clip-path="url(#kc)"><g class="spin-bands"><path d="M10,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M27,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M46,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M63,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M82,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M99,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M118,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M135,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M154,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M171,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M190,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M207,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M226,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M243,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M262,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M279,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M298,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M315,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M334,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M351,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M370,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M387,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M406,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M423,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/><path d="M442,206 h17 l-22,94 h-17Z" fill="#9C5A22"/><path d="M459,206 l-22,94" stroke="#F7EFE2" stroke-width="1.6" opacity=".75"/></g><rect x="118" y="206" width="284" height="94" fill="url(#cyl)"/>
+<g fill="#FFFDF8" opacity=".75"><circle cx="160" cy="226" r="1.6"/><circle cx="214" cy="232" r="1.3"/><circle cx="268" cy="222" r="1.7"/><circle cx="330" cy="230" r="1.3"/><circle cx="372" cy="224" r="1.5"/><circle cx="190" cy="240" r="1.1"/><circle cx="300" cy="244" r="1.2"/></g></g>
+<g class="steam" fill="none" stroke="#B79C83" stroke-width="2.4" stroke-linecap="round">
+ <path d="M190,190 q-10,-16 0,-30 q10,-14 0,-28"/><path d="M262,184 q-10,-16 0,-30 q10,-14 0,-28"/><path d="M334,190 q-10,-16 0,-30 q10,-14 0,-28"/>
+</g>
+<!-- served kurtos with sprinkles (as in their photo) -->
+<ellipse cx="420" cy="486" rx="60" ry="10" fill="#000" opacity=".12"/>
+<path d="M376,478 h88 l-8,12 h-72z" fill="#FFFDF8" stroke="#E2D3BC"/>
+<path d="M392,334 a28,28 0 0 1 56,0 L452,470 q0,10 -10,10 h-44 q-10,0 -10,-10Z" fill="#E9B871"/>
+<g clip-path="url(#vc)"><rect x="403.1" y="344.4" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(122 403.1 344.4)"/><rect x="397.9" y="339.3" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(140 397.9 339.3)"/><rect x="446.7" y="442.1" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(56 446.7 442.1)"/><rect x="421.3" y="380.4" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(27 421.3 380.4)"/><rect x="404.8" y="462.0" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(164 404.8 462.0)"/><rect x="439.6" y="442.1" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(42 439.6 442.1)"/><rect x="407.8" y="417.8" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(95 407.8 417.8)"/><rect x="393.5" y="414.8" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(99 393.5 414.8)"/><rect x="420.4" y="354.9" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(71 420.4 354.9)"/><rect x="393.7" y="460.8" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(76 393.7 460.8)"/><rect x="388.5" y="370.9" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(79 388.5 370.9)"/><rect x="442.3" y="401.2" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(108 442.3 401.2)"/><rect x="426.3" y="390.3" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(59 426.3 390.3)"/><rect x="407.5" y="443.8" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(20 407.5 443.8)"/><rect x="391.0" y="417.7" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(132 391.0 417.7)"/><rect x="422.2" y="396.0" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(37 422.2 396.0)"/><rect x="451.8" y="357.4" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(51 451.8 357.4)"/><rect x="428.6" y="391.8" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(91 428.6 391.8)"/><rect x="415.9" y="412.4" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(142 415.9 412.4)"/><rect x="400.7" y="375.3" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(58 400.7 375.3)"/><rect x="405.8" y="411.5" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(31 405.8 411.5)"/><rect x="409.2" y="354.9" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(6 409.2 354.9)"/><rect x="390.7" y="427.6" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(172 390.7 427.6)"/><rect x="449.4" y="332.5" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(82 449.4 332.5)"/><rect x="449.8" y="438.5" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(158 449.8 438.5)"/><rect x="431.5" y="340.9" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(49 431.5 340.9)"/><rect x="445.2" y="370.9" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(97 445.2 370.9)"/><rect x="426.3" y="352.2" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(2 426.3 352.2)"/><rect x="411.3" y="393.7" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(92 411.3 393.7)"/><rect x="451.8" y="410.0" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(53 451.8 410.0)"/><rect x="415.1" y="359.1" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(15 415.1 359.1)"/><rect x="391.5" y="353.6" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(38 391.5 353.6)"/><rect x="426.8" y="406.5" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(63 426.8 406.5)"/><rect x="408.6" y="335.0" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(74 408.6 335.0)"/><rect x="437.5" y="387.3" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(122 437.5 387.3)"/><rect x="400.9" y="391.4" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(9 400.9 391.4)"/><rect x="402.0" y="392.1" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(109 402.0 392.1)"/><rect x="441.2" y="399.8" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(9 441.2 399.8)"/><rect x="404.3" y="363.9" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(59 404.3 363.9)"/><rect x="414.7" y="366.6" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(13 414.7 366.6)"/><rect x="445.0" y="374.0" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(145 445.0 374.0)"/><rect x="413.8" y="456.1" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(10 413.8 456.1)"/><rect x="419.6" y="343.0" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(146 419.6 343.0)"/><rect x="445.6" y="459.4" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(75 445.6 459.4)"/><rect x="430.0" y="441.9" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(80 430.0 441.9)"/><rect x="440.1" y="403.9" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(175 440.1 403.9)"/><rect x="439.3" y="377.4" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(127 439.3 377.4)"/><rect x="392.8" y="466.0" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(171 392.8 466.0)"/><rect x="400.2" y="385.3" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(32 400.2 385.3)"/><rect x="437.1" y="367.7" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(42 437.1 367.7)"/><rect x="432.0" y="395.0" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(103 432.0 395.0)"/><rect x="447.4" y="360.6" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(54 447.4 360.6)"/><rect x="447.0" y="331.8" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(29 447.0 331.8)"/><rect x="413.3" y="437.8" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(56 413.3 437.8)"/><rect x="423.2" y="453.0" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(41 423.2 453.0)"/><rect x="431.0" y="376.3" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(120 431.0 376.3)"/><rect x="446.6" y="391.5" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(8 446.6 391.5)"/><rect x="432.5" y="345.8" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(65 432.5 345.8)"/><rect x="426.9" y="349.4" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(20 426.9 349.4)"/><rect x="437.1" y="403.2" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(76 437.1 403.2)"/><rect x="388" y="300" width="68" height="190" fill="url(#cylv)"/></g>
+<rect x="416" y="294" width="8" height="34" rx="4" fill="#6B4A33"/>
+</svg>
+      <div class="hero__note" data-hero><b>Kedden piac</b><span class="dot"></span>Albertirsa, a piacon – keresd a piros „Vigyázat!” táblát.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" id="kurtos">
+  <div class="wrap">
+    <div class="story">
+      <div data-rv>
+        <span class="eyebrow"><svg><use href="#i-sign"/></svg>Miért „Vigyázat!”?</span>
+        <p class="story__quote" style="margin-top:22px">„Mi tradicionális termék elkészítését végezzük, az egyedi kézműves termékünk a kürtőskalács.”<small>– a Vigyázat Kürtöskalács bemutatkozása</small></p>
+      </div>
+      <div class="story__body" data-rv>
+        <h2>Egy dolgot csinálunk, azt viszont rendesen.</h2>
+        <p>Nálunk nincs hosszú étlap. Kürtőskalács van: kézzel feltekert tészta, nyárson, forgatva sütve, amíg a cukor karamellé nem pirul rajta. Kint ropogós, belül puha, és amikor kézbe kapod, tényleg forró – innen a név.</p>
+        <p>A piros „Vigyázat!” táblánkról ismernek a piacon. Ugyanez a kocsi és ugyanez a kürtős megy ki a lagzira, a céges napra vagy a falunapra is.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step" data-rv><span class="step__n">01</span><h3>Tészta</h3><p>Kelt tészta, amit csíkra nyújtunk.</p>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 30c4-10 24-10 28 0M6 30h32M14 22c0-4 4-7 8-7s8 3 8 7"/></svg></div>
+      <div class="step" data-rv><span class="step__n">02</span><h3>Tekerés</h3><p>Kézzel csavarjuk fel a fa sütőhengerre.</p>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="16" y="8" width="12" height="30" rx="6"/><path d="M16 16l12-4M16 23l12-4M16 30l12-4M22 4v4"/></g></svg></div>
+      <div class="step" data-rv><span class="step__n">03</span><h3>Sütés</h3><p>Forgatva sül, amíg a cukor karamellizálódik.</p>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="16" width="28" height="12" rx="6"/><path d="M4 22h4M36 22h4M14 34c0-2 2-2 2-4M22 36c0-2 2-2 2-4M30 34c0-2 2-2 2-4"/></g></svg></div>
+      <div class="step" data-rv><span class="step__n">04</span><h3>Forgatás</h3><p>Ízesítőbe hempergetve, frissen a kezedbe.</p>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 26h28l-4 10H12z"/><rect x="17" y="6" width="10" height="20" rx="5"/><path d="M12 30h2M20 31h2M28 30h2"/></g></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="izek">
+  <div class="wrap">
+    <div class="sec__head">
+      <div data-rv><span class="eyebrow"><svg><use href="#i-sign"/></svg>Ízek</span><h2>Natúrtól a színes szórásig</h2></div>
+      <p class="lead" data-rv>A natúr és a színes cukorszórásos kürtős a saját fotóinkon is szerepel. A többi ízt a végleges oldalon a tulajdonos pontosítja.</p>
+    </div>
+    <div class="flav">
+      <ul class="flav__list">
+        <li class="flav__item" data-rv data-flav="nat"><span class="flav__chip"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="4" width="16" height="29" rx="8" fill="#D9A15A"/><path d="M10,12 l16,-5 M10,19 l16,-5 M10,26 l16,-5" stroke="#A8692B" stroke-width="3"/></svg></span><div><h3>Natúr, cukros</h3><p>A klasszikus: karamellizált cukorkéreg, semmi más.</p></div><span class="tag tag--ok">Fotón is</span></li>
+        <li class="flav__item" data-rv data-flav="szor"><span class="flav__chip"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="4" width="16" height="29" rx="8" fill="#E9B871"/><path d="M10,12 l16,-5 M10,19 l16,-5 M10,26 l16,-5" stroke="#C98A3D" stroke-width="3"/><rect x="15.2" y="9.6" width="5" height="2" rx="1" fill="#E0413B" transform="rotate(18 18 18)"/><rect x="23.1" y="8.3" width="5" height="2" rx="1" fill="#F08BB4" transform="rotate(14 18 18)"/><rect x="24.6" y="11.2" width="5" height="2" rx="1" fill="#E0413B" transform="rotate(111 18 18)"/><rect x="16.7" y="11.8" width="5" height="2" rx="1" fill="#F08BB4" transform="rotate(108 18 18)"/><rect x="10.9" y="19.6" width="5" height="2" rx="1" fill="#F2C14E" transform="rotate(161 18 18)"/><rect x="20.0" y="28.7" width="5" height="2" rx="1" fill="#F08BB4" transform="rotate(149 18 18)"/><rect x="16.3" y="29.4" width="5" height="2" rx="1" fill="#E0413B" transform="rotate(142 18 18)"/><rect x="23.7" y="13.0" width="5" height="2" rx="1" fill="#F2C14E" transform="rotate(138 18 18)"/><rect x="11.9" y="13.4" width="5" height="2" rx="1" fill="#F2C14E" transform="rotate(26 18 18)"/><rect x="19.3" y="21.3" width="5" height="2" rx="1" fill="#5BA4D9" transform="rotate(24 18 18)"/><rect x="18.8" y="7.5" width="5" height="2" rx="1" fill="#E0413B" transform="rotate(158 18 18)"/><rect x="13.3" y="22.3" width="5" height="2" rx="1" fill="#7BC47F" transform="rotate(80 18 18)"/><rect x="17.4" y="28.2" width="5" height="2" rx="1" fill="#5BA4D9" transform="rotate(76 18 18)"/><rect x="14.0" y="10.3" width="5" height="2" rx="1" fill="#F2C14E" transform="rotate(20 18 18)"/><rect x="19.2" y="18.6" width="5" height="2" rx="1" fill="#5BA4D9" transform="rotate(114 18 18)"/><rect x="14.6" y="29.5" width="5" height="2" rx="1" fill="#E0413B" transform="rotate(131 18 18)"/></svg></span><div><h3>Színes cukorszórásos</h3><p>Színes cukorgyöngyökkel – ahogy a saját fotónkon is.</p></div><span class="tag tag--ok">Fotón is</span></li>
+        <li class="flav__item" data-rv data-flav="fah"><span class="flav__chip"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="4" width="16" height="29" rx="8" fill="#B0703A"/><path d="M10,12 l16,-5 M10,19 l16,-5 M10,26 l16,-5" stroke="#6E3F1C" stroke-width="3"/><circle cx="23.3" cy="15.0" r="1.4" fill="#4A2814"/><circle cx="24.3" cy="14.2" r="1.4" fill="#4A2814"/><circle cx="15.7" cy="10.8" r="1.1" fill="#4A2814"/><circle cx="21.5" cy="10.4" r="1.3" fill="#4A2814"/><circle cx="15.9" cy="10.9" r="1.1" fill="#4A2814"/><circle cx="16.4" cy="17.6" r="1.5" fill="#4A2814"/><circle cx="23.9" cy="12.2" r="1.6" fill="#4A2814"/><circle cx="19.6" cy="29.1" r="1.5" fill="#4A2814"/><circle cx="18.4" cy="12.8" r="1.5" fill="#4A2814"/><circle cx="25.0" cy="21.4" r="0.9" fill="#4A2814"/><circle cx="22.5" cy="24.6" r="1.5" fill="#4A2814"/><circle cx="24.7" cy="29.4" r="1.4" fill="#4A2814"/><circle cx="16.5" cy="19.2" r="1.2" fill="#4A2814"/><circle cx="21.6" cy="21.4" r="1.5" fill="#4A2814"/></svg></span><div><h3>Fahéjas</h3><p>Fahéjas cukorban megforgatva.</p></div><span class="tag tag--minta">Minta</span></li>
+        <li class="flav__item" data-rv data-flav="dio"><span class="flav__chip"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="4" width="16" height="29" rx="8" fill="#C48D4A"/><path d="M10,12 l16,-5 M10,19 l16,-5 M10,26 l16,-5" stroke="#8B5523" stroke-width="3"/><circle cx="24.7" cy="17.5" r="1.4" fill="#6B4A33"/><circle cx="21.3" cy="11.9" r="0.9" fill="#6B4A33"/><circle cx="19.4" cy="9.8" r="1.1" fill="#6B4A33"/><circle cx="23.5" cy="27.1" r="0.9" fill="#6B4A33"/><circle cx="12.2" cy="12.1" r="1.5" fill="#6B4A33"/><circle cx="11.3" cy="12.2" r="0.9" fill="#6B4A33"/><circle cx="12.8" cy="19.0" r="0.9" fill="#6B4A33"/><circle cx="16.7" cy="23.9" r="1.4" fill="#6B4A33"/><circle cx="16.8" cy="25.1" r="1.3" fill="#6B4A33"/><circle cx="22.6" cy="12.7" r="1.1" fill="#6B4A33"/><circle cx="19.1" cy="28.8" r="1.3" fill="#6B4A33"/><circle cx="17.6" cy="12.8" r="1.0" fill="#6B4A33"/><circle cx="14.0" cy="29.7" r="1.5" fill="#6B4A33"/><circle cx="23.5" cy="19.2" r="1.4" fill="#6B4A33"/></svg></span><div><h3>Diós</h3><p>Darált dióval.</p></div><span class="tag tag--minta">Minta</span></li>
+        <li class="flav__item" data-rv data-flav="kak"><span class="flav__chip"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="4" width="16" height="29" rx="8" fill="#9A5A2E"/><path d="M10,12 l16,-5 M10,19 l16,-5 M10,26 l16,-5" stroke="#5A3018" stroke-width="3"/><circle cx="24.1" cy="15.9" r="1.5" fill="#2B1A12"/><circle cx="14.5" cy="18.1" r="1.0" fill="#2B1A12"/><circle cx="18.6" cy="8.7" r="1.1" fill="#2B1A12"/><circle cx="15.4" cy="7.9" r="1.5" fill="#2B1A12"/><circle cx="23.8" cy="10.5" r="1.3" fill="#2B1A12"/><circle cx="18.4" cy="16.8" r="1.3" fill="#2B1A12"/><circle cx="20.3" cy="13.4" r="1.1" fill="#2B1A12"/><circle cx="18.1" cy="29.9" r="1.5" fill="#2B1A12"/><circle cx="21.9" cy="17.5" r="1.5" fill="#2B1A12"/><circle cx="24.7" cy="27.3" r="1.0" fill="#2B1A12"/><circle cx="16.8" cy="12.2" r="1.2" fill="#2B1A12"/><circle cx="23.0" cy="18.4" r="1.1" fill="#2B1A12"/><circle cx="13.3" cy="10.2" r="1.5" fill="#2B1A12"/><circle cx="24.3" cy="27.4" r="0.8" fill="#2B1A12"/></svg></span><div><h3>Kakaós</h3><p>Kakaós cukorral.</p></div><span class="tag tag--minta">Minta</span></li>
+        <li class="flav__item" data-rv data-flav="kok"><span class="flav__chip"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="4" width="16" height="29" rx="8" fill="#D9A15A"/><path d="M10,12 l16,-5 M10,19 l16,-5 M10,26 l16,-5" stroke="#A8692B" stroke-width="3"/><circle cx="24.1" cy="15.9" r="1.5" fill="#FFFDF8"/><circle cx="14.5" cy="18.1" r="1.0" fill="#FFFDF8"/><circle cx="18.6" cy="8.7" r="1.1" fill="#FFFDF8"/><circle cx="15.4" cy="7.9" r="1.5" fill="#FFFDF8"/><circle cx="23.8" cy="10.5" r="1.3" fill="#FFFDF8"/><circle cx="18.4" cy="16.8" r="1.3" fill="#FFFDF8"/><circle cx="20.3" cy="13.4" r="1.1" fill="#FFFDF8"/><circle cx="18.1" cy="29.9" r="1.5" fill="#FFFDF8"/><circle cx="21.9" cy="17.5" r="1.5" fill="#FFFDF8"/><circle cx="24.7" cy="27.3" r="1.0" fill="#FFFDF8"/><circle cx="16.8" cy="12.2" r="1.2" fill="#FFFDF8"/><circle cx="23.0" cy="18.4" r="1.1" fill="#FFFDF8"/><circle cx="13.3" cy="10.2" r="1.5" fill="#FFFDF8"/><circle cx="24.3" cy="27.4" r="0.8" fill="#FFFDF8"/></svg></span><div><h3>Kókuszos</h3><p>Kókuszreszelékkel.</p></div><span class="tag tag--minta">Minta</span></li>
+      </ul>
+      <aside class="flav__side" data-rv>
+        <div class="flav__big"><svg class="big" viewBox="0 0 300 250" role="img" aria-label="Rajzolt kürtőskalácsok: natúr, színes szórásos és diós"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs><ellipse cx="150" cy="236" rx="128" ry="9" fill="#000" opacity=".1"/><clipPath id="t1"><path d="M50,106 a26,26 0 0 1 52,0 L106,220 q0,10 -10,10 h-40 q-10,0 -10,-10Z"/></clipPath><path d="M50,106 a26,26 0 0 1 52,0 L106,220 q0,10 -10,10 h-40 q-10,0 -10,-10Z" fill="#D9A15A"/><g clip-path="url(#t1)"><path d="M36,92 Q76,100 116,80 L116,91 Q76,111 36,103Z" fill="#A8692B"/><path d="M36,114 Q76,122 116,102 L116,113 Q76,133 36,125Z" fill="#A8692B"/><path d="M36,136 Q76,144 116,124 L116,135 Q76,155 36,147Z" fill="#A8692B"/><path d="M36,158 Q76,166 116,146 L116,157 Q76,177 36,169Z" fill="#A8692B"/><path d="M36,180 Q76,188 116,168 L116,179 Q76,199 36,191Z" fill="#A8692B"/><path d="M36,202 Q76,210 116,190 L116,201 Q76,221 36,213Z" fill="#A8692B"/><path d="M36,224 Q76,232 116,212 L116,223 Q76,243 36,235Z" fill="#A8692B"/><rect x="44" y="80" width="64" height="150" fill="url(#tg)"/></g><rect x="72.5" y="64" width="7" height="24" rx="3.5" fill="#6B4A33"/><clipPath id="t3"><path d="M198,116 a26,26 0 0 1 52,0 L254,220 q0,10 -10,10 h-40 q-10,0 -10,-10Z"/></clipPath><path d="M198,116 a26,26 0 0 1 52,0 L254,220 q0,10 -10,10 h-40 q-10,0 -10,-10Z" fill="#C48D4A"/><g clip-path="url(#t3)"><path d="M184,102 Q224,110 264,90 L264,101 Q224,121 184,113Z" fill="#8B5523"/><path d="M184,124 Q224,132 264,112 L264,123 Q224,143 184,135Z" fill="#8B5523"/><path d="M184,146 Q224,154 264,134 L264,145 Q224,165 184,157Z" fill="#8B5523"/><path d="M184,168 Q224,176 264,156 L264,167 Q224,187 184,179Z" fill="#8B5523"/><path d="M184,190 Q224,198 264,178 L264,189 Q224,209 184,201Z" fill="#8B5523"/><path d="M184,212 Q224,220 264,200 L264,211 Q224,231 184,223Z" fill="#8B5523"/><path d="M184,234 Q224,242 264,222 L264,233 Q224,253 184,245Z" fill="#8B5523"/><circle cx="209.3" cy="165.7" r="1.5" fill="#5A3A22"/><circle cx="229.8" cy="176.1" r="1.1" fill="#5A3A22"/><circle cx="196.7" cy="203.2" r="1.4" fill="#5A3A22"/><circle cx="209.1" cy="223.4" r="1.7" fill="#5A3A22"/><circle cx="242.8" cy="157.0" r="1.9" fill="#5A3A22"/><circle cx="204.4" cy="177.3" r="2.2" fill="#5A3A22"/><circle cx="225.3" cy="190.9" r="1.9" fill="#5A3A22"/><circle cx="199.6" cy="193.1" r="1.8" fill="#5A3A22"/><circle cx="212.9" cy="100.0" r="2.2" fill="#5A3A22"/><circle cx="222.5" cy="188.0" r="2.2" fill="#5A3A22"/><circle cx="236.0" cy="213.9" r="1.6" fill="#5A3A22"/><circle cx="240.9" cy="152.9" r="2.3" fill="#5A3A22"/><circle cx="245.2" cy="108.5" r="1.2" fill="#5A3A22"/><circle cx="208.2" cy="219.6" r="1.6" fill="#5A3A22"/><circle cx="231.1" cy="134.5" r="1.7" fill="#5A3A22"/><circle cx="217.6" cy="140.9" r="1.8" fill="#5A3A22"/><circle cx="228.7" cy="211.7" r="2.0" fill="#5A3A22"/><circle cx="248.0" cy="205.6" r="2.4" fill="#5A3A22"/><circle cx="233.6" cy="116.9" r="2.2" fill="#5A3A22"/><circle cx="250.0" cy="211.8" r="1.8" fill="#5A3A22"/><circle cx="236.0" cy="123.0" r="2.2" fill="#5A3A22"/><circle cx="228.1" cy="132.5" r="1.1" fill="#5A3A22"/><circle cx="243.8" cy="222.7" r="1.1" fill="#5A3A22"/><circle cx="240.8" cy="148.5" r="1.2" fill="#5A3A22"/><circle cx="212.5" cy="194.4" r="2.2" fill="#5A3A22"/><circle cx="198.5" cy="174.7" r="1.1" fill="#5A3A22"/><circle cx="236.2" cy="138.4" r="2.2" fill="#5A3A22"/><circle cx="250.9" cy="160.7" r="2.4" fill="#5A3A22"/><circle cx="213.3" cy="105.9" r="1.8" fill="#5A3A22"/><circle cx="197.8" cy="121.3" r="1.6" fill="#5A3A22"/><circle cx="230.2" cy="116.0" r="1.1" fill="#5A3A22"/><circle cx="244.6" cy="136.2" r="2.3" fill="#5A3A22"/><circle cx="246.2" cy="144.4" r="1.6" fill="#5A3A22"/><circle cx="225.1" cy="178.4" r="1.8" fill="#5A3A22"/><circle cx="227.3" cy="175.4" r="2.3" fill="#5A3A22"/><circle cx="224.4" cy="151.2" r="2.0" fill="#5A3A22"/><circle cx="209.3" cy="134.5" r="2.4" fill="#5A3A22"/><circle cx="225.2" cy="166.2" r="1.0" fill="#5A3A22"/><circle cx="219.3" cy="170.2" r="1.0" fill="#5A3A22"/><circle cx="230.5" cy="176.9" r="1.1" fill="#5A3A22"/><circle cx="231.1" cy="155.7" r="2.0" fill="#5A3A22"/><circle cx="215.7" cy="186.5" r="2.0" fill="#5A3A22"/><circle cx="197.2" cy="103.8" r="1.9" fill="#5A3A22"/><circle cx="249.9" cy="128.1" r="1.6" fill="#5A3A22"/><circle cx="229.2" cy="137.0" r="1.5" fill="#5A3A22"/><circle cx="213.5" cy="143.3" r="1.8" fill="#5A3A22"/><circle cx="212.8" cy="144.3" r="2.1" fill="#5A3A22"/><circle cx="197.5" cy="168.9" r="2.0" fill="#5A3A22"/><circle cx="213.4" cy="124.5" r="2.1" fill="#5A3A22"/><circle cx="209.4" cy="120.0" r="1.6" fill="#5A3A22"/><circle cx="235.1" cy="109.0" r="1.5" fill="#5A3A22"/><circle cx="214.7" cy="202.7" r="1.6" fill="#5A3A22"/><circle cx="243.9" cy="117.7" r="1.5" fill="#5A3A22"/><circle cx="232.4" cy="209.3" r="1.6" fill="#5A3A22"/><circle cx="208.6" cy="111.5" r="1.7" fill="#5A3A22"/><circle cx="206.7" cy="199.3" r="2.2" fill="#5A3A22"/><circle cx="206.3" cy="131.7" r="2.1" fill="#5A3A22"/><circle cx="231.9" cy="199.2" r="1.5" fill="#5A3A22"/><circle cx="203.3" cy="133.4" r="2.1" fill="#5A3A22"/><circle cx="211.2" cy="140.3" r="1.6" fill="#5A3A22"/><circle cx="219.5" cy="148.4" r="2.3" fill="#5A3A22"/><circle cx="204.7" cy="96.6" r="2.3" fill="#5A3A22"/><circle cx="245.3" cy="222.3" r="1.6" fill="#5A3A22"/><circle cx="249.2" cy="214.7" r="1.3" fill="#5A3A22"/><circle cx="237.7" cy="203.1" r="1.9" fill="#5A3A22"/><circle cx="225.1" cy="133.0" r="1.5" fill="#5A3A22"/><circle cx="208.7" cy="104.7" r="1.8" fill="#5A3A22"/><circle cx="212.1" cy="199.7" r="1.1" fill="#5A3A22"/><circle cx="246.6" cy="184.8" r="2.3" fill="#5A3A22"/><circle cx="246.2" cy="211.2" r="1.8" fill="#5A3A22"/><circle cx="196.7" cy="191.4" r="1.2" fill="#5A3A22"/><circle cx="212.8" cy="180.9" r="1.7" fill="#5A3A22"/><circle cx="219.2" cy="216.2" r="1.9" fill="#5A3A22"/><circle cx="215.1" cy="128.3" r="2.2" fill="#5A3A22"/><circle cx="222.7" cy="196.1" r="1.5" fill="#5A3A22"/><circle cx="207.1" cy="164.4" r="2.1" fill="#5A3A22"/><circle cx="205.6" cy="197.3" r="2.3" fill="#5A3A22"/><circle cx="241.1" cy="201.4" r="1.0" fill="#5A3A22"/><circle cx="231.2" cy="206.4" r="1.1" fill="#5A3A22"/><circle cx="211.2" cy="130.4" r="1.7" fill="#5A3A22"/><circle cx="219.7" cy="156.5" r="2.1" fill="#5A3A22"/><circle cx="196.1" cy="103.0" r="1.2" fill="#5A3A22"/><circle cx="203.0" cy="104.8" r="2.4" fill="#5A3A22"/><circle cx="243.8" cy="107.0" r="1.7" fill="#5A3A22"/><circle cx="213.7" cy="136.3" r="1.5" fill="#5A3A22"/><circle cx="232.2" cy="171.1" r="1.5" fill="#5A3A22"/><circle cx="206.7" cy="138.1" r="1.2" fill="#5A3A22"/><circle cx="227.1" cy="187.7" r="1.5" fill="#5A3A22"/><circle cx="200.5" cy="118.9" r="1.5" fill="#5A3A22"/><circle cx="229.8" cy="196.2" r="1.5" fill="#5A3A22"/><rect x="192" y="90" width="64" height="140" fill="url(#tg)"/></g><rect x="220.5" y="74" width="7" height="24" rx="3.5" fill="#6B4A33"/><clipPath id="t2"><path d="M124,66 a26,26 0 0 1 52,0 L180,220 q0,10 -10,10 h-40 q-10,0 -10,-10Z"/></clipPath><path d="M124,66 a26,26 0 0 1 52,0 L180,220 q0,10 -10,10 h-40 q-10,0 -10,-10Z" fill="#E9B871"/><g clip-path="url(#t2)"><path d="M110,52 Q150,60 190,40 L190,51 Q150,71 110,63Z" fill="#C98A3D"/><path d="M110,74 Q150,82 190,62 L190,73 Q150,93 110,85Z" fill="#C98A3D"/><path d="M110,96 Q150,104 190,84 L190,95 Q150,115 110,107Z" fill="#C98A3D"/><path d="M110,118 Q150,126 190,106 L190,117 Q150,137 110,129Z" fill="#C98A3D"/><path d="M110,140 Q150,148 190,128 L190,139 Q150,159 110,151Z" fill="#C98A3D"/><path d="M110,162 Q150,170 190,150 L190,161 Q150,181 110,173Z" fill="#C98A3D"/><path d="M110,184 Q150,192 190,172 L190,183 Q150,203 110,195Z" fill="#C98A3D"/><path d="M110,206 Q150,214 190,194 L190,205 Q150,225 110,217Z" fill="#C98A3D"/><path d="M110,228 Q150,236 190,216 L190,227 Q150,247 110,239Z" fill="#C98A3D"/><rect x="171.7" y="214.7" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(23 150 135.0)"/><rect x="126.4" y="194.7" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(171 150 135.0)"/><rect x="166.4" y="90.8" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(155 150 135.0)"/><rect x="123.9" y="167.3" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(163 150 135.0)"/><rect x="142.5" y="174.7" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(95 150 135.0)"/><rect x="150.3" y="125.2" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(9 150 135.0)"/><rect x="167.3" y="110.8" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(97 150 135.0)"/><rect x="144.0" y="203.4" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(143 150 135.0)"/><rect x="131.2" y="87.0" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(83 150 135.0)"/><rect x="131.0" y="136.8" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(131 150 135.0)"/><rect x="157.1" y="78.4" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(106 150 135.0)"/><rect x="160.2" y="207.4" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(151 150 135.0)"/><rect x="140.4" y="220.6" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(41 150 135.0)"/><rect x="171.7" y="117.2" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(118 150 135.0)"/><rect x="156.1" y="90.5" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(127 150 135.0)"/><rect x="148.0" y="194.0" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(169 150 135.0)"/><rect x="167.9" y="206.1" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(89 150 135.0)"/><rect x="151.5" y="209.8" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(116 150 135.0)"/><rect x="147.3" y="85.5" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(179 150 135.0)"/><rect x="165.4" y="202.1" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(68 150 135.0)"/><rect x="162.2" y="131.4" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(180 150 135.0)"/><rect x="165.2" y="146.1" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(166 150 135.0)"/><rect x="154.0" y="118.4" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(53 150 135.0)"/><rect x="147.4" y="111.3" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(159 150 135.0)"/><rect x="167.9" y="185.6" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(2 150 135.0)"/><rect x="169.2" y="80.1" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(27 150 135.0)"/><rect x="125.1" y="162.2" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(151 150 135.0)"/><rect x="133.8" y="201.8" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(133 150 135.0)"/><rect x="129.1" y="93.3" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(15 150 135.0)"/><rect x="144.0" y="173.6" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(14 150 135.0)"/><rect x="140.8" y="76.6" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(6 150 135.0)"/><rect x="126.3" y="215.9" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(10 150 135.0)"/><rect x="159.9" y="49.8" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(32 150 135.0)"/><rect x="164.3" y="74.0" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(133 150 135.0)"/><rect x="158.0" y="114.6" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(63 150 135.0)"/><rect x="129.9" y="52.5" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(157 150 135.0)"/><rect x="154.6" y="179.1" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(86 150 135.0)"/><rect x="147.4" y="100.9" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(154 150 135.0)"/><rect x="160.5" y="206.6" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(159 150 135.0)"/><rect x="158.7" y="130.2" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(23 150 135.0)"/><rect x="156.4" y="102.3" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(6 150 135.0)"/><rect x="145.3" y="201.7" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(132 150 135.0)"/><rect x="152.4" y="115.9" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(83 150 135.0)"/><rect x="129.5" y="216.8" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(67 150 135.0)"/><rect x="153.5" y="120.7" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(179 150 135.0)"/><rect x="151.0" y="71.0" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(64 150 135.0)"/><rect x="123.7" y="74.7" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(116 150 135.0)"/><rect x="155.0" y="136.5" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(8 150 135.0)"/><rect x="173.7" y="87.4" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(18 150 135.0)"/><rect x="135.0" y="151.2" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(159 150 135.0)"/><rect x="158.9" y="91.7" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(71 150 135.0)"/><rect x="149.4" y="46.9" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(98 150 135.0)"/><rect x="143.3" y="65.8" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(22 150 135.0)"/><rect x="134.5" y="63.8" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(59 150 135.0)"/><rect x="127.5" y="50.4" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(118 150 135.0)"/><rect x="145.6" y="141.3" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(54 150 135.0)"/><rect x="157.6" y="181.4" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(111 150 135.0)"/><rect x="144.1" y="49.8" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(13 150 135.0)"/><rect x="167.8" y="211.3" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(46 150 135.0)"/><rect x="169.9" y="164.1" width="7" height="2.6" rx="1.3" fill="#7BC47F" transform="rotate(93 150 135.0)"/><rect x="123.0" y="217.0" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(156 150 135.0)"/><rect x="141.1" y="168.9" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(78 150 135.0)"/><rect x="123.0" y="168.0" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(26 150 135.0)"/><rect x="137.9" y="195.6" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(4 150 135.0)"/><rect x="164.2" y="56.7" width="7" height="2.6" rx="1.3" fill="#FFFDF8" transform="rotate(124 150 135.0)"/><rect x="146.1" y="204.3" width="7" height="2.6" rx="1.3" fill="#F08BB4" transform="rotate(18 150 135.0)"/><rect x="122.3" y="50.3" width="7" height="2.6" rx="1.3" fill="#5BA4D9" transform="rotate(19 150 135.0)"/><rect x="133.4" y="133.3" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(146 150 135.0)"/><rect x="141.4" y="173.4" width="7" height="2.6" rx="1.3" fill="#F2C14E" transform="rotate(88 150 135.0)"/><rect x="142.5" y="67.7" width="7" height="2.6" rx="1.3" fill="#E0413B" transform="rotate(31 150 135.0)"/><rect x="118" y="40" width="64" height="190" fill="url(#tg)"/></g><rect x="146.5" y="24" width="7" height="24" rx="3.5" fill="#6B4A33"/></svg></div>
+        <h3>Árak és aktuális ízek</h3>
+        <p>Az árakat itt nem találod, mert a végleges oldalon a tulajdonos adja meg. Rendezvénynél a vendégszám és az időtartam alapján telefonon egyeztetjük.</p>
+        <a class="btn btn--ghost btn--sm" href="tel:+36703829426" style="margin-top:18px"><svg><use href="#i-phone"/></svg>Kérdezz rá telefonon</a>
+        <p class="note"><svg><use href="#i-info"/></svg><span>A „Minta” címkés ízek csak a helyet mutatják, ügyféllel egyeztetendők.</span></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" id="hol">
+  <div class="wrap">
+    <div class="sec__head">
+      <div data-rv><span class="eyebrow"><svg><use href="#i-sign"/></svg>Hol találsz</span><h2>A piacon kedden, máskor ott, ahol ünnepelnek</h2></div>
+      <p class="lead" data-rv>A büfékocsival dolgozunk, így ugyanaz a kürtős a piacon és egy udvari lagzin is.</p>
+    </div>
+    <div class="where">
+      <article class="where__card where__card--market" data-rv>
+        <span class="tag" style="background:rgba(255,255,255,.16);color:#fff;align-self:flex-start">Minden héten</span>
+        <h3>Albertirsai piac – kedden</h3>
+        <p>Keddenként kint vagyunk az albertirsai piacon. A keddi piaci ajánlatot mindig a Facebook-oldalunkon írjuk ki.</p>
+        <div class="where__day" aria-label="A hét napjai, a kedd kiemelve"><span>H</span><span class="on">K</span><span>Sz</span><span>Cs</span><span>P</span><span>Sz</span><span>V</span></div>
+        <p class="note" style="color:#FBE3DF"><svg><use href="#i-info"/></svg><span>Pontos nyitvatartás a piacon: ügyféllel egyeztetendő.</span></p>
+        <div class="where__sign"><svg viewBox="0 0 360 150" role="img" aria-label="A piros Vigyázat! Kürtőskalács tábla rajza, balra mutató nyíllal"><rect x="6" y="8" width="348" height="134" rx="10" fill="#FFFDF8"/><text x="180" y="64" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="44" fill="#C42B26">Vigyázat!</text><text x="180" y="100" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="600" font-size="22" letter-spacing="1" fill="#C42B26">Kürtőskalács</text><path d="M232,124 H130 M130,124 l14,-9 M130,124 l14,9" stroke="#C42B26" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
+      </article>
+      <article class="where__card" data-rv>
+        <span class="tag" style="align-self:flex-start">Kitelepülés</span>
+        <h3>Rendezvényre, büfékocsival</h3>
+        <p>Lagzi, céges nap, falunap, szülinap vagy iskolai buli: kiválasztod a napot a naptárban, mi visszahívunk és megbeszéljük a részleteket.</p>
+        <a class="btn btn--red btn--sm" href="#foglalas" style="align-self:flex-start"><svg><use href="#i-cal"/></svg>Szabad napok</a>
+        <div class="where__art"><svg viewBox="0 0 420 190" role="img" aria-label="Rajzolt büfékocsi">
+<rect x="40" y="168" width="350" height="3" rx="1.5" fill="#E2D3BC"/>
+<rect x="60" y="40" width="250" height="112" rx="10" fill="#7A4B2E"/>
+<g stroke="#6A3F25" stroke-width="2"><path d="M85,44 V148"/><path d="M110,44 V148"/><path d="M135,44 V148"/><path d="M160,44 V148"/><path d="M185,44 V148"/><path d="M210,44 V148"/><path d="M235,44 V148"/><path d="M260,44 V148"/><path d="M285,44 V148"/></g>
+<rect x="84" y="58" width="150" height="56" rx="6" fill="#FFF3DA"/>
+<path d="M78,56 h162 l-10,-18 h-142z" fill="#C42B26"/>
+<g fill="#fff" opacity=".9"><rect x="88" y="40" width="8" height="16"/><rect x="104" y="40" width="8" height="16"/><rect x="120" y="40" width="8" height="16"/><rect x="136" y="40" width="8" height="16"/><rect x="152" y="40" width="8" height="16"/><rect x="168" y="40" width="8" height="16"/><rect x="184" y="40" width="8" height="16"/><rect x="200" y="40" width="8" height="16"/><rect x="216" y="40" width="8" height="16"/></g>
+<rect x="250" y="58" width="44" height="72" rx="4" fill="#FFFDF8"/>
+<text x="272" y="82" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="10" fill="#C42B26">KÁVÉ</text>
+<text x="272" y="98" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="10" fill="#C42B26">TEA</text>
+<rect x="84" y="114" width="150" height="8" rx="2" fill="#5A341F"/>
+<path d="M310,128 h56 l8,8" stroke="#5A341F" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="120" cy="158" r="17" fill="#2B1A12"/><circle cx="120" cy="158" r="6" fill="#B79C83"/>
+<circle cx="250" cy="158" r="17" fill="#2B1A12"/><circle cx="250" cy="158" r="6" fill="#B79C83"/>
+<g transform="translate(150 70)"><rect x="0" y="0" width="12" height="40" rx="6" fill="#C98A3D"/><path d="M0,10 l12,-4 M0,20 l12,-4 M0,30 l12,-4" stroke="#9C5A22" stroke-width="3"/></g>
+<g transform="translate(170 74)"><rect x="0" y="0" width="12" height="36" rx="6" fill="#E9B871"/><path d="M0,10 l12,-4 M0,20 l12,-4" stroke="#9C5A22" stroke-width="3"/></g>
+</svg></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="foglalas">
+  <div class="wrap">
+    <div class="sec__head">
+      <div data-rv><span class="eyebrow"><svg><use href="#i-sign"/></svg>Rendezvényre</span><h2>Válassz napot, mi visszahívunk</h2></div>
+      <p class="lead" data-rv>Nem kell semmit fizetned vagy véglegesítened. Jelöld meg a napot, írd meg röviden, milyen alkalom lesz, és hagyd meg a telefonszámod. Telefonon egyeztetünk, és csak utána lesz foglalt a nap.</p>
+    </div>
+    <div class="book">
+      <div class="cal">
+        <div class="cal__top">
+          <h3 class="cal__title" id="calTitle" aria-live="polite">–</h3>
+          <div class="cal__nav"><button id="calPrev" aria-label="Előző hónap"><svg><use href="#i-left"/></svg></button><button id="calNext" aria-label="Következő hónap"><svg><use href="#i-right"/></svg></button></div>
+        </div>
+        <div class="cal__dow" aria-hidden="true"><span>H</span><span>K</span><span>Sze</span><span>Cs</span><span>P</span><span>Szo</span><span>V</span></div>
+        <div class="cal__grid" id="calGrid" role="grid" aria-labelledby="calTitle"></div>
+        <div class="cal__legend">
+          <span><i style="background:var(--cream);box-shadow:inset 0 0 0 1.5px var(--line)"></i>Szabad</span>
+          <span><i style="background:var(--wait-soft)"></i>Egyeztetés alatt</span>
+          <span><i style="background:var(--red-soft)"></i>Foglalt</span>
+          <span><i style="background:var(--car);border-radius:50%;width:8px;height:8px"></i>Kedd: piac</span>
+        </div>
+      </div>
+      <div class="form" id="bookPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--ink" id="ertesites">
+  <div class="wrap">
+    <div class="sec__head">
+      <div data-rv><span class="eyebrow" style="color:#F0A79E"><svg><use href="#i-sign"/></svg>Így működik</span><h2 style="color:var(--cream)">A kérésből telefonhívás lesz, nem automata visszaigazolás</h2></div>
+      <p class="lead" data-rv>A kürtős rendezvény mindig egyeztetés kérdése: hol áll a kocsi, van-e áram, hány vendég jön. Ezért a weboldal nem foglal helyetted, hanem azonnal szól, hogy valaki számít rád.</p>
+    </div>
+    <div class="flow" id="flow">
+      <div class="flow__it"><i class="flow__bar"></i><h3>Az ügyfél napot választ</h3><p>A naptárban látja, mely napok szabadok, és pár mezőben leírja az alkalmat.</p></div>
+      <div class="flow__it"><i class="flow__bar"></i><h3>Te értesítést kapsz</h3><p>SMS-ben és e-mailben: dátum, alkalom, helyszín, vendégszám – és a telefonszám, egy érintéssel hívható.</p></div>
+      <div class="flow__it"><i class="flow__bar"></i><h3>Felhívod, egyeztettek</h3><p>Megbeszélitek a részleteket és az árat. A nap addig „egyeztetés alatt” látszik.</p></div>
+      <div class="flow__it"><i class="flow__bar"></i><h3>Egy gombbal elfogadod</h3><p>Elfogadás után a nap foglalt lesz a naptárban, az ügyfél pedig visszaigazoló üzenetet kap.</p></div>
+    </div>
+    <div class="owner-cta" data-rv>
+      <div><b>Így látja a tulajdonos</b><p>Próbáld ki: küldj egy kérést a naptárból, aztán nyisd meg a tulajdonosi nézetet – ott látod az értesítést, és el is tudod fogadni.</p></div>
+      <button class="btn btn--cream" id="openOwner"><svg><use href="#i-phone"/></svg>Tulajdonosi nézet (demó)</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="alkalmak">
+  <div class="wrap">
+    <div class="sec__head">
+      <div data-rv><span class="eyebrow"><svg><use href="#i-sign"/></svg>Alkalmak</span><h2>Hova hívhatsz minket?</h2></div>
+      <p class="lead" data-rv>Ahol sokan vannak és jól esik valami meleg, édes – a pontos feltételeket mindig telefonon beszéljük meg.</p>
+    </div>
+    <div class="occ">
+      <div class="occ__it" data-rv><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="15" cy="22" r="8"/><circle cx="25" cy="22" r="8"/><path d="M20 6l2 4M14 8l2 3M26 8l-2 3"/></g></svg><h3>Lagzi, eljegyzés</h3><p>Éjféli meglepetésnek vagy a sütik mellé.</p></div>
+      <div class="occ__it" data-rv><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="12" width="26" height="20" rx="3"/><path d="M15 12V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M7 20h26"/></g></svg><h3>Céges nap, családi nap</h3><p>A kollégák és a családok egy helyen.</p></div>
+      <div class="occ__it" data-rv><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 33h28M10 33V18l10-9 10 9v15M17 33v-8h6v8"/></g></svg><h3>Falunap, fesztivál</h3><p>Ahol hosszú a sor, és mindenki megvárja.</p></div>
+      <div class="occ__it" data-rv><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="18" width="22" height="14" rx="2"/><path d="M9 24h22M14 18v-5M20 18v-6M26 18v-5"/></g></svg><h3>Születésnap</h3><p>Gyerekzsúron és kerek évfordulón is.</p></div>
+      <div class="occ__it" data-rv><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l15-7 15 7-15 7z"/><path d="M11 18v8c3 3 15 3 18 0v-8"/></g></svg><h3>Iskola, óvoda</h3><p>Ballagás, farsang, jótékonysági bál.</p></div>
+      <div class="occ__it" data-rv><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6v8M20 26v8M6 20h8M26 20h8M10 10l5 5M25 25l5 5M30 10l-5 5M15 25l-5 5"/></g></svg><h3>Karácsonyi vásár</h3><p>Forralt bor mellé a legjobb.</p></div>
+    </div>
+    <div class="ask" data-rv>
+      <div><h3 style="font-size:22px">Amit a hívásnál megkérdezünk</h3><p style="margin-top:10px;color:var(--ink-2)">Ha ezeket nagyjából tudod, gyorsan megvan az ajánlat.</p></div>
+      <ul>
+        <li><svg><use href="#i-check"/></svg>Melyik nap, mettől meddig?</li>
+        <li><svg><use href="#i-check"/></svg>Hol lesz pontosan – udvar, terem, közterület?</li>
+        <li><svg><use href="#i-check"/></svg>Nagyjából hány vendég jön?</li>
+        <li><svg><use href="#i-check"/></svg>Be tud-e állni a büfékocsi, van-e áram?</li>
+        <li><svg><use href="#i-check"/></svg>Fizetős lesz a vendégnek, vagy te állod?</li>
+        <li><svg><use href="#i-check"/></svg>Milyen ízek legyenek?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" id="kapcsolat">
+  <div class="wrap contact">
+    <div class="contact__card" data-rv>
+      <span class="eyebrow" style="color:#FBE3DF"><svg><use href="#i-sign"/></svg>Kapcsolat</span>
+      <h2 style="margin-top:14px">Hívj nyugodtan, vagy írj Messengeren</h2>
+      <p>Ha sütés közben nem tudjuk felvenni, visszahívunk.</p>
+      <a class="contact__tel" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>+36 70 382 9426</a>
+      <div class="contact__row">
+        <a class="btn btn--cream btn--sm" href="#foglalas"><svg><use href="#i-cal"/></svg>Rendezvény időpont</a>
+        <a class="btn btn--sm" style="border-color:rgba(255,255,255,.5);color:#fff" href="https://m.me/61597710442243" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>Messenger</a>
+      </div>
+    </div>
+    <div class="contact__list" data-rv>
+      <div><svg><use href="#i-pin"/></svg><p><b>Albertirsa</b><span>Keddenként a piacon, máskor kitelepülve a környéken.</span></p></div>
+      <div><svg><use href="#i-phone"/></svg><p><b>Telefon</b><span>+36 70 382 9426</span></p></div>
+      <div><svg><use href="#i-msg"/></svg><p><b>Facebook</b><span><a href="https://www.facebook.com/profile.php?id=61597710442243" target="_blank" rel="noopener">Vigyázat Kürtöskalács</a> – itt jelennek meg a heti ajánlatok.</span></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <img class="ftr__logo" src="logo/vigyazat-logo-vizszintes-sotet.svg" alt="Vigyázat Kürtöskalács" width="190">
+    <p>© <span id="yr">2026</span> Vigyázat Kürtöskalács · Albertirsa · <a href="logo/">Logó és arculat</a></p>
+    <p>Látványterv: <a href="https://daekon.hu" target="_blank" rel="noopener">DAEKON</a></p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn--cream" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>Hívás</a>
+  <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Időpontot kérek</a>
+</div>
+
+<div class="ow" id="owner" role="dialog" aria-modal="true" aria-labelledby="owTitle">
+  <div class="ow__bg" data-close></div>
+  <div class="ow__panel">
+    <div class="ow__top">
+      <div><span class="tag tag--terv">Demó – tervezett funkció</span><h2 id="owTitle" style="margin-top:12px">Tulajdonosi nézet</h2><p>Így érkezik a kérés a telefonodra, és innen kezeled. Éles működéshez szerver, SMS- és e-mail-küldő szolgáltatás kell – ezt a végleges oldalnál állítjuk be.</p></div>
+      <button class="ow__x" data-close aria-label="Bezárás">×</button>
+    </div>
+    <div class="ow__grid">
+      <div class="phone" aria-label="Telefon értesítés előnézet"><div class="phone__scr"><div class="phone__time" id="phTime">9:41</div><div class="phone__date" id="phDate"></div><div id="phNotifs"></div></div></div>
+      <div><div class="req-list" id="reqList"></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/vendor/motion-11.18.2.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

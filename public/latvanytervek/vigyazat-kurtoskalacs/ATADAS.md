@@ -1,0 +1,97 @@
+# Vigyázat Kürtöskalács – látványterv V1.0 · átadás
+
+Élő: https://daekon-ship.github.io/daekon/latvanytervek/vigyazat-kurtoskalacs/ · Logó: `logo/` (https://daekon-ship.github.io/daekon/latvanytervek/vigyazat-kurtoskalacs/logo/)
+
+Build nélküli statikus oldal: `index.html`, `css/vigyazat.css`, `js/app.js`, Motion 11.18.2 helyben (`js/vendor/`). `noindex`.
+
+## Forrás (Facebook, 2026-12-15)
+Az oldal: https://www.facebook.com/profile.php?id=61597710442243
+
+| Adat | Állapot |
+|---|---|
+| Név: Vigyázat Kürtöskalács, kategória: Termék/szolgáltatás | ellenőrzött (FB) |
+| Bemutatkozás: „Mi tradicionális termék elkészítését végezzük, az egyedi kézműves termékünk a Kürtöskalács.” | ellenőrzött (FB), szó szerint idézve |
+| Hely: Albertirsa | ellenőrzött (FB) |
+| Keddenként az albertirsai piacon, „szuper ajánlattal” | ellenőrzött (FB-poszt, 2026-12-14); az ajánlat tartalma nem látszott → nem írtuk ki |
+| Telefon: +36 70 382 9426 | Messengerben adta meg a tulajdonos a megkeresésre |
+| Büfékocsi, rajta „KÁVÉ, TEA” felirat | fotóról; **a kávé/tea kínálatot egyeztetni kell** |
+| Natúr és színes cukorszórásos kürtős | fotóról |
+| Fahéjas, diós, kakaós, kókuszos | **Minta** – az oldalon is így jelölve |
+| Árak, nyitvatartás, kiszállási körzet, rendezvényfeltételek | **nincs adat → nem szerepel** |
+| 1 FB-értékelés | tartalma nem ismert → nem idéztük |
+
+## Képek
+Az FB-oldalon 4 kép van (kürtős a piacon, büfékocsi, a piros tábla, egy „V” grafika). Ezeket ebből a munkamenetből csak bélyegkép-méretben lehetett elérni, ezért **nincs fotó a terven**: saját rajzolt SVG képi világ (nyárson forgó kürtős, büfékocsi, a piros tábla, ízek). Stock/AI kép nincs. Ha az ügyfél elküldi az eredeti fotókat, a hero melletti „Kedden piac” rész, a „Hol találsz” kártyák és az ízek oldalsáv kapjon valódi képet.
+
+## Koncepció – három irány
+| Irány | Lényeg | Döntés |
+|---|---|---|
+| **A) „Vigyázat!” tábla** ✔ | A saját piros táblájuk (fehér alap, piros betű, balra mutató nyíl) a vezérmotívum; krém tészta-alap, karamell, kakaó; a nyíl a szekciócímkék jele; a naptár a középpont | Kiválasztva: a márka saját jelére épül, vidám, de nem gyerekes, és a foglalás kerül a középpontba |
+| B) „Parázs és cukor” | Sötét, esti vásári hangulat, izzó fények | Elvetve: szép, de sablonos „street food” hatás, és nem a valós piros-fehér márkájukra épül |
+| C) „Piaci almanach” | Újságszerű, heti piaci naptár, szerkesztőségi tördelés | Elemei átkerültek A-ba (naptár, „kedd” kiemelés), önállóan túl száraz |
+
+## Logó (`logo/`)
+- Ötlet: a „Vigyázat!” felkiáltójele egy nyárson álló kürtőskalács, a pontja a piros jelzés.
+- Betű: Young Serif (OFL), alcím Hanken Grotesk 620 (OFL). **A logók szövegei útvonallá vannak alakítva** – betűtípus nélkül is helyesek.
+- Változatok (SVG + 2400 px PNG): fő vízszintes világos/sötét, csak szóvédjegy (fejléc), középre zárt, piros tábla, jel (profilkép/ikon), csak jel.
+- Generátor: `_forras/logo.py` (fontTools, a projektmappából futtatva); a weboldal rajzai: `_forras/art.py`. A fejlécben 172 px széles szóvédjegy.
+
+## Tipográfia
+- Címek: Young Serif 400 – H1 clamp(31–46 px), H2 clamp(26–34 px), H3 19–24 px. Nincs óriás méret.
+- Szöveg: Hanken Grotesk (változó) – alap 16 px / 1.65, lead 16–18 px, címkék 12–13 px nagybetűs, 0.14–0.16em ritkítás.
+- Fraunces nincs.
+
+## Színek
+`--cream #F7EFE2` (alap) · `--paper #FCF8F1` · `--sand #EFE3D0` · `--line #E2D3BC` · `--ink #2B1A12` · `--ink-2 #5B4334` · `--red #C42B26` (tábla) · `--car #C98A3D` · `--car-d #9C5A22` · állapotok: ok `#3E7A4A`, várakozó `#B9791E`, foglalt `--red-soft #F6DCD6`.
+
+## Térközök
+8 / 16 / 24 / 40 / 64 / 104 px (`--s1…--s6`); szekciók 104 px (mobilon 76 px), kártyák 26–40 px belső térköz, rácsközök 18–28 px.
+
+## Szerkezet
+Fejléc (sticky, telefonszám + „Időpontot kérek”) → Hero (rajzolt nyárs, kedd-piac jegyzet) → „Miért Vigyázat?” (szó szerinti FB-idézet + 4 lépés) → Ízek (fotón látott vs. Minta) → Hol találsz (piac kedden / büfékocsi) → **Rendezvényre: naptár + kérő űrlap** → Így működik (4 lépés + tulajdonosi demó) → Alkalmak + „amit a hívásnál kérdezünk” → Kapcsolat → lábléc. Mobilon alsó sticky sáv: Hívás | Időpontot kérek.
+
+## Foglalás – működés (bemutató)
+- Naptár: aktuális hónap + 12 hónap, múlt napok tiltva. Állapotok: szabad, egyeztetés alatt (sárga), foglalt (piros, nem választható), kedd = piacnap (karamell pont; esti rendezvényt javasol).
+- Űrlap: alkalom (chipek), helyszín, vendégszám, kezdés, időtartam, név*, telefon* (min. 9 számjegy), visszahívás ideje, megjegyzés. Hibaüzenet mezőnként.
+- Elküldés után: „Megkaptuk, hamarosan hívunk”, a nap „egyeztetés alatt”.
+- **Tulajdonosi nézet (demó):** telefonos értesítés-előnézet (SMS), kérések listája, **Hívás** (tel: link az ügyfél számára), **Elfogadom** (a nap foglalt lesz + az ügyfélnek menő SMS szövege), **Nem vállalom** (a nap felszabadul + elutasító SMS szövege).
+- Minden adat `localStorage`-ben (`vk-latvanyterv-v1`), 3 „Minta” jelölésű foglalással. **Valódi SMS/e-mail nem megy ki** – ezt az oldal tetején és a tulajdonosi nézetben is jelezzük.
+
+### Élesítéshez kell (Tervezett)
+1. Szerver + adatbázis a kérésekhez (pl. Supabase / saját PHP+MySQL).
+2. SMS-küldés a tulajdonosnak és az ügyfélnek (pl. Seeme, Twilio) + e-mail (pl. Resend); a tulajdonosi gombok egyedi, aláírt linkkel az SMS-ből is működjenek.
+3. Bejelentkezés a tulajdonosi felülethez (egyszerű jelszó vagy magic link).
+4. Spam elleni védelem (honeypot + rate limit), GDPR adatkezelési tájékoztató az űrlap alá.
+5. Opcionális: Google Naptár szinkron a foglalt napokra.
+
+## Mozgás (Motion 11.18.2, `prefers-reduced-motion` alatt minden kikapcsol)
+| Elem | Mit csinál | Indító | Átvezetés / tartalék |
+|---|---|---|---|
+| Hero szöveg | sorra beúszik (16 px, 0.7 s, 80 ms lépcső) | betöltés | – / azonnal látszik |
+| Hero rajz | 0.96→1 nagyítás és beúszás; görgetéskor 60 px-t lassabban mozog (parallax, csak transform) | betöltés + görgetés | a következő szekció „rácsúszik” / statikus |
+| Nyárson forgó kürtős | a csavart sávok folyamatosan vándorolnak → forgás illúziója (CSS, 2.4 s), gőz felszáll, alatta meleg fény lélegzik | folyamatos | – / álló kép, halvány gőz |
+| Szekciók (`data-rv`) | felúszás 18 px, 0.7 s, egyszer | 15% láthatóság | – / azonnal látszik |
+| Naptár hónapváltás | rács vízszintesen becsúszik a lapozás irányából (24 px, 0.35 s) | kattintás | – / azonnali csere |
+| Űrlap megjelenése | elemek lépcsőzetesen beúsznak (40 ms) | napválasztás | mobilon a panelhez görget |
+| Sikeres küldés | pipa rugós felugrás | küldés | – |
+| „Így működik” csíkok | a 4 piros vonal egymás után kitöltődik (0.35 s lépcső) | 40% láthatóság | – / teli csíkok |
+| Tulajdonosi nézet | panel jobbról becsúszik, értesítések felülről érkeznek | gomb | Esc / háttér bezár |
+| Mobil sticky sáv | csak a hero gombjai után jelenik meg; elrejtődik az űrlapnál, a kapcsolatnál és a láblécnél | görgetés | – |
+
+## Újrahasználható komponensek
+gombok (`.btn--red/--ghost/--cream/--sm`), címke (`.tag`, `--minta`, `--terv`, `--ok`), szekciófej (`.sec__head`), szemöldökcím nyíllal (`.eyebrow` + `#i-sign`), lépéssor (`.steps`, `.flow`), ízlista (`.flav__item`), naptár (`.cal`, `.day` állapotokkal), kérőpanel (`.form`, `.chips`, `.fld`), kérés kártya (`.req`), telefon-előnézet (`.phone`, `.notif`).
+
+## Mi NINCS benne
+Nincs GSAP, Three.js/WebGL, React Bits vagy licencelt HorizonX elem – nem is kellett hozzá. Nincs backend, nincs valódi értesítés.
+
+## QA (2026-12-15)
+360 / 390 / 430 / 768 / 1024 / 1366 / 1440 / 1920 px: nincs vízszintes görgetés, nincs konzolhiba. Foglalási folyamat automatikusan végigtesztelve asztali és mobil nézetben (validáció, küldés, egyeztetés alatti nap, tulajdonosi elfogadás, SMS-előnézet). Képernyőképek: `_tesztek/`.
+
+## Ügyféllel egyeztetendő
+- Telefonszám megjelenhet-e az oldalon (Messengerben adta meg).
+- Pontos piaci nyitvatartás kedden; van-e más állandó hely/nap.
+- Ízek és árak; van-e kávé/tea (a kocsi felirata alapján).
+- Kiszállási körzet, minimum rendezvény-időtartam, áram/víz igény, helyigény.
+- Kérnek-e SMS-t, e-mailt vagy mindkettőt; ki kapja (egy vagy több telefon).
+- Eredeti fotók a kürtősről, a büfékocsiról és a tábláról.
+- Logó: tetszik-e a felkiáltójel-kürtős, marad-e a tábla-piros.
