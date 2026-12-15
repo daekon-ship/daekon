@@ -24,7 +24,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="fonts/instrument-serif-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/crimson-pro-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/early.js"></script>
@@ -57,7 +57,7 @@
 
 <div class="demo" role="note">
   <div class="wrap demo__in">
-    <p><b>Látványterv V1.4</b><span class="demo__long"> · DAEKON előnézet, keresők elől rejtve</span></p>
+    <p><b>Látványterv V1.5</b><span class="demo__long"> · DAEKON előnézet, keresők elől rejtve</span></p>
     <button type="button" class="demo__btn" id="jelKapcsolo" aria-pressed="true">Egyeztetési jelölések: <span>be</span></button>
   </div>
 </div>
@@ -134,9 +134,9 @@
     </figure>
     <div class="rolam__txt">
       <p class="cimke" data-rv>Rólam</p>
-      <h2 id="rolam-cim" data-rv>Hámori Tamás vagyok, 2015 óta fogtechnikus.</h2>
-      <p data-rv>Számomra a fogtechnika hivatás. Minden munkánál az a célom, hogy a pótlás pontosan illeszkedjen, és hosszú távon megbízhatóan működjön.</p>
-      <p data-rv>A laboromban kizárólag digitális munkafolyamatokkal dolgozom, és folyamatosan fejlesztem a tudásomat és az eszközeimet. A jó fogpótlás közös munka: szorosan együttműködöm a fogorvosokkal, a lenyomattól az átadásig.</p>
+      <h2 id="rolam-cim" data-rv>Hámori Tamás vagyok, fogtechnikus.</h2>
+      <p data-rv>2015 óta dolgozom a fogtechnika világában. Szakmai tudásomat rendszeresen bővítem Németországban, egy barátom laborjában, ahol négy tapasztalt fogtechnikus mestertől tanulok, és megismerem a legújabb technológiai megoldásokat.</p>
+      <p data-rv>Laboratóriumomban a digitális fogtechnika áll a középpontban. Hiszek a folyamatos fejlődésben, a precíz munkavégzésben és a fogorvosokkal kialakított megbízható szakmai együttműködésben.</p>
       <p class="alairas" data-rv>Hámori Tamás <span>fogtechnikus, a Fog-alom Kft. ügyvezetője</span></p>
     </div>
   </div>
@@ -152,13 +152,17 @@
     </div>
 
     <div class="potlas__ui">
-      <div class="potlas__lista" role="tablist" aria-label="Fogpótlás-típusok" aria-orientation="vertical">
-        <button role="tab" id="t-korona" aria-controls="p-korona" aria-selected="true" tabindex="0">Fogkoronák</button>
-        <button role="tab" id="t-hid" aria-controls="p-hid" aria-selected="false" tabindex="-1">Fogászati hidak</button>
-        <button role="tab" id="t-teleszkop" aria-controls="p-teleszkop" aria-selected="false" tabindex="-1">Teleszkópos fogpótlások</button>
-        <button role="tab" id="t-implant" aria-controls="p-implant" aria-selected="false" tabindex="-1">Implantátumra készülő fogpótlások</button>
-        <button role="tab" id="t-kivehet" aria-controls="p-kivehet" aria-selected="false" tabindex="-1">Kivehető fogpótlások</button>
-        <button role="tab" id="t-digit" aria-controls="p-digit" aria-selected="false" tabindex="-1">Digitális fogtechnikai tervezés</button>
+      <div class="potlas__nav">
+        <button type="button" class="lapoz lapoz--elozo" id="lapozElozo" aria-label="Előző fogpótlás-típus"><span aria-hidden="true">←</span></button>
+        <div class="potlas__lista" id="potlasLista" role="tablist" aria-label="Fogpótlás-típusok">
+          <button role="tab" id="t-korona" aria-controls="p-korona" aria-selected="true" tabindex="0">Koronák</button>
+          <button role="tab" id="t-hid" aria-controls="p-hid" aria-selected="false" tabindex="-1">Hidak</button>
+          <button role="tab" id="t-teleszkop" aria-controls="p-teleszkop" aria-selected="false" tabindex="-1">Teleszkópos</button>
+          <button role="tab" id="t-implant" aria-controls="p-implant" aria-selected="false" tabindex="-1">Implantátumos</button>
+          <button role="tab" id="t-kivehet" aria-controls="p-kivehet" aria-selected="false" tabindex="-1">Kivehető</button>
+          <button role="tab" id="t-digit" aria-controls="p-digit" aria-selected="false" tabindex="-1">Digitális tervezés</button>
+        </div>
+        <button type="button" class="lapoz lapoz--kov" id="lapozKov" aria-label="Következő fogpótlás-típus"><span aria-hidden="true">→</span></button>
       </div>
 
       <div class="potlas__panelek">
@@ -395,7 +399,7 @@
           <div class="foto__hely" role="img" aria-label="Itt lesz a gépekről készült valódi fotó">
             <span class="foto__jel" aria-hidden="true"></span>
             <span class="foto__cim">Gépek, eszközök</span>
-            <span class="foto__megj">valódi fotó, géptípus csak az ügyfél adatai alapján</span>
+            <span class="foto__megj">valódi fotó az ügyféltől</span>
           </div>
         </figure>
         <p class="mod__megj"><span class="jel">a gépek, szoftverek és anyagok megnevezése csak az ügyfél adatai alapján kerül fel</span></p>
@@ -418,8 +422,7 @@
     <div class="nemet__txt">
       <p class="cimke" data-rv>Szakmai fejlődés</p>
       <h2 id="nemet-cim" data-rv>Tanulás Németországban.</h2>
-      <p data-rv>Rendszeresen kijárok Németországba, egy barátom laborjába, ahol négy fogtechnikus mestertől tanulok. Ott ismerem meg az új technológiákat és módszereket is.</p>
-      <p data-rv>Amit kint látok és kipróbálok, azt a gyulai laboromban beépítem a mindennapi munkába – a fogorvos partnereim ennek az eredményét kapják kézbe.</p>
+      <p data-rv>Rendszeresen kijárok Németországba, ahol négy tapasztalt fogtechnikus mester mellett képzem magam. Amit kint látok és kipróbálok, azt a gyulai laboromban beépítem a mindennapi munkába – a fogorvos partnereim ennek az eredményét kapják kézbe.</p>
       <p class="nemet__megj"><span class="jel">végzettség, mesteri cím, külföldi tanúsítvány nem szerepel – csak igazolás után</span></p>
     </div>
     <figure class="nemet__vis" aria-hidden="true">

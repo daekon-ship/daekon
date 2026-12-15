@@ -26,7 +26,7 @@ for n,(cf,cw,ct,cs) in VARI.items():
     open(f'{D}/arculat/jel-{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{int(w/10)}" height="{int(h/10)}" role="img" aria-label="Fog-alom jel">{mark}</svg>')
     # fekvő: jel 48 px magas
     sc=48/h; mw=w*sc; tx=mw+10
-    name,w1=text_path(S+'InstrumentSerif-Regular.ttf','Fog-alom',tx,26,25,0.2)
+    name,w1=text_path(S+'CrimsonPro-Regular.ttf','Fog-alom',tx,26,24,0.1)
     sub,w2=text_path(S+'InstrumentSans-Regular.ttf','fogtechnikai labor · Gyula',tx+.6,40,9.2,0.25)
     W=int(max(w1,w2)+2)
     open(f'{D}/arculat/logo-fekvo-{n}.svg','w').write(

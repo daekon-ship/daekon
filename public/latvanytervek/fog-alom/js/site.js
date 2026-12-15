@@ -28,28 +28,49 @@
   });
   jelAllapot();
 
-  /* Megoldások – akadálymentes fülrendszer (nyilakkal is) */
+  /* Fogpótlások – akadálymentes fülrendszer, körbe lapozással:
+     nyilak (←/→), billentyűzet, és mobilon a rajzon való húzás; az utolsó után az első jön, és fordítva. */
   var tabs = Array.prototype.slice.call(d.querySelectorAll('[role=tab]'));
+  var lista = d.getElementById('potlasLista');
+  function aktiv() { for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute('aria-selected') === 'true') return i; return 0; }
+  function kozepre(t) {
+    if (!lista || lista.scrollWidth <= lista.clientWidth + 1) return;
+    var cel = t.offsetLeft - (lista.clientWidth - t.offsetWidth) / 2;
+    lista.scrollTo({ left: Math.max(0, cel), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
   function valaszt(t, fokusz) {
     tabs.forEach(function (x) {
       var on = x === t;
       x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
       d.getElementById(x.getAttribute('aria-controls')).hidden = !on;
     });
-    if (fokusz) t.focus();
-    if (window.matchMedia('(max-width: 900px)').matches) t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    if (fokusz) t.focus({ preventScroll: true });
+    kozepre(t);
     d.dispatchEvent(new CustomEvent('fa:panel', { detail: d.getElementById(t.getAttribute('aria-controls')) }));
   }
+  function lep(irany, fokusz) { var n = tabs.length; valaszt(tabs[(aktiv() + irany + n) % n], fokusz); }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { valaszt(t, false); });
     t.addEventListener('keydown', function (e) {
-      var n = null;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (e.key === 'Home') n = tabs[0]; else if (e.key === 'End') n = tabs[tabs.length - 1];
-      if (n) { e.preventDefault(); valaszt(n, true); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); lep(1, true); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); lep(-1, true); }
+      else if (e.key === 'Home') { e.preventDefault(); valaszt(tabs[0], true); }
+      else if (e.key === 'End') { e.preventDefault(); valaszt(tabs[tabs.length - 1], true); }
     });
   });
+  var elozo = d.getElementById('lapozElozo'), kov = d.getElementById('lapozKov');
+  if (elozo) elozo.addEventListener('click', function () { lep(-1, false); });
+  if (kov) kov.addEventListener('click', function () { lep(1, false); });
+  /* Húzás a rajzon (érintés): vízszintes mozdulat → következő / előző, körbe */
+  var panelek = d.querySelector('.potlas__panelek'), x0 = null, y0 = null;
+  if (panelek) {
+    panelek.addEventListener('touchstart', function (e) { var p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; }, { passive: true });
+    panelek.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var p = e.changedTouches[0], dx = p.clientX - x0, dy = p.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) lep(dx < 0 ? 1 : -1, false);
+    }, { passive: true });
+  }
 
   /* Aktív menüpont görgetés szerint */
   var linkek = Array.prototype.slice.call(d.querySelectorAll('.nav ul a'));
