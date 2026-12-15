@@ -1,4 +1,16 @@
-# Osman Kebab – látványterv V5.0 · átadás
+# Osman Kebab – V6.0 · élesítésre előkészítve
+
+## V6.0 (2026-12-16)
+- Az eredeti logó marad (a 20 új koncepció a `logo/v2/`-ben, az oldalról nem linkelve).
+- **Élesítés egy kapcsolóval** (`OSMAN_SITE` a `business.js`-ben) – lásd `ELESITES.md`.
+- **Valódi rendelés SMS-ben** (`orderMode:'sms'`): név/telefon/cím kötelező, összesítő, a vevő telefonja küldi az SMS-t – szerver és adattárolás nélkül. Bemutató módban (most) marad a bemutató üzenet.
+- Rendelési kártyán „Ma: 11:00 – 20:00” (Europe/Budapest).
+- Új oldalak: Adatkezelési tájékoztató, Impresszum, 404; manifest, Restaurant JSON-LD (értékelés nélkül), új OG-kép (logó + szöveg).
+- Takarítás: galéria/lightbox kód, illusztrációk, fel nem használt képek törölve (img 23 MB → 0,8 MB).
+- QA 53/53 OK + éles mód tesztje (SMS-szöveg, kötelező mezők).
+
+---
+
 
 ## V5.0 (2026-12-15)
 - Nyitókép fotó nélkül: tipográfia + rendelési kártya (logó, telefonszám, kínálat, útvonal). Az ügyfél fotói kis felbontásúak, nagy méretben nem elég jók.

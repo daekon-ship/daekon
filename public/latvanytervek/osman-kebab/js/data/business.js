@@ -1,7 +1,12 @@
-/* Osman Kebab – vállalkozási adatok és működési beállítások (látványterv V1)
- * Később adminfelületről szerkeszthető struktúra. Minden, ami nincs megerősítve,
- * confirmed:false / null értéket kap, és a felület „egyeztetés alatt” jelzést mutat.
+/* Osman Kebab – vállalkozási adatok és működési beállítások.
+ * ÉLESÍTÉS: site.live = true, site.orderMode = 'sms' (lásd ELESITES.md).
  */
+window.OSMAN_SITE = {
+  live: false,          /* false = látványterv (bemutató rendelés), true = éles oldal */
+  orderMode: 'demo',    /* 'demo' | 'sms' – sms: a vevő saját telefonja küldi el a rendelést SMS-ben */
+  orderPhone: '+36300953880',
+  domain: ''            /* pl. 'https://osmankebab.hu' – canonical, sitemap */
+};
 window.OSMAN_BUSINESS = {
   name: 'Osman Kebab',
   founded: 2020,

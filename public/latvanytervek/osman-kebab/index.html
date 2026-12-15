@@ -17,10 +17,11 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-200_800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/osman.css?v=9">
-<!-- Restaurant Schema: tervezet, élesítéskor kerül be (lásd ATADAS.md). Értékelési adatot NEM tartalmaz. -->
+<link rel="stylesheet" href="css/osman.css?v=10">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Osman Kebab","telephone":"+36300953880","servesCuisine":["Török","Kebab","Gyros"],"priceRange":"$$","foundingDate":"2020","address":{"@type":"PostalAddress","streetAddress":"Rákos utca 1.","postalCode":"2119","addressLocality":"Pécel","addressCountry":"HU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"11:00","closes":"17:00"}],"sameAs":["https://www.facebook.com/profile.php?id=100063631058041","https://www.instagram.com/osmankebabpecel/"],"hasMenu":"#etlap","acceptsReservations":false}</script>
 </head>
 <body>
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
@@ -83,6 +84,7 @@
         <img src="img/osman-logo-eredeti-192.webp" alt="" width="64" height="64">
         <div><b>Osman Kebab</b><span>Rákos utca 1. · Pécel</span></div>
       </div>
+      <p class="hc-today" data-today></p>
       <a class="hc-phone" href="tel:+36300953880"><small>Rendelés és házhozszállítás</small>+36 30 095 3880</a>
       <div class="hc-menu">
         <span>Tál</span><span>Pita</span><span>Dürüm</span><span>Baklava</span>
@@ -254,8 +256,8 @@
 <footer class="ft">
   <div class="wrap ft-in">
     <div class="ft-brand"><img src="img/osman-logo-eredeti-96.webp" alt="Osman Kebab logó" width="56" height="56" loading="lazy"><p><b>Osman Kebab</b><br>2119 Pécel, Rákos utca 1.<br><a href="tel:+36300953880">+36 30 095 3880</a></p></div>
-    <p class="ft-demo">Ez a weboldal egy DAEKON látványterv. A rendelés bemutató: valódi rendelés nem kerül továbbításra, fizetés nincs, személyes adatot nem kérünk és nem tárolunk.</p>
-    <p class="ft-cr">Látványterv: <a href="https://daekon.hu" target="_blank" rel="noopener">DAEKON</a> · <a href="logo/">Logókoncepciók</a></p>
+    <p class="ft-demo">Látványterv – a rendelés itt még bemutató.</p>
+    <p class="ft-cr"><a href="adatkezeles.html">Adatkezelés</a> · <a href="impresszum.html">Impresszum</a> · Weboldal: <a href="https://daekon.hu" target="_blank" rel="noopener">DAEKON</a></p>
   </div>
 </footer>
 
@@ -288,19 +290,12 @@
   <div class="modal-card co" tabindex="-1"></div>
 </div>
 
-<!-- Lightbox -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Képnézegető" hidden>
-  <button class="x lb-x" type="button" data-close aria-label="Képnézegető bezárása"></button>
-  <button class="lb-nav lb-prev" type="button" aria-label="Előző kép"></button>
-  <figure class="lb-fig"><img alt=""><figcaption></figcaption></figure>
-  <button class="lb-nav lb-next" type="button" aria-label="Következő kép"></button>
-</div>
 
 <div class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="js/data/menu.js?v=5"></script>
-<script src="js/data/business.js?v=3"></script>
+<script src="js/data/menu.js?v=10"></script>
+<script src="js/data/business.js?v=10"></script>
 <script src="js/vendor/motion-11.18.2.min.js" defer></script>
-<script src="js/app.js?v=9" defer></script>
+<script src="js/app.js?v=10" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ window.OSMAN_MENU = {
   categories: [
     { id: 'pita', name: 'Piták', short: 'Pita', illu: 'spit' },
     { id: 'tortilla', name: 'Dürüm / tortilla', short: 'Dürüm', illu: 'wrap' },
-    { id: 'tal', name: 'Gyros- és kebabtálak', short: 'Tál', illu: 'tal', photo: 'tal-terasz' },
+    { id: 'tal', name: 'Gyros- és kebabtálak', short: 'Tál', illu: 'tal' },
     { id: 'desszert', name: 'Desszertek', short: 'Desszert', illu: 'baklava' },
   ],
 
@@ -48,9 +48,9 @@ window.OSMAN_MENU = {
       desc: 'Csirke és borjú vegyesen, friss tortillában.' },
 
     /* TÁLAK */
-    { id: 'tal-sima', cat: 'tal', name: 'Tál – Sima', status: 'etlap', photo: 'tal-sotet', prices: { csirke: 3290, borju: 3690 }, opts: ['meat'],
+    { id: 'tal-sima', cat: 'tal', name: 'Tál – Sima', status: 'etlap', prices: { csirke: 3290, borju: 3690 }, opts: ['meat'],
       desc: 'Egy dobozban hús, hasábburgonya, friss zöldség és szósz.' },
-    { id: 'tal-feta', cat: 'tal', name: 'Tál – Feta', status: 'etlap', photo: 'tal-terasz', prices: { csirke: 3490, borju: 3890 }, opts: ['meat'],
+    { id: 'tal-feta', cat: 'tal', name: 'Tál – Feta', status: 'etlap', prices: { csirke: 3490, borju: 3890 }, opts: ['meat'],
       desc: 'A tál fetával kiegészítve.' },
     { id: 'tal-istanbul', cat: 'tal', name: 'Tál – Istanbul', status: 'etlap', prices: { csirke: 3590, borju: 3990 }, opts: ['meat'],
       desc: 'Tál paprikával, kukoricával és fetával.' },

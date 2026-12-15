@@ -883,3 +883,16 @@ address a{font-size:17px}
   .steps3 li{padding:14px 16px;grid-template-columns:38px 1fr}
   .rev-themes ul{gap:14px}
 }
+
+/* V6 – élesítésre kész elemek */
+.hc-today{margin:16px 0 0;font:600 12.5px/1.2 var(--sans);color:var(--cream);display:flex;align-items:center;gap:8px}
+.hc-today::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+.pm-media{aspect-ratio:auto!important}
+.pm-band{height:64px;display:flex;align-items:center;padding:0 22px;background:linear-gradient(90deg,#2A201A,#1C1713);border-bottom:1px solid var(--line)}
+.pm-band span{font:700 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.co-form{display:grid;gap:10px;margin:0 0 16px}
+.co-form label{display:grid;gap:5px;font:600 12px/1 var(--sans);letter-spacing:.06em;color:var(--muted)}
+.co-form input{min-height:44px;padding:0 12px;background:var(--ink);border:1px solid var(--line);color:var(--cream);font:15px var(--sans);border-radius:2px}
+.co-form input:focus{border-color:var(--gold);outline:none}
+.co-info a{color:var(--gold)}
+.ft-cr a{color:var(--muted)}

@@ -11,54 +11,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Rajzolt illusztrációk (fotóhelyek, amíg nincs ügyfélfotó) ---------- */
-  const doner = (cx, top, h, wt, wb, n = 7) => {
-    let s = '', gap = 3, bh = (h - gap * (n - 1)) / n;
-    for (let i = 0; i < n; i++) {
-      const y0 = top + i * (bh + gap), y1 = y0 + bh, a = wt + (wb - wt) * (i * (bh + gap)) / h, b = wt + (wb - wt) * (i * (bh + gap) + bh) / h;
-      s += `<path class="${i % 2 ? 'cf' : 'f'}" d="M${cx - a / 2} ${y0} Q${cx} ${y0 + a * .14} ${cx + a / 2} ${y0} L${cx + b / 2} ${y1} Q${cx} ${y1 + b * .14} ${cx - b / 2} ${y1}Z"/>`;
-    }
-    return s + `<path d="M${cx} ${top - 18}V${top + h + 20}"/><circle class="f" cx="${cx}" cy="${top - 18}" r="2.4"/><ellipse cx="${cx}" cy="${top + h + 10}" rx="${wb * .8}" ry="${wb * .13}"/>`;
-  };
-  const tones = { pistachio: ['#7E8F45', '#A9B86A'], walnut: ['#8A5A34', '#B88457'], choco: ['#4A2C1E', '#7A4A33'] };
-  const ILLU = {
-    wrap: `<svg class="illu" viewBox="0 0 220 150" aria-hidden="true"><path d="M30 104 140 34c14-9 34 1 34 20 0 9-4 16-12 21L56 136c-14 8-32-2-32-18 0-6 2-11 6-14z"/><ellipse cx="160" cy="54" rx="18" ry="24" transform="rotate(-33 160 54)"/><path class="c" d="M160 40c-8 0-12 8-8 14s12 6 14 0-2-12-8-10"/><path d="M48 114l84-54M58 124l72-46" opacity=".5"/><path class="cf" d="M24 118c0 16 18 26 32 18l26-16-30-34-22 14c-4 3-6 10-6 18z" opacity=".85"/></svg>`,
-    tal: `<svg class="illu" viewBox="0 0 220 150" aria-hidden="true"><rect x="22" y="22" width="176" height="106"/><path d="M30 30h160v90H30z" opacity=".4"/><path d="M40 40l8 70M52 38l6 74M64 40l4 70M76 38l2 72" /><path class="c" d="M96 44c8 4 14-2 22 2s12 10 20 6M94 64c8 4 14-2 22 2s12 8 20 4M96 84c8 4 14-2 22 2s12 8 20 4"/><path d="M150 46c10 6 22 4 30 0M150 62c10 6 22 4 30 0M150 78c10 6 22 4 30 0M150 94c10 6 22 4 30 0"/></svg>`,
-    fries: `<svg class="illu" viewBox="0 0 200 170" aria-hidden="true"><path d="M70 40v60M84 30v70M98 36v64M112 26v74M126 34v66M140 44v56" /><path class="cf" d="M58 96h96l-12 60H70z" opacity=".85"/><path d="M58 96h96"/></svg>`,
-    glass: `<svg class="illu" viewBox="0 0 200 170" aria-hidden="true"><path d="M80 34h40c0 22-12 30-12 46 0 14 10 22 12 40H80c2-18 12-26 12-40 0-16-12-24-12-46z"/><path class="c" d="M84 120h32" /><ellipse cx="100" cy="146" rx="40" ry="8"/><path d="M70 146c0-8 60-8 60 0"/></svg>`,
-    baklava: (t = 'pistachio') => {
-      const [a, b] = tones[t] || tones.pistachio;
-      return `<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 20 180 100 100 180 20 100z" fill="#E7C48E"/><path d="M100 20 180 100 100 180 20 100z" fill="none" stroke="#85452D" stroke-width="1.6"/>${[0.2, 0.35, 0.5, 0.65, 0.8].map(k => `<path d="M${20 + 80 * k} ${100 - 80 * k}L${100 + 80 * k} ${180 - 80 * k}" stroke="#C99A5E" stroke-width="1" fill="none"/>`).join('')}<path d="M70 92c8-10 22-12 30-4 8-8 22-6 30 4-10 12-50 12-60 0z" fill="${a}"/><circle cx="86" cy="86" r="5" fill="${b}"/><circle cx="104" cy="82" r="4" fill="${b}"/><circle cx="118" cy="90" r="5" fill="${b}"/><circle cx="96" cy="96" r="3" fill="${b}"/></svg>`;
-    },
-    tray: (() => {
-      const s = 52, R = 150, cx = 200, cy = 200; let g = '', lines = '';
-      for (let k = -8; k <= 8; k++) { const c = k * s; lines += `<path d="M${cx + c - 260} ${cy - 260}l520 520M${cx + c - 260} ${cy + 260}l520 -520"/>`; }
-      for (let i = -6; i < 6; i++) for (let jj = -6; jj < 6; jj++) {
-        const u = s * (i + .5), v = s * (jj + .5), x = (u + v) / 2, y = (u - v) / 2;
-        if (Math.hypot(x, y) > R - 14) continue;
-        const col = x < -48 ? ['#7E8F45', '#A9B86A'] : x < 48 ? ['#8A5A34', '#B88457'] : ['#4A2C1E', '#7A4A33'];
-        g += `<ellipse cx="${cx + x}" cy="${cy + y}" rx="8" ry="5.5" fill="${col[0]}"/><circle cx="${cx + x - 3}" cy="${cy + y - 2}" r="2.6" fill="${col[1]}"/>`;
-      }
-      return `<svg viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="trayc"><circle cx="200" cy="200" r="${R}"/></clipPath><radialGradient id="tg" cx=".4" cy=".35"><stop offset="0" stop-color="#EFC88A"/><stop offset="1" stop-color="#D49F5C"/></radialGradient></defs><circle cx="200" cy="206" r="186" fill="#000" opacity=".12"/><circle cx="200" cy="200" r="184" fill="#85452D"/><circle cx="200" cy="200" r="172" fill="none" stroke="#D8AC69" stroke-width="1.2"/><circle cx="200" cy="200" r="${R + 6}" fill="#63432E"/><circle cx="200" cy="200" r="${R}" fill="url(#tg)"/><g clip-path="url(#trayc)" stroke="#9A6A38" stroke-width="1.6" fill="none">${lines}</g><g clip-path="url(#trayc)">${g}</g></svg>`;
-    })(),
-    map: `<svg class="illu" viewBox="0 0 400 200" aria-hidden="true"><path d="M0 132h150M250 132h150" stroke-width="10" style="stroke:#3A2F26"/><path d="M200 0v92M200 172v28M228 112 400 60" stroke-width="10" style="stroke:#3A2F26"/><circle cx="200" cy="132" r="40" stroke-width="10" style="stroke:#3A2F26"/><circle cx="200" cy="132" r="22" fill="none" opacity=".5"/><path class="f" d="M150 104c0-10 8-18 18-18s18 8 18 18c0 14-18 26-18 26s-18-12-18-26z" style="fill:var(--copper)"/><circle cx="168" cy="104" r="6" style="fill:var(--cream)"/><g font-family="Manrope,sans-serif" font-size="11" style="fill:#BDAA94;stroke:none" letter-spacing="1"><text x="30" y="160">RÁKOS U.</text><text x="210" y="24">RÁDAY GEDEON TÉR</text><text x="290" y="58" transform="rotate(-17 290 58)">ISASZEGI ÚT</text></g><text x="104" y="80" font-family="Manrope,sans-serif" font-size="12" font-weight="700" style="fill:#D8AC69;stroke:none">OSMAN KEBAB</text></svg>`,
-    interior: `<svg class="illu" viewBox="0 0 220 170" aria-hidden="true"><path d="M40 150V70c0-22 30-40 40-46 10 6 40 24 40 46v80"/><path d="M80 24v126M40 92h80" opacity=".5"/><path d="M140 112h56M150 112v38M186 112v38M134 132h12M190 132h12"/></svg>`,
-    spit: `<svg class="illu" viewBox="0 0 200 200" aria-hidden="true">${doner(100, 40, 110, 70, 34, 8)}</svg>`,
-    counter: `<svg class="illu" viewBox="0 0 220 170" aria-hidden="true"><path d="M20 100h180v56H20z"/><path d="M34 100V64h152v36" opacity=".6"/><path d="M60 64V40M160 64V40"/><path class="c" d="M50 82h24M96 82h28M146 82h24"/></svg>`
-  };
-  const illu = (k, tone) => typeof ILLU[k] === 'function' ? ILLU[k](tone) : (ILLU[k] || '');
-  $$('[data-illu]').forEach(el => el.insertAdjacentHTML('afterbegin', illu(el.dataset.illu)));
-  $$('[data-baklava]').forEach(el => el.innerHTML = illu('baklava', el.dataset.baklava));
 
-  const PHOTOS = {
-    'tal-sotet': { w: 3840, h: 3821, ws: [640, 960, 1440, 1920, 2560, 3840], alt: 'Gyrostál hússal, hasábburgonyával és zöldségekkel' },
-    'tal-terasz': { w: 3840, h: 5120, ws: [640, 960, 1440, 1920, 2560, 3840], alt: 'Gyrostál a péceli teraszon' }
-  };
-  const pic = (k, sizes = '(max-width:760px) 100vw, 640px', lazy = true) => {
-    const p = PHOTOS[k];
-    const set = ext => p.ws.map(w => `img/${k}-${w}.${ext} ${w}w`).join(', ');
-    return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="img/${k}-1440.jpg" width="${p.w}" height="${p.h}" alt="${p.alt}" ${lazy ? 'loading="lazy" decoding="async"' : ''}></picture>`;
-  };
 
   /* ---------- Fejléc, navigáció ---------- */
   const hd = $('#hd');
@@ -204,7 +157,7 @@
         return `<label class="choice"><input type="${multi ? 'checkbox' : 'radio'}" name="${key}" value="${c.id}" ${c.id === def ? 'checked' : ''}><span>${esc(c.name)}${extra}</span></label>`;
       }).join('')}</div></fieldset>`;
     }).join('');
-    const media = it.photo ? pic(it.photo, '(max-width:760px) 100vw, 640px', false) : `<div class="illu-wrap">${it.cat === 'desszert' ? illu('baklava', it.tone) : illu(cat.illu)}</div>`;
+    const media = `<div class="pm-band"><span>${esc(cat.name)}</span></div>`;
     pmCard.innerHTML = `<div class="pm-media">${media}<button class="x" type="button" data-close aria-label="Bezárás"></button></div>
       <form class="pm-body" novalidate>
         <h2 id="pm-title">${esc(it.name)}</h2>
@@ -289,8 +242,17 @@
   /* ---------- Bemutató rendelés ---------- */
   const co = $('#checkout'), coCard = $('.co', co);
   let mode = 'atvetel';
+  const SITE = window.OSMAN_SITE || { orderMode: 'demo' };
+  const live = SITE.orderMode === 'sms';
+  let cust = { name: '', phone: '', address: '', note: '' };
+  function orderText() {
+    const { sub } = totals();
+    const lines = cart.map(l => { const it = M.items.find(i => i.id === l.id), u = unitPrice(l); return `${l.qty}x ${it.name}${l.meat && it.prices ? ' (' + optName('meat', l.meat) + ')' : ''}${l.note ? ' – ' + l.note : ''}${u != null ? ' – ' + ft(u * l.qty) : ''}`; });
+    return ['Rendelés – Osman Kebab weboldal', ...lines, `Összesen: ${ft(sub)}`, `Átvétel: ${mode === 'hazhoz' ? 'házhozszállítás' : 'személyesen'}`,
+      `Név: ${cust.name}`, `Telefon: ${cust.phone}`, ...(mode === 'hazhoz' ? [`Cím: ${cust.address}`] : []), ...(cust.note ? [`Megjegyzés: ${cust.note}`] : [])].join('\n');
+  }
   function openCheckout(step = 1) {
-    const { sub, pending } = totals();
+    const { sub } = totals();
     const steps = `<ol class="steps" aria-label="Lépés ${step} / 3">${[1, 2, 3].map(i => `<li class="${i <= step ? 'on' : ''}"></li>`).join('')}</ol>`;
     let b = '';
     if (step === 1) b = `<h3>Hogyan veszed át?</h3>
@@ -298,20 +260,41 @@
         <label><input type="radio" name="mode" value="atvetel" ${mode === 'atvetel' ? 'checked' : ''}><span><b>Személyes átvétel</b><small>2119 Pécel, Rákos utca 1.</small></span></label>
         <label><input type="radio" name="mode" value="hazhoz" ${mode === 'hazhoz' ? 'checked' : ''}><span><b>Házhozszállítás</b><small>Pécel egész területén</small></span></label>
       </div>
-      <p class="co-info">A bemutatóban nem kérünk nevet, címet vagy telefonszámot. Az éles rendszerben itt adod meg a szállítási adatokat.</p>
+      ${live ? `<div class="co-form">
+        <label>Név<input name="name" autocomplete="name" required value="${esc(cust.name)}"></label>
+        <label>Telefonszám<input name="phone" type="tel" autocomplete="tel" required value="${esc(cust.phone)}"></label>
+        <label class="co-addr" ${mode === 'hazhoz' ? '' : 'hidden'}>Szállítási cím<input name="address" autocomplete="street-address" value="${esc(cust.address)}"></label>
+        <label>Megjegyzés<input name="note" value="${esc(cust.note)}" placeholder="pl. kapucsengő, emelet"></label>
+      </div>` : ''}
       <div class="co-acts"><button class="btn btn-line" type="button" data-co-back>Vissza a kosárhoz</button><button class="btn btn-gold" type="button" data-co-next="2">Összesítés</button></div>`;
     if (step === 2) b = `<h3>Rendelés-összesítés</h3>
       <ul class="co-list">${cart.map(l => { const it = M.items.find(i => i.id === l.id), u = unitPrice(l); return `<li><span>${l.qty}× ${esc(it.name)}<small>${esc(lineDetails(l).join(' · '))}</small></span><b>${u == null ? '' : ft(u * l.qty)}</b></li>`; }).join('')}</ul>
       <div class="sum"><span>Átvétel</span><span>${mode === 'hazhoz' ? 'Házhozszállítás' : 'Személyes átvétel'}</span></div>
+      ${live ? `<div class="sum"><span>Név / telefon</span><span>${esc(cust.name)} · ${esc(cust.phone)}</span></div>${mode === 'hazhoz' ? `<div class="sum"><span>Cím</span><span>${esc(cust.address)}</span></div>` : ''}` : ''}
       <div class="sum total"><span>Végösszeg</span><span>${ft(sub)}</span></div>
-      <p class="co-info">Fizetés: az éles rendszerben átvételkor – a bemutatóban nincs fizetés.</p>
-      <div class="co-acts"><button class="btn btn-line" type="button" data-co-next="1">Vissza</button><button class="btn btn-gold" type="button" data-co-next="3">Bemutató rendelés leadása</button></div>`;
-    if (step === 3) b = `<div class="demo-box" role="alert"><b>Ez egy bemutató rendelés.</b>Valódi rendelés nem kerül továbbításra.</div>
-      <p class="co-info">Nem ment el rendelés, SMS vagy e-mail, és nem indult fizetés. Ha most szeretnél enni: hívd az Osman Kebabot.</p>
+      <p class="co-info">Fizetés átvételkor.</p>
+      <div class="co-acts"><button class="btn btn-line" type="button" data-co-next="1">Vissza</button>${live
+        ? `<a class="btn btn-gold" data-sms href="sms:${SITE.orderPhone}?&body=${encodeURIComponent(orderText())}">Rendelés elküldése SMS-ben</a>`
+        : `<button class="btn btn-gold" type="button" data-co-next="3">Rendelés leadása</button>`}</div>
+      ${live ? `<p class="co-info">Az SMS a saját telefonodról megy az Osman Kebabnak. Inkább telefonálnál? <a href="tel:${SITE.orderPhone}">Hívj minket.</a></p>` : ''}`;
+    if (step === 3) b = live
+      ? `<div class="demo-box" role="status"><b>Köszönjük!</b>Ha az SMS elment, hamarosan visszaigazoljuk. Sürgős? Hívj: +36 30 095 3880</div>
+      <div class="co-acts"><button class="btn btn-line" type="button" data-co-clear>Kosár ürítése</button><a class="btn btn-gold" href="tel:${SITE.orderPhone}">Hívás</a></div>`
+      : `<div class="demo-box" role="alert"><b>Ez egy bemutató rendelés.</b>Valódi rendelés nem kerül továbbításra.</div>
       <div class="co-acts"><button class="btn btn-line" type="button" data-co-clear>Kosár ürítése</button><a class="btn btn-gold" href="tel:+36300953880">Hívás: +36 30 095 3880</a></div>`;
-    coCard.innerHTML = `<div class="co-h"><h2 id="co-title">Rendelés – bemutató</h2><button class="x" type="button" data-close aria-label="Bezárás"></button></div>${steps}<div class="co-b">${b}</div>`;
+    coCard.innerHTML = `<div class="co-h"><h2 id="co-title">Rendelés</h2><button class="x" type="button" data-close aria-label="Bezárás"></button></div>${steps}<div class="co-b">${b}</div>`;
     if (co.hidden) openLayer(co); else coCard.focus();
   }
+  co.addEventListener('input', e => { if (e.target.name in cust) cust[e.target.name] = e.target.value.slice(0, 160); });
+  co.addEventListener('click', e => {
+    const n = e.target.closest('[data-co-next]');
+    if (n && live && +n.dataset.coNext === 2) {
+      const miss = !cust.name.trim() || !/^[+0-9 ()-]{7,}$/.test(cust.phone.trim()) || (mode === 'hazhoz' && !cust.address.trim());
+      if (miss) { e.stopImmediatePropagation(); toast(mode === 'hazhoz' ? 'Add meg a neved, telefonszámod és a címet.' : 'Add meg a neved és a telefonszámod.'); return; }
+    }
+    if (e.target.closest('[data-sms]')) setTimeout(() => openCheckout(3), 400);
+  }, true);
+  co.addEventListener('change', e => { if (e.target.name === 'mode') { const a = $('.co-addr', co); if (a) a.hidden = e.target.value !== 'hazhoz'; } });
   co.addEventListener('change', e => { if (e.target.name === 'mode') mode = e.target.value; });
   co.addEventListener('click', e => {
     const n = e.target.closest('[data-co-next]');
@@ -319,25 +302,6 @@
     if (e.target.closest('[data-co-back]')) { closeLayer(co); openCart(); }
     if (e.target.closest('[data-co-clear]')) { cart = []; save(); renderCart(); closeLayer(co); toast('A kosár kiürítve'); }
   });
-
-  /* ---------- Galéria lightbox ---------- */
-  const LB = [
-    { src: 'img/tal-sotet-2560.webp', alt: 'Gyrostál közelről, fűszeres hússal', cap: 'Gyrostál' },
-    { src: 'img/tal-terasz-2560.webp', alt: 'Gyrostál a teraszon', cap: 'Terasz' },
-    { src: 'img/homlokzat-2560.webp', alt: 'Az Osman Kebab homlokzata', cap: 'Rákos utca 1.' },
-    { src: 'img/etlap-2560.webp', alt: 'Az Osman Kebab étlaptáblája', cap: 'Étlap' }
-  ];
-  const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
-  let li = 0;
-  const showLb = i => { li = (i + LB.length) % LB.length; lbImg.src = LB[li].src; lbImg.alt = LB[li].alt; lbCap.textContent = `${LB[li].cap} · ${li + 1} / ${LB.length}`; };
-  $$('[data-lb]').forEach(b => b.addEventListener('click', () => { showLb(+b.dataset.lb); openLayer(lb); }));
-  $('.lb-prev').addEventListener('click', () => showLb(li - 1));
-  $('.lb-next').addEventListener('click', () => showLb(li + 1));
-  lb.addEventListener('click', e => { if (e.target === lb) closeLayer(lb); });
-  document.addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'ArrowLeft') showLb(li - 1); if (e.key === 'ArrowRight') showLb(li + 1); });
-  let tx = null;
-  lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
-  lb.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) showLb(li + (dx < 0 ? 1 : -1)); tx = null; });
 
   /* ---------- Mozgás (Motion) ---------- */
   function reveal(root = document) {
@@ -358,6 +322,14 @@
     reveal();
   }
 
+  if (SITE.live) { const d = $('.ft-demo'); if (d) d.remove(); }
+  /* Mai nyitvatartás a rendelési kártyán (Europe/Budapest) */
+  const todayEl = $('[data-today]');
+  if (todayEl) {
+    const wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[new Intl.DateTimeFormat('en-GB', { timeZone: B.hours.timezone, weekday: 'short' }).format(new Date())];
+    const r = B.hours.weekly[wd] || [];
+    todayEl.textContent = r.length ? `Ma: ${r.map(x => x.join(' – ')).join(', ')}` : 'Ma zárva';
+  }
   renderMenu(); renderCart();
   const start = () => intro();
   if (window.Motion) start(); else addEventListener('load', start);
