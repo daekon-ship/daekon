@@ -110,7 +110,7 @@
   window.OSMAN_openState = openState; // későbbi admin/éles használatra
 
   const D = B.delivery, na = '';
-  $('[data-delivery]').innerHTML = [
+  const delEl = $('[data-delivery]'); if (delEl) delEl.innerHTML = [
     ['Rendelés', D.phoneOrder ? 'telefonon' : na],
     ['Kiszállítási terület', D.zones.length ? D.zones.map(z => esc(z.name)).join(', ') : na],
     ['Szállítási díj', D.fee != null ? ft(D.fee) : na],
@@ -346,12 +346,10 @@
     els.forEach(el => Motion.inView(el, () => { Motion.animate(el, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0px)'] }, { duration: .7, easing: [.2, .7, .2, 1] }); }, { margin: '0px 0px -8% 0px' }));
   }
   function intro() {
-    const hero = $$('[data-hero]'), pictureEl = $('[data-hero-img] picture');
+    const hero = $$('[data-hero]'), pictureEl = $('[data-hero-img] picture') || document.createElement('i');
     if (reduce || !window.Motion) { hero.forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); pictureEl.style.clipPath = 'none'; reveal(); return; }
     const { animate, stagger } = Motion;
     // 1) a boltív felfelé „kinyílik” a fotóra (a kép nagy része azonnal látszik → jó LCP)  2) a szöveg lépcsőzetesen beúszik  3) a nyárs aranyvonala lefut
-    animate(pictureEl, { clipPath: ['inset(0 0 0 0)', 'inset(0 0 0 0)'], opacity: [0, 1] }, { duration: .9 });
-    animate($('[data-hero-img] img'), { transform: ['scale(1.08)', 'scale(1)'] }, { duration: 2.6, easing: [.2, .7, .2, 1] });
     animate(hero, { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] }, { delay: stagger(.09, { start: .25 }), duration: .7, easing: [.2, .7, .2, 1] });
     // fotósáv: lassú parallaxis a görgetéssel (csak transform, nincs scroll-hijacking)
     const band = $('[data-parallax]');

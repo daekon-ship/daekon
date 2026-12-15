@@ -1,4 +1,14 @@
-# Osman Kebab – látványterv V4.0 · átadás
+# Osman Kebab – látványterv V5.0 · átadás
+
+## V5.0 (2026-12-15)
+- Nyitókép fotó nélkül: tipográfia + rendelési kártya (logó, telefonszám, kínálat, útvonal). Az ügyfél fotói kis felbontásúak, nagy méretben nem elég jók.
+- Kínálat: fotó helyett 4 számozott kártya (tál, pita, dürüm, baklava).
+- Galéria törölve; minden „egyeztetendő” felirat és forrásmegjegyzés törölve; köretek/italok kategória kivéve.
+- Házhozszállítás: 3 lépés (hívd – mondd be – visszük).
+- Az oldalon jelenleg nincs fotó: ha az üzlet küld eredeti, nagy felbontású képeket, a nyitóképbe és a kínálatba visszatehetők.
+
+---
+
 
 ## V4.0 (2026-12-15) – személyre szabva a Facebook-oldal alapján
 Forrás: https://www.facebook.com/profile.php?id=100063631058041 (bejelentkezve, nyilvános tartalom).

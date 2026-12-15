@@ -19,8 +19,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-200_800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" imagesrcset="img/tal-kek-640.avif 640w, img/tal-kek-960.avif 960w, img/tal-kek-1440.avif 1440w, img/tal-kek-1920.avif 1920w, img/tal-kek-2560.avif 2560w, img/tal-kek-3840.avif 3840w" imagesizes="100vw">
-<link rel="stylesheet" href="css/osman.css?v=7">
+<link rel="stylesheet" href="css/osman.css?v=9">
 <!-- Restaurant Schema: tervezet, élesítéskor kerül be (lásd ATADAS.md). Értékelési adatot NEM tartalmaz. -->
 </head>
 <body>
@@ -61,11 +60,8 @@
 <main id="tartalom">
 
 <!-- HERO -->
-<section class="hero" id="fooldal" aria-labelledby="hero-h">
+<section class="hero hero-v5" id="fooldal" aria-labelledby="hero-h">
   <div class="pattern" aria-hidden="true"></div>
-  <figure class="hero-media" data-hero-img>
-    <picture><source type="image/avif" srcset="img/tal-kek-640.avif 640w, img/tal-kek-960.avif 960w, img/tal-kek-1440.avif 1440w, img/tal-kek-1920.avif 1920w, img/tal-kek-2560.avif 2560w, img/tal-kek-3840.avif 3840w" sizes="100vw"><source type="image/webp" srcset="img/tal-kek-640.webp 640w, img/tal-kek-960.webp 960w, img/tal-kek-1440.webp 1440w, img/tal-kek-1920.webp 1920w, img/tal-kek-2560.webp 2560w, img/tal-kek-3840.webp 3840w" sizes="100vw"><img src="img/tal-kek-1440.jpg" width="3840" height="2662" alt="Osman gyrostál: fűszeres hús, ropogós hasábburgonya, sárgarépa, lilakáposzta és friss saláta" fetchpriority="high"></picture>
-  </figure>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker" data-hero>PÉCEL <span>•</span> SINCE 2020</p>
@@ -77,33 +73,42 @@
       </div>
       <ul class="facts" data-hero aria-label="Röviden rólunk">
         <li><small>Pécel</small><b>2020 óta</b></li>
-        <li><small>Facebook</small><b>94% ajánlja · 1,6 E követő</b></li>
+        <li><small>Facebook</small><b>94% ajánlja</b></li>
         <li><small>Pécel egész területén</small><b>Házhozszállítás</b></li>
-        <li><small>Hétfőtől szombatig</small><b>Helyben, terasz, elvitel</b></li>
+        <li><small>Hétfőtől szombatig</small><b>Helyben és elvitelre</b></li>
       </ul>
     </div>
+    <aside class="hero-card" data-hero aria-label="Rendelés és nyitvatartás">
+      <div class="hc-top">
+        <img src="img/osman-logo-eredeti-192.webp" alt="" width="64" height="64">
+        <div><b>Osman Kebab</b><span>Rákos utca 1. · Pécel</span></div>
+      </div>
+      <a class="hc-phone" href="tel:+36300953880"><small>Rendelés és házhozszállítás</small>+36 30 095 3880</a>
+      <div class="hc-menu">
+        <span>Tál</span><span>Pita</span><span>Dürüm</span><span>Baklava</span>
+      </div>
+      <p class="hc-note">Pécel egész területére visszük, vagy ülj le a teraszon.</p>
+      <a class="hc-link" href="#" data-maps target="_blank" rel="noopener">Útvonaltervezés</a>
+    </aside>
   </div>
 </section>
 
 <!-- KIEMELT FOGÁSOK -->
-<section class="feat" aria-labelledby="feat-h">
-  <div class="wrap feat-grid">
-    <figure class="feat-media" data-reveal>
-      <picture><source type="image/avif" srcset="img/tal-talcan-640.avif 640w, img/tal-talcan-960.avif 960w, img/tal-talcan-1440.avif 1440w, img/tal-talcan-1920.avif 1920w, img/tal-talcan-2560.avif 2560w, img/tal-talcan-3072.avif 3072w" sizes="(max-width: 980px) 100vw, 40vw"><source type="image/webp" srcset="img/tal-talcan-640.webp 640w, img/tal-talcan-960.webp 960w, img/tal-talcan-1440.webp 1440w, img/tal-talcan-1920.webp 1920w, img/tal-talcan-2560.webp 2560w, img/tal-talcan-3072.webp 3072w" sizes="(max-width: 980px) 100vw, 40vw"><img src="img/tal-talcan-1440.jpg" width="3072" height="3840" alt="Gyrostál fémtálcán: csirkehús, sárgarépa, lilakáposzta, saláta, hasábburgonya, fehér és csípős szósz" loading="lazy" decoding="async"></picture>
-    </figure>
-    <div class="feat-copy">
-      <header class="sec-h">
+<section class="feat feat-v5" aria-labelledby="feat-h">
+  <div class="wrap">
+    <header class="sec-h sec-h-row">
+      <div>
         <p class="kicker">A kínálat</p>
         <h2 id="feat-h">Találd meg a kedvenced!</h2>
-        <p>Pitában, tortillába tekerve vagy bőven tálalva. Mindegyik csirke- vagy borjúhússal, négy változatban: sima, fetás, Istanbul és mix.</p>
-      </header>
-      <ol class="index">
-        <li data-reveal><a href="#etlap" data-goto-cat="tal"><span class="ix-n">01</span><span class="ix-t"><b>Gyros- és kebabtálak</b><small>Hús, hasábburgonya, friss zöldség és szósz egy dobozban.</small></span><span class="ix-p">3290 Ft-tól</span></a></li>
-        <li data-reveal><a href="#etlap" data-goto-cat="pita"><span class="ix-n">02</span><span class="ix-t"><b>Gyros pita</b><small>A klasszikus: meleg pita, bőven töltve, kézből enni.</small></span><span class="ix-p">2490 Ft-tól</span></a></li>
-        <li data-reveal><a href="#etlap" data-goto-cat="tortilla"><span class="ix-n">03</span><span class="ix-t"><b>Dürüm / tortilla</b><small>Szorosan tekerve, hogy útközben is egyben maradjon.</small></span><span class="ix-p">2390 Ft-tól</span></a></li>
-        <li data-reveal><a href="#etlap" data-goto-cat="desszert"><span class="ix-n">04</span><span class="ix-t"><b>Baklava</b><small>Pisztáciás, diós és csokis – a tál után vagy kávé mellé.</small></span><span class="ix-p"></span></a></li>
-      </ol>
-    </div>
+      </div>
+      <p class="menu-note">Pitában, tortillába tekerve vagy bőven tálalva – csirke-, borjú- vagy vegyes hússal.</p>
+    </header>
+    <ol class="fcards">
+      <li data-reveal><a href="#etlap" data-goto-cat="tal"><span class="fc-n">01</span><b>Gyros- és kebabtál</b><small>Hús, ropogós hasábburgonya, friss zöldség és szósz egy dobozban.</small><span class="fc-p">3290 Ft-tól</span></a></li>
+      <li data-reveal><a href="#etlap" data-goto-cat="pita"><span class="fc-n">02</span><b>Gyros pita</b><small>A klasszikus: meleg pita, bőven töltve, kézből enni.</small><span class="fc-p">2490 Ft-tól</span></a></li>
+      <li data-reveal><a href="#etlap" data-goto-cat="tortilla"><span class="fc-n">03</span><b>Dürüm / tortilla</b><small>Helyben, frissen készült tortillába tekerve.</small><span class="fc-p">2390 Ft-tól</span></a></li>
+      <li data-reveal><a href="#etlap" data-goto-cat="desszert"><span class="fc-n">04</span><b>Baklava</b><small>Pisztáciás, diós és csokis – a tál után vagy kávé mellé.</small><span class="fc-p">Desszert</span></a></li>
+    </ol>
   </div>
 </section>
 
@@ -212,7 +217,11 @@
       <p>2026. február 18. óta Pécel egész területére visznek házhoz. Hívd a számot, mondd be, mit kérsz – csirkével, borjúval vagy vegyes hússal –, és hová vigyék.</p>
       <a class="phone-big" href="tel:+36300953880"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a11 11 0 0 0 7 7L17 13.4l4 1.6-.5 2.4a2 2 0 0 1-2 1.6C10.8 19 5 13.2 5 5.5a2 2 0 0 1 1.6-2Z"/></svg><span><small>Rendelés telefonon</small>+36 30 095 3880</span></a>
     </div>
-    <dl class="deliv-facts" data-delivery></dl>
+    <ol class="steps3">
+      <li><span>1</span><div><b>Hívd a számot</b><small>+36 30 095 3880</small></div></li>
+      <li><span>2</span><div><b>Mondd be, mit kérsz</b><small>Tál, pita vagy dürüm – csirkével, borjúval vagy vegyesen.</small></div></li>
+      <li><span>3</span><div><b>Visszük Pécelen belül</b><small>Az egész városba, 2026 februárja óta.</small></div></li>
+    </ol>
   </div>
 </section>
 
@@ -292,6 +301,6 @@
 <script src="js/data/menu.js?v=5"></script>
 <script src="js/data/business.js?v=3"></script>
 <script src="js/vendor/motion-11.18.2.min.js" defer></script>
-<script src="js/app.js?v=7" defer></script>
+<script src="js/app.js?v=9" defer></script>
 </body>
 </html>
