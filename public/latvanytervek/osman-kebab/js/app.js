@@ -78,7 +78,7 @@
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['fooldal', 'etlap', 'rolunk', 'galeria', 'hazhoz', 'kapcsolat'].forEach(id => { const s = document.getElementById(id); s && io.observe(s); });
+  ['fooldal', 'etlap', 'rolunk', 'hazhoz', 'kapcsolat'].forEach(id => { const s = document.getElementById(id); s && io.observe(s); });
 
   /* ---------- Kapcsolati linkek, értékelések, nyitvatartás, szállítás ---------- */
   $$('[data-maps]').forEach(a => a.href = B.links.maps);

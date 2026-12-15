@@ -105,11 +105,6 @@
   "#rolunk"
  ],
  [
-  "menüpont cél létezik: Galéria",
-  true,
-  "#galeria"
- ],
- [
   "menüpont cél létezik: Házhozszállítás",
   true,
   "#hazhoz"
@@ -206,16 +201,6 @@
  ],
  [
   "Esc bezárja a modalt",
-  true,
-  ""
- ],
- [
-  "lightbox nyíl jobbra/balra (körbe)",
-  true,
-  "Terasz · 2 / 4 | Étlap · 4 / 4"
- ],
- [
-  "lightbox Esc",
   true,
   ""
  ],
