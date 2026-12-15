@@ -121,7 +121,7 @@
   /* ---------- Étlap ---------- */
   const state = { meat: 'csirke', cat: 'all', q: '' };
   const catsEl = $('[data-cats]'), listEl = $('[data-menu-list]');
-  catsEl.innerHTML = [{ id: 'all', name: 'Mind' }, ...M.categories].map(c => `<button type="button" role="tab" data-cat="${c.id}" aria-selected="${c.id === 'all'}">${esc(c.name)}</button>`).join('');
+  catsEl.innerHTML = [{ id: 'all', name: 'Mind', short: 'Mind' }, ...M.categories].map(c => `<button type="button" role="tab" data-cat="${c.id}" aria-selected="${c.id === 'all'}"><span class="c-long">${esc(c.name)}</span><span class="c-short">${esc(c.short || c.name)}</span></button>`).join('');
   const statusChip = () => '';
   const priceOf = (it, meat) => it.prices ? it.prices[meat] : it.price;
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');

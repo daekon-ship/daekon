@@ -845,3 +845,41 @@ address a{font-size:17px}
 @media (max-width:980px){.fcards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.fcards{grid-template-columns:1fr}.fcards a{padding:18px}.fc-n{margin-bottom:14px}}
 @media (max-width:760px){.hero-card{display:none}.sec-h-row{gap:10px}.sec-h-row .menu-note{margin-top:0}}
+/* V5.1 – mobil étlap: nincs vízszintes húzás, rendezett vezérlők */
+.c-short{display:none}
+@media (max-width:760px){
+  .menu-tools{flex-direction:column;align-items:stretch;gap:10px}
+  .meat-toggle{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .meat-toggle button{justify-content:center}
+  .search{max-width:none;flex:none}
+  .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow:visible;-webkit-mask-image:none;mask-image:none;padding:10px 0;top:calc(var(--hd) - 8px);margin:0 0 6px;background:var(--ink);border-bottom:1px solid var(--line)}
+  .cats button{min-height:44px!important;padding:0 2px;font-size:12.5px;justify-content:center;text-align:center;margin:0!important}
+  .cats button:last-child{margin-right:0}
+  .c-long{display:none}.c-short{display:inline}
+  .mcat{padding:18px 0;gap:6px}
+  .mcat-side{display:flex!important;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .mcat-n{margin:0}.mcat-n::after{display:none}
+  .mcat-side h3{font-size:19px;margin:0}
+  .mcat-side p{width:100%;font-size:12.5px}
+  .mrow{padding:12px 0}
+  .mrow-name{font-size:16px}
+  .mrow-add{width:44px;height:44px}
+}
+@media (max-width:360px){.cats button{font-size:11.5px}}
+@media (max-width:760px){
+  .sweet-grid{grid-template-columns:1fr!important;gap:28px}
+  .rev-scores{grid-template-columns:1fr 1fr!important}
+  .score{padding:16px 12px 4px 0!important;border-top:0!important}
+  .score+.score{padding-left:14px!important;border-left:1px solid var(--line)!important}
+  .con-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .con-links .btn:first-child{grid-column:1/-1}
+  .fcards{grid-template-columns:1fr 1fr!important}
+  .fcards a{padding:16px 14px}
+  .fc-n{margin-bottom:10px}
+  .fcards b{font-size:16px}
+  .fcards small{font-size:12.5px}
+  .fc-p{margin-top:12px;font-size:12px}
+  .hero.hero-v5{padding-bottom:36px}
+  .steps3 li{padding:14px 16px;grid-template-columns:38px 1fr}
+  .rev-themes ul{gap:14px}
+}

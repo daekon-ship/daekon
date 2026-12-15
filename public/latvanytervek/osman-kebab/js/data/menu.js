@@ -11,10 +11,10 @@
 window.OSMAN_MENU = {
   priceNote: '',
   categories: [
-    { id: 'pita', name: 'Piták', illu: 'spit' },
-    { id: 'tortilla', name: 'Dürüm / tortilla', illu: 'wrap' },
-    { id: 'tal', name: 'Gyros- és kebabtálak', illu: 'tal', photo: 'tal-terasz' },
-    { id: 'desszert', name: 'Desszertek', illu: 'baklava' },
+    { id: 'pita', name: 'Piták', short: 'Pita', illu: 'spit' },
+    { id: 'tortilla', name: 'Dürüm / tortilla', short: 'Dürüm', illu: 'wrap' },
+    { id: 'tal', name: 'Gyros- és kebabtálak', short: 'Tál', illu: 'tal', photo: 'tal-terasz' },
+    { id: 'desszert', name: 'Desszertek', short: 'Desszert', illu: 'baklava' },
   ],
 
   /* Közös opciók – csak igazolt adat. */

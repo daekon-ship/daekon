@@ -2,7 +2,7 @@
  [
   "320px: nincs vízszintes túlcsordulás",
   true,
-  "scrollWidth=320 ['bk-list', 'LI', 'B', 'SMALL', 'LI']"
+  "scrollWidth=320 []"
  ],
  [
   "320px: nincs konzolhiba / hibás kép / 4xx",
