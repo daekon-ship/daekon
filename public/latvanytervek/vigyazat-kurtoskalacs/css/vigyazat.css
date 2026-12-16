@@ -46,7 +46,7 @@ p{margin:0}
 .hdr.is-scrolled{border-color:var(--line)}
 .hdr__in{display:flex;align-items:center;gap:32px;min-height:74px}
 .hdr__logo{flex:none;display:block}
-.hdr__logo img{height:38px;width:auto}
+.hdr__logo img{height:44px;width:auto}
 .hdr__nav{display:flex;gap:28px;margin-left:auto}
 .hdr__nav a{font:600 13px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);padding:8px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
 .hdr__nav a:hover,.hdr__nav a.is-on{color:var(--ink);border-color:var(--red)}

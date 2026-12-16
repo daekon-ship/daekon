@@ -1,4 +1,10 @@
-# Vigyázat Kürtöskalács – látványterv V4.1 · átadás
+# Vigyázat Kürtöskalács – látványterv V5.0 · átadás
+
+## V5.0 (2026-12-16) – 10 különböző logó
+Visszajelzés: a V4.1 változatai túl hasonlók; 10 tényleg különböző fajta kell, és a betűtípus sem elég jó.
+- 10 koncepció, mind más betűvel és felépítéssel (`logo/`, SVG + 2400 px PNG; generátor `_forras/logo.py`; TTF-ek az `_forras/`-ban, mind SIL OFL a google/fonts-ból):
+  01 Paytone One embléma · 02 Anton fekvő tábla piros sávval (most a weboldal fejlécében) · 03 Bevan krém tábla szalaggal · 04 Abril Fatface elegáns · 05 Racing Sans „Vigyázat, forró!” · 06 Holtwood One SC kerek pecsét · 07 Sigmar kivágott matrica · 08 Righteous neon · 09 Calistoga – a saját piros-fehér táblájuk nyíllal · 10 Rubik – a STOP-tábla az Á ékezete helyén.
+- Közös: lapos kürtős-illusztráció (`_forras/kflat.py`), a gőz mindenhol a táblán belül.
 
 ## V4.1 (2026-12-16) – az 1-es és 3-as irány kidolgozva
 Visszajelzés: a gőz kilóg a logóból (a tábla keretéből); a legjobbak az 1-es (embléma) és a 3-as (tábla), ezeket kell jobbá tenni.
