@@ -896,3 +896,9 @@ address a{font-size:17px}
 .co-form input:focus{border-color:var(--gold);outline:none}
 .co-info a{color:var(--gold)}
 .ft-cr a{color:var(--muted)}
+/* V6.1 – 3 hús, 7 kategória */
+@media (max-width:760px){
+  .meat-toggle{grid-template-columns:1fr 1fr 1fr}
+  .meat-toggle button{padding:0 6px;gap:6px}
+  .cats{grid-template-columns:repeat(4,1fr)}
+}

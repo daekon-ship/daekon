@@ -115,12 +115,12 @@
   "#kapcsolat"
  ],
  [
-  "kategóriaszűrés (tálak = 4)",
+  "kategóriaszűrés (tálak = 3)",
   true,
-  "15->4"
+  "15->3"
  ],
  [
-  "keresés „baklava” = 3",
+  "keresés „baklava” = 2",
   true,
   ""
  ],
@@ -135,7 +135,7 @@
   ""
  ],
  [
-  "borjú ár váltás (Pita Sima 2690)",
+  "borjú ár váltás (Tál Sima 3690)",
   true,
   ""
  ],
@@ -170,7 +170,7 @@
   ""
  ],
  [
-  "mennyiség csökkentés -> 3690 Ft",
+  "mennyiség csökkentés -> 4890 Ft",
   true,
   ""
  ],

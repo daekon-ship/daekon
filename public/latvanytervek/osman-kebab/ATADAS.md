@@ -1,4 +1,15 @@
-# Osman Kebab – V6.0 · élesítésre előkészítve
+# Osman Kebab – V6.1 · élesítésre előkészítve
+
+## V6.1 (2026-12-16) – hivatalos termék- és árlista beépítve
+Forrás: az üzlet „Termék-és-árlista.xlsx” (`_forras/termek-es-arlista.xlsx`).
+- Hús: csirke / borjú / **mix** (fele-fele) – mindhárom ár az étlapon, kapcsolóval váltható.
+- Tál / Pita / Tortilla × Sima / Feta / Istanbul, valódi összetétellel; **dupla hús** felár: tál +1200 Ft, pita/tortilla +800 Ft.
+- Köretek: sült krumpli 950 Ft, pirított pita 850 Ft. Baklava: pisztáciás 1200 Ft, csokis 1000 Ft (diós nincs a listán, kivéve). Italok: XIXO 400 Ft, HELL 500 Ft (+50 Ft visszaváltási díj).
+- Kiszállítás Pécelen 300 Ft – a rendelés összesítőjében és az SMS-ben hozzáadódik.
+- QA 53/53 OK, éles SMS-mód tesztelve.
+
+---
+
 
 ## V6.0 (2026-12-16)
 - Az eredeti logó marad (a 20 új koncepció a `logo/v2/`-ben, az oldalról nem linkelve).

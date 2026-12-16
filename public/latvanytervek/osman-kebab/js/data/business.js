@@ -48,8 +48,8 @@ window.OSMAN_BUSINESS = {
   /* Házhozszállítás – semmit nem találunk ki, minden egyeztetendő. */
   delivery: {
     phoneOrder: true,
-    zones: [{ name: 'Pécel egész területe', since: '2026-02-18', fee: null, minOrder: null, eta: null }],
-    fee: null,
+    zones: [{ name: 'Pécel egész területe', since: '2026-02-18', fee: 300, minOrder: null, eta: null }],
+    fee: 300,
     minOrder: null,
     eta: null,
     note: ''
