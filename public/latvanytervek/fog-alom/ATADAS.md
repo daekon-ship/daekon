@@ -2,17 +2,41 @@
 
 **Ügyfél:** FOG-ALOM Kft. (márkanév: **Fog-alom**) – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** **V1.5** (rajzos) + **V1.6 fotós változat**: https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ · – kompaktabb, új címbetű, körbe lapozható fogpótlás-választó (2026.12.15.) · nincs élesítve, nincs domain vásárolva
+**Állapot:** **V2.4 fotós változat – ezt mutatjuk az ügyfélnek:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ (2026.12.16.). A rajzos V1.5 a fenti címen archívumként marad. Nincs élesítve, nincs domain vásárolva.
 **Belső anyagok:** `belso/latvanytervek/fog-alom/` – élesítési csomag (`eles/`), képernyőképek, logó- és vektorgenerátor (`_forras/`)
 
 > **Hozzáférés:** az előnézet GitHub Pagesen fut, **nincs jelszavas védelme** – a link birtokában bárki megnyithatja. Csak a keresők elől van elrejtve (`noindex, nofollow, noarchive`, nincs sitemap). Valódi hozzáférés-védelem a DAEKON VPS-en, izolált beállításként adható – csak Roland jóváhagyásával.
+
+## 0. Átadás előtti ellenőrzőlista (V2.4, 2026.12.16.)
+
+**Ellenőrizve (Chrome, élesben + Playwright):**
+- [x] 360, 390, 768, 1024, 1440, 1920 px: nincs vízszintes túlcsúszás, nincs kilógó elem.
+- [x] Minden fotó betölt (6/6), nincs JS-hiba, nincs halott horgony, oldalanként 1 H1.
+- [x] Menü nyit/zár (Esc is), a fogpótlás-választó mind a 6 típusra vált, mobilon húzással körbe lapoz.
+- [x] Minden hívás gomb a +36 30 266 0604-et hívja; e-mail gomb nincs (az e-mail-cím szövegként megvan).
+- [x] `noindex, nofollow, noarchive`; nincs követőkód; nincs foglalás, nincs admin, nincs webshop.
+- [x] Nincs „egyeztetendő” címke, illusztráció-felirat, portréhely és belső link a látható oldalon.
+
+**Az ügyféllel még tisztázandó (Tamás):**
+1. **Jelmondat** – jóváhagyás vagy másik választása.
+2. **Teleszkópos ábrák** – szakmailag rendben vannak-e; **kúpos vagy hengeres** teleszkópot készít-e (a szöveg most mindkettőre igaz: „pontos illeszkedés tartja”).
+3. **Szolgáltatáslista** – mind a 6 típust (korona, híd, teleszkópos, implantátumos, kivehető, digitális tervezés) valóban vállalja-e.
+4. **Fotók** – saját labor- és munkafotók érkeznek-e; addig ingyenes Unsplash-képek szerepelnek (forráslista: 2/00 és 2/000000000 pont).
+5. **Jogi adatok** – tárhelyszolgáltató, adatkezelési megőrzési idő, nyilvántartó bíróság (6. pont).
+
+**Élesítéskor (csak Roland jóváhagyásával):** domain (8. pont), fotók letöltése és saját tárhelyre tétele, `noindex` levétele, robots.txt és sitemap a `belso/.../eles/` csomagból, OG-kép frissítése az új jelmondattal.
+
+## 2/0000000000. V2.4 (2026.12.16.)
+- **Új fotók** (Unsplash License, ellenőrizve, mindkettő Ozkan Guner): jelmondat-sáv – kerámia héjak sötét alapon (unsplash.com/photos/kCZplVq084c), a marógépes kép helyett; Munkamódszer kis kép – két kerámia korona gipszmodellen (unsplash.com/photos/j-9ThYuNIHM), a kesztyűs implantátumos kép helyett.
+- **Teleszkópos ábrák:** az alaplemez jól látható rózsaszín, benne a fém váz szürke vonallal; a 2. lépés szövege említi a fém vázat; a 3. lépésben „pontos illeszkedés tartja” (kúpos és hengeres teleszkópra is igaz).
+- Chrome-ban élesben átnézve asztalin és 4 mobil nézetben.
 
 ## 1. Arculat
 - **Márkanév:** az eredeti fekete hátterű nyomdai logó szerint **Fog-alom** (fejléc, lábléc, logóváltozatok, title, meta, Open Graph, JSON-LD `name`, minden szöveges előfordulás). **Hivatalos cégnév** a cégnyilvántartás szerint: **FOG-ALOM Kft.** (impresszum, adatvédelem, cégadatok, © sor, JSON-LD `legalName`).
   - Előzmény: a V1.1–V1.2 a telefonos egyeztetés értelmezése alapján csupa nagybetűt használt; a V1.3 ezt az eredeti logó szerint javította.
 - **Logó:** az eredeti a fekete táska nyomdai PDF-jéből **változatlanul** mentve: `arculat/eredeti/fog-alom-eredeti-logo.png` (+ `fekete-taska-referencia.jpg`). A jel vektorizálva, a forma nem változott, csak a színváltozatok: `arculat/jel-eredeti|sotet|vilagos.svg`, `logo-fekvo-eredeti|sotet|vilagos.svg`, favicon. Bemutató: `logo.html`.
   - A fekvő változat felirata „Fog-alom” Instrument Serifben – az eredeti logó talpas feliratához igazodik. Ha előkerül az eredeti vektorfájl és betűtípus, arra cserélendő.
-- **Jelmondat:** „A minőség nem feltűnik, **működik!**” – Munkamódszer szekció vége, lábléc, OG-kép, JSON-LD `slogan`.
+- **Jelmondat (fotós változat):** „Azon dolgozom, hogy **elsőre illeszkedjen.**” – jelmondat-sáv, lábléc, meta, JSON-LD. Roland választhat másikat a 2026.12.16-i javaslatlistából. Az eredeti táskás mondat („A minőség nem feltűnik, működik!”) a rajzos változatban és az OG-képen maradt.
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 

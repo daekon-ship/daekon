@@ -246,4 +246,4 @@ html.motion-done [data-kep]{clip-path:none}
 /* új kis kép és jelmondat-sáv kivágása */
 .kep--kicsi img[src*="1658994477988"]{object-position:62% 45%}
 .sav__kep img{object-position:62% 50%}
-@media (max-width:600px){.sav__kep img{object-position:70% 50%}}
+@media (max-width:600px){.sav__kep img{object-position:50% 50%}}
