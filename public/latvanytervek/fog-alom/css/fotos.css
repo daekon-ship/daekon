@@ -238,3 +238,12 @@ html.motion-done [data-kep]{clip-path:none}
 @media (max-width:900px){.hero__foto{margin-bottom:0}.hero__foto::before{background:linear-gradient(0deg,#101114 0%,rgba(16,17,20,.35) 30%,rgba(16,17,20,0) 60%)}}
 .ab .ab-nyereg{fill:rgba(241,221,224,.16);stroke:#E8E9EB;stroke-width:1.4}
 @media (max-width:600px){.tele__abra{max-width:320px;width:100%}}
+/* V2.4 – alaplemez jól látható, fém váz jelzése */
+.ab--tinta .ab-nyereg{fill:#EFCDD3;stroke:var(--ink)}
+.ab .ab-nyereg{fill:rgba(226,160,172,.26)}
+.ab-vaz{stroke:#8E939A;stroke-width:2.6;stroke-dasharray:none}
+.ab--tinta .ab-vaz{stroke:#7D8289}
+/* új kis kép és jelmondat-sáv kivágása */
+.kep--kicsi img[src*="1658994477988"]{object-position:62% 45%}
+.sav__kep img{object-position:62% 50%}
+@media (max-width:600px){.sav__kep img{object-position:70% 50%}}
