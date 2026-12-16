@@ -18,7 +18,7 @@
 - [x] Nincs „egyeztetendő” címke, illusztráció-felirat, portréhely és belső link a látható oldalon.
 
 **Az ügyféllel még tisztázandó (Tamás):**
-1. **Jelmondat** – jóváhagyás vagy másik választása.
+1. **Jelmondat** – „Úgy dolgozom, mintha a saját fogamról lenne szó.” – Tamás jóváhagyása.
 2. **Teleszkópos ábrák** – szakmailag rendben vannak-e; **kúpos vagy hengeres** teleszkópot készít-e (a szöveg most mindkettőre igaz: „pontos illeszkedés tartja”).
 3. **Szolgáltatáslista** – mind a 6 típust (korona, híd, teleszkópos, implantátumos, kivehető, digitális tervezés) valóban vállalja-e.
 4. **Fotók** – saját labor- és munkafotók érkeznek-e; addig ingyenes Unsplash-képek szerepelnek (forráslista: 2/00 és 2/000000000 pont).
@@ -36,7 +36,7 @@
   - Előzmény: a V1.1–V1.2 a telefonos egyeztetés értelmezése alapján csupa nagybetűt használt; a V1.3 ezt az eredeti logó szerint javította.
 - **Logó:** az eredeti a fekete táska nyomdai PDF-jéből **változatlanul** mentve: `arculat/eredeti/fog-alom-eredeti-logo.png` (+ `fekete-taska-referencia.jpg`). A jel vektorizálva, a forma nem változott, csak a színváltozatok: `arculat/jel-eredeti|sotet|vilagos.svg`, `logo-fekvo-eredeti|sotet|vilagos.svg`, favicon. Bemutató: `logo.html`.
   - A fekvő változat felirata „Fog-alom” Instrument Serifben – az eredeti logó talpas feliratához igazodik. Ha előkerül az eredeti vektorfájl és betűtípus, arra cserélendő.
-- **Jelmondat (fotós változat):** „Azon dolgozom, hogy **elsőre illeszkedjen.**” – jelmondat-sáv, lábléc, meta, JSON-LD. Roland választhat másikat a 2026.12.16-i javaslatlistából. Az eredeti táskás mondat („A minőség nem feltűnik, működik!”) a rajzos változatban és az OG-képen maradt.
+- **Jelmondat (fotós változat):** „Úgy dolgozom, **mintha a saját fogamról lenne szó.**” – Roland választása (2026.12.16.); jelmondat-sáv Hámori Tamás aláírásával, lábléc, meta, JSON-LD. Az eredeti táskás mondat („A minőség nem feltűnik, működik!”) a rajzos változatban és az OG-képen maradt.
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 
