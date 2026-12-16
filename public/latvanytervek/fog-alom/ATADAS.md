@@ -53,7 +53,7 @@ Roland visszajelzése: mobilon el vannak csúszva a dolgok. 360 és 390 px-en sz
 - **Csak hívás:** a fejlécben, a nyitóképen, a kapcsolat-résznél és a mobilos alsó sávban egyetlen „Hívás” gomb van; az e-mail gombok kikerültek (az e-mail-cím az elérhetőségek között szövegként megmaradt).
 - **Tisztább felület:** az „Illusztráció” feliratok, az ügyfél-egyeztetési címkék és a jelölés-kapcsoló kikerült az oldalról. A nyitott kérdések (szolgáltatások jóváhagyása, cégadatok ellenőrzése) továbbra is ebben az átadóban, a 7. pontban szerepelnek – ezeket a véglegesítés előtt az ügyféllel le kell zárni.
 - **Szövegek:** természetesebb, személyesebb hang a Fogpótlások, Munkamódszer és Együttműködés részben (konkrét lépések, „hívjon fel”, „végig velem beszél”).
-- **Új fotók (Unsplash License, ellenőrizve):** fogsoron dolgozó kéz – Adrian Sulyok – unsplash.com/photos/6dvjlBU3pQQ (a gipszmodelles kép helyett) · marógép – Alexander Pütter – unsplash.com/photos/WRv6Rl_nUes (a jelmondat-sávban, a homályos polírozós kép helyett). A szerzők a láblécben „Fotók: Unsplash” alatt szerepelnek.
+- **Új fotók (Unsplash License, ellenőrizve):** fogsoron dolgozó kéz – Adrian Sulyok – unsplash.com/photos/6dvjlBU3pQQ (a gipszmodelles kép helyett) · marógép – Alexander Pütter – unsplash.com/photos/WRv6Rl_nUes (a jelmondat-sávban, a homályos polírozós kép helyett). A szerzők nevét 2026.12.16-tól nem tüntetjük fel a láblécben (az Unsplash License nem írja elő); a forráslista ebben az átadóban marad.
 
 ## 2/000. V1.7 – prémium vizuális finomítás (a `fotos/` változaton, ugyanazon a címen)
 Roland kérése: „teljes vizuális javítás prémiumabb hatás érdekében”.
