@@ -1,4 +1,9 @@
-# Vigyázat Kürtöskalács – látványterv V4.0 · átadás
+# Vigyázat Kürtöskalács – látványterv V4.1 · átadás
+
+## V4.1 (2026-12-16) – az 1-es és 3-as irány kidolgozva
+Visszajelzés: a gőz kilóg a logóból (a tábla keretéből); a legjobbak az 1-es (embléma) és a 3-as (tábla), ezeket kell jobbá tenni.
+- A gőz mindenhol a tábla belső keretén belül marad; a kürtős nagyobb és optikailag középre került (`centered()` a `_forras/logo.py`-ban).
+- Változatok: `1a-emblema` (+sötét), `1b-emblema-goz-nelkul`, `1c-emblema-fekvo` (+sötét, ez a weboldal fejlécében), `3a-tabla`, `3b-tabla-feher`, `3c-tabla-goz-nelkul`, `ikon`. A 2-es, 4-es, 5-ös irány törölve.
 
 ## V4.0 (2026-12-16 reggel) – logó újra, profi kivitelben
 Visszajelzés a V3.3-ra: „nagyon rossz logók”. Kérdésre: rossz a kürtős rajza, a betűtípus, amatőr/olcsó a hatás, és maga a szó szerinti STOP-tábla is – de az irány maradjon STOP, csak sokkal profibb.
