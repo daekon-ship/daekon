@@ -296,3 +296,26 @@ p{margin:0}
 .contact__sign{display:grid;place-items:center;background:var(--paper);aspect-ratio:1/1;padding:12%}
 .contact__sign img{width:100%;height:auto;max-width:360px}
 @media (max-width:880px){.contact__sign{aspect-ratio:auto;padding:40px;order:-1}.contact__sign img{max-width:200px}}
+
+/* V5.2 – saját fotók */
+.kocsi{background:var(--paper);padding:96px 0}
+.kocsi__grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.kocsi__photo{margin:0;aspect-ratio:4/5;overflow:hidden;background:#d8d2cb}
+.kocsi__photo img,.iz img,.izek2__tabla img{display:block;width:100%;height:100%;object-fit:cover}
+.kocsi__photo img{object-position:50% 40%}
+.kocsi__grid .kocsi__box{position:static;display:block;width:auto;margin:0;padding:40px;border-top:6px solid var(--red);background:#fff}
+.kocsi__grid .kocsi__box>.kocsi__facts{margin-top:20px}
+.kocsi__grid .kocsi__box>*+*{margin-top:12px}
+.izgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.iz{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;background:#e8e2da}
+.iz img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.iz:hover img{transform:scale(1.04)}
+.iz figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:8px 14px;font:650 14px/1.2 var(--f)}
+.izek2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;margin-top:64px;align-items:start}
+.izek2__tabla{margin:0;aspect-ratio:3/4;overflow:hidden;background:#222}
+.izek2__tabla img{object-position:50% 20%}
+.izek__list li{grid-template-columns:44px 1fr}
+.izek__list p{grid-column:2}
+@media (max-width:1000px){.izgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:880px){.kocsi{padding:64px 0}.kocsi__grid,.izek2{grid-template-columns:1fr;gap:28px}.kocsi__photo{aspect-ratio:4/4.4}.kocsi__grid .kocsi__box{padding:24px}.izek2__tabla{aspect-ratio:4/3}.izek2__tabla img{object-position:50% 25%}}
+@media (max-width:560px){.izgrid{gap:8px}.iz figcaption{font-size:13px;padding:6px 10px}}

@@ -1,4 +1,8 @@
-# Vigyázat Kürtöskalács – látványterv V5.1 · átadás
+# Vigyázat Kürtöskalács – látványterv V5.2 · átadás
+
+## V5.2 (2026-12-16) – az ügyfél saját fotói a weboldalon
+A felhasználó 7 fotót küldött. Bekerült: büfékocsi a krétatáblával (A kocsi szekció), krétatábla (Ízek), cukros + kakaós (egy fotóból kettévágva), kókuszos, diós (Ízek fotórács). Kimaradt: a pestós/sajtos belsejű kürtős fotó (a kínálatban nem szerepel – rákérdezni), és a 2. kókuszos (duplikátum). Fotók: `img/*-480/800/1200.(jpg|webp)`, EXIF-forgatás javítva.
+Belső/meta szövegek („Krétatábla”, „Fotón is”, „tulajdonossal átnézzük”) levéve az oldalról.
 
 ## V5.1 (2026-12-16 délután) – a 3-as (Bevan, szalagos) kidolgozva
 Visszajelzés: a 3-as tetszik, de a kürtős még mindig nem hasonlít igazi kürtőskalácsra, és a gőz kilóg.
