@@ -215,7 +215,7 @@ function renderOwner(fresh){
   const now = new Date();
   $('#phTime').textContent = `${now.getHours()}:${pad(now.getMinutes())}`;
   $('#phDate').textContent = `${DAYS[now.getDay()]}, ${MONTHS[now.getMonth()]} ${now.getDate()}.`;
-  $('#phNotifs').innerHTML = pend.slice(0,3).map(r => `<div class="notif"><div class="notif__h"><img src="logo/stop-ikon.svg" alt="">SMS · Vigyázat oldal<span>${r.mine?'most':'3 órája'}</span></div><b>Új rendezvénykérés: ${esc(fmtLong(r.date).split(',')[0])}</b><p>${esc(r.type)}, ${esc(r.place)}, ${esc(r.guests)}. ${esc(r.name)} – hívd: ${esc(r.phone)}</p></div>`).join('') || '<div class="notif"><b>Nincs új kérés</b><p>Küldj egyet a naptárból, és itt megjelenik.</p></div>';
+  $('#phNotifs').innerHTML = pend.slice(0,3).map(r => `<div class="notif"><div class="notif__h"><img src="logo/ikon.svg" alt="">SMS · Vigyázat oldal<span>${r.mine?'most':'3 órája'}</span></div><b>Új rendezvénykérés: ${esc(fmtLong(r.date).split(',')[0])}</b><p>${esc(r.type)}, ${esc(r.place)}, ${esc(r.guests)}. ${esc(r.name)} – hívd: ${esc(r.phone)}</p></div>`).join('') || '<div class="notif"><b>Nincs új kérés</b><p>Küldj egyet a naptárból, és itt megjelenik.</p></div>';
   $('#reqList').innerHTML = list.map(r => {
     const st = r.status === 'pending' ? '<span class="st st--pend">Egyeztetés alatt</span>' : r.status === 'booked' ? '<span class="st st--ok">Foglalt</span>' : '<span class="st st--no">Elutasítva</span>';
     const minta = r.minta ? '<span class="st st--minta">Minta</span>' : (r.mine ? '<span class="st st--mine">A te kérésed</span>' : '');

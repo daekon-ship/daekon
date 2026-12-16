@@ -1,81 +1,98 @@
 import sys, os, math
 sys.path.insert(0,'/home/claude/scripts')
-exec(open('/home/claude/scripts/logo3.py').read().split('# 1 STOP-tábla')[0])   # helpers, fonts, colours
-from kicon import kurtos_food
-H=font(900,62); SUB=font(700,100)
-GREY='#8E8A86'
-def octa(c,cy,R,fill,round_=10):
-    return f'<polygon points="{poly(c,cy,R-round_/2,8,math.pi/8)}" fill="{fill}" stroke="{fill}" stroke-width="{round_}" stroke-linejoin="round"/>'
-def fit(txt,f,maxw,size,track=0):
-    w=adv(f,txt,size,track); return size*min(1,maxw/w)
-def cap(size): return size*0.72
-# A) klasszikus
-def A(n='stop-1-klasszikus'):
-    S=600;c=300
-    b=octa(c,c,298,WHITE)+octa(c,c,284,RED)+f'<polygon points="{poly(c,c,262,8,math.pi/8)}" fill="none" stroke="{WHITE}" stroke-width="6" stroke-linejoin="round"/>'
-    k,_=kurtos_food(c,50,172,tilt=-10,steam=WHITE,uid='A'); b+=k
-    sz=fit('VIGYÁZAT!',H,372,124,1); b+=text(H,'VIGYÁZAT!',c,392,sz,1,WHITE,'middle')
-    b+=text(SUB,'KÜRTŐSKALÁCS',c,440,26,7,WHITE,'middle')
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.varLib import instancer
+from kflat import kurtos_flat
+D='/home/claude/daekon/public/latvanytervek/vigyazat-kurtoskalacs/'; OUT=D+'logo/'; S_=D+'_forras/'
+DELA=TTFont(S_+'DelaGothicOne-Regular.ttf'); RAM=TTFont(S_+'RammettoOne-Regular.ttf')
+BRI=instancer.instantiateVariableFont(TTFont(S_+'BricolageGrotesque[opsz,wdth,wght].ttf'),{'wght':700,'wdth':100,'opsz':14})
+RED='#D0141B'; INK='#17120F'; WHITE='#FFFFFF'; CREAM='#F6EBD8'
+def adv(f,t,size,tr=0):
+    gs=f.getGlyphSet(); cm=f.getBestCmap(); s=size/f['head'].unitsPerEm
+    return sum(gs[cm[ord(c)]].width*s+tr for c in t)-tr
+def text(f,t,x,y,size,tr=0,fill=INK,anchor='start'):
+    gs=f.getGlyphSet(); cm=f.getBestCmap(); s=size/f['head'].unitsPerEm
+    if anchor=='middle': x-=adv(f,t,size,tr)/2
+    pen=SVGPathPen(gs); cx=x
+    for c in t:
+        g=cm[ord(c)]; gs[g].draw(TransformPen(pen,(s,0,0,-s,cx,y))); cx+=gs[g].width*s+tr
+    return f'<path d="{pen.getCommands()}" fill="{fill}"/>'
+def capH(f,size): return size*f['OS/2'].sCapHeight/f['head'].unitsPerEm
+def poly(cx,cy,R,n=8,rot=math.pi/8): return ' '.join(f'{cx+R*math.cos(rot+2*math.pi*i/n):.2f},{cy+R*math.sin(rot+2*math.pi*i/n):.2f}' for i in range(n))
+def octa(cx,cy,R,fill,rd=0.06):
+    r=R*rd; return f'<polygon points="{poly(cx,cy,R-r/2)}" fill="{fill}" stroke="{fill}" stroke-width="{r:.1f}" stroke-linejoin="round"/>'
+def keyline(cx,cy,R,col,w): return f'<polygon points="{poly(cx,cy,R)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round"/>'
+def svg(w,h,b,bg=None,vb=None):
+    bgr=f'<rect width="100%" height="100%" fill="{bg}"/>' if bg else ''
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb or f"0 0 {w} {h}"}" width="{w}" height="{h}">{bgr}{b}</svg>'
+def save(n,s): open(OUT+n+'.svg','w').write(s)
+def fitsize(f,t,maxw,size,tr=0): return size*min(1,maxw/adv(f,t,size,tr))
+
+# 1 Embléma: tábla + alá írt név
+def emblema(n='1-emblema',inv=False):
+    W=560;c=W/2;cy=220;R=200
+    ink=WHITE if inv else INK
+    b=octa(c,cy,R,RED)+keyline(c,cy,R*0.9,WHITE,5)
+    k,_=kurtos_flat(c,cy-178,236,uid='e'+str(inv),steam=WHITE,outline=WHITE); b+=k
+    sz=fitsize(DELA,'Vigyázat!',470,96); b+=text(DELA,'Vigyázat!',c,cy+R+110,sz,0,ink,'middle')
+    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',c,cy+R+160,24,5.5,RED if not inv else '#F3B7B4','middle')
+    save(n,svg(W,cy+R+190,b,bg=(INK if inv else None)))
+# 2 Felkiáltójel: a ! szára a kürtős, a pontja egy kis STOP-tábla
+def felkialto(n='2-felkialtojel',inv=False):
+    size=150; t='VIGYÁZAT'; tw=adv(DELA,t,size,2); ch=capH(DELA,size)
+    base=230; x0=40
+    ink=WHITE if inv else INK
+    b=text(DELA,t,x0,base,size,2,ink)
+    dot=ch*0.27; gap=ch*0.08; kh=ch*0.98
+    kx=x0+tw+kh*0.36
+    k,kb=kurtos_flat(kx,base-dot-gap-kh-kh*0.29,kh,tilt=-6,uid='f'+str(inv),steam=(INK if not inv else WHITE),ratio=0.52); b+=k
+    b+=octa(kx,base-dot/2,dot/2,RED,0.08)
+    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',x0+6,base+62,30,7,RED if not inv else '#F3B7B4')
+    W=int(kx+kh*0.40+40)
+    save(n,svg(W,base+100,b,bg=(INK if inv else None)))
+# 3 STOP-tábla, profin
+def tabla(n='3-tabla'):
+    S=600;c=300;R=294
+    b=octa(c,c,R,WHITE)+octa(c,c,R-12,RED)+keyline(c,c,R-34,WHITE,5)
+    k,_=kurtos_flat(c,58,200,tilt=-12,uid='t',steam=WHITE,outline=WHITE); b+=k
+    sz=fitsize(DELA,'VIGYÁZAT!',390,92,1); b+=text(DELA,'VIGYÁZAT!',c,404,sz,1,WHITE,'middle')
+    b+=text(BRI,'KÜRTŐSKALÁCS',c,454,27,8,WHITE,'middle')
     save(n,svg(S,S,b))
-# B) a kürtős a felkiáltójel
-def B(n='stop-2-felkialtojel'):
-    S=600;c=300
-    b=octa(c,c,298,WHITE)+octa(c,c,284,RED)+f'<polygon points="{poly(c,c,262,8,math.pi/8)}" fill="none" stroke="{WHITE}" stroke-width="6" stroke-linejoin="round"/>'
-    size=112; base=332; ch=cap(size); kh=ch*1.32
-    tw=adv(H,'VIGYÁZAT',size,1); kw=kh*0.44*1.12
-    total=tw+16+kw; sc=min(1,390/total); size*=sc; tw*=sc; kw*=sc; ch*=sc; kh*=sc
-    x0=c-(tw+16*sc+kw)/2
-    b+=text(H,'VIGYÁZAT',x0,base,size,1,WHITE)
-    kx=x0+tw+16*sc+kw/2; dr=kh*0.13; gap=kh*0.08
-    ttop=base-2*dr-gap-kh
-    k,_=kurtos_food(kx,ttop-kh*0.28,kh,steam=WHITE,sleeve=False,uid='B'); b+=k
-    b+=f'<circle cx="{kx:.1f}" cy="{base-dr:.1f}" r="{dr:.1f}" fill="{WHITE}"/>'
-    b+=text(SUB,'KÜRTŐSKALÁCS',c,base+58,26,7,WHITE,'middle')
+# 4 Retró matrica
+def retro(n='4-retro'):
+    S=620;c=310;R=286
+    b=f'<g transform="rotate(-6 {c} {c})">'
+    b+=f'<g transform="translate(10 12)">{octa(c,c,R,INK)}</g>'
+    b+=octa(c,c,R,RED)+octa(c,c,R-20,CREAM)+keyline(c,c,R-36,INK,3)
+    k,_=kurtos_flat(c,74,190,tilt=-12,uid='r',steam=INK,outline=INK); b+=k
+    sz=fitsize(RAM,'Vigyázat!',330,78); b+=text(RAM,'Vigyázat!',c,398,sz,0,RED,'middle')
+    b+=text(BRI,'FORRÓ KÜRTŐSKALÁCS',c,440,20,5,INK,'middle')
+    b+='</g>'
     save(n,svg(S,S,b))
-# C) tábla oszlopon, kiegészítő táblával
-def C_(n='stop-3-oszlopon'):
-    W,Hh=600,900;c=300;cy=286;R=276
-    b=f'<rect x="{c-13}" y="{cy}" width="26" height="{Hh-cy-10}" rx="4" fill="{GREY}"/><rect x="{c-13}" y="{cy}" width="9" height="{Hh-cy-10}" fill="#fff" opacity=".25"/>'
-    b+=octa(c,cy,R,WHITE)+octa(c,cy,R-12,RED)+f'<polygon points="{poly(c,cy,R-28,8,math.pi/8)}" fill="none" stroke="{WHITE}" stroke-width="5" stroke-linejoin="round"/>'
-    k,_=kurtos_food(c,cy-226,160,tilt=-10,steam=WHITE,uid='C'); b+=k
-    sz=fit('VIGYÁZAT!',H,330,110,1); b+=text(H,'VIGYÁZAT!',c,cy+120,sz,1,WHITE,'middle')
-    py=cy+R+36; pw=420; ph=150
-    b+=f'<rect x="{c-pw/2}" y="{py}" width="{pw}" height="{ph}" rx="12" fill="{WHITE}" stroke="{INK}" stroke-width="7"/>'
-    b+=text(H,'KÜRTŐSKALÁCS',c,py+78,fit('KÜRTŐSKALÁCS',H,340,58,1),1,INK,'middle')
-    b+=text(SUB,'KEDDENKÉNT A PIACON',c,py+120,22,5,RED,'middle')
-    save(n,svg(W,Hh,b))
-# D) kitörő kürtős (kilóg a tábla tetején)
-def D_(n='stop-4-kitoro'):
-    W,Hh=600,680;c=300;cy=370;R=292
-    b=octa(c,cy,R,WHITE)+octa(c,cy,R-14,RED)+f'<polygon points="{poly(c,cy,R-34,8,math.pi/8)}" fill="none" stroke="{WHITE}" stroke-width="6" stroke-linejoin="round"/>'
-    k,_=kurtos_food(c+6,8,250,tilt=-12,steam=INK,uid='D'); b+=k
-    sz=fit('VIGYÁZAT!',H,370,116,1); b+=text(H,'VIGYÁZAT!',c,cy+126,sz,1,WHITE,'middle')
-    b+=text(SUB,'KÜRTŐSKALÁCS',c,cy+170,24,6.5,WHITE,'middle')
-    save(n,svg(W,Hh,b))
-# E) fehér tábla piros kerettel
-def E_(n='stop-5-feher'):
-    S=600;c=300
-    b=octa(c,c,298,RED)+octa(c,c,262,WHITE)+f'<polygon points="{poly(c,c,248,8,math.pi/8)}" fill="none" stroke="{RED}" stroke-width="4" stroke-linejoin="round"/>'
-    k,_=kurtos_food(c,62,166,tilt=-10,steam=INK,uid='E'); b+=k
-    sz=fit('VIGYÁZAT!',H,360,120,1); b+=text(H,'VIGYÁZAT!',c,392,sz,1,RED,'middle')
-    b+=text(SUB,'KÜRTŐSKALÁCS',c,438,25,7,INK,'middle')
-    save(n,svg(S,S,b))
-# fejléc-változat + ikon
-def ikon(n='stop-ikon'):
+# 5 Monogram: V! a táblában + név mellette
+def monogram(n='5-monogram',inv=False):
+    H=300;cy=150;R=138;cx=R+10
+    b=octa(cx,cy,R,RED)+keyline(cx,cy,R*0.88,WHITE,3.5)
+    vs=150; vw=adv(DELA,'V',vs); ch=capH(DELA,vs)
+    gx=cx-(vw+40)/2-4; base=cy+ch/2
+    b+=text(DELA,'V',gx,base,vs,0,WHITE)
+    kh=ch*0.80; kx=gx+vw+16
+    k,_=kurtos_flat(kx,base-ch*1.02,kh,tilt=-8,uid='m'+str(inv),steam=None,outline=WHITE); b+=k
+    b+=f'<circle cx="{kx:.1f}" cy="{base-ch*0.07:.1f}" r="{ch*0.07:.1f}" fill="{WHITE}"/>'
+    x=cx+R+44; ink=WHITE if inv else INK
+    b+=text(DELA,'Vigyázat!',x,cy+18,104,0,ink)
+    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',x+4,cy+72,26,6,RED if not inv else '#F3B7B4')
+    W=int(x+max(adv(DELA,'Vigyázat!',104),adv(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',26,6))+30)
+    save(n,svg(W,H,b,bg=(INK if inv else None)))
+    return gx,vw,base,ch,kh,kx
+def ikon(n='ikon'):
     S=512;c=256
-    b=octa(c,c,254,WHITE)+octa(c,c,242,RED)+f'<polygon points="{poly(c,c,224,8,math.pi/8)}" fill="none" stroke="{WHITE}" stroke-width="5" stroke-linejoin="round"/>'
-    k,_=kurtos_food(c,62,250,tilt=-10,steam=WHITE,uid='I'); b+=k
+    b=octa(c,c,252,RED)+keyline(c,c,224,WHITE,6)
+    k,_=kurtos_flat(c,56,300,tilt=-12,uid='i',steam=WHITE,outline=WHITE); b+=k
     save(n,svg(S,S,b))
-def fejlec(n='stop-fejlec',inv=False):
-    W,Hh=980,260;cy=130;R=124
-    b=octa(R+4,cy,R,WHITE)+octa(R+4,cy,R-7,RED)+f'<polygon points="{poly(R+4,cy,R-17,8,math.pi/8)}" fill="none" stroke="{WHITE}" stroke-width="3" stroke-linejoin="round"/>'
-    k,_=kurtos_food(R+4,cy-104,124,tilt=-10,steam=WHITE,uid='F'+str(inv)); b+=k
-    x=R*2+44
-    b+=text(H,'VIGYÁZAT!',x,cy+30,150,1,RED if not inv else WHITE)
-    b+=text(SUB,'KÜRTŐSKALÁCS · ALBERTIRSA',x+4,cy+86,30,7.5,INK if not inv else '#E9E4DE')
-    tw=x+max(adv(H,'VIGYÁZAT!',150,1),adv(SUB,'KÜRTŐSKALÁCS · ALBERTIRSA',30,7.5)+4)+14
-    save(n,svg(int(tw),Hh,b,bg=(INK if inv else None)))
 for f in os.listdir(OUT):
     if f.endswith(('.svg','.png')): os.remove(OUT+f)
-A();B();C_();D_();E_();ikon();fejlec();fejlec('stop-fejlec-sotet',True)
-print(sorted(f for f in os.listdir(OUT) if f.endswith('.svg')))
+emblema(); emblema('1-emblema-sotet',True); felkialto(); felkialto('2-felkialtojel-sotet',True); tabla(); retro(); monogram(); monogram('5-monogram-sotet',True); ikon()
+print(sorted(x for x in os.listdir(OUT) if x.endswith('.svg')))

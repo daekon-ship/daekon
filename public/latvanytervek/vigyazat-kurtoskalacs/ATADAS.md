@@ -1,4 +1,11 @@
-# Vigyázat Kürtöskalács – látványterv V3.3 · átadás
+# Vigyázat Kürtöskalács – látványterv V4.0 · átadás
+
+## V4.0 (2026-12-16 reggel) – logó újra, profi kivitelben
+Visszajelzés a V3.3-ra: „nagyon rossz logók”. Kérdésre: rossz a kürtős rajza, a betűtípus, amatőr/olcsó a hatás, és maga a szó szerinti STOP-tábla is – de az irány maradjon STOP, csak sokkal profibb.
+- **Új kürtős** (`_forras/kflat.py`): lapos, designer-stílusú illusztráció – üreges, enyhén szélesedő cső, széles világos tésztaszalagok + vékony sötét varrat, lapos árnyékcsík jobbra, finom „tésztadudorok” a körvonalon; nincs színátmenet, szalvéta, cukorszórás. Paletta: #E6A245 / #F8D38E / #B0611D / #C77A2A / #4E250B.
+- **Új betűk:** Dela Gothic One (név), Bricolage Grotesque 700 (alcím), Rammetto One (csak a retró matricán) – mind SIL OFL, a google/fonts repóból; a TTF-ek és licencek az `_forras/` mappában. A logókban görbékké alakítva.
+- **5 koncepció** (`logo/`, SVG + 2400 px PNG; generátor `_forras/logo.py`): `1-emblema` (+sötét), `2-felkialtojel` (a „!” szára a kürtős, pontja mini STOP-tábla; +sötét), `3-tabla`, `4-retro`, `5-monogram` („V!” a táblában + név; +sötét), `ikon`.
+- A weboldal fejléce/lábléce/ikonja most `5-monogram` / `5-monogram-sotet` / `ikon`. A weboldal szövegbetűje még Archivo – a logó kiválasztása után cserélendő a logóhoz illő párosra.
 
 ## V3.3 (2026-12-16) – STOP-tábla logócsalád
 Visszajelzés: az 5 irányból csak az 1-es (STOP-tábla) jó, a többi gyenge; ahhoz hasonlókat kér, sokkal jobban.
