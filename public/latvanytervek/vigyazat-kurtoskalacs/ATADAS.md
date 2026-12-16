@@ -1,4 +1,10 @@
-# Vigyázat Kürtöskalács – látványterv V5.0 · átadás
+# Vigyázat Kürtöskalács – látványterv V5.1 · átadás
+
+## V5.1 (2026-12-16 délután) – a 3-as (Bevan, szalagos) kidolgozva
+Visszajelzés: a 3-as tetszik, de a kürtős még mindig nem hasonlít igazi kürtőskalácsra, és a gőz kilóg.
+- Új kürtős (`_forras/k3.py`): valódi spirál (a hengeren körbefutó, vetített csavarvonal-varratok), hullámos/„tésztadudoros” körvonal a menetek szerint, világos menet-tető + sötét horony, cukorkristályok, üreges tető, és a jellegzetes lefelé tekeredő tésztacsík a tetején.
+- Elhelyezés automatikus illesztéssel (`fit()` a `_forras/logo.py`-ban): a kürtős + gőz + csík minden pontja a tábla belső keretén belül és a szalag fölött van, vízszintesen középre igazítva.
+- Változatok: `3a-kretabla`, `3b-nagy-kurtos`, `3c-piros`, `3d-sotet`, `3e-csik-nelkul`, `3-fekvo` (weboldal fejléc), `ikon`. A többi 9 irány törölve.
 
 ## V5.0 (2026-12-16) – 10 különböző logó
 Visszajelzés: a V4.1 változatai túl hasonlók; 10 tényleg különböző fajta kell, és a betűtípus sem elég jó.

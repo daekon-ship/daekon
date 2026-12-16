@@ -1,98 +1,124 @@
-import sys, os, math
-sys.path.insert(0,'/home/claude/scripts')
-from fontTools.ttLib import TTFont
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.varLib import instancer
-from kflat import kurtos_flat
-D='/home/claude/daekon/public/latvanytervek/vigyazat-kurtoskalacs/'; OUT=D+'logo/'; S_=D+'_forras/'
-DELA=TTFont(S_+'DelaGothicOne-Regular.ttf'); RAM=TTFont(S_+'RammettoOne-Regular.ttf')
-BRI=instancer.instantiateVariableFont(TTFont(S_+'BricolageGrotesque[opsz,wdth,wght].ttf'),{'wght':700,'wdth':100,'opsz':14})
-RED='#D0141B'; INK='#17120F'; WHITE='#FFFFFF'; CREAM='#F6EBD8'
-def adv(f,t,size,tr=0):
+exec(open('/home/claude/scripts/logo5.py').read().split('# 1 Embléma')[0])
+G='/home/claude/google/fonts/ofl/'
+def F(p): return TTFont(G+p)
+PAY=F('paytoneone/PaytoneOne-Regular.ttf'); ANT=F('anton/Anton-Regular.ttf'); BEV=F('bevan/Bevan-Regular.ttf')
+ABR=F('abrilfatface/AbrilFatface-Regular.ttf'); RAC=F('racingsansone/RacingSansOne-Regular.ttf'); HOLT=F('holtwoodonesc/HoltwoodOneSC-Regular.ttf')
+SIG=F('sigmar/Sigmar-Regular.ttf'); RIG=F('righteous/Righteous-Regular.ttf'); CAL=F('calistoga/Calistoga-Regular.ttf')
+RUB=instancer.instantiateVariableFont(F('rubik/Rubik[wght].ttf'),{'wght':800})
+COS=math.cos(math.pi/8); CR='#F6EBD8'; GOLD='#E6A245'
+def mark(cx,cy,R,uid,inner=True,steam=WHITE,bg=RED,kl=WHITE,scale=1.0,outline=WHITE,tilt=-12):
+    b=octa(cx,cy,R,bg)
+    Rk=R*0.88
+    if inner: b+=keyline(cx,cy,Rk,kl,max(2,R*0.022))
+    h=R*1.08*scale; tot=h*(1.29 if steam else 1)
+    k,_=kurtos_flat(cx,cy-tot/2+R*0.02,h,tilt=tilt,uid=uid,steam=steam,outline=outline); b+=k
+    return b
+def arc(f,t,cx,cy,R,size,deg,tr=0,fill=WHITE,bottom=False):
     gs=f.getGlyphSet(); cm=f.getBestCmap(); s=size/f['head'].unitsPerEm
-    return sum(gs[cm[ord(c)]].width*s+tr for c in t)-tr
-def text(f,t,x,y,size,tr=0,fill=INK,anchor='start'):
-    gs=f.getGlyphSet(); cm=f.getBestCmap(); s=size/f['head'].unitsPerEm
-    if anchor=='middle': x-=adv(f,t,size,tr)/2
-    pen=SVGPathPen(gs); cx=x
-    for c in t:
-        g=cm[ord(c)]; gs[g].draw(TransformPen(pen,(s,0,0,-s,cx,y))); cx+=gs[g].width*s+tr
+    tot=adv(f,t,size,tr); pen=SVGPathPen(gs); pos=-tot/2
+    for ch in t:
+        g=cm[ord(ch)]; a=gs[g].width*s; t_=(pos+a/2)/R
+        th=math.radians(deg)+(t_ if not bottom else -t_); rot=th if not bottom else th-math.pi
+        co,si=math.cos(rot),math.sin(rot); tx=cx+R*math.sin(th); ty=cy-R*math.cos(th)
+        gs[g].draw(TransformPen(pen,(co*s,si*s,si*s,-co*s,tx-co*a/2,ty-si*a/2))); pos+=a+tr
     return f'<path d="{pen.getCommands()}" fill="{fill}"/>'
-def capH(f,size): return size*f['OS/2'].sCapHeight/f['head'].unitsPerEm
-def poly(cx,cy,R,n=8,rot=math.pi/8): return ' '.join(f'{cx+R*math.cos(rot+2*math.pi*i/n):.2f},{cy+R*math.sin(rot+2*math.pi*i/n):.2f}' for i in range(n))
-def octa(cx,cy,R,fill,rd=0.06):
-    r=R*rd; return f'<polygon points="{poly(cx,cy,R-r/2)}" fill="{fill}" stroke="{fill}" stroke-width="{r:.1f}" stroke-linejoin="round"/>'
-def keyline(cx,cy,R,col,w): return f'<polygon points="{poly(cx,cy,R)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round"/>'
-def svg(w,h,b,bg=None,vb=None):
-    bgr=f'<rect width="100%" height="100%" fill="{bg}"/>' if bg else ''
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb or f"0 0 {w} {h}"}" width="{w}" height="{h}">{bgr}{b}</svg>'
-def save(n,s): open(OUT+n+'.svg','w').write(s)
-def fitsize(f,t,maxw,size,tr=0): return size*min(1,maxw/adv(f,t,size,tr))
-
-# 1 Embléma: tábla + alá írt név
-def emblema(n='1-emblema',inv=False):
-    W=560;c=W/2;cy=220;R=200
-    ink=WHITE if inv else INK
-    b=octa(c,cy,R,RED)+keyline(c,cy,R*0.9,WHITE,5)
-    k,_=kurtos_flat(c,cy-178,236,uid='e'+str(inv),steam=WHITE,outline=WHITE); b+=k
-    sz=fitsize(DELA,'Vigyázat!',470,96); b+=text(DELA,'Vigyázat!',c,cy+R+110,sz,0,ink,'middle')
-    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',c,cy+R+160,24,5.5,RED if not inv else '#F3B7B4','middle')
-    save(n,svg(W,cy+R+190,b,bg=(INK if inv else None)))
-# 2 Felkiáltójel: a ! szára a kürtős, a pontja egy kis STOP-tábla
-def felkialto(n='2-felkialtojel',inv=False):
-    size=150; t='VIGYÁZAT'; tw=adv(DELA,t,size,2); ch=capH(DELA,size)
-    base=230; x0=40
-    ink=WHITE if inv else INK
-    b=text(DELA,t,x0,base,size,2,ink)
-    dot=ch*0.27; gap=ch*0.08; kh=ch*0.98
-    kx=x0+tw+kh*0.36
-    k,kb=kurtos_flat(kx,base-dot-gap-kh-kh*0.29,kh,tilt=-6,uid='f'+str(inv),steam=(INK if not inv else WHITE),ratio=0.52); b+=k
-    b+=octa(kx,base-dot/2,dot/2,RED,0.08)
-    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',x0+6,base+62,30,7,RED if not inv else '#F3B7B4')
-    W=int(kx+kh*0.40+40)
-    save(n,svg(W,base+100,b,bg=(INK if inv else None)))
-# 3 STOP-tábla, profin
-def tabla(n='3-tabla'):
-    S=600;c=300;R=294
-    b=octa(c,c,R,WHITE)+octa(c,c,R-12,RED)+keyline(c,c,R-34,WHITE,5)
-    k,_=kurtos_flat(c,58,200,tilt=-12,uid='t',steam=WHITE,outline=WHITE); b+=k
-    sz=fitsize(DELA,'VIGYÁZAT!',390,92,1); b+=text(DELA,'VIGYÁZAT!',c,404,sz,1,WHITE,'middle')
-    b+=text(BRI,'KÜRTŐSKALÁCS',c,454,27,8,WHITE,'middle')
-    save(n,svg(S,S,b))
-# 4 Retró matrica
-def retro(n='4-retro'):
-    S=620;c=310;R=286
-    b=f'<g transform="rotate(-6 {c} {c})">'
-    b+=f'<g transform="translate(10 12)">{octa(c,c,R,INK)}</g>'
-    b+=octa(c,c,R,RED)+octa(c,c,R-20,CREAM)+keyline(c,c,R-36,INK,3)
-    k,_=kurtos_flat(c,74,190,tilt=-12,uid='r',steam=INK,outline=INK); b+=k
-    sz=fitsize(RAM,'Vigyázat!',330,78); b+=text(RAM,'Vigyázat!',c,398,sz,0,RED,'middle')
-    b+=text(BRI,'FORRÓ KÜRTŐSKALÁCS',c,440,20,5,INK,'middle')
-    b+='</g>'
-    save(n,svg(S,S,b))
-# 5 Monogram: V! a táblában + név mellette
-def monogram(n='5-monogram',inv=False):
-    H=300;cy=150;R=138;cx=R+10
-    b=octa(cx,cy,R,RED)+keyline(cx,cy,R*0.88,WHITE,3.5)
-    vs=150; vw=adv(DELA,'V',vs); ch=capH(DELA,vs)
-    gx=cx-(vw+40)/2-4; base=cy+ch/2
-    b+=text(DELA,'V',gx,base,vs,0,WHITE)
-    kh=ch*0.80; kx=gx+vw+16
-    k,_=kurtos_flat(kx,base-ch*1.02,kh,tilt=-8,uid='m'+str(inv),steam=None,outline=WHITE); b+=k
-    b+=f'<circle cx="{kx:.1f}" cy="{base-ch*0.07:.1f}" r="{ch*0.07:.1f}" fill="{WHITE}"/>'
-    x=cx+R+44; ink=WHITE if inv else INK
-    b+=text(DELA,'Vigyázat!',x,cy+18,104,0,ink)
-    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',x+4,cy+72,26,6,RED if not inv else '#F3B7B4')
-    W=int(x+max(adv(DELA,'Vigyázat!',104),adv(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',26,6))+30)
-    save(n,svg(W,H,b,bg=(INK if inv else None)))
-    return gx,vw,base,ch,kh,kx
-def ikon(n='ikon'):
-    S=512;c=256
-    b=octa(c,c,252,RED)+keyline(c,c,224,WHITE,6)
-    k,_=kurtos_flat(c,56,300,tilt=-12,uid='i',steam=WHITE,outline=WHITE); b+=k
-    save(n,svg(S,S,b))
+L={}
+# 01 Paytone – klasszikus embléma
+def l01():
+    W=560;c=280;cy=210;R=196
+    b=mark(c,cy,R,'01')
+    b+=text(PAY,'Vigyázat!',c,cy+R+104,fitsize(PAY,'Vigyázat!',480,100),0,INK,'middle')
+    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',c,cy+R+150,23,5.5,RED,'middle')
+    return svg(W,cy+R+180,b)
+# 02 Anton – fekvő, keskeny felirat
+def l02():
+    Hh=300;cy=150;R=138;cx=R+6
+    b=mark(cx,cy,R,'02')
+    x=cx+R+34
+    b+=text(ANT,'VIGYÁZAT!',x,cy+42,150,1,INK)
+    b+=f'<rect x="{x+2}" y="{cy+64}" width="{adv(ANT,"VIGYÁZAT!",150,1)-4:.0f}" height="34" fill="{RED}"/>'
+    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',x+adv(ANT,"VIGYÁZAT!",150,1)/2,cy+89,20,6,WHITE,'middle')
+    return svg(int(x+adv(ANT,'VIGYÁZAT!',150,1)+16),Hh,b)
+# 03 Bevan – vintage krém szalaggal
+def l03():
+    S=620;c=310;R=280
+    b=octa(c,c,R,RED)+octa(c,c,R-16,CR)+keyline(c,c,R-30,RED,3)
+    h=196; k,_=kurtos_flat(c,70,h,tilt=-10,uid='03',steam=INK,outline=INK); b+=k
+    ry=336; b+=f'<path d="M40,{ry} H580 L556,{ry+48} L580,{ry+96} H40 L64,{ry+48}Z" fill="{RED}"/><path d="M40,{ry+96} l28,18 v-18z M580,{ry+96} l-28,18 v-18z" fill="#8E0D12"/>'
+    b+=text(BEV,'Vigyázat!',c,ry+72,fitsize(BEV,'Vigyázat!',430,64),0,CR,'middle')
+    b+=text(BRI,'KÜRTŐSKALÁCS',c,ry+140,24,8,RED,'middle')
+    b+=text(BRI,'ALBERTIRSA',c,ry+170,17,7,INK,'middle')
+    return svg(S,S,b)
+# 04 Abril – elegáns, vékony keret
+def l04():
+    W=560;c=280;cy=200;R=170
+    b=f'<polygon points="{poly(c,cy,R+14)}" fill="none" stroke="{RED}" stroke-width="3" stroke-linejoin="round"/>'+mark(c,cy,R,'04',inner=False)
+    b+=text(ABR,'Vigyázat!',c,cy+R+112,fitsize(ABR,'Vigyázat!',470,104),0,RED,'middle')
+    b+=f'<rect x="{c-150}" y="{cy+R+136}" width="300" height="1.5" fill="{INK}"/>'
+    b+=text(BRI,'KÉZMŰVES KÜRTŐSKALÁCS',c,cy+R+170,20,6,INK,'middle')
+    return svg(W,cy+R+196,b)
+# 05 Racing – dőlt, lendületes, sebességcsíkok
+def l05():
+    W=880;Hh=300;cy=150;R=128;cx=R+30
+    b=''.join(f'<rect x="{cx-R-30-i*6}" y="{cy-40+i*30}" width="{60+i*14}" height="12" rx="6" fill="{RED}" opacity="{.9-i*.2}"/>' for i in range(3))
+    b+=f'<g transform="skewX(-8) translate({cy*0.14:.0f} 0)">'+mark(cx+20,cy,R,'05')+'</g>'
+    x=cx+R+60
+    b+=text(RAC,'Vigyázat,',x,cy-6,104,0,INK)
+    b+=text(RAC,'forró!',x+40,cy+92,104,0,RED)
+    return svg(W,Hh,b)
+# 06 Holtwood – kerek pecsét, körbefutó felirat
+def l06():
+    S=600;c=300
+    b=f'<circle cx="{c}" cy="{c}" r="294" fill="{INK}"/><circle cx="{c}" cy="{c}" r="282" fill="none" stroke="{CR}" stroke-width="3"/><circle cx="{c}" cy="{c}" r="198" fill="none" stroke="{CR}" stroke-width="3"/>'
+    b+=arc(HOLT,'VIGYÁZAT!',c,c,236,44,0,6,CR)
+    b+=arc(HOLT,'KÜRTŐSKALÁCS',c,c,226,34,180,4,CR,bottom=True)
+    for a in (-90,90): b+=f'<polygon points="{poly(c+240*math.sin(math.radians(a)),c,11)}" fill="{RED}"/>'
+    b+=mark(c,c,176,'06')
+    return svg(S,S,b)
+# 07 Sigmar – kivágott matrica fehér körvonallal
+def l07():
+    W=640;Hh=600;c=320
+    body=mark(c,220,190,'07',)
+    t=text(SIG,'Vigyázat!',c,498,fitsize(SIG,'Vigyázat!',520,96),0,RED,'middle')
+    b=f'<g filter="url(#o7)">{body}{t}</g>'
+    defs=f'<defs><filter id="o7" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="14" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMorphology in="SourceAlpha" operator="dilate" radius="17" result="d2"/><feFlood flood-color="#000" flood-opacity=".18"/><feComposite in2="d2" operator="in" result="s"/><feOffset in="s" dx="4" dy="8" result="so"/><feMerge><feMergeNode in="so"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+    return svg(W,Hh,defs+b,bg='#EDE7DE')
+# 08 Righteous – éjszakai, neon tábla
+def l08():
+    W=600;Hh=620;c=300;cy=230;R=190
+    defs=f'<defs><filter id="g8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+    b=defs+f'<polygon points="{poly(c,cy,R)}" fill="none" stroke="#FF3B3F" stroke-width="9" stroke-linejoin="round" filter="url(#g8)"/>'
+    k,_=kurtos_flat(c,cy-R*0.66,R*1.06,tilt=-12,uid='08',steam='#FFE3B8'); b+=k
+    b+=f'<g filter="url(#g8)">'+text(RIG,'Vigyázat!',c,cy+R+120,fitsize(RIG,'Vigyázat!',470,92),0,'#FF5A5E','middle')+'</g>'
+    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',c,cy+R+170,21,6,'#FFE3B8','middle')
+    return svg(W,Hh,b,bg='#15100E')
+# 09 Calistoga – fekvő tábla, mint a sajátjuk
+def l09():
+    W=900;Hh=320
+    b=f'<rect x="4" y="4" width="{W-8}" height="{Hh-8}" rx="18" fill="{RED}"/><rect x="22" y="40" width="{W-44}" height="{Hh-80}" fill="{WHITE}"/>'
+    b+=mark(160,Hh/2,112,'09')
+    b+=text(CAL,'Vigyázat!',300,176,112,0,RED)
+    b+=text(BRI,'KÜRTŐSKALÁCS',304,232,30,7,INK)
+    b+=f'<path d="M760,226 h-96 M664,226 l16,-11 M664,226 l16,11" stroke="{RED}" stroke-width="7" stroke-linecap="round" fill="none"/>'
+    return svg(W,Hh,b)
+# 10 Rubik – modern, a tábla az „Á” ékezete helyett
+def l10():
+    W=860;Hh=330;base=232;size=160
+    t1='VIGY'; t2='ZAT!'
+    w1=adv(RUB,t1,size,-2); wa=adv(RUB,'A',size); w2=adv(RUB,t2,size,-2); x0=30
+    b=text(RUB,t1,x0,base,size,-2,INK)+text(RUB,'A',x0+w1-2,base,size,0,INK)+text(RUB,t2,x0+w1+wa-4,base,size,-2,INK)
+    ch=capH(RUB,size); ax=x0+w1-2+wa/2
+    b+=mark(ax,base-ch-58,52,'10',inner=True,steam=None,scale=1.25,tilt=-14)
+    b+=text(BRI,'KÜRTŐSKALÁCS · ALBERTIRSA',x0+4,base+60,27,8.5,RED)
+    return svg(int(x0+w1+wa+w2+30),Hh,b)
 for f in os.listdir(OUT):
     if f.endswith(('.svg','.png')): os.remove(OUT+f)
-emblema(); emblema('1-emblema-sotet',True); felkialto(); felkialto('2-felkialtojel-sotet',True); tabla(); retro(); monogram(); monogram('5-monogram-sotet',True); ikon()
+names={'01':'paytone-embléma','02':'anton-fekvo','03':'bevan-szalag','04':'abril-elegans','05':'racing-forro','06':'holtwood-pecset','07':'sigmar-matrica','08':'neon-ejszaka','09':'calistoga-tabla','10':'rubik-ekezet'}
+fn={'01':l01,'02':l02,'03':l03,'04':l04,'05':l05,'06':l06,'07':l07,'08':l08,'09':l09,'10':l10}
+import unicodedata
+for k,f in fn.items():
+    slug=unicodedata.normalize('NFKD',names[k]).encode('ascii','ignore').decode()
+    save(f'{k}-{slug}',f())
+# icon
+S=512; save('ikon',svg(S,S,mark(256,256,252,'ik')))
 print(sorted(x for x in os.listdir(OUT) if x.endswith('.svg')))
