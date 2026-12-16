@@ -43,7 +43,7 @@ window.OSMAN_MENU = {
       desc: 'Tortillában: hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta, paprika, kukorica.' },
 
     /* KÖRETEK */
-    { id: 'koret-krumpli', cat: 'koret', name: 'Sült krumpli', price: 950, opts: [], desc: 'Ropogós hasábburgonya, külön adagban.' },
+    { id: 'koret-krumpli', cat: 'koret', name: 'Sült krumpli', price: 950, opts: [], desc: 'Ropogós hasábburgonya.' },
     { id: 'koret-pita', cat: 'koret', name: 'Pirított pita', price: 850, opts: [], desc: 'Melegen pirított pita.' },
 
     /* DESSZERTEK */
@@ -51,7 +51,7 @@ window.OSMAN_MENU = {
     { id: 'baklava-csoki', cat: 'desszert', name: 'Csokis baklava', price: 1000, opts: [], desc: 'A klasszikus baklava csokis változata.' },
 
     /* ITALOK – deposit: visszaváltási díj */
-    { id: 'ital-xixo', cat: 'ital', name: 'XIXO', price: 400, deposit: 50, opts: [], desc: 'Üdítő, + 50 Ft visszaváltási díj.' },
-    { id: 'ital-hell', cat: 'ital', name: 'HELL energiaital', price: 500, deposit: 50, opts: [], desc: 'Energiaital, + 50 Ft visszaváltási díj.' }
+    { id: 'ital-xixo', cat: 'ital', name: 'XIXO', price: 400, deposit: 50, opts: [], desc: 'Üdítő.' },
+    { id: 'ital-hell', cat: 'ital', name: 'HELL energiaital', price: 500, deposit: 50, opts: [], desc: 'Energiaital.' }
   ]
 };

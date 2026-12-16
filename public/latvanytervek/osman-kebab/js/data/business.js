@@ -21,7 +21,7 @@ window.OSMAN_BUSINESS = {
   /* Értékelések – platformonként külön, soha nem összevonva. */
   ratings: [
     { platform: 'Facebook', value: '94%', label: 'ajánlja', count: 54, countLabel: 'vélemény alapján · 1,6 E követő', checked: '' },
-    { platform: 'Google', value: '4,5 / 5', label: 'átlag', count: null, countLabel: 'Google-értékelések', checked: '' }
+    { platform: 'Google', value: '4,5 / 5', label: 'Google-értékelés', count: null, countLabel: '', checked: '' }
   ],
 
   /* Nyitvatartás. confirmed:false → nem jelenítünk meg nyitva/zárva állapotot. */

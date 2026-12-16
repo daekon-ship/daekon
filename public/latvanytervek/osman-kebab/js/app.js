@@ -39,7 +39,7 @@
   $$('[data-ig]').forEach(a => a.href = B.links.instagram);
 
 
-  $('[data-ratings]').innerHTML = B.ratings.map(r => `<div class="score"><span class="pf">${esc(r.platform)}</span><span class="v">${esc(r.value)}</span><span class="l">${esc(r.label)}${r.count ? ` · ${r.count} ${esc(r.countLabel)}` : ` · ${esc(r.countLabel)}`}</span></div>`).join('');
+  $('[data-ratings]').innerHTML = B.ratings.map(r => `<div class="score"><span class="pf">${esc(r.platform)}</span><span class="v">${esc(r.value)}</span><span class="l">${esc(r.label)}${r.count ? ` · ${r.count} ${esc(r.countLabel)}` : (r.countLabel ? ` · ${esc(r.countLabel)}` : '')}</span></div>`).join('');
 
   const days = [['Hétfő', 1], ['Kedd', 2], ['Szerda', 3], ['Csütörtök', 4], ['Péntek', 5], ['Szombat', 6], ['Vasárnap', 0]];
   $('[data-hours-table]').insertAdjacentHTML('beforeend', '<tbody>' + days.map(([n, d]) => {
@@ -240,7 +240,7 @@
   });
   const openCart = () => { renderCart(); openLayer($('#cart')); };
   $$('[data-open-cart]').forEach(b => b.addEventListener('click', openCart));
-  $$('[data-start-order]').forEach(b => b.addEventListener('click', () => cart.length ? openCart() : (document.getElementById('etlap').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), toast('Válassz az étlapról – a + gombbal testreszabhatod.'))));
+  $$('[data-start-order]').forEach(b => b.addEventListener('click', () => cart.length ? openCart() : (document.getElementById('etlap').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), toast('Válassz az étlapról a + gombbal.'))));
 
   /* ---------- Bemutató rendelés ---------- */
   const co = $('#checkout'), coCard = $('.co', co);
