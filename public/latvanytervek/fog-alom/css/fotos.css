@@ -63,7 +63,7 @@
 
 /* Nyitókép: lassú, alig érzékelhető ráközelítés; finomabb tényezősor */
 @media (prefers-reduced-motion:no-preference){
-  .hero__foto img{animation:kozelit 14s cubic-bezier(.22,1,.36,1) both}
+  .hero__foto img{animation:kozelit 6s cubic-bezier(.22,1,.36,1) both}
   @keyframes kozelit{from{transform:scale(1.07)}to{transform:scale(1)}}
 }
 .hero--foto h1{font-size:clamp(2.4rem,1.6rem + 2.6vw,3.7rem);letter-spacing:-.018em}
@@ -229,3 +229,12 @@ html.motion-done [data-kep]{clip-path:none}
   .mod__kepek2{max-width:640px}
 }
 @media (min-width:601px) and (max-width:1100px){.hero__cta{display:grid;grid-template-columns:max-content;justify-items:stretch}.hero__cta .btn{width:auto}}
+/* V2.3 – teleszkópos ábrák: alaplemez */
+.ab--tinta .ab-nyereg{fill:#F1DDE0;stroke:var(--ink);stroke-width:1.4}
+.tele__abra text{font-size:11.5px}
+/* nyitókép: a kép nem lóghat ki a keretből (ez okozta a csíkot alatta) */
+.hero__foto{overflow:hidden}
+.hero__foto img{display:block}
+@media (max-width:900px){.hero__foto{margin-bottom:0}.hero__foto::before{background:linear-gradient(0deg,#101114 0%,rgba(16,17,20,.35) 30%,rgba(16,17,20,0) 60%)}}
+.ab .ab-nyereg{fill:rgba(241,221,224,.16);stroke:#E8E9EB;stroke-width:1.4}
+@media (max-width:600px){.tele__abra{max-width:320px;width:100%}}

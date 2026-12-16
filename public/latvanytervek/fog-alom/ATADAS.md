@@ -16,6 +16,11 @@
 - **Színek:** mélyfekete #101114 · grafit #292B30 · törtfehér #F5F5F3 · fehér #FFFFFF · ezüst #B9BDC3. **Logókék #5AABDA** csak finom kiegészítő sötét felületen (szekciócímke-vonal, aktív fül, folyamatpontok, fókusz); világos felületen sötétebb árnyalata (#2F7DB0) csak ábravonalra, pontra.
 - **Betűk:** **Crimson Pro** (címek, jelmondat, logófelirat – az eredeti logó talpas feliratához igazodva) + **Instrument Sans** (szöveg). OFL, helyben, latin + latin-ext részhalmaz (`fonts/`). Fraunces nincs, mono betű nincs. H1 max. 4,1 rem (serif, optikailag mérsékelt).
 
+## 2/000000000. V2.3 (2026.12.16.)
+- **Teleszkópos ábrák szakmailag pontosítva** (forrás: Semmelweis Egyetem Fogpótlástani Klinika, Teleszkóp rendszer oktatási anyag): a primer korona a pillérfogon cementezéssel rögzül, a szekunder korona a kivehető fogsor alaplemezébe épül, a kettőt a köztük lévő frikció (súrlódás) tartja. Új 3 lépéses ábra: primer korona a csonkon → szekunder korona az alaplemezzel és műfogakkal (felülről érkezik) → behelyezve. A Fogpótlások „Teleszkópos” panelje ugyanezzel a rajzzal, olvasható címkékkel. A kivehető panelen „alaplemez műfogakkal”, a „kapocs” címke nem takarja a fogat.
+- **Új jelmondat:** „Azon dolgozom, hogy elsőre illeszkedjen.” (fotós sáv Hámori Tamás aláírásával, lábléc, meta). Az ügyféllel jóváhagyatandó.
+- **Csík a nyitókép alatt (mobil):** a ráközelítő animáció alatt a kép kilógott a keretéből. A keret most levágja, a sötét átmenet erősebb, az animáció 6 mp.
+
 ## 2/00000000. V2.2 (2026.12.16.)
 Roland kérése: ne legyen „AI-szöveg”, és ne legyenek felesleges belső linkek.
 - Kikerült a láblécből az „Arculati változatok” link (a logo.html oldal megmaradt, csak nem linkeljük), a demósávból a „rajzos változat · keresők elől rejtve” szöveg.
