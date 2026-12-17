@@ -6,7 +6,8 @@ FT=[('bevan','Bevan',BEV,64),('bagel','Bagel Fat One',F('bagelfatone/BagelFatOne
 ('lilita','Lilita One',F('lilitaone/LilitaOne-Regular.ttf'),72),('yeseva','Yeseva One',F('yesevaone/YesevaOne-Regular.ttf'),72)]
 import os
 os.makedirs(OUT+'betuk/',exist_ok=True)
-for f in os.listdir(OUT+'betuk/'): os.remove(OUT+'betuk/'+f)
+for f in os.listdir(OUT+'betuk/'):
+    if f.endswith(('.svg','.png')): os.remove(OUT+'betuk/'+f)
 OUT0=OUT
 for i,(slug,name,fnt,ts) in enumerate(FT,1):
     OUT=OUT0+'betuk/'

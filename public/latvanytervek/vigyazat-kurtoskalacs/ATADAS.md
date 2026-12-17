@@ -1,5 +1,7 @@
 # Vigyázat Kürtöskalács – látványterv V5.2 · átadás
 
+## V5.4 (2026-12-17) – „VIGYÁZAT!” végig nagybetűvel (kérés), 3 px betűköz, a cap-magasság max. 50 px, hogy az Á ékezete beférjen a szalagba.
+
 ## V5.3 (2026-12-17) – betűtípus-változatok
 Visszajelzés: a 3E (csík nélküli) logó jó, a „Vigyázat!” betűje lehetne jobb. 12 változat ugyanarra a logóra, csak a címbetű más (`logo/betuk/`, SVG + PNG, generátor `_forras/betuk.py`): Bevan, Bagel Fat One, Alfa Slab One, Rye, Shrikhand, Rammetto One, Calistoga, Chango, Coustard Black, Rozha One, Lilita One, Yeseva One (mind SIL OFL).
 
