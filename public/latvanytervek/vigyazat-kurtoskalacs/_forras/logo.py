@@ -21,7 +21,11 @@ def fit(c,cy,Rk,ytop,ybot,steam,strip,tilt=-8,hmax=400,margin=14):
         if mxy-mny<=ybot-ytop and inside([(x+cx,y+top) for x,y in pts],c,cy,Rk,margin): return cx,top,h
         h*=0.98
     raise Exception('nofit')
-def v3(n,plate=CR,frame=RED,ribbon=RED,rtext=CR,ink=INK,sub=RED,steam=INK,ol=INK,bg=None,big=False,strip=True):
+def vcap(f,size):
+    from fontTools.pens.boundsPen import BoundsPen
+    gs=f.getGlyphSet(); bp=BoundsPen(gs); gs[f.getBestCmap()[ord('V')]].draw(bp)
+    return bp.bounds[3]*size/f['head'].unitsPerEm
+def v3(n,font=None,tsize=64,plate=CR,frame=RED,ribbon=RED,rtext=CR,ink=INK,sub=RED,steam=INK,ol=INK,bg=None,big=False,strip=True):
     S=620;c=310;R=280;Rk=R-30
     b=octa(c,c,R,frame)+octa(c,c,R-16,plate)+keyline(c,c,Rk,frame,3)
     ry=338
@@ -30,7 +34,7 @@ def v3(n,plate=CR,frame=RED,ribbon=RED,rtext=CR,ink=INK,sub=RED,steam=INK,ol=INK
     cx,top,h=fit(c,c,Rk,ytop,ry-14,st,strip)
     k,_=kurtos3(cx,top,h,uid=n,tilt=-8,steam=st,outline=ol,strip=strip); b+=k
     b+=f'<path d="M40,{ry} H580 L556,{ry+48} L580,{ry+96} H40 L64,{ry+48}Z" fill="{ribbon}"/><path d="M40,{ry+96} l28,18 v-18z M580,{ry+96} l-28,18 v-18z" fill="#00000055"/>'
-    b+=text(BEV,'Vigyázat!',c,ry+72,fitsize(BEV,'Vigyázat!',430,64),0,rtext,'middle')
+    TF=font or BEV; sz=fitsize(TF,'Vigyázat!',430,tsize); ch=vcap(TF,sz); b+=text(TF,'Vigyázat!',c,ry+48+ch/2,sz,0,rtext,'middle')
     b+=text(BRI,'KÜRTŐSKALÁCS',c,ry+140,24,8,sub,'middle')
     b+=text(BRI,'ALBERTIRSA',c,ry+170,17,7,ink,'middle')
     save(n,svg(S,S,b,bg=bg)); return h

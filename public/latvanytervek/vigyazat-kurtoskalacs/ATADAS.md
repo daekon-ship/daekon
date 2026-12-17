@@ -1,5 +1,8 @@
 # Vigyázat Kürtöskalács – látványterv V5.2 · átadás
 
+## V5.3 (2026-12-17) – betűtípus-változatok
+Visszajelzés: a 3E (csík nélküli) logó jó, a „Vigyázat!” betűje lehetne jobb. 12 változat ugyanarra a logóra, csak a címbetű más (`logo/betuk/`, SVG + PNG, generátor `_forras/betuk.py`): Bevan, Bagel Fat One, Alfa Slab One, Rye, Shrikhand, Rammetto One, Calistoga, Chango, Coustard Black, Rozha One, Lilita One, Yeseva One (mind SIL OFL).
+
 ## V5.2 (2026-12-16) – az ügyfél saját fotói a weboldalon
 A felhasználó 7 fotót küldött. Bekerült: büfékocsi a krétatáblával (A kocsi szekció), krétatábla (Ízek), cukros + kakaós (egy fotóból kettévágva), kókuszos, diós (Ízek fotórács). Kimaradt: a pestós/sajtos belsejű kürtős fotó (a kínálatban nem szerepel – rákérdezni), és a 2. kókuszos (duplikátum). Fotók: `img/*-480/800/1200.(jpg|webp)`, EXIF-forgatás javítva.
 Belső/meta szövegek („Krétatábla”, „Fotón is”, „tulajdonossal átnézzük”) levéve az oldalról.
