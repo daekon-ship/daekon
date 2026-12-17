@@ -172,3 +172,16 @@ Nincs GSAP, Three.js/WebGL, React Bits vagy licencelt HorizonX elem – nem is k
 - Kérnek-e SMS-t, e-mailt vagy mindkettőt; ki kapja (egy vagy több telefon).
 - Eredeti fotók a kürtősről, a büfékocsiról és a tábláról.
 - Logó: tetszik-e a felkiáltójel-kürtős, marad-e a tábla-piros.
+
+## V7.0 – „Piaci pult” teljes újratervezés (2026-12-17)
+Visszajelzés: „nagyon gyenge, a képek elhelyezése szar, 100-szor jobbat”.
+- Új arculat az oldalon: meleg krém alap (#F6EEE2), sötét barna (#1E1612), piros (#C8161D), karamell kiemelés; címsor betű: Bricolage Grotesque (OFL, változtatható, saját tárhelyen: fonts/bricolage-var.woff), szöveg: Archivo.
+- Képek: boltíves (kürtős-forma) keretek; hero = fő fotó boltívben + billentett diós „polaroid” + forgó piros matrica; dőlt piros kordonszalag-sáv futó felirattal.
+- Ízek: interaktív étlap – bal oldalon ragadós (sticky) nagy fotó, jobb oldalon a 6 íz; rámutatásra/kattintásra vált a kép. Fahéjashoz nincs saját fotó → a krétatábla, felirattal jelölve („Fotó hamarosan”).
+- Vegán: sötét sáv, krétatábla + vaníliás/kakaós páros fotó egymásra fektetve.
+- Rendezvény: a teljes büfékocsi széles fotója (rendszám kitakarva), „Erről ismersz meg” címke, alkalmak, 3 érv-kártya.
+- Kapcsolat: a valódi „Vigyázat! Kürtőskalács” tábla fotója („Ezt a táblát keresd a piacon”).
+- Új képvágások: img/hero-*, f-vanilia/f-kakao/f-kokusz/f-dio/f-szines/f-tabla-*, duo-*, kocsi-szeles-*, tabla-jel-*.
+- Motion: hero boltív-feltárás, matrica rugós beugrás, parallax (hero kis fotó, vegán fotó, kocsi fotó), kártyák lépcsőzetes beúszása; reduced-motion esetén minden statikus.
+- QA: 1440/1024/768/390/360 – 0 hiba, 0 kilógás, 0 rejtett elem, 0 törött kép; foglalási folyamat asztali és mobil nézetben OK.
+- Nyitott: logó-betű kiválasztása (logo/betuk/ 01–12), a pesztós kürtős szerepel-e a kínálatban.

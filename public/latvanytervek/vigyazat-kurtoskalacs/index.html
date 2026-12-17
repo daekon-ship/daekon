@@ -6,11 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Vigyázat Kürtöskalács – friss kürtős Albertirsán és rendezvényekre</title>
 <meta name="description" content="Kürtőskalács Albertirsáról. Keddenként a piacon, rendezvényre kitelepülünk a büfékocsival – nézd meg a szabad napokat.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F5EDE0">
 <link rel="icon" href="logo/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" as="image" href="img/kurtos-1456.webp" imagesrcset="img/kurtos-640.webp 640w, img/kurtos-1000.webp 1000w, img/kurtos-1456.webp 1456w" imagesizes="(max-width:880px) 100vw, 54vw">
+<link rel="preload" href="fonts/bricolage-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" as="image" href="img/hero-1092.webp" imagesrcset="img/hero-640.webp 640w, img/hero-1092.webp 1092w" imagesizes="(max-width:880px) 92vw, 44vw">
 <link rel="stylesheet" href="css/vigyazat.css">
 </head>
 <body>
@@ -23,17 +24,21 @@
   <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3.5c-5 0-9 3.7-9 8.2 0 2.5 1.2 4.7 3.2 6.2V21l3-1.6c.9.2 1.8.3 2.8.3 5 0 9-3.7 9-8.2s-4-8-9-8z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M12 3v2"/></symbol>
 </svg>
 
 <header class="hdr">
   <div class="wrap hdr__in">
     <a class="hdr__logo" href="#" aria-label="Vigyázat Kürtöskalács – az oldal teteje"><img src="logo/3-fekvo.svg" alt="Vigyázat Kürtöskalács" width="160" height="40"></a>
     <nav class="hdr__nav" aria-label="Fő menü">
-      <a href="#izek">Ízek</a><a href="#rendezveny">Rendezvényre</a><a href="#foglalas">Időpont</a><a href="#rendelj">Kérdések</a><a href="#kapcsolat">Kapcsolat</a>
+      <a href="#izek">Ízek</a><a href="#vegan">Vegán</a><a href="#rendezveny">Rendezvényre</a><a href="#foglalas">Szabad napok</a><a href="#kerdesek">Kérdések</a>
     </nav>
     <div class="hdr__right">
-      <a class="hdr__tel" href="tel:+36703829426">+36 70 382 9426</a>
-      <a class="btn btn--red btn--sm" href="#foglalas">Időpontot kérek</a>
+      <a class="hdr__tel" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>+36 70 382 9426</a>
+      <a class="btn btn--red btn--sm" href="#foglalas">Rendezvényre hívlak</a>
     </div>
     <button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="mnav"><i></i></button>
   </div>
@@ -41,92 +46,103 @@
 
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menü">
   <div class="mnav__top"><img src="logo/3-fekvo.svg" alt="Vigyázat Kürtöskalács"><button class="mnav__x" aria-label="Menü bezárása">×</button></div>
-  <nav><a href="#izek">Ízek</a><a href="#rendezveny">Rendezvényre</a><a href="#foglalas">Időpont</a><a href="#rendelj">Kérdések</a><a href="#kapcsolat">Kapcsolat</a></nav>
+  <nav><a href="#izek">Ízek</a><a href="#vegan">Vegán tészta</a><a href="#rendezveny">Rendezvényre</a><a href="#foglalas">Szabad napok</a><a href="#kerdesek">Kérdések</a><a href="#kapcsolat">Kapcsolat</a></nav>
   <div class="mnav__foot">
-    <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Időpontot kérek rendezvényre</a>
+    <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Szabad napok megnézése</a>
     <a class="btn btn--line" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>+36 70 382 9426</a>
   </div>
 </div>
 
 <main>
 <section class="hero">
-  <div class="hero__photo">
-    <picture><source type="image/webp" srcset="img/kurtos-640.webp 640w, img/kurtos-1000.webp 1000w, img/kurtos-1456.webp 1456w" sizes="(max-width:880px) 100vw, 56vw"><img src="img/kurtos-1456.jpg" srcset="img/kurtos-640.jpg 640w, img/kurtos-1000.jpg 1000w, img/kurtos-1456.jpg 1456w" sizes="(max-width:880px) 100vw, 56vw" width="1456" height="1092" fetchpriority="high" alt="Két frissen sült kürtőskalács a piacon: egy cukros és egy színes cukorszórásos"></picture>
-    <span class="hero__badge"><b>Frissen</b>a nyársról</span>
-  </div>
-  <div class="hero__txt">
-    <p class="kicker" data-hero>Kürtőskalács · Albertirsa</p>
-    <h1 data-hero>Vigyázat, forró!<br>Kürtőskalács egyenesen a&nbsp;nyársról.</h1>
-    <p class="hero__lead" data-hero>Kézzel tekerjük, a szemed előtt sütjük, és még melegen adjuk a kezedbe. Kedden az albertirsai piacon találsz minket, lagzira, falunapra vagy céges bulira pedig kimegyünk a büfékocsival.</p>
-    <div class="hero__ctas" data-hero>
-      <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Rendezvényre hívnálak</a>
-      <a class="btn btn--line" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>+36 70 382 9426</a>
+  <div class="wrap hero__in">
+    <div class="hero__txt">
+      <p class="eyebrow" data-hero><svg><use href="#i-pin"/></svg>Albertirsa · keddenként a piacon</p>
+      <h1 data-hero>Vigyázat, forró!<br><em>Most jött le a&nbsp;nyársról.</em></h1>
+      <p class="hero__lead" data-hero>Kézzel tekerjük, a szemed előtt sütjük aranybarnára, és még gőzölögve adjuk a kezedbe. Hat ízben, tej, tojás és laktóz nélküli tésztából.</p>
+      <div class="hero__ctas" data-hero>
+        <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Rendezvényre hívlak</a>
+        <a class="btn btn--line" href="#izek">Mutasd az ízeket<svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="next" data-hero aria-live="polite">
+        <div class="next__d"><b id="nextDay">–</b><small id="nextMon">kedd</small></div>
+        <div class="next__t"><strong id="nextTitle">Legközelebb a piacon</strong><span id="nextText">kedden, az albertirsai piacon.</span></div>
+        <a class="next__tel" href="tel:+36703829426" aria-label="Hívás: +36 70 382 9426"><svg><use href="#i-phone"/></svg></a>
+      </div>
     </div>
-    <ul class="hero__pts" data-hero>
-      <li><svg><use href="#i-check"/></svg>6 íz, frissen forgatva</li>
-      <li><svg><use href="#i-check"/></svg>Vegán tészta</li>
-      <li><svg><use href="#i-check"/></svg>Kitelepülünk</li>
-    </ul>
-    <div class="next" data-hero aria-live="polite">
-      <div class="next__d"><b id="nextDay">–</b><small id="nextMon">kedd</small></div>
-      <div class="next__t"><strong id="nextTitle">Legközelebb a piacon</strong><span id="nextText">Albertirsa, kedden.</span></div>
+    <div class="hero__art" aria-hidden="false">
+      <figure class="hero__main"><picture><source type="image/webp" srcset="img/hero-640.webp 640w, img/hero-1092.webp 1092w" sizes="(max-width:880px) 86vw, 44vw"><img src="img/hero-1092.jpg" srcset="img/hero-640.jpg 640w, img/hero-1092.jpg 1092w" sizes="(max-width:880px) 86vw, 44vw" width="1092" height="1092" decoding="async" alt="Két frissen sült kürtőskalács a piacon: egy vaníliás és egy színes cukros" fetchpriority="high"></picture></figure>
+      <figure class="hero__side"><picture><source type="image/webp" srcset="img/f-dio-520.webp 520w" sizes="180px"><img src="img/f-dio-520.jpg" srcset="img/f-dio-520.jpg 520w" sizes="180px" loading=lazy decoding="async" alt="Diós kürtőskalács közelről"></picture><figcaption>Diós</figcaption></figure>
+      <div class="sticker" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="sticker__ring"><defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#circ">VIGYÁZAT · FORRÓ · FRISSEN SÜLT · </textPath></text></svg>
+        <svg class="sticker__ic"><use href="#i-flame"/></svg>
+      </div>
     </div>
   </div>
+  <div class="tape-band" aria-hidden="true"><div class="tape-band__in"><span>VIGYÁZAT, FORRÓ!</span><i></i><span>Frissen a nyársról</span><i></i><span>VIGYÁZAT, FORRÓ!</span><i></i><span>Frissen a nyársról</span><i></i><span>VIGYÁZAT, FORRÓ!</span><i></i><span>Frissen a nyársról</span><i></i><span>VIGYÁZAT, FORRÓ!</span><i></i><span>Frissen a nyársról</span><i></i><span>VIGYÁZAT, FORRÓ!</span><i></i><span>Frissen a nyársról</span><i></i><span>VIGYÁZAT, FORRÓ!</span><i></i><span>Frissen a nyársról</span><i></i></div></div>
 </section>
-<div class="marq" aria-hidden="true"><div class="marq__in"><span>Vaníliás</span><i></i><span>Fahéjas</span><i></i><span>Kakaós</span><i></i><span>Kókuszos</span><i></i><span>Színes cukros</span><i></i><span>Diós</span><i></i><span>Vegán tészta</span><i></i><span>Vaníliás</span><i></i><span>Fahéjas</span><i></i><span>Kakaós</span><i></i><span>Kókuszos</span><i></i><span>Színes cukros</span><i></i><span>Diós</span><i></i><span>Vegán tészta</span><i></i></div></div>
 
-<section class="sec" id="izek">
+<section class="sec menu" id="izek">
   <div class="wrap">
     <div class="head">
-      <div data-rv><p class="kicker">Ízek</p><h2>Hat íz, mind frissen forgatva</h2></div>
-      <p data-rv>A tésztát a nyárson sütjük aranybarnára, aztán még forrón belehengergetjük abba, amit kérsz. Ettől lesz kívül roppanós, belül puha, és ettől ragad rá minden szem cukor.</p>
+      <div data-rv><p class="kicker">Mit kérsz?</p><h2>Hat íz. Mindegyiket forrón forgatjuk meg.</h2></div>
+      <p data-rv>A tészta a nyárson sül aranybarnára, és még forrón hengergetjük abba, amit választasz. Ettől lesz kívül roppanós, belül foszlós, és ettől ragad rá minden szem cukor.</p>
     </div>
-    <div class="fgrid"><article class="fc" data-rv><figure><picture><source type="image/webp" srcset="img/szines-480.webp 480w, img/szines-640.webp 640w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px"><img src="img/szines-640.jpg" srcset="img/szines-480.jpg 480w, img/szines-640.jpg 640w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px" width="640" height="1090" loading="lazy" alt="Kürtőskalács – színes cukros"></picture></figure><div class="fc__t"><h3>Színes cukros</h3><p>Ropogós cukorkéreg, rajta színes cukorgyöngyök. A gyerekek kedvence.</p></div></article><article class="fc" data-rv><figure><picture><source type="image/webp" srcset="img/cukros-480.webp 480w, img/cukros-800.webp 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px"><img src="img/cukros-800.jpg" srcset="img/cukros-480.jpg 480w, img/cukros-800.jpg 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px" width="800" height="2133" loading="lazy" alt="Kürtőskalács – vaníliás"></picture></figure><div class="fc__t"><h3>Vaníliás</h3><p>Vaníliás kristálycukor, ami sütés közben karamellé pirul.</p></div></article><article class="fc" data-rv><figure><picture><source type="image/webp" srcset="img/kakaos-480.webp 480w, img/kakaos-800.webp 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px"><img src="img/kakaos-800.jpg" srcset="img/kakaos-480.jpg 480w, img/kakaos-800.jpg 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px" width="800" height="2133" loading="lazy" alt="Kürtőskalács – kakaós"></picture></figure><div class="fc__t"><h3>Kakaós</h3><p>Kakaós cukorban forgatva, csokis, kicsit kesernyés kéreggel.</p></div></article><article class="fc" data-rv><figure><picture><source type="image/webp" srcset="img/kokuszos-480.webp 480w, img/kokuszos-800.webp 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px"><img src="img/kokuszos-800.jpg" srcset="img/kokuszos-480.jpg 480w, img/kokuszos-800.jpg 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px" width="800" height="1067" loading="lazy" alt="Kürtőskalács – kókuszos"></picture></figure><div class="fc__t"><h3>Kókuszos</h3><p>Vastagon kókuszreszelékkel, puha belsővel.</p></div></article><article class="fc" data-rv><figure><picture><source type="image/webp" srcset="img/dios-480.webp 480w, img/dios-800.webp 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px"><img src="img/dios-800.jpg" srcset="img/dios-480.jpg 480w, img/dios-800.jpg 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 380px" width="800" height="1067" loading="lazy" alt="Kürtőskalács – diós"></picture></figure><div class="fc__t"><h3>Diós</h3><p>Darált dióval megszórva, igazi régi vásári íz.</p></div></article><article class="fc fc--plain" data-rv><div class="fc__t"><span class="fc__tag">+1 íz</span><h3>Fahéjas</h3><p>Fahéjas cukorban megforgatva – a klasszikus, amit mindenki ismer.</p><a class="fc__link" href="#rendelj">Melyiket kérjem? <svg><use href="#i-arrow"/></svg></a></div></article></div>
+    <div class="menu__grid">
+      <div class="stage" data-rv><figure class="stage__ph is-on" data-k="vanilia"><picture><source type="image/webp" srcset="img/f-vanilia-520.webp 520w, img/f-vanilia-790.webp 790w" sizes="(max-width:880px) 80vw, 460px"><img src="img/f-vanilia-790.jpg" srcset="img/f-vanilia-520.jpg 520w, img/f-vanilia-790.jpg 790w" sizes="(max-width:880px) 80vw, 460px" loading=lazy decoding="async" alt="Vaníliás cukros kürtőskalács közelről"></picture></figure><figure class="stage__ph" data-k="fahej"><picture><source type="image/webp" srcset="img/f-tabla-520.webp 520w, img/f-tabla-900.webp 900w" sizes="(max-width:880px) 80vw, 460px"><img src="img/f-tabla-900.jpg" srcset="img/f-tabla-520.jpg 520w, img/f-tabla-900.jpg 900w" sizes="(max-width:880px) 80vw, 460px" loading=lazy decoding="async" alt="A krétatábla az ízekkel"></picture><figcaption>Fotó hamarosan – addig a táblánk</figcaption></figure><figure class="stage__ph" data-k="kakao"><picture><source type="image/webp" srcset="img/f-kakao-520.webp 520w, img/f-kakao-806.webp 806w" sizes="(max-width:880px) 80vw, 460px"><img src="img/f-kakao-806.jpg" srcset="img/f-kakao-520.jpg 520w, img/f-kakao-806.jpg 806w" sizes="(max-width:880px) 80vw, 460px" loading=lazy decoding="async" alt="Kakaós kürtőskalács közelről"></picture></figure><figure class="stage__ph" data-k="kokusz"><picture><source type="image/webp" srcset="img/f-kokusz-520.webp 520w, img/f-kokusz-900.webp 900w" sizes="(max-width:880px) 80vw, 460px"><img src="img/f-kokusz-900.jpg" srcset="img/f-kokusz-520.jpg 520w, img/f-kokusz-900.jpg 900w" sizes="(max-width:880px) 80vw, 460px" loading=lazy decoding="async" alt="Kókuszos kürtőskalács a pulton"></picture></figure><figure class="stage__ph" data-k="szines"><picture><source type="image/webp" srcset="img/f-szines-520.webp 520w" sizes="(max-width:880px) 80vw, 460px"><img src="img/f-szines-520.jpg" srcset="img/f-szines-520.jpg 520w" sizes="(max-width:880px) 80vw, 460px" loading=lazy decoding="async" alt="Színes cukorgyöngyös kürtőskalács a nyárson"></picture></figure><figure class="stage__ph" data-k="dio"><picture><source type="image/webp" srcset="img/f-dio-520.webp 520w, img/f-dio-900.webp 900w" sizes="(max-width:880px) 80vw, 460px"><img src="img/f-dio-900.jpg" srcset="img/f-dio-520.jpg 520w, img/f-dio-900.jpg 900w" sizes="(max-width:880px) 80vw, 460px" loading=lazy decoding="async" alt="Diós kürtőskalács a pulton"></picture></figure><span class="stage__tag" id="stageTag">01 · Vaníliás</span></div>
+      <ol class="menu__list" data-rv><li class="mi is-on" data-k="vanilia"><button type="button" class="mi__btn" aria-pressed="true"><span class="mi__n">01</span><span class="mi__txt"><b>Vaníliás</b><span>Vaníliás cukorban forgatjuk, ami a forró tésztán vékony, ropogós kéreggé olvad.</span></span><span class="mi__thumb"><picture><source type="image/webp" srcset="img/f-vanilia-520.webp 520w" sizes="140px"><img src="img/f-vanilia-520.jpg" srcset="img/f-vanilia-520.jpg 520w" sizes="140px" loading=lazy decoding="async" alt="Vaníliás cukros kürtőskalács közelről"></picture></span></button></li><li class="mi" data-k="fahej"><button type="button" class="mi__btn" aria-pressed="false"><span class="mi__n">02</span><span class="mi__txt"><b>Fahéjas</b><span>Fahéjas cukorral. Ez az az illat, amiről már a parkolóból tudod, hogy itt vagyunk.</span></span><span class="mi__thumb"><picture><source type="image/webp" srcset="img/f-tabla-520.webp 520w" sizes="140px"><img src="img/f-tabla-520.jpg" srcset="img/f-tabla-520.jpg 520w" sizes="140px" loading=lazy decoding="async" alt="A krétatábla az ízekkel"></picture></span></button></li><li class="mi" data-k="kakao"><button type="button" class="mi__btn" aria-pressed="false"><span class="mi__n">03</span><span class="mi__txt"><b>Kakaós</b><span>Kakaós cukorban hengergetve, a csokiimádóknak. Kívül roppan, belül puha.</span></span><span class="mi__thumb"><picture><source type="image/webp" srcset="img/f-kakao-520.webp 520w" sizes="140px"><img src="img/f-kakao-520.jpg" srcset="img/f-kakao-520.jpg 520w" sizes="140px" loading=lazy decoding="async" alt="Kakaós kürtőskalács közelről"></picture></span></button></li><li class="mi" data-k="kokusz"><button type="button" class="mi__btn" aria-pressed="false"><span class="mi__n">04</span><span class="mi__txt"><b>Kókuszos</b><span>Vastagon kókuszreszelékben, foszlós, puha belsővel.</span></span><span class="mi__thumb"><picture><source type="image/webp" srcset="img/f-kokusz-520.webp 520w" sizes="140px"><img src="img/f-kokusz-520.jpg" srcset="img/f-kokusz-520.jpg 520w" sizes="140px" loading=lazy decoding="async" alt="Kókuszos kürtőskalács a pulton"></picture></span></button></li><li class="mi" data-k="szines"><button type="button" class="mi__btn" aria-pressed="false"><span class="mi__n">05</span><span class="mi__txt"><b>Színes cukros</b><span>Színes cukorgyöngyökkel. Ezt kérik a gyerekek – és a felnőttek is titokban.</span></span><span class="mi__thumb"><picture><source type="image/webp" srcset="img/f-szines-520.webp 520w" sizes="140px"><img src="img/f-szines-520.jpg" srcset="img/f-szines-520.jpg 520w" sizes="140px" loading=lazy decoding="async" alt="Színes cukorgyöngyös kürtőskalács a nyárson"></picture></span></button></li><li class="mi" data-k="dio"><button type="button" class="mi__btn" aria-pressed="false"><span class="mi__n">06</span><span class="mi__txt"><b>Diós</b><span>Darált dióval megszórva, ahogy a régi vásárokban.</span></span><span class="mi__thumb"><picture><source type="image/webp" srcset="img/f-dio-520.webp 520w" sizes="140px"><img src="img/f-dio-520.jpg" srcset="img/f-dio-520.jpg 520w" sizes="140px" loading=lazy decoding="async" alt="Diós kürtőskalács a pulton"></picture></span></button></li></ol>
+    </div>
   </div>
 </section>
 
 <section class="vegan" id="vegan">
   <div class="wrap vegan__in">
-    <figure class="vegan__img" data-rv><picture><source type="image/webp" srcset="img/kretatabla-480.webp 480w, img/kretatabla-800.webp 800w" sizes="(max-width:880px) 100vw, 40vw"><img src="img/kretatabla-800.jpg" srcset="img/kretatabla-480.jpg 480w, img/kretatabla-800.jpg 800w" sizes="(max-width:880px) 100vw, 40vw" width="800" height="1067" loading="lazy" alt="A krétatábla a kínálattal: vaníliás, fahéjas, kakaós, színes cukros – vegán termék"></picture></figure>
-    <div data-rv>
-      <p class="kicker">Vegán kürtős</p>
-      <h2>Tej, tojás és laktóz nélkül – és ugyanolyan finom.</h2>
-      <p class="vegan__p">A tésztánkban nincs se tej, se tojás, se laktóz. Így az is nyugodtan eszik belőle, aki ezekre érzékeny, vagy aki vegán. A különbséget nem fogod érezni, csak azt, hogy elfogyott.</p>
-      <ul class="ticks">
-        <li><svg><use href="#i-check"/></svg>Tejmentes</li><li><svg><use href="#i-check"/></svg>Tojásmentes</li><li><svg><use href="#i-check"/></svg>Laktózmentes</li>
-      </ul>
+    <div class="vegan__photos" data-rv>
+      <figure class="vegan__a"><picture><source type="image/webp" srcset="img/kretatabla-480.webp 480w, img/kretatabla-800.webp 800w" sizes="(max-width:880px) 60vw, 340px"><img src="img/kretatabla-800.jpg" srcset="img/kretatabla-480.jpg 480w, img/kretatabla-800.jpg 800w" sizes="(max-width:880px) 60vw, 340px" loading=lazy decoding="async" alt="A krétatábla: Vaníliás, Fahéjas, Kakaós, Színes cukros – Vegán termék, tej-, tojás- és laktózmentes"></picture></figure>
+      <figure class="vegan__b"><picture><source type="image/webp" srcset="img/duo-600.webp 600w" sizes="(max-width:880px) 46vw, 260px"><img src="img/duo-600.jpg" srcset="img/duo-600.jpg 600w" sizes="(max-width:880px) 46vw, 260px" loading=lazy decoding="async" alt="Vaníliás és kakaós kürtőskalács egymás mellett"></picture></figure>
+    </div>
+    <div class="vegan__txt" data-rv>
+      <p class="kicker kicker--light">Vegán tészta</p>
+      <h2>Nincs benne tej, tojás, se laktóz. A különbséget nem érzed.</h2>
+      <p>Így az is nyugodtan kér, aki érzékeny ezekre, aki vegán, vagy akinek a gyereke allergiás a tejre. Egy lagzin vagy falunapon ez nagy könnyebbség: nem kell külön kérdezgetni, mindenki ehet belőle.</p>
+      <ul class="ticks"><li><svg><use href="#i-check"/></svg>Tejmentes</li><li><svg><use href="#i-check"/></svg>Tojásmentes</li><li><svg><use href="#i-check"/></svg>Laktózmentes</li></ul>
     </div>
   </div>
 </section>
 
-<section class="sec" id="rendezveny">
-  <div class="wrap ev">
-    <div class="ev__txt" data-rv>
-      <p class="kicker">Rendezvényre</p>
-      <h2>Vigyük ki a kürtőst a rendezvényedre!</h2>
-      <p>Lagzi, eljegyzés, falunap, céges családi nap, szülinap vagy iskolai buli: beállunk a büfékocsival, és helyben sütjük a kürtőst, amíg tart a mulatság. A vendégek nézhetik, ahogy sül – ez mindig nagy sikert arat.</p>
-      <ul class="ev__list">
-        <li><b>Helyben, frissen sütjük</b><span>Nem előre gyártott, hanem ott tekerjük és sütjük, a vendégek szeme előtt.</span></li>
-        <li><b>Kávé, tea, hideg ital is van</b><span>A kocsiról nem csak kürtőst, hanem italt is kérhetnek a vendégek.</span></li>
-        <li><b>Egy telefon, és megbeszéljük</b><span>Helyszín, vendégszám, időtartam – pár perc alatt kiderül, mit tudunk ajánlani.</span></li>
-      </ul>
-      <div class="ev__ctas"><a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Szabad napok megnézése</a><a class="btn btn--line" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>Hívás</a></div>
-    </div>
-    <figure class="ev__img" id="kocsi" data-rv><picture><source type="image/webp" srcset="img/bufekocsi-480.webp 480w, img/bufekocsi-800.webp 800w, img/bufekocsi-1200.webp 1200w" sizes="(max-width:880px) 100vw, 44vw"><img src="img/bufekocsi-1200.jpg" srcset="img/bufekocsi-480.jpg 480w, img/bufekocsi-800.jpg 800w, img/bufekocsi-1200.jpg 1200w" sizes="(max-width:880px) 100vw, 44vw" width="1200" height="1600" loading="lazy" alt="A fa burkolatú büfékocsi nyitott pulttal, előtte a krétatábla az ízekkel"></picture><figcaption>A büfékocsink – ezzel érkezünk</figcaption></figure>
-  </div>
-</section>
-
-<section class="sec sec--ink" id="foglalas">
+<section class="sec ev" id="rendezveny">
   <div class="wrap">
     <div class="head">
-      <div data-rv><p class="kicker" style="color:#FF7A7E">Időpontkérés</p><h2>Válaszd ki a napot, a többit telefonon megbeszéljük.</h2></div>
-      <p data-rv>Nem kell semmit fizetned vagy aláírnod. Jelöld meg a napot, írd meg, milyen alkalom lesz, és hagyd meg a számod – visszahívunk.</p>
+      <div data-rv><p class="kicker">Rendezvényre</p><h2>Lagzi, falunap, céges nap? Kimegyünk a&nbsp;kocsival.</h2></div>
+      <p data-rv>Beállunk a büfékocsival, és helyben sütjük a kürtőst, amíg tart a mulatság. A vendégek nézhetik, ahogy tekerjük és sül – a kürtőssütés mindig odavonzza a népet.</p>
+    </div>
+    <figure class="ev__photo" data-rv>
+      <picture><source type="image/webp" srcset="img/kocsi-szeles-800.webp 800w, img/kocsi-szeles-1456.webp 1456w" sizes="(max-width:1240px) 100vw, 1200px"><img src="img/kocsi-szeles-1456.jpg" srcset="img/kocsi-szeles-800.jpg 800w, img/kocsi-szeles-1456.jpg 1456w" sizes="(max-width:1240px) 100vw, 1200px" width="1456" height="820" loading=lazy decoding="async" alt="A büfékocsi kitelepülve: nyitott pult, Kürtőskalács, Hideg ital, Kávé, Tea feliratok, előtte a Vigyázat! tábla és kordonszalag"></picture>
+      <figcaption class="ev__note"><b>Erről ismersz meg:</b> piros-fehér „Vigyázat!” tábla, kordonszalag, és a kürtős illata.</figcaption>
+    </figure>
+    <div class="ev__row">
+      <ul class="occ" data-rv aria-label="Alkalmak"><li>Lagzi</li><li>Eljegyzés</li><li>Falunap</li><li>Céges családi nap</li><li>Szülinap</li><li>Ballagás</li><li>Iskolai buli</li><li>Vásár</li></ul>
+      <div class="ev__pts">
+        <div class="pt" data-rv><span class="pt__ic"><svg><use href="#i-flame"/></svg></span><h3>Ott helyben sütjük</h3><p>Nem előre gyártott: a vendégek szeme előtt tekerjük és sütjük, mindig melegen kerül a kézbe.</p></div>
+        <div class="pt" data-rv><span class="pt__ic"><svg><use href="#i-cup"/></svg></span><h3>Ital is van mellé</h3><p>A kocsiról kávét, teát és hideg italt is kérhetnek, nem kell külön pultot szervezni.</p></div>
+        <div class="pt" data-rv><span class="pt__ic"><svg><use href="#i-phone"/></svg></span><h3>Egy hívás, és megbeszéljük</h3><p>Helyszín, vendégszám, mettől meddig – pár perc alatt kiderül, mit tudunk ajánlani.</p></div>
+      </div>
+    </div>
+    <div class="ev__ctas" data-rv><a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Megnézem a szabad napokat</a><a class="btn btn--line" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>Inkább felhívlak</a></div>
+  </div>
+</section>
+
+<section class="sec book-sec" id="foglalas">
+  <div class="wrap">
+    <div class="head">
+      <div data-rv><p class="kicker">Szabad napok</p><h2>Nézd meg, ráérünk-e a te napodon.</h2></div>
+      <p data-rv>Kattints a napra, írd meg pár szóban, milyen alkalom lesz, és hagyd meg a számod. A kérés azonnal megjön a telefonunkra, és visszahívunk. Nem kell fizetni, nem kötelez semmire.</p>
     </div>
     <ol class="steps" data-rv>
-      <li><b>1</b><span><strong>Napot választasz</strong>a naptárban</span></li>
-      <li><b>2</b><span><strong>Mi azonnal szólunk</strong>megkapjuk a kérésed</span></li>
-      <li><b>3</b><span><strong>Visszahívunk</strong>és megbeszéljük</span></li>
-      <li><b>4</b><span><strong>Lefoglaljuk</strong>a nap a tiéd</span></li>
+      <li><b>1</b><span><strong>Napot választasz</strong>itt a naptárban</span></li>
+      <li><b>2</b><span><strong>Azonnal megkapjuk</strong>értesítés a telefonunkra</span></li>
+      <li><b>3</b><span><strong>Visszahívunk</strong>és mindent megbeszélünk</span></li>
+      <li><b>4</b><span><strong>Lefoglaljuk</strong>SMS-ben visszaigazoljuk</span></li>
     </ol>
     <div class="book">
       <div class="cal">
@@ -138,66 +154,63 @@
         <div class="cal__grid" id="calGrid" aria-labelledby="calTitle"></div>
         <div class="cal__legend">
           <span><i></i>Szabad</span>
-          <span><i style="background:var(--pend-soft);border-color:#F2D6A6"></i>Egyeztetés alatt</span>
-          <span><i style="background:repeating-linear-gradient(-45deg,#FBE3E4 0 4px,#fff 4px 8px);border-color:#F2C5C7"></i>Foglalt</span>
-          <span><i style="width:6px;height:6px;border:0;border-radius:50%;background:var(--ink)"></i>Kedd – piacnap</span>
+          <span><i class="lg-pend"></i>Egyeztetés alatt</span>
+          <span><i class="lg-book"></i>Foglalt</span>
+          <span><i class="lg-mkt"></i>Kedd – piacnap</span>
         </div>
       </div>
       <div class="form" id="bookPanel" aria-live="polite"></div>
     </div>
     <div class="ownerbar" data-rv>
-      <p><b>Így kapja meg a kérést a tulajdonos.</b> Küldj egy próbakérést, és nézd meg, hogyan érkezik meg a telefonra, és hogyan lehet egy gombbal elfogadni.</p>
-      <button class="btn btn--white btn--sm" id="openOwner"><svg><use href="#i-phone"/></svg>Tulajdonosi nézet</button>
+      <p><b>Tulajdonosként így kapod meg a kéréseket.</b> Küldj egy próbakérést, és nézd meg, hogyan jelenik meg a telefonon, és hogyan fogadod el egy gombbal.</p>
+      <button class="btn btn--ink btn--sm" id="openOwner"><svg><use href="#i-phone"/></svg>Tulajdonosi nézet</button>
     </div>
   </div>
 </section>
 
-<section class="sec" id="rendelj">
+<section class="sec faq-sec" id="kerdesek">
   <div class="wrap faq">
-    <div data-rv>
-      <p class="kicker">Gyakori kérdések</p>
-      <h2>Amit a legtöbben kérdeznek</h2>
-      <p class="faq__lead">Ha nem találod a választ, hívj nyugodtan, szívesen elmondjuk.</p>
-      <a class="btn btn--red" href="tel:+36703829426" style="margin-top:22px"><svg><use href="#i-phone"/></svg>+36 70 382 9426</a>
+    <div class="faq__side" data-rv>
+      <p class="kicker">Kérdések</p>
+      <h2>Amit a legtöbben megkérdeznek</h2>
+      <p>Ha nem találod a választ, hívj nyugodtan, szívesen elmondjuk.</p>
+      <a class="faq__tel" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>+36 70 382 9426</a>
     </div>
     <div class="faq__list" data-rv>
-      <details open><summary>Hol talállak meg titeket?</summary><p>Keddenként az albertirsai piacon. A heti ajánlatot mindig kiírjuk a Facebook-oldalunkra.</p></details>
-      <details><summary>Mennyibe kerül, ha rendezvényre jöttök?</summary><p>Ez a vendégszámtól, a helyszíntől és attól függ, mennyi ideig maradunk. Egy rövid telefonhívás után pontos árat mondunk.</p></details>
-      <details><summary>Milyen ízek közül lehet választani?</summary><p>Vaníliás, fahéjas, kakaós, kókuszos, színes cukros és diós. Rendezvényre össze is állíthatjuk, melyik legyen.</p></details>
-      <details><summary>Tényleg vegán a tészta?</summary><p>Igen, a tésztánk tej-, tojás- és laktózmentes.</p></details>
-      <details><summary>Mennyivel előbb szóljak?</summary><p>Minél hamarabb, annál biztosabb, hogy szabad a nap – főleg nyáron és a lagziszezonban. A naptárban látod, mely napok foglaltak már.</p></details>
+      <details open><summary>Hol találok meg titeket?</summary><p>Keddenként az albertirsai piacon. Ha valahol máshol is kint vagyunk, azt a Facebook-oldalunkon jelezzük.</p></details>
+      <details><summary>Mennyibe kerül, ha rendezvényre jöttök?</summary><p>Ez a vendégszámtól, a helyszíntől és attól függ, mennyi ideig maradunk. Egy rövid telefon után pontos árat mondunk.</p></details>
+      <details><summary>Milyen ízek közül lehet választani?</summary><p>Vaníliás, fahéjas, kakaós, kókuszos, színes cukros és diós. Rendezvényre megbeszéljük, melyik legyen.</p></details>
+      <details><summary>Tényleg vegán a tészta?</summary><p>Igen: a tésztánk tej-, tojás- és laktózmentes.</p></details>
+      <details><summary>Mennyivel előbb szóljak?</summary><p>Minél hamarabb, annál biztosabb, hogy szabad a nap – főleg nyáron, a lagziszezonban. A naptárban látod, melyik nap foglalt már.</p></details>
     </div>
   </div>
 </section>
 
 <section class="cta" id="kapcsolat">
   <div class="wrap cta__in">
-    <div data-rv>
-      <p class="kicker" style="color:#FFD5D6">Kapcsolat</p>
-      <h2>Hívj, és már sül is a kürtős.</h2>
-      <p>Ha épp sütünk és nem vesszük fel, visszahívunk. Írhatsz Messengeren is.</p>
-    </div>
-    <div class="cta__box" data-rv>
+    <div class="cta__txt" data-rv>
+      <p class="kicker kicker--light">Kapcsolat</p>
+      <h2>Hívj, és már tekerjük is.</h2>
+      <p>Ha épp sütünk és nem vesszük fel, visszahívunk. Messengeren is írhatsz.</p>
       <a class="cta__tel" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>+36 70 382 9426</a>
-      <div class="contact__ctas"><a class="btn btn--white" href="#foglalas"><svg><use href="#i-cal"/></svg>Időpontot kérek</a><a class="btn btn--wline" href="https://m.me/61597710442243" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>Messenger</a></div>
-      <p class="cta__small">Albertirsa · keddenként a piacon · <a href="https://www.facebook.com/profile.php?id=61597710442243" target="_blank" rel="noopener">Facebook</a></p>
+      <div class="contact__ctas"><a class="btn btn--white" href="#foglalas"><svg><use href="#i-cal"/></svg>Szabad napok</a><a class="btn btn--wline" href="https://m.me/61597710442243" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>Messenger</a></div>
     </div>
+    <figure class="cta__sign" data-rv><picture><source type="image/webp" srcset="img/tabla-jel-600.webp 600w" sizes="(max-width:880px) 60vw, 340px"><img src="img/tabla-jel-600.jpg" srcset="img/tabla-jel-600.jpg 600w" sizes="(max-width:880px) 60vw, 340px" loading=lazy decoding="async" alt="A piros-fehér tábla: Vigyázat! Kürtőskalács, nyíllal"></picture><figcaption>Ezt a táblát keresd a piacon</figcaption></figure>
   </div>
 </section>
 </main>
 
-<div class="tape" aria-hidden="true"></div>
 <footer class="ftr">
   <div class="wrap ftr__in">
-    <img src="logo/3-fekvo.svg" alt="Vigyázat Kürtöskalács" class="ftr__logo">
-    <p>Albertirsa · <a href="tel:+36703829426">+36 70 382 9426</a> · <a href="https://www.facebook.com/profile.php?id=61597710442243" target="_blank" rel="noopener">Facebook</a></p>
+    <img src="logo/3-fekvo.svg" alt="Vigyázat Kürtöskalács" class="ftr__logo" width="160" height="40">
+    <p>Albertirsa · keddenként a piacon · <a href="tel:+36703829426">+36 70 382 9426</a> · <a href="https://www.facebook.com/profile.php?id=61597710442243" target="_blank" rel="noopener">Facebook</a></p>
     <p class="ftr__made">Weboldal: <a href="https://daekon.hu" target="_blank" rel="noopener">DAEKON</a></p>
   </div>
 </footer>
 
 <div class="mbar is-hidden" id="mbar">
   <a class="btn btn--white" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>Hívás</a>
-  <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Időpontot kérek</a>
+  <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Szabad napok</a>
 </div>
 
 <div class="ow" id="owner" role="dialog" aria-modal="true" aria-labelledby="owTitle">

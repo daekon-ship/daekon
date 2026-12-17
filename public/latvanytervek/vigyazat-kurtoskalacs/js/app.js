@@ -28,23 +28,48 @@ $('.mnav__x').addEventListener('click', () => setMenu(false));
 $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 const navLinks = $$('.hdr__nav a');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#'+e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-['izek','rendezveny','foglalas','rendelj','kapcsolat'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+['izek','vegan','rendezveny','foglalas','kerdesek'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 /* ---------- motion: hero + reveals ---------- */
 if (canMove) {
-  M.animate($$('[data-hero]'), {opacity:[0,1], y:[16,0]}, {delay:M.stagger(.08, {startDelay:.1}), duration:.7, ease:[.22,1,.36,1]});
-  const ph = $('.hero__photo img');
-  if (ph) { M.animate('.hero__photo', {clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']}, {duration:1, ease:[.7,0,.2,1]}); M.animate(ph, {scale:[1.12,1]}, {duration:1.6, ease:[.22,1,.36,1]}); }
-  M.inView('[data-rv]', e => { const el = e.target || e; M.animate(el, {opacity:[0,1], y:[16,0]}, {duration:.7, ease:[.22,1,.36,1]}); }, {amount:0, margin:'0px 0px -10% 0px'});
+  const ease = [.22,1,.36,1];
+  M.animate($$('[data-hero]'), {opacity:[0,1], y:[18,0]}, {delay:M.stagger(.08, {startDelay:.15}), duration:.75, ease});
+  M.animate('.hero__main', {clipPath:['inset(100% 0 0 0 round 999px 999px 18px 18px)','inset(0% 0 0 0 round 999px 999px 18px 18px)']}, {duration:1.1, ease:[.7,0,.2,1]});
+  M.animate('.hero__main img', {scale:[1.15,1]}, {duration:1.8, ease});
+  M.animate('.hero__side', {opacity:[0,1], y:[40,0]}, {delay:.75, duration:.8, ease});
+  M.animate('.sticker', {opacity:[0,1], scale:[.4,1]}, {delay:1, type:'spring', stiffness:260, damping:14});
+  M.inView('[data-rv]', e => { const el = e.target || e; M.animate(el, {opacity:[0,1], y:[18,0]}, {duration:.75, ease}); }, {amount:0, margin:'0px 0px -10% 0px'});
+  M.inView('.ev__pts', () => { M.animate($$('.pt'), {opacity:[0,1], y:[24,0]}, {delay:M.stagger(.1), duration:.6, ease}); }, {amount:.2});
+  M.inView('.occ', () => { M.animate($$('.occ li'), {opacity:[0,1], scale:[.85,1]}, {delay:M.stagger(.04), duration:.4}); }, {amount:.3});
+  /* lassú parallax a két rendezvény-/vegán fotón (csak transform) */
+  if (M.scroll && innerWidth > 880) {
+    try {
+      M.scroll(M.animate('.hero__side', {y:[0,-60]}, {ease:'linear'}), {target:$('.hero'), offset:['start start','end start']});
+      M.scroll(M.animate('.vegan__b', {y:[60,-40]}, {ease:'linear'}), {target:$('.vegan'), offset:['start end','end start']});
+      M.scroll(M.animate('.ev__photo img', {scale:[1.12,1]}, {ease:'linear'}), {target:$('.ev__photo'), offset:['start end','end end']});
+    } catch(_) {}
+  }
   /* biztonsági háló: ha bármi miatt nem futna le a beúszás, 2,5 mp múlva minden látható */
-  setTimeout(() => $$('[data-rv]').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && +getComputedStyle(el).opacity < .05) { el.style.opacity = 1; el.style.transform = 'none'; } }), 2500);
-  /* parallax on the two big photos (transform only) */
-
-  const lis = $$('.izek__list li');
-  M.inView('.izek__list', () => { M.animate(lis, {opacity:[0,1], x:[-12,0]}, {delay:M.stagger(.07), duration:.45}); }, {amount:.3});
-  /* flow line: steps light up one after another */
-  M.inView('.flowline', () => { M.animate($$('.flowline span'), {opacity:[.25,1]}, {delay:M.stagger(.35), duration:.5}); }, {amount:.6});
+  setTimeout(() => $$('[data-rv],[data-hero],.pt,.occ li').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && +getComputedStyle(el).opacity < .05) { el.style.opacity = 1; el.style.transform = 'none'; } }), 2500);
 }
+
+/* ---------- étlap: íz kiválasztása (hover / kattintás / billentyű) ---------- */
+(function(){
+  const items = $$('.mi'), phs = $$('.stage__ph'), tag = $('#stageTag');
+  if (!items.length) return;
+  const pick = k => {
+    items.forEach((li,i) => { const on = li.dataset.k === k; li.classList.toggle('is-on', on); li.querySelector('.mi__btn').setAttribute('aria-pressed', on); if (on) tag.textContent = `0${i+1} · ${li.querySelector('b').textContent}`; });
+    phs.forEach(p => p.classList.toggle('is-on', p.dataset.k === k));
+    if (canMove) M.animate(tag, {opacity:[0,1], y:[8,0]}, {duration:.35});
+  };
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  items.forEach(li => {
+    const b = li.querySelector('.mi__btn');
+    b.addEventListener('click', () => { pick(li.dataset.k); const sr = $('.stage').getBoundingClientRect(); if (innerWidth <= 880 && (sr.bottom < 120 || sr.top > innerHeight)) $('.stage').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); });
+    if (fine) b.addEventListener('mouseenter', () => pick(li.dataset.k));
+    b.addEventListener('focus', () => pick(li.dataset.k));
+  });
+})();
 
 /* next market day (keddenként) */
 (function(){
