@@ -1,6 +1,7 @@
 /* Osman Kebab – látványterv V1 · DAEKON
- * Bemutató rendelési folyamat: semmit nem küld el, személyes adatot nem kér és nem tárol.
- * A kosár csak a böngésző localStorage-ében él ('osman-kosar-v1'). */
+ * Bemutató rendelési folyamat: semmit nem küld el.
+ * A kosár ('osman-kosar-v1') és – csak a látogató kérésére – a rendelési adatai ('osman-adataim-v1')
+ * a böngésző localStorage-ében, ezen az eszközön élnek; szerverre nem kerülnek. */
 (() => {
   'use strict';
   document.documentElement.classList.add('js');
@@ -99,18 +100,31 @@
       return `<section class="mcat" data-reveal><div class="mcat-side"><div><span class="mcat-n">${num}</span><h3>${esc(c.name)}</h3><p>${sub}</p></div></div><ul class="mrows">${rows}</ul></section>`;
     }).join('');
     listEl.innerHTML = html || `<p class="empty">Nincs találat erre: „${esc(state.q)}”. Próbáld így: tál, feta, baklava.</p>`;
-    reveal(listEl);
+    // újrarajzoláskor nincs görgetéshez kötött beúszás (az láthatatlanul hagyta a szakaszokat) – azonnal látszik, rövid áttűnéssel
+    if (menuReady) $$('.mcat', listEl).forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+  }
+  let menuReady = false;
+  /* Kategóriaváltás után a lista eleje a ragadós kategóriasáv alá kerül (különben a rövidebb lista „elfogy” a látogató alól). */
+  function toListTop() {
+    // a sáv ragadós helye (CSS top + magasság), nem a pillanatnyi – a megrövidült lista alatt a sáv maga is kicsúszhat a képből
+    const want = (parseFloat(getComputedStyle(catsEl).top) || 0) + catsEl.offsetHeight + 4, top = listEl.getBoundingClientRect().top;
+    if (top < want - 1 || top > innerHeight * .6) scrollTo({ top: Math.max(0, scrollY + top - want), behavior: 'instant' });
   }
   catsEl.addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
     state.cat = b.dataset.cat; $$('[data-cat]', catsEl).forEach(x => x.setAttribute('aria-selected', x === b)); renderMenu();
+    if (catsEl.scrollWidth > catsEl.clientWidth) { const l = b.offsetLeft, r = l + b.offsetWidth; if (l < catsEl.scrollLeft + 20 || r > catsEl.scrollLeft + catsEl.clientWidth - 40) catsEl.scrollTo({ left: Math.max(0, l - (catsEl.clientWidth - b.offsetWidth) / 2), behavior: reduce ? 'auto' : 'smooth' }); }
+    if (!reduce && window.Motion) Motion.animate(listEl, { opacity: [.35, 1] }, { duration: .18 });
+    if (e.isTrusted) toListTop();
   });
   $$('[data-meat]').forEach(b => b.addEventListener('click', () => {
     state.meat = b.dataset.meat; $$('[data-meat]').forEach(x => x.setAttribute('aria-checked', x === b)); renderMenu();
   }));
   let st; $('[data-search]').addEventListener('input', e => { clearTimeout(st); st = setTimeout(() => { state.q = e.target.value; renderMenu(); }, 120); });
-  $$('[data-goto-cat]').forEach(a => a.addEventListener('click', () => {
-    const b = $(`[data-cat="${a.dataset.gotoCat}"]`, catsEl); b && b.click();
+  $$('[data-goto-cat]').forEach(a => a.addEventListener('click', e => {
+    const b = $(`[data-cat="${a.dataset.gotoCat}"]`, catsEl); if (!b) return;
+    e.preventDefault(); b.click();
+    document.getElementById('etlap').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }));
   listEl.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openProduct(b.dataset.open, b); });
 
@@ -118,13 +132,15 @@
   let lastFocus = null;
   function openLayer(el) {
     lastFocus = document.activeElement; el.hidden = false; document.body.style.overflow = 'hidden';
+    const tt = $('.toast'); if (tt && !tt.hidden) { clearTimeout(toastT); tt.hidden = true; }
     const card = el.querySelector('.modal-card,.drawer-card') || el;
+    $$('.modal-card,.dr-body', el).forEach(x => x.scrollTop = 0);
     if (!reduce && window.Motion) {
       Motion.animate(el.querySelector('.modal-bg') || el, { opacity: [0, 1] }, { duration: .25 });
       const isDrawer = el.classList.contains('drawer'), mobile = innerWidth <= 760;
       Motion.animate(card, isDrawer ? { transform: ['translateX(40px)', 'translateX(0px)'], opacity: [0, 1] } : { transform: [mobile ? 'translateY(40px) scale(1)' : 'translateY(16px) scale(.98)', 'translateY(0px) scale(1)'], opacity: [0, 1] }, { duration: .35, easing: [.2, .7, .2, 1] });
     }
-    setTimeout(() => (el.querySelector('[autofocus]') || card).focus(), 30);
+    setTimeout(() => (el.querySelector('[autofocus]') || card).focus({ preventScroll: true }), 30);
   }
   function closeLayer(el) {
     if (!el || el.hidden) return;
@@ -258,6 +274,67 @@
   const gsm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u00a0\u202f]/g, ' ').replace(/[–—]/g, '-').replace(/×/g, 'x').replace(/[^\x20-\x7e\n]/g, '');
   const canSms = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   const digits = t => t.replace(/\D/g, '').length;
+
+  /* ---------- Adataim: megjegyzett rendelési adatok (csak kérésre, csak ezen az eszközön) ---------- */
+  const PKEY = 'osman-adataim-v1';
+  const str = v => typeof v === 'string' ? v.slice(0, 160) : '';
+  let me = null;
+  try { const p = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (p && typeof p === 'object') me = p; } catch (_) { me = null; }
+  const meWrite = () => { try { me ? localStorage.setItem(PKEY, JSON.stringify(me)) : localStorage.removeItem(PKEY); } catch (_) { } $$('[data-me-dot]').forEach(d => d.hidden = !me); };
+  if (me) { cust = { name: str(me.name), phone: str(me.phone), address: str(me.address), note: str(me.note) }; if (me.mode === 'hazhoz' || me.mode === 'atvetel') mode = me.mode; }
+  let remember = !!me, editing = false;
+  const phoneOk = p => /^[+0-9 ()\/-]+$/.test(p.trim()) && digits(p) >= 9 && digits(p) <= 15;
+  const custOk = () => !!(cust.name.trim() && phoneOk(cust.phone) && (mode !== 'hazhoz' || cust.address.trim()));
+  const rememberCust = () => {
+    if (remember) me = { ...(me || {}), name: cust.name.trim(), phone: cust.phone.trim(), address: cust.address.trim(), note: cust.note.trim(), mode };
+    else me = null;
+    meWrite();
+  };
+  const lastLines = () => (me && Array.isArray(me.last) ? me.last : []).filter(l => l && M.items.some(i => i.id === l.id))
+    .map(l => ({ id: l.id, meat: typeof l.meat === 'string' ? l.meat : null, double: !!l.double, qty: Math.max(1, Math.min(20, +l.qty || 1)), note: str(l.note) }))
+    .filter(l => unitPrice(l) != null);
+  const rememberOrder = () => { if (!me) return; me.last = cart.map(l => ({ id: l.id, meat: l.meat, double: !!l.double, qty: l.qty, note: l.note || '' })); meWrite(); };
+  const lineText = l => { const it = M.items.find(i => i.id === l.id); return `${l.qty}× ${fullName(it)}${it.prices && l.meat ? ' (' + optName('meat', l.meat) + (l.double ? ', dupla hús' : '') + ')' : ''}`; };
+  const meLayer = $('#me'), meCard = $('.co', meLayer);
+  function openMe() {
+    const v = me ? { name: str(me.name), phone: str(me.phone), address: str(me.address), note: str(me.note) } : { ...cust };
+    const last = lastLines();
+    meCard.innerHTML = `<div class="co-h"><h2 id="me-title">Adataim</h2><button class="x" type="button" data-close aria-label="Bezárás"></button></div>
+      <div class="co-b">
+        <p class="co-info">${me ? 'Ezekkel töltjük ki a rendelésedet, nem kell újra beírnod.' : 'Add meg egyszer, és rendeléskor nem kell újra beírnod.'} Az adataid csak ezen az eszközön, a böngésződben maradnak meg – nincs regisztráció, nincs jelszó.</p>
+        <form class="co-form" data-me-form novalidate>
+          <label>Név<input name="name" autocomplete="name" required value="${esc(v.name)}"></label>
+          <label>Telefonszám<input name="phone" type="tel" autocomplete="tel" required value="${esc(v.phone)}" placeholder="+36 30 123 4567"></label>
+          <label>Szállítási cím (házhozszállításhoz)<input name="address" autocomplete="street-address" value="${esc(v.address)}" placeholder="Pécel, utca, házszám"></label>
+          <label>Megjegyzés a futárnak<input name="note" value="${esc(v.note)}" placeholder="pl. kapucsengő, emelet"></label>
+        </form>
+        <div class="co-acts">${me ? '<button class="btn btn-line" type="button" data-me-del>Mentett adataim törlése</button>' : '<span></span>'}<button class="btn btn-gold" type="button" data-me-save>Mentés</button></div>
+        ${last.length ? `<div class="me-sec"><h3>Legutóbbi rendelésem</h3><ul class="me-last">${last.map(l => `<li>${esc(lineText(l))}${l.note ? `<br><small>${esc(l.note)}</small>` : ''}</li>`).join('')}</ul>
+          <button class="btn btn-gold" type="button" data-me-again>Ugyanezt kérem</button></div>` : ''}
+        <p class="co-info" style="margin:22px 0 0">Közös használatú gépen ne mentsd az adataidat. <a href="adatkezeles.html">Adatkezelés</a></p>
+      </div>`;
+    if (meLayer.hidden) openLayer(meLayer); else meCard.focus();
+  }
+  meLayer.addEventListener('click', e => {
+    if (e.target.closest('[data-me-save]')) {
+      const f = $('[data-me-form]', meLayer), g = n => f.elements[n].value.trim().slice(0, 160);
+      const v = { name: g('name'), phone: g('phone'), address: g('address'), note: g('note') };
+      if (!v.name || !phoneOk(v.phone)) { toast('Add meg a neved és a telefonszámod (pl. +36 30 123 4567).'); return; }
+      me = { ...(me || {}), ...v, mode: me?.mode || (v.address ? 'hazhoz' : 'atvetel') };
+      cust = { ...v }; mode = me.mode; remember = true; editing = false; meWrite();
+      closeLayer(meLayer); toast('Adataid mentve ezen az eszközön');
+    }
+    if (e.target.closest('[data-me-del]')) {
+      me = null; remember = false; cust = { name: '', phone: '', address: '', note: '' }; meWrite();
+      closeLayer(meLayer); toast('A mentett adataidat töröltük erről az eszközről');
+    }
+    if (e.target.closest('[data-me-again]')) {
+      const ls = lastLines(); ls.forEach(l => addToCart(l));
+      closeLayer(meLayer); openCart(); toast('A legutóbbi rendelésed a kosárban');
+    }
+  });
+  $$('[data-open-me]').forEach(b => b.addEventListener('click', openMe));
+  meWrite();
   function orderText() {
     const { sub } = totals(), fee = mode === 'hazhoz' ? M.deliveryFee : 0;
     const lines = cart.map(l => { const it = M.items.find(i => i.id === l.id), u = unitPrice(l); return `${l.qty}x ${fullName(it)}${l.meat && it.prices ? ' (' + optName('meat', l.meat) + (l.double ? ', dupla hús' : '') + ')' : ''}${l.note ? ' – ' + l.note : ''}${u != null ? ' – ' + ft(u * l.qty) : ''}`; });
@@ -273,12 +350,13 @@
         <label><input type="radio" name="mode" value="atvetel" ${mode === 'atvetel' ? 'checked' : ''}><span><b>Személyes átvétel</b><small>2119 Pécel, Rákos utca 1.</small></span></label>
         <label><input type="radio" name="mode" value="hazhoz" ${mode === 'hazhoz' ? 'checked' : ''}><span><b>Házhozszállítás</b><small>Pécel egész területén · ${ft(M.deliveryFee)}</small></span></label>
       </div>
-      <div class="co-form">
+      ${me && !editing && custOk() ? `<div class="co-me"><div><small>Mentett adataid</small><b>${esc(cust.name)}</b><span>${esc(cust.phone)}${mode === 'hazhoz' ? ' · ' + esc(cust.address) : ''}${cust.note ? ' · ' + esc(cust.note) : ''}</span></div><button class="btn btn-line" type="button" data-co-edit>Módosítás</button></div>` : `<div class="co-form">
         <label>Név<input name="name" autocomplete="name" required value="${esc(cust.name)}"></label>
         <label>Telefonszám<input name="phone" type="tel" autocomplete="tel" required value="${esc(cust.phone)}"></label>
         <label class="co-addr" ${mode === 'hazhoz' ? '' : 'hidden'}>Szállítási cím<input name="address" autocomplete="street-address" value="${esc(cust.address)}"></label>
         <label>Megjegyzés<input name="note" value="${esc(cust.note)}" placeholder="pl. kapucsengő, emelet"></label>
-      </div>
+        <label class="co-rem"><input type="checkbox" name="remember" ${remember ? 'checked' : ''}><span>Adataim megjegyzése ezen az eszközön – legközelebb nem kell újra beírni</span></label>
+      </div>`}
       <div class="co-acts"><button class="btn btn-line" type="button" data-co-back>Vissza a kosárhoz</button><button class="btn btn-gold" type="button" data-co-next="2">Összesítés</button></div>`;
     if (step === 2) b = `<h3>Rendelés-összesítés</h3>
       <ul class="co-list">${cart.map(l => { const it = M.items.find(i => i.id === l.id), u = unitPrice(l); return `<li><span>${l.qty}× ${esc(fullName(it))}<small>${esc(lineDetails(l).join(' · '))}</small></span><b>${u == null ? '' : ft(u * l.qty)}</b></li>`; }).join('')}</ul>
@@ -300,19 +378,26 @@
       : `<div class="demo-box" role="alert"><b>Ez egy bemutató rendelés.</b>Az éles oldalon a rendelés innen az üzlet rendeléskezelő felületére érkezik. Most semmi nem kerül továbbításra.</div>
       <div class="co-acts"><button class="btn btn-line" type="button" data-co-clear>Kosár ürítése</button><a class="btn btn-gold" href="tel:+36300953880">Hívás: +36 30 095 3880</a></div>`;
     coCard.innerHTML = `<div class="co-h"><h2 id="co-title">Rendelés</h2><button class="x" type="button" data-close aria-label="Bezárás"></button></div>${steps}<div class="co-b">${b}</div>`;
-    if (co.hidden) openLayer(co); else coCard.focus();
+    if (co.hidden) openLayer(co); else { co.querySelector('.modal-card').scrollTop = 0; coCard.focus({ preventScroll: true }); }
   }
   co.addEventListener('input', e => { if (e.target.name in cust) cust[e.target.name] = e.target.value.slice(0, 160); });
   co.addEventListener('click', e => {
     const n = e.target.closest('[data-co-next]');
     if (n && +n.dataset.coNext === 2) {
-      const miss = !cust.name.trim() || !/^[+0-9 ()\/-]+$/.test(cust.phone.trim()) || digits(cust.phone) < 9 || digits(cust.phone) > 15 || (mode === 'hazhoz' && !cust.address.trim());
-      if (miss) { e.stopImmediatePropagation(); toast(mode === 'hazhoz' ? 'Add meg a neved, a telefonszámod (pl. +36 30 123 4567) és a címet.' : 'Add meg a neved és a telefonszámod (pl. +36 30 123 4567).'); return; }
+      if (!custOk()) { e.stopImmediatePropagation(); editing = true; toast(mode === 'hazhoz' ? 'Add meg a neved, a telefonszámod (pl. +36 30 123 4567) és a címet.' : 'Add meg a neved és a telefonszámod (pl. +36 30 123 4567).'); if (!$('.co-form', co)) openCheckout(1); return; }
+      if ($('.co-form', co) || me) { rememberCust(); editing = false; }
     }
-    if (e.target.closest('[data-sms]')) setTimeout(() => openCheckout(3), 400);
+    if (e.target.closest('[data-sms]')) { rememberOrder(); setTimeout(() => openCheckout(3), 400); }
+    if (n && +n.dataset.coNext === 3) rememberOrder();
+    if (e.target.closest('[data-co-edit]')) { editing = true; openCheckout(1); }
   }, true);
-  co.addEventListener('change', e => { if (e.target.name === 'mode') { const a = $('.co-addr', co); if (a) a.hidden = e.target.value !== 'hazhoz'; } });
-  co.addEventListener('change', e => { if (e.target.name === 'mode') mode = e.target.value; });
+  co.addEventListener('change', e => {
+    if (e.target.name === 'remember') remember = e.target.checked;
+    if (e.target.name !== 'mode') return;
+    mode = e.target.value;
+    if ($('.co-me', co) || !$('.co-form', co)) { openCheckout(1); $(`input[name="mode"][value="${mode}"]`, co)?.focus(); return; }
+    const a = $('.co-addr', co); if (a) a.hidden = mode !== 'hazhoz';
+  });
   co.addEventListener('click', e => {
     const n = e.target.closest('[data-co-next]');
     if (n) openCheckout(+n.dataset.coNext);
@@ -328,7 +413,7 @@
   function reveal(root = document) {
     const els = $$('[data-reveal]', root);
     if (reduce || !window.Motion) { els.forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }
-    els.forEach(el => Motion.inView(el, () => { Motion.animate(el, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0px)'] }, { duration: .7, easing: [.2, .7, .2, 1] }); }, { margin: '0px 0px -8% 0px' }));
+    els.forEach(el => Motion.inView(el, () => { Motion.animate(el, { opacity: [0, 1], transform: ['translateY(12px)', 'translateY(0px)'] }, { duration: .5, easing: [.2, .7, .2, 1] }); }, { margin: '0px 0px -8% 0px' }));
   }
   function intro() {
     const hero = $$('[data-hero]'), pictureEl = $('[data-hero-img] picture') || document.createElement('i');
@@ -353,7 +438,7 @@
     const r = B.hours.weekly[wd] || [];
     todayEl.textContent = r.length ? `Ma: ${r.map(x => x.join(' – ')).join(', ')}` : 'Ma zárva';
   }
-  renderMenu(); renderCart();
+  renderMenu(); menuReady = true; renderCart();
   const start = () => intro();
   if (window.Motion) start(); else addEventListener('load', start);
 })();
