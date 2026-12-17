@@ -238,6 +238,7 @@
     const { sub, pending, count } = totals();
     $$('[data-cart-count]').forEach(c => { c.hidden = !count; c.textContent = count; if (bump && !reduce) { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); } });
     $$('.cart-btn').forEach(b => b.setAttribute('aria-label', `Kosár, ${count} tétel`));
+    const bbl = $('[data-bb-cart]'); if (bbl) { const bb = bbl.closest('button'); bbl.textContent = count && sub ? ft(sub) : 'Kosár'; bb.classList.toggle('is-full', !!count); bb.closest('.bbar').classList.toggle('has-cart', !!count); bb.setAttribute('aria-label', count ? `Kosár, ${count} tétel${sub ? ', ' + ft(sub) : ''}` : 'Kosár'); }
     const body = $('[data-cart-body]'), foot = $('[data-cart-foot]');
     if (!cart.length) {
       body.innerHTML = `<div class="cart-empty"><svg class="illu" viewBox="0 0 24 24"><path d="M5 7h14l-1.3 11.1a2 2 0 0 1-2 1.9H8.3a2 2 0 0 1-2-1.9L5 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><p>A kosár még üres.</p><a class="btn btn-line" href="#etlap" data-close>Irány az étlap</a></div>`;
