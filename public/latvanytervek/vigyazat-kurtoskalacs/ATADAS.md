@@ -185,3 +185,16 @@ Visszajelzés: „nagyon gyenge, a képek elhelyezése szar, 100-szor jobbat”.
 - Motion: hero boltív-feltárás, matrica rugós beugrás, parallax (hero kis fotó, vegán fotó, kocsi fotó), kártyák lépcsőzetes beúszása; reduced-motion esetén minden statikus.
 - QA: 1440/1024/768/390/360 – 0 hiba, 0 kilógás, 0 rejtett elem, 0 törött kép; foglalási folyamat asztali és mobil nézetben OK.
 - Nyitott: logó-betű kiválasztása (logo/betuk/ 01–12), a pesztós kürtős szerepel-e a kínálatban.
+
+## V8.0 – „Tiszta pult” (2026-12-17)
+Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég élesek, a Vigyázat-tábla nem kell, jobban vágd körbe”.
+- Minden ferde, elforgatott, egymásra csúszó elem kikerült (matrica, ferde szalag, billentett fotók, tábla-fotó). Egyenes rács, azonos alapvonalak.
+- Termékfotók: 5 kürtős a saját fotóikból kivágva (háttér eltávolítva: kézi körvonal + GrabCut finomítás, _forras-ban: /home/claude/scripts/cutout.py, export_k.py), színkorrekció + élesítés, 1400 px magas WebP/PNG (img/k-*-1400/700). Egységes krém „pulton” állnak, lágy árnyékkal.
+  Megjegyzés: a vaníliás és a színes cukros forrása a Facebook-fotó (alacsonyabb felbontás); éles 4K-s termékfotókhoz új fotózás kell.
+- Hero: 3 kivágott kürtős a pulton; alatta 3 tényes infósáv (következő piacnap, vegán tészta, kitelepülés).
+- Ízek: 6 egyforma kártya (fahéjas: „fotó hamarosan” – nincs saját fotó).
+- Vegán: fotó nélküli, tipografikus blokk (Tej / Tojás / Laktóz nélkül).
+- Rendezvény: a büfékocsi saját, éles (1932×2576) fotója 4:5 keretben + 3 érv.
+- Kapcsolat: tábla-fotó helyett telefon + gombok doboza.
+- QA: 1440/1024/768/390/360 – 0 hiba/kilógás/rejtett elem/törött kép; foglalás OK.
+

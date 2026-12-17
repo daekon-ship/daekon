@@ -33,43 +33,14 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 /* ---------- motion: hero + reveals ---------- */
 if (canMove) {
   const ease = [.22,1,.36,1];
-  M.animate($$('[data-hero]'), {opacity:[0,1], y:[18,0]}, {delay:M.stagger(.08, {startDelay:.15}), duration:.75, ease});
-  M.animate('.hero__main', {clipPath:['inset(100% 0 0 0 round 999px 999px 18px 18px)','inset(0% 0 0 0 round 999px 999px 18px 18px)']}, {duration:1.1, ease:[.7,0,.2,1]});
-  M.animate('.hero__main img', {scale:[1.15,1]}, {duration:1.8, ease});
-  M.animate('.hero__side', {opacity:[0,1], y:[40,0]}, {delay:.75, duration:.8, ease});
-  M.animate('.sticker', {opacity:[0,1], scale:[.4,1]}, {delay:1, type:'spring', stiffness:260, damping:14});
+  M.animate($$('[data-hero]'), {opacity:[0,1], y:[18,0]}, {delay:M.stagger(.08, {startDelay:.1}), duration:.75, ease});
+  M.animate($$('.hk'), {opacity:[0,1], y:[60,0]}, {delay:M.stagger(.12, {startDelay:.35}), duration:.9, ease});
   M.inView('[data-rv]', e => { const el = e.target || e; M.animate(el, {opacity:[0,1], y:[18,0]}, {duration:.75, ease}); }, {amount:0, margin:'0px 0px -10% 0px'});
-  M.inView('.ev__pts', () => { M.animate($$('.pt'), {opacity:[0,1], y:[24,0]}, {delay:M.stagger(.1), duration:.6, ease}); }, {amount:.2});
-  M.inView('.occ', () => { M.animate($$('.occ li'), {opacity:[0,1], scale:[.85,1]}, {delay:M.stagger(.04), duration:.4}); }, {amount:.3});
-  /* lassú parallax a két rendezvény-/vegán fotón (csak transform) */
-  if (M.scroll && innerWidth > 880) {
-    try {
-      M.scroll(M.animate('.hero__side', {y:[0,-60]}, {ease:'linear'}), {target:$('.hero'), offset:['start start','end start']});
-      M.scroll(M.animate('.vegan__b', {y:[60,-40]}, {ease:'linear'}), {target:$('.vegan'), offset:['start end','end start']});
-      M.scroll(M.animate('.ev__photo img', {scale:[1.12,1]}, {ease:'linear'}), {target:$('.ev__photo'), offset:['start end','end end']});
-    } catch(_) {}
-  }
+  M.inView('.fgrid', () => { M.animate($$('.fc__media .k'), {y:[40,0], opacity:[0,1]}, {delay:M.stagger(.08), duration:.8, ease}); }, {amount:.15});
+  M.inView('.vfree', () => { M.animate($$('.vfree li'), {opacity:[0,1], scale:[.9,1]}, {delay:M.stagger(.1), duration:.5, ease}); }, {amount:.3});
   /* biztonsági háló: ha bármi miatt nem futna le a beúszás, 2,5 mp múlva minden látható */
-  setTimeout(() => $$('[data-rv],[data-hero],.pt,.occ li').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && +getComputedStyle(el).opacity < .05) { el.style.opacity = 1; el.style.transform = 'none'; } }), 2500);
+  setTimeout(() => $$('[data-rv],[data-hero],.hk,.fc__media .k,.vfree li').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && +getComputedStyle(el).opacity < .05) { el.style.opacity = 1; el.style.transform = 'none'; } }), 2500);
 }
-
-/* ---------- étlap: íz kiválasztása (hover / kattintás / billentyű) ---------- */
-(function(){
-  const items = $$('.mi'), phs = $$('.stage__ph'), tag = $('#stageTag');
-  if (!items.length) return;
-  const pick = k => {
-    items.forEach((li,i) => { const on = li.dataset.k === k; li.classList.toggle('is-on', on); li.querySelector('.mi__btn').setAttribute('aria-pressed', on); if (on) tag.textContent = `0${i+1} · ${li.querySelector('b').textContent}`; });
-    phs.forEach(p => p.classList.toggle('is-on', p.dataset.k === k));
-    if (canMove) M.animate(tag, {opacity:[0,1], y:[8,0]}, {duration:.35});
-  };
-  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  items.forEach(li => {
-    const b = li.querySelector('.mi__btn');
-    b.addEventListener('click', () => { pick(li.dataset.k); const sr = $('.stage').getBoundingClientRect(); if (innerWidth <= 880 && (sr.bottom < 120 || sr.top > innerHeight)) $('.stage').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); });
-    if (fine) b.addEventListener('mouseenter', () => pick(li.dataset.k));
-    b.addEventListener('focus', () => pick(li.dataset.k));
-  });
-})();
 
 /* next market day (keddenként) */
 (function(){
@@ -77,8 +48,8 @@ if (canMove) {
   const d = new Date(t); const add = (2 - d.getDay() + 7) % 7; d.setDate(d.getDate() + add);
   $('#nextDay').textContent = d.getDate();
   $('#nextMon').textContent = MON_S[d.getMonth()];
-  $('#nextTitle').textContent = add === 0 ? 'Ma piacnap van' : (add === 1 ? 'Holnap piacnap' : 'Legközelebb a piacon');
-  $('#nextText').textContent = `${DAYS[d.getDay()]}, az albertirsai piacon.`;
+  $('#nextTitle').textContent = add === 0 ? 'Ma piacnap van!' : (add === 1 ? 'Holnap piacnap' : 'Keddenként a piacon');
+  $('#nextText').textContent = add === 0 ? 'Albertirsa, a piacon' : `Legközelebb: ${MONTHS[d.getMonth()]} ${d.getDate()}., Albertirsa`;
 })();
 
 /* ---------- mobile sticky bar: hide over booking form, contact & when typing ---------- */
