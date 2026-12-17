@@ -11,7 +11,7 @@
 <meta property="og:type" content="restaurant">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:title" content="Osman Kebab Pécel – Török gyökerek. Igazi ízek.">
-<meta property="og:description" content="Gyros, kebab, dürüm és baklava Pécel szívében, a Rákos utca 1. alatt. Rendelés telefonon: +36 30 095 3880.">
+<meta property="og:description" content="Gyros, kebab, dürüm és baklava Pécelen, a Rákos utca 1. alatt. Rendelés telefonon: +36 30 095 3880.">
 <meta property="og:image" content="https://daekon-ship.github.io/daekon/latvanytervek/osman-kebab/img/og-osman-kebab.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
@@ -20,8 +20,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-200_800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/osman.css?v=12">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Osman Kebab","telephone":"+36300953880","servesCuisine":["Török","Kebab","Gyros"],"priceRange":"$$","foundingDate":"2020","address":{"@type":"PostalAddress","streetAddress":"Rákos utca 1.","postalCode":"2119","addressLocality":"Pécel","addressCountry":"HU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"11:00","closes":"17:00"}],"sameAs":["https://www.facebook.com/profile.php?id=100063631058041","https://www.instagram.com/osmankebabpecel/"],"hasMenu":"#etlap","acceptsReservations":false}</script>
+<link rel="stylesheet" href="css/osman.css?v=13">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Osman Kebab","telephone":"+36300953880","servesCuisine":["Török","Kebab","Gyros"],"priceRange":"$$","foundingDate":"2020","address":{"@type":"PostalAddress","streetAddress":"Rákos utca 1.","postalCode":"2119","addressLocality":"Pécel","addressCountry":"HU"},"sameAs":["https://www.facebook.com/profile.php?id=100063631058041","https://www.instagram.com/osmankebabpecel/"],"hasMenu":"#etlap","acceptsReservations":false}</script>
 </head>
 <body>
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
@@ -30,7 +30,7 @@
   <div class="hd-in">
     <a class="brand" href="#fooldal" aria-label="Osman Kebab – főoldal">
       <img src="img/osman-logo-eredeti-96.webp" alt="" width="44" height="44">
-      <span class="brand-t"><b>Osman Kebab</b><small>Pécel · since 2020</small></span>
+      <span class="brand-t"><b>Osman Kebab</b><small>Pécel · 2020 óta</small></span>
     </a>
     <nav class="nav" aria-label="Fő navigáció">
       <a href="#fooldal">Főoldal</a>
@@ -65,9 +65,9 @@
   <div class="pattern" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker" data-hero>PÉCEL <span>•</span> SINCE 2020</p>
+      <p class="kicker" data-hero>PÉCEL <span aria-hidden="true">•</span> RÁKOS UTCA 1.</p>
       <h1 id="hero-h">Török gyökerek.<br><em>Igazi ízek.</em></h1>
-      <p class="lead" data-hero>Friss kebab, szaftos húsok, karakteres fűszerek és a török konyha kedvelt ízei. Ismerd meg az Osman Kebab kínálatát!</p>
+      <p class="lead" data-hero>Gyros tálon, pitában és helyben készült tortillában – csirke, borjú vagy mix hússal. Helyben, elvitelre vagy házhozszállítással Pécelen.</p>
       <div class="hero-cta" data-hero>
         <a class="btn btn-gold" href="#etlap">Étlap megtekintése</a>
         <button class="btn btn-line" type="button" data-start-order>Rendelés indítása</button>
@@ -84,10 +84,10 @@
         <img src="img/osman-logo-eredeti-192.webp" alt="" width="64" height="64">
         <div><b>Osman Kebab</b><span>Rákos utca 1. · Pécel</span></div>
       </div>
-      <p class="hc-today" data-today></p>
+      <p class="hc-today" data-today hidden></p>
       <a class="hc-phone" href="tel:+36300953880"><small>Rendelés és házhozszállítás</small>+36 30 095 3880</a>
       <div class="hc-menu">
-        <span>Tál</span><span>Pita</span><span>Dürüm</span><span>Baklava</span>
+        <a href="#etlap" data-goto-cat="tal">Tál</a><a href="#etlap" data-goto-cat="pita">Pita</a><a href="#etlap" data-goto-cat="tortilla">Tortilla</a><a href="#etlap" data-goto-cat="desszert">Baklava</a>
       </div>
       <p class="hc-note">Kiszállítás Pécelen 300 Ft, vagy ülj le a teraszon.</p>
       <a class="hc-link" href="#" data-maps target="_blank" rel="noopener">Útvonaltervezés</a>
@@ -95,24 +95,6 @@
   </div>
 </section>
 
-<!-- KIEMELT FOGÁSOK -->
-<section class="feat feat-v5" aria-labelledby="feat-h">
-  <div class="wrap">
-    <header class="sec-h sec-h-row">
-      <div>
-        <p class="kicker">A kínálat</p>
-        <h2 id="feat-h">Találd meg a kedvenced!</h2>
-      </div>
-      <p class="menu-note">Pitában, tortillába tekerve vagy tálon – csirke, borjú vagy mix (fele-fele) hússal. Kérheted dupla hússal is.</p>
-    </header>
-    <ol class="fcards">
-      <li data-reveal><a href="#etlap" data-goto-cat="tal"><span class="fc-n">01</span><b>Gyrostál</b><small>Hús, sült krumpli, friss zöldség és kétféle öntet.</small><span class="fc-p">3290 Ft-tól</span></a></li>
-      <li data-reveal><a href="#etlap" data-goto-cat="pita"><span class="fc-n">02</span><b>Gyros pita</b><small>Meleg pita, bőven töltve.</small><span class="fc-p">2490 Ft-tól</span></a></li>
-      <li data-reveal><a href="#etlap" data-goto-cat="tortilla"><span class="fc-n">03</span><b>Dürüm / tortilla</b><small>Helyben készült tortillába tekerve.</small><span class="fc-p">2390 Ft-tól</span></a></li>
-      <li data-reveal><a href="#etlap" data-goto-cat="desszert"><span class="fc-n">04</span><b>Baklava</b><small>Pisztáciás vagy csokis.</small><span class="fc-p">1000 Ft-tól</span></a></li>
-    </ol>
-  </div>
-</section>
 
 
 <!-- ÉTLAP -->
@@ -120,7 +102,7 @@
   <div class="wrap">
     <header class="sec-h sec-h-row">
       <div>
-        <p class="kicker">Rendelj online</p>
+        <p class="kicker">Kínálat és rendelés</p>
         <h2 id="menu-h">Étlap</h2>
       </div>
     </header>
@@ -154,12 +136,10 @@
   <div class="wrap sweet-grid">
     <div class="sweet-copy">
       <p class="kicker">Desszert</p>
-      <h2 id="sweet-h">Egy falatnyi édesség Törökországból.</h2>
-      <p>Vékony tésztarétegek, szirup, pisztácia vagy csoki. Jól esik egy tál után.</p>
-      <p class="small">Gyorsan fogy – ha biztosra mennél, kérdezz rá telefonon.</p>
+      <h2 id="sweet-h">Baklava</h2>
+      <p>Vékony tésztarétegek, szirup, pisztácia vagy csoki.</p>
       <div class="sweet-cta">
         <a class="btn btn-ink" href="#etlap" data-goto-cat="desszert">Desszertek az étlapon</a>
-        <a class="link-arrow ink" href="tel:+36300953880">+36 30 095 3880</a>
       </div>
     </div>
     <ul class="bk-list" aria-label="Baklava-fajták">
@@ -196,16 +176,16 @@
   <div class="wrap rev-grid">
     <header class="rev-head">
       <p class="kicker">Vélemények</p>
-      <h2 id="rev-h">Vendégeink mondták.</h2>
+      <h2 id="rev-h">Értékelések</h2>
       
     </header>
     <div class="rev-scores" data-ratings></div>
     <div class="rev-themes">
-      <h3>Amit a legtöbben kiemelnek</h3>
+      <h3>Gyakori visszajelzések</h3>
       <ul>
         <li><b>Bőséges adagok</b><span>Kiadós tálak és piták.</span></li>
-        <li><b>Finom ételek</b><span>Jó ízek, friss alapanyag.</span></li>
-        <li><b>Gyors kiszolgálás</b><span>Kedves, gyors pult.</span></li>
+        <li><b>Minőség</b><span>Ízes, jó minőségű ételek.</span></li>
+        <li><b>Kiszolgálás</b><span>Udvarias és gyors.</span></li>
       </ul>
     </div>
   </div>
@@ -217,14 +197,14 @@
   <div class="wrap deliv-grid">
     <div>
       <p class="kicker">Házhozszállítás</p>
-      <h2 id="del-h">Az Osman ízei, akár otthon is.</h2>
-      <p>Pécel egész területére visszük. Rendelhetsz itt az oldalon, vagy egyszerűen hívj minket.</p>
+      <h2 id="del-h">Pécelen belül 300 Ft.</h2>
+      <p>Pécel egész területére szállítunk. Rendelhetsz az étlapról vagy telefonon.</p>
       <a class="phone-big" href="tel:+36300953880"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a11 11 0 0 0 7 7L17 13.4l4 1.6-.5 2.4a2 2 0 0 1-2 1.6C10.8 19 5 13.2 5 5.5a2 2 0 0 1 1.6-2Z"/></svg><span><small>Rendelés telefonon</small>+36 30 095 3880</span></a>
     </div>
     <ol class="steps3">
-      <li><span>1</span><div><b>Hívd a számot</b><small>+36 30 095 3880</small></div></li>
-      <li><span>2</span><div><b>Mondd be, mit kérsz</b><small>Tál, pita vagy tortilla – csirke, borjú vagy mix.</small></div></li>
-      <li><span>3</span><div><b>Visszük Pécelen belül</b><small>Pécel egész területén, 300 Ft kiszállítási díjjal.</small></div></li>
+      <li><span>1</span><div><b>Válaszd ki az ételt</b><small>Az étlapon vagy telefonon.</small></div></li>
+      <li><span>2</span><div><b>Add meg a címet</b><small>Név, telefonszám, szállítási cím.</small></div></li>
+      <li><span>3</span><div><b>Kiszállítjuk</b><small>Fizetés átvételkor.</small></div></li>
     </ol>
   </div>
 </section>
@@ -249,6 +229,7 @@
     <div class="hours">
       <h3>Nyitvatartás</h3>
       <table data-hours-table><caption class="sr">Heti nyitvatartás</caption></table>
+      <p class="hours-note" data-hours-note hidden>A Facebook-oldal szerinti nyitvatartás – megerősítésre vár.</p>
     </div>
   </div>
 </section>

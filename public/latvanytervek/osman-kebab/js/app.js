@@ -78,11 +78,14 @@
   const statusChip = () => '';
   const priceOf = (it, meat) => it.prices ? it.prices[meat] : it.price;
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const fullName = it => it.full || it.name;
+  /* minden keresett szó egy szó elejére illeszkedjen (a „tál” ne találja meg a „saláta” szót) */
+  const hit = (text, q) => { const w = norm(text).split(/[^a-z0-9]+/); return q.split(/\s+/).every(t => w.some(x => x.startsWith(t))); };
 
   function renderMenu() {
     const q = norm(state.q.trim());
     const html = M.categories.filter(c => state.cat === 'all' || state.cat === c.id).map(c => {
-      const items = M.items.filter(i => i.cat === c.id && (!q || norm(i.name + ' ' + i.desc + ' ' + c.name).includes(q)));
+      const items = M.items.filter(i => i.cat === c.id && (!q || hit(fullName(i) + ' ' + i.desc + ' ' + c.name, q)));
       if (q && !items.length) return '';
       const num = String(M.categories.indexOf(c) + 1).padStart(2, '0');
       const rows = items.length ? items.map(it => {
@@ -90,7 +93,7 @@
         return `<li class="mrow"><button class="mrow-name" type="button" data-open="${it.id}">${esc(it.name)}</button>
           <span class="mrow-price${p == null ? ' na' : ''}">${p == null ? '' : ft(p)}</span>
           <p class="mrow-desc">${esc(it.desc)}${statusChip(it)}</p>
-          <button class="mrow-add" type="button" data-open="${it.id}" aria-label="${esc(it.name)} – testreszabás és kosárba"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></button></li>`;
+          <button class="mrow-add" type="button" data-open="${it.id}" aria-label="${esc(fullName(it))} – testreszabás és kosárba"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></button></li>`;
       }).join('') : `<li class="empty">${c.id === 'ital' ? '' : 'Nincs találat.'}</li>`;
       const sub = { tal: 'Csirke, borjú vagy mix · dupla hús +1200 Ft', pita: 'Csirke, borjú vagy mix · dupla hús +800 Ft', tortilla: 'Csirke, borjú vagy mix · dupla hús +800 Ft', koret: 'Külön adagban', desszert: 'Pisztáciás · csokis', ital: '+ 50 Ft visszaváltási díj' }[c.id] || '';
       return `<section class="mcat" data-reveal><div class="mcat-side"><div><span class="mcat-n">${num}</span><h3>${esc(c.name)}</h3><p>${sub}</p></div></div><ul class="mrows">${rows}</ul></section>`;
@@ -177,15 +180,19 @@
     form.addEventListener('change', upd);
     form.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; form.qty.value = Math.max(1, Math.min(20, +form.qty.value + +b.dataset.q)); upd(); });
     form.addEventListener('submit', e => e.preventDefault());
-    $('[data-pm-add]', pmCard).addEventListener('click', () => { addToCart(read()); closeLayer(pm); toast(`${it.name} a kosárban`); });
+    $('[data-pm-add]', pmCard).addEventListener('click', () => { addToCart(read()); closeLayer(pm); toast(`${fullName(it)} a kosárban`); });
     upd(); openLayer(pm);
   }
 
   /* ---------- Kosár ---------- */
   const KEY = 'osman-kosar-v1';
   let cart = [];
-  try { cart = JSON.parse(localStorage.getItem(KEY) || '[]').filter(l => M.items.some(i => i.id === l.id)); } catch (_) { cart = []; }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (_) { } };
+  const KEY_T = KEY + '-ido', MAX_AGE = 12 * 3600e3; // 12 óra után a régi kosár nem töltődik vissza
+  try {
+    const t = +localStorage.getItem(KEY_T) || 0;
+    cart = Date.now() - t < MAX_AGE ? JSON.parse(localStorage.getItem(KEY) || '[]').filter(l => M.items.some(i => i.id === l.id)) : [];
+  } catch (_) { cart = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); localStorage.setItem(KEY_T, String(Date.now())); } catch (_) { } };
   function unitPrice(l) {
     const it = M.items.find(i => i.id === l.id); const base = it.prices ? it.prices[l.meat || 'csirke'] : it.price;
     if (base == null) return null;
@@ -222,9 +229,9 @@
     }
     body.innerHTML = cart.map(l => {
       const it = M.items.find(i => i.id === l.id), u = unitPrice(l);
-      return `<article class="ci"><h3>${esc(it.name)}</h3><span class="p${u == null ? ' na' : ''}">${u == null ? '' : ft(u * l.qty)}</span>
+      return `<article class="ci"><h3>${esc(fullName(it))}</h3><span class="p${u == null ? ' na' : ''}">${u == null ? '' : ft(u * l.qty)}</span>
         <ul>${lineDetails(l).map(x => `<li>${esc(x)}</li>`).join('')}${u != null && l.qty > 1 ? `<li>${ft(u)} / db</li>` : ''}</ul>
-        <div class="ci-act"><div class="qty"><button type="button" data-cq="-1" data-k="${l.key}" aria-label="Kevesebb: ${esc(it.name)}">−</button><output>${l.qty}</output><button type="button" data-cq="1" data-k="${l.key}" aria-label="Több: ${esc(it.name)}">+</button></div>
+        <div class="ci-act"><div class="qty"><button type="button" data-cq="-1" data-k="${l.key}" aria-label="Kevesebb: ${esc(fullName(it))}">−</button><output>${l.qty}</output><button type="button" data-cq="1" data-k="${l.key}" aria-label="Több: ${esc(fullName(it))}">+</button></div>
         <button class="ci-del" type="button" data-del="${l.key}">Törlés</button></div></article>`;
     }).join('');
     foot.innerHTML = `<div class="sum"><span>Részösszeg</span><span>${ft(sub)}</span></div>
@@ -248,11 +255,14 @@
   const SITE = window.OSMAN_SITE || { orderMode: 'demo' };
   const live = SITE.orderMode === 'sms';
   let cust = { name: '', phone: '', address: '', note: '' };
+  const gsm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u00a0\u202f]/g, ' ').replace(/[–—]/g, '-').replace(/×/g, 'x').replace(/[^\x20-\x7e\n]/g, '');
+  const canSms = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const digits = t => t.replace(/\D/g, '').length;
   function orderText() {
     const { sub } = totals(), fee = mode === 'hazhoz' ? M.deliveryFee : 0;
-    const lines = cart.map(l => { const it = M.items.find(i => i.id === l.id), u = unitPrice(l); return `${l.qty}x ${it.name}${l.meat && it.prices ? ' (' + optName('meat', l.meat) + (l.double ? ', dupla hús' : '') + ')' : ''}${l.note ? ' – ' + l.note : ''}${u != null ? ' – ' + ft(u * l.qty) : ''}`; });
-    return ['Rendelés – Osman Kebab weboldal', ...lines, ...(fee ? [`Kiszállítás: ${ft(fee)}`] : []), `Összesen: ${ft(sub + fee)}`, `Átvétel: ${mode === 'hazhoz' ? 'házhozszállítás' : 'személyesen'}`,
-      `Név: ${cust.name}`, `Telefon: ${cust.phone}`, ...(mode === 'hazhoz' ? [`Cím: ${cust.address}`] : []), ...(cust.note ? [`Megjegyzés: ${cust.note}`] : [])].join('\n');
+    const lines = cart.map(l => { const it = M.items.find(i => i.id === l.id), u = unitPrice(l); return `${l.qty}x ${fullName(it)}${l.meat && it.prices ? ' (' + optName('meat', l.meat) + (l.double ? ', dupla hús' : '') + ')' : ''}${l.note ? ' – ' + l.note : ''}${u != null ? ' – ' + ft(u * l.qty) : ''}`; });
+    return gsm(['Rendeles (weboldal)', ...lines, ...(fee ? [`Kiszállítás: ${ft(fee)}`] : []), `Összesen: ${ft(sub + fee)}`, `Átvétel: ${mode === 'hazhoz' ? 'házhozszállítás' : 'személyesen'}`,
+      `Név: ${cust.name}`, `Telefon: ${cust.phone}`, ...(mode === 'hazhoz' ? [`Cím: ${cust.address}`] : []), ...(cust.note ? [`Megjegyzés: ${cust.note}`] : [])].join('\n'));
   }
   function openCheckout(step = 1) {
     const { sub } = totals(), fee = mode === 'hazhoz' ? M.deliveryFee : 0;
@@ -263,28 +273,31 @@
         <label><input type="radio" name="mode" value="atvetel" ${mode === 'atvetel' ? 'checked' : ''}><span><b>Személyes átvétel</b><small>2119 Pécel, Rákos utca 1.</small></span></label>
         <label><input type="radio" name="mode" value="hazhoz" ${mode === 'hazhoz' ? 'checked' : ''}><span><b>Házhozszállítás</b><small>Pécel egész területén · ${ft(M.deliveryFee)}</small></span></label>
       </div>
-      ${live ? `<div class="co-form">
+      <div class="co-form">
         <label>Név<input name="name" autocomplete="name" required value="${esc(cust.name)}"></label>
         <label>Telefonszám<input name="phone" type="tel" autocomplete="tel" required value="${esc(cust.phone)}"></label>
         <label class="co-addr" ${mode === 'hazhoz' ? '' : 'hidden'}>Szállítási cím<input name="address" autocomplete="street-address" value="${esc(cust.address)}"></label>
         <label>Megjegyzés<input name="note" value="${esc(cust.note)}" placeholder="pl. kapucsengő, emelet"></label>
-      </div>` : ''}
+      </div>
       <div class="co-acts"><button class="btn btn-line" type="button" data-co-back>Vissza a kosárhoz</button><button class="btn btn-gold" type="button" data-co-next="2">Összesítés</button></div>`;
     if (step === 2) b = `<h3>Rendelés-összesítés</h3>
-      <ul class="co-list">${cart.map(l => { const it = M.items.find(i => i.id === l.id), u = unitPrice(l); return `<li><span>${l.qty}× ${esc(it.name)}<small>${esc(lineDetails(l).join(' · '))}</small></span><b>${u == null ? '' : ft(u * l.qty)}</b></li>`; }).join('')}</ul>
+      <ul class="co-list">${cart.map(l => { const it = M.items.find(i => i.id === l.id), u = unitPrice(l); return `<li><span>${l.qty}× ${esc(fullName(it))}<small>${esc(lineDetails(l).join(' · '))}</small></span><b>${u == null ? '' : ft(u * l.qty)}</b></li>`; }).join('')}</ul>
       <div class="sum"><span>Átvétel</span><span>${mode === 'hazhoz' ? 'Házhozszállítás' : 'Személyes átvétel'}</span></div>
-      ${live ? `<div class="sum"><span>Név / telefon</span><span>${esc(cust.name)} · ${esc(cust.phone)}</span></div>${mode === 'hazhoz' ? `<div class="sum"><span>Cím</span><span>${esc(cust.address)}</span></div>` : ''}` : ''}
+      ${`<div class="sum"><span>Név / telefon</span><span>${esc(cust.name)} · ${esc(cust.phone)}</span></div>${mode === 'hazhoz' ? `<div class="sum"><span>Cím</span><span>${esc(cust.address)}</span></div>` : ''}`}
       ${fee ? `<div class="sum"><span>Kiszállítás Pécelen</span><span>${ft(fee)}</span></div>` : ''}
       <div class="sum total"><span>Végösszeg</span><span>${ft(sub + fee)}</span></div>
+      ${openState() === false ? '<p class="co-warn">Most zárva vagyunk – a rendelést nyitás után tudjuk teljesíteni.</p>' : ''}
       <p class="co-info">Fizetés átvételkor.</p>
-      <div class="co-acts"><button class="btn btn-line" type="button" data-co-next="1">Vissza</button>${live
-        ? `<a class="btn btn-gold" data-sms href="sms:${SITE.orderPhone}?&body=${encodeURIComponent(orderText())}">Rendelés elküldése SMS-ben</a>`
-        : `<button class="btn btn-gold" type="button" data-co-next="3">Rendelés leadása</button>`}</div>
-      ${live ? `<p class="co-info">Az SMS a saját telefonodról megy az Osman Kebabnak. Inkább telefonálnál? <a href="tel:${SITE.orderPhone}">Hívj minket.</a></p>` : ''}`;
+      <div class="co-acts"><button class="btn btn-line" type="button" data-co-next="1">Vissza</button>${!live
+        ? `<button class="btn btn-gold" type="button" data-co-next="3">Rendelés leadása</button>`
+        : canSms ? `<a class="btn btn-gold" data-sms href="sms:${SITE.orderPhone}?&body=${encodeURIComponent(orderText())}">Rendelés elküldése SMS-ben</a>`
+        : `<button class="btn btn-gold" type="button" data-co-copy>Rendelés másolása</button>`}</div>
+      ${live ? (canSms ? `<p class="co-info">Az SMS a saját telefonodról megy az Osman Kebabnak. Inkább telefonálnál? <a href="tel:${SITE.orderPhone}">Hívj minket.</a></p>`
+        : `<p class="co-info">Számítógépről nem küldhető SMS. Hívj minket: <a href="tel:${SITE.orderPhone}">+36 30 095 3880</a>, vagy másold ki a rendelést, és küldd el SMS-ben a telefonodról erre a számra.</p>`) : ''}`;
     if (step === 3) b = live
-      ? `<div class="demo-box" role="status"><b>Köszönjük!</b>Ha az SMS elment, hamarosan visszaigazoljuk. Sürgős? Hívj: +36 30 095 3880</div>
+      ? `<div class="demo-box" role="status"><b>Elküldted az SMS-t?</b>Ha az SMS elment, megkaptuk a rendelést. Ha bizonytalan vagy, hívj: +36 30 095 3880</div>
       <div class="co-acts"><button class="btn btn-line" type="button" data-co-clear>Kosár ürítése</button><a class="btn btn-gold" href="tel:${SITE.orderPhone}">Hívás</a></div>`
-      : `<div class="demo-box" role="alert"><b>Ez egy bemutató rendelés.</b>Valódi rendelés nem kerül továbbításra.</div>
+      : `<div class="demo-box" role="alert"><b>Ez egy bemutató rendelés.</b>Az éles oldalon a rendelés innen az üzlet rendeléskezelő felületére érkezik. Most semmi nem kerül továbbításra.</div>
       <div class="co-acts"><button class="btn btn-line" type="button" data-co-clear>Kosár ürítése</button><a class="btn btn-gold" href="tel:+36300953880">Hívás: +36 30 095 3880</a></div>`;
     coCard.innerHTML = `<div class="co-h"><h2 id="co-title">Rendelés</h2><button class="x" type="button" data-close aria-label="Bezárás"></button></div>${steps}<div class="co-b">${b}</div>`;
     if (co.hidden) openLayer(co); else coCard.focus();
@@ -292,9 +305,9 @@
   co.addEventListener('input', e => { if (e.target.name in cust) cust[e.target.name] = e.target.value.slice(0, 160); });
   co.addEventListener('click', e => {
     const n = e.target.closest('[data-co-next]');
-    if (n && live && +n.dataset.coNext === 2) {
-      const miss = !cust.name.trim() || !/^[+0-9 ()-]{7,}$/.test(cust.phone.trim()) || (mode === 'hazhoz' && !cust.address.trim());
-      if (miss) { e.stopImmediatePropagation(); toast(mode === 'hazhoz' ? 'Add meg a neved, telefonszámod és a címet.' : 'Add meg a neved és a telefonszámod.'); return; }
+    if (n && +n.dataset.coNext === 2) {
+      const miss = !cust.name.trim() || !/^[+0-9 ()\/-]+$/.test(cust.phone.trim()) || digits(cust.phone) < 9 || digits(cust.phone) > 15 || (mode === 'hazhoz' && !cust.address.trim());
+      if (miss) { e.stopImmediatePropagation(); toast(mode === 'hazhoz' ? 'Add meg a neved, a telefonszámod (pl. +36 30 123 4567) és a címet.' : 'Add meg a neved és a telefonszámod (pl. +36 30 123 4567).'); return; }
     }
     if (e.target.closest('[data-sms]')) setTimeout(() => openCheckout(3), 400);
   }, true);
@@ -304,6 +317,10 @@
     const n = e.target.closest('[data-co-next]');
     if (n) openCheckout(+n.dataset.coNext);
     if (e.target.closest('[data-co-back]')) { closeLayer(co); openCart(); }
+    if (e.target.closest('[data-co-copy]')) {
+      const t = orderText(), ok = () => toast('A rendelés a vágólapon');
+      navigator.clipboard?.writeText(t).then(ok, () => prompt('Másold ki a rendelést:', t)) ?? prompt('Másold ki a rendelést:', t);
+    }
     if (e.target.closest('[data-co-clear]')) { cart = []; save(); renderCart(); closeLayer(co); toast('A kosár kiürítve'); }
   });
 
@@ -329,7 +346,9 @@
   if (SITE.live) { const d = $('.ft-demo'); if (d) d.remove(); }
   /* Mai nyitvatartás a rendelési kártyán (Europe/Budapest) */
   const todayEl = $('[data-today]');
-  if (todayEl) {
+  if (!B.hours.confirmed && !SITE.live) { const hn = $('[data-hours-note]'); if (hn) hn.hidden = false; }
+  if (todayEl && B.hours.confirmed) {
+    todayEl.hidden = false;
     const wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[new Intl.DateTimeFormat('en-GB', { timeZone: B.hours.timezone, weekday: 'short' }).format(new Date())];
     const r = B.hours.weekly[wd] || [];
     todayEl.textContent = r.length ? `Ma: ${r.map(x => x.join(' – ')).join(', ')}` : 'Ma zárva';

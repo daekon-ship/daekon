@@ -1,4 +1,24 @@
-# Osman Kebab – V6.1 · élesítésre előkészítve
+# Osman Kebab – V6.3 · ügyfél-előnézet (javított)
+
+## V6.3 (2026-12-17) – teljes átnézés utáni javítások
+- Szöveg: „since 2020” → „2020 óta”; konkrét nyitószöveg; a kínálat-kártyák (az étlapot ismételték) törölve, helyettük a hero-kártya
+  Tál/Pita/Tortilla/Baklava gombjai az étlap kategóriájára ugranak; baklava-blokk rövidítve („Jól esik”, „Gyorsan fogy” ki);
+  „Vendégeink mondták.” → „Értékelések”, a kiemelt témák a forrás (Gasztronómia Túrul) szerint; kiszállítási blokk egyszerűsítve,
+  a telefonszám-ismétlés csökkentve; OG-leírásból „Pécel szívében” ki.
+- Nyitvatartás: `hours.confirmed:false` mellett nincs „Ma:” sor, a heti tábla alatt „megerősítésre vár” jelzés (élesben nem látszik);
+  a JSON-LD-ből a nem megerősített nyitvatartás kivéve. `confirmed:true` esetén zárva tartáskor az összesítő figyelmeztet.
+- **Irány (tulajdonosi döntés, 12-17): webes rendelés saját rendeléskezelő adminnal** (rendelés beérkezik, elfogadás/elutasítás,
+  státusz). Az SMS-mód csak régi (V6.0) átmeneti tartalék, nem a cél. A bemutató már a webes menetet mutatja: név, telefon, cím
+  (házhoznál), összesítés, leadás → „az éles oldalon a rendelés a rendeléskezelő felületre érkezik”.
+- SMS-tartalék (ha mégis kellene): az SMS-szöveg ékezet és különleges jel nélküli (GSM-7, egy SMS-be több fér); számítógépen nincs SMS-gomb,
+  helyette „Rendelés másolása” + hívás; a záró üzenet nem állítja, hogy a rendelés megérkezett; telefonszám legalább 9 számjegy;
+  a kosár 12 óra után kiürül.
+- Impresszum: Üzemeltető / Tárhelyszolgáltató szakasz (adatok élesítés előtt az ügyféltől); adatkezelés az impresszumra hivatkozik.
+- Facebook-ellenőrzés (12-17, belépés nélkül): cím, telefon, 94% / 54 vélemény, 1,6 E követő, oldal létrehozva 2020-10-04 – egyezik.
+  A napi nyitvatartás belépés nélkül nem látszik; 12-15-i bejegyzés: technikai ok miatti zárás után újranyitás 12:00-tól.
+- QA: funkcionális próba 42/42 (mobil + asztal, bemutató + szimulált SMS-mód; `experiments/osman-qa/proba63.py`),
+  vqa 1440/768/390/360/320: HIBA 0, túlcsordulás 0, konzolhiba 0.
+
 
 ## V6.1 (2026-12-16) – hivatalos termék- és árlista beépítve
 Forrás: az üzlet „Termék-és-árlista.xlsx” (`_forras/termek-es-arlista.xlsx`).

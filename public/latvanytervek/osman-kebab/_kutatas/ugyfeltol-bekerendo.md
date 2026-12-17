@@ -15,3 +15,5 @@
 13. **Vélemények** – idézhetünk-e konkrét Facebook/Google-véleményeket (a szerző engedélyével, névvel vagy név nélkül)?
 14. **Közösségi oldalak** – a Facebook-oldal végleges URL-je (név szerinti cím?), Instagram aktív-e.
 15. **Online rendelés** – kell-e éles online rendelés, ki fogadja (telefon/tablet), fizetés online vagy átvételkor.
+16. **Impresszum (kötelező)** – üzemeltető hivatalos neve (cég / egyéni vállalkozó), székhely, adószám, cégjegyzék- vagy nyilvántartási szám, e-mail-cím.
+17. **Rendeléskezelés (webes rendelés + admin)** – ki fogadja a rendeléseket nyitvatartásban (pult / konyha), milyen eszközön (tablet, telefon, laptop), kell-e hangjelzés; elfogadás után visszaigazolás a vevőnek; fizetési módok (készpénz, kártya átvételkor, SZÉP-kártya?); legkisebb rendelési érték, kiszállítási idő.

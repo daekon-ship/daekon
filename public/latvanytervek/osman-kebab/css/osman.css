@@ -812,7 +812,7 @@ address a{font-size:17px}
 .hc-hours div{display:flex;justify-content:space-between;padding:5px 0;font-size:13.5px}
 .hc-hours dt{color:var(--muted)}.hc-hours dd{margin:0;font-variant-numeric:tabular-nums}
 .hc-menu{display:flex;flex-wrap:wrap;gap:6px;padding:16px 0}
-.hc-menu span{font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border:1px solid var(--line);color:var(--cream)}
+.hc-menu a{text-decoration:none;display:inline-flex;align-items:center;min-height:36px;font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border:1px solid var(--line);color:var(--cream)}
 .hc-link{display:inline-flex;align-items:center;gap:10px;font:700 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none;padding:6px 0}
 .hc-link::after{content:"";width:24px;height:1px;background:currentColor;transition:width .3s}
 .hc-link:hover::after{width:40px}
@@ -902,3 +902,8 @@ address a{font-size:17px}
   .meat-toggle button{padding:0 6px;gap:6px}
   .cats{grid-template-columns:repeat(4,1fr)}
 }
+/* V6.3 */
+.hc-menu a:hover,.hc-menu a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.hours-note{font-size:13px;color:var(--muted);margin-top:12px}
+.co-warn{font-size:14px;color:#7a2e12;background:#f6e3d6;padding:10px 12px;margin:12px 0 0}
+.hc-today[hidden],.hours-note[hidden]{display:none}

@@ -19,28 +19,28 @@ window.OSMAN_MENU = {
   },
   items: [
     /* TAL */
-    { id: 'tal-sima', cat: 'tal', name: 'Tál – Sima', prices: { csirke: 3290, borju: 3690, mix: 3590 }, opts: ['meat', 'double'], double: 1200,
+    { id: 'tal-sima', cat: 'tal', name: 'Sima', full: 'Sima tál', prices: { csirke: 3290, borju: 3690, mix: 3590 }, opts: ['meat', 'double'], double: 1200,
       desc: 'Hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma.' },
-    { id: 'tal-feta', cat: 'tal', name: 'Tál – Feta', prices: { csirke: 3490, borju: 3890, mix: 3790 }, opts: ['meat', 'double'], double: 1200,
+    { id: 'tal-feta', cat: 'tal', name: 'Feta', full: 'Feta tál', prices: { csirke: 3490, borju: 3890, mix: 3790 }, opts: ['meat', 'double'], double: 1200,
       desc: 'Hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta.' },
-    { id: 'tal-istanbul', cat: 'tal', name: 'Tál – Istanbul', prices: { csirke: 3590, borju: 3990, mix: 3890 }, opts: ['meat', 'double'], double: 1200,
+    { id: 'tal-istanbul', cat: 'tal', name: 'Istanbul', full: 'Istanbul tál', prices: { csirke: 3590, borju: 3990, mix: 3890 }, opts: ['meat', 'double'], double: 1200,
       desc: 'Hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta, paprika, kukorica.' },
 
     /* PITA */
-    { id: 'pita-sima', cat: 'pita', name: 'Pita – Sima', prices: { csirke: 2490, borju: 2690, mix: 2590 }, opts: ['meat', 'double'], double: 800,
-      desc: 'Pitában: hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma.' },
-    { id: 'pita-feta', cat: 'pita', name: 'Pita – Feta', prices: { csirke: 2590, borju: 2790, mix: 2690 }, opts: ['meat', 'double'], double: 800,
-      desc: 'Pitában: hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta.' },
-    { id: 'pita-istanbul', cat: 'pita', name: 'Pita – Istanbul', prices: { csirke: 2790, borju: 2990, mix: 2890 }, opts: ['meat', 'double'], double: 800,
-      desc: 'Pitában: hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta, paprika, kukorica.' },
+    { id: 'pita-sima', cat: 'pita', name: 'Sima', full: 'Sima pita', prices: { csirke: 2490, borju: 2690, mix: 2590 }, opts: ['meat', 'double'], double: 800,
+      desc: 'Hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma.' },
+    { id: 'pita-feta', cat: 'pita', name: 'Feta', full: 'Feta pita', prices: { csirke: 2590, borju: 2790, mix: 2690 }, opts: ['meat', 'double'], double: 800,
+      desc: 'Hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta.' },
+    { id: 'pita-istanbul', cat: 'pita', name: 'Istanbul', full: 'Istanbul pita', prices: { csirke: 2790, borju: 2990, mix: 2890 }, opts: ['meat', 'double'], double: 800,
+      desc: 'Hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta, paprika, kukorica.' },
 
     /* TORTILLA */
-    { id: 'tortilla-sima', cat: 'tortilla', name: 'Tortilla – Sima', prices: { csirke: 2390, borju: 2590, mix: 2490 }, opts: ['meat', 'double'], double: 800,
-      desc: 'Tortillában: hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma.' },
-    { id: 'tortilla-feta', cat: 'tortilla', name: 'Tortilla – Feta', prices: { csirke: 2490, borju: 2690, mix: 2590 }, opts: ['meat', 'double'], double: 800,
-      desc: 'Tortillában: hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta.' },
-    { id: 'tortilla-istanbul', cat: 'tortilla', name: 'Tortilla – Istanbul', prices: { csirke: 2690, borju: 2890, mix: 2790 }, opts: ['meat', 'double'], double: 800,
-      desc: 'Tortillában: hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta, paprika, kukorica.' },
+    { id: 'tortilla-sima', cat: 'tortilla', name: 'Sima', full: 'Sima tortilla', prices: { csirke: 2390, borju: 2590, mix: 2490 }, opts: ['meat', 'double'], double: 800,
+      desc: 'Hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma.' },
+    { id: 'tortilla-feta', cat: 'tortilla', name: 'Feta', full: 'Feta tortilla', prices: { csirke: 2490, borju: 2690, mix: 2590 }, opts: ['meat', 'double'], double: 800,
+      desc: 'Hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta.' },
+    { id: 'tortilla-istanbul', cat: 'tortilla', name: 'Istanbul', full: 'Istanbul tortilla', prices: { csirke: 2690, borju: 2890, mix: 2790 }, opts: ['meat', 'double'], double: 800,
+      desc: 'Hús, sült krumpli, csípős és majonézes öntet, répa, káposzta, saláta, hagyma, feta, paprika, kukorica.' },
 
     /* KÖRETEK */
     { id: 'koret-krumpli', cat: 'koret', name: 'Sült krumpli', price: 950, opts: [], desc: 'Ropogós hasábburgonya.' },
