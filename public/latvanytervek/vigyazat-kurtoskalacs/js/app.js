@@ -28,7 +28,7 @@ $('.mnav__x').addEventListener('click', () => setMenu(false));
 $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 const navLinks = $$('.hdr__nav a');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#'+e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-['kocsi','izek','foglalas','kapcsolat'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+['izek','rendezveny','foglalas','rendelj','kapcsolat'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 /* ---------- motion: hero + reveals ---------- */
 if (canMove) {
@@ -53,7 +53,7 @@ if (canMove) {
   $('#nextDay').textContent = d.getDate();
   $('#nextMon').textContent = MON_S[d.getMonth()];
   $('#nextTitle').textContent = add === 0 ? 'Ma piacnap van' : (add === 1 ? 'Holnap piacnap' : 'Legközelebb a piacon');
-  $('#nextText').textContent = `${DAYS[d.getDay()]}, Albertirsa. A heti ajánlatot a Facebookon írjuk ki.`;
+  $('#nextText').textContent = `${DAYS[d.getDay()]}, az albertirsai piacon.`;
 })();
 
 /* ---------- mobile sticky bar: hide over booking form, contact & when typing ---------- */
@@ -129,7 +129,13 @@ function emptyPanel(){
   panel.innerHTML = `<div class="form__empty">
     <p class="kicker">1. lépés</p>
     <h3>Válassz egy napot a naptárban</h3>
-    <p>A sárga napokon már folyik egyeztetés – ilyenkor is kérhetsz, de lehet, hogy mást ajánlunk. A pöttyös keddeken napközben a piacon vagyunk.</p>
+    <p>Utána pár mezőben leírod, milyen alkalom lesz. Amit a visszahíváskor megbeszélünk:</p>
+    <ul>
+      <li><svg><use href="#i-check"/></svg><span>hol lesz a rendezvény, és be tud-e állni a kocsi</span></li>
+      <li><svg><use href="#i-check"/></svg><span>nagyjából hány vendég jön</span></li>
+      <li><svg><use href="#i-check"/></svg><span>mikortól meddig süssünk</span></li>
+      <li><svg><use href="#i-check"/></svg><span>melyik ízek legyenek</span></li>
+    </ul>
     <p class="note"><svg><use href="#i-phone"/></svg><span>Sürgős? Hívj: <a href="tel:+36703829426">+36 70 382 9426</a></span></p></div>`;
 }
 function renderForm(){

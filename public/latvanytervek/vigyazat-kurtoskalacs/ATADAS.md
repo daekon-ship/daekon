@@ -1,4 +1,11 @@
-# Vigyázat Kürtöskalács – látványterv V5.2 · átadás
+# Vigyázat Kürtöskalács – látványterv V6.0 · átadás
+
+## V6.0 (2026-12-17) – az oldal teljes átdolgozása
+Visszajelzés: gagyi szövegek, túl sok üresség; legyen sokkal vevőhívogatóbb és profibb.
+- Új szerkezet: Hero (fotó + „Frissen a nyársról” matrica, erősebb cím és szöveg, 3 előny, következő piacnap) → futó ízszalag → Ízek (6 kártya: 5 saját fotó + fahéjas színes kártya) → Vegán kürtős (sötét sáv, krétatábla-fotó) → Rendezvényre (3 érv, büfékocsi-fotó, 2 CTA) → Időpontkérés (4 lépés + naptár + kitöltött jobb panel + tulajdonosi nézet) → Gyakori kérdések (5) → piros kapcsolat-sáv → lábléc.
+- Szövegek újraírva, természetes hangon; tények csak a FB-oldalból, a krétatábláról és a kocsi feliratairól (kedd piac, 6 íz, vegán, kávé/tea/hideg ital). Árat, nyitvatartást, véleményt nem írtunk.
+- Belső/meta szövegek levéve (Logótervek link, „bemutató” lábléc). A logó a fejlécben ideiglenes (3-fekvo), a választás után cserélendő.
+- QA: 360/390/768/1024/1440 px, mozgással görgetve: 0 hiba, 0 túlcsordulás, 0 rejtett szöveg, 0 törött kép; foglalási folyamat asztalon és mobilon OK.
 
 ## V5.4 (2026-12-17) – „VIGYÁZAT!” végig nagybetűvel (kérés), 3 px betűköz, a cap-magasság max. 50 px, hogy az Á ékezete beférjen a szalagba.
 
