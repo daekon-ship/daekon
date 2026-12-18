@@ -57,7 +57,7 @@ const mbar = $('#mbar'), heroCtas = $('.hero__ctas');
 const hideZones = new Set();
 const updBar = () => { const pastHero = heroCtas.getBoundingClientRect().bottom < 0; mbar.classList.toggle('is-hidden', !pastHero || hideZones.size > 0); };
 const mio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? hideZones.add(e.target) : hideZones.delete(e.target)); updBar(); }, {threshold:0});
-[$('#bookPanel'), $('.contact__ctas'), $('.ftr')].forEach(el => el && mio.observe(el));
+[$('#bookPanel'), $('.contact__ctas'), $('.ftr'), $('.ev__ctas'), $('.ownerbar')].forEach(el => el && mio.observe(el));
 addEventListener('scroll', updBar, {passive:true}); updBar();
 
 /* ---------- data (demo, localStorage) ---------- */

@@ -198,3 +198,11 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Kapcsolat: tábla-fotó helyett telefon + gombok doboza.
 - QA: 1440/1024/768/390/360 – 0 hiba/kilógás/rejtett elem/törött kép; foglalás OK.
 
+## V9.0 – kompaktabb, új betű, látványosabb képek (2026-12-18)
+- Betű: Schibsted Grotesk (OFL, fonts/schibsted-var.woff) címekre és szövegre is; Archivo és Bricolage kikerült.
+- Kisebb méretek: h1 max 46 px, h2 max 32 px; mobilon 15 px alap, 29/23 px címek, 60 px szakasztávolság.
+- Képminőség: zajszűrés, CLAHE helyi kontraszt, részletkiemelés, élesítés, színkorrekció (/home/claude/scripts/export_k2.py); diós kivágás javítva.
+- Hero: mélypiros reflektoros háttér, sötét fa pult, „Frissen a nyársról” címke.
+- Íz-kártyák: ízenként saját színű háttér (vanília, kakaó, kókusz, színes, dió); mobilon 2 oszlop.
+- Javítva: a rendezvény-ikonok nem a kör közepén voltak (CSS span-ütközés); a mobil alsó sáv eltakarta a gombokat (most elrejtődik a gombok fölött).
+
