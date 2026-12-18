@@ -125,14 +125,14 @@ function emptyPanel(){
   panel.innerHTML = `<div class="form__empty">
     <p class="kicker">1. lépés</p>
     <h3>Válassz egy napot a naptárban</h3>
-    <p>Utána pár mezőben leírod, milyen alkalom lesz. Amit a visszahíváskor megbeszélünk:</p>
+    <p>Utána pár sorban leírod, milyen rendezvény lesz. Telefonon ezeket beszéljük meg:</p>
     <ul>
       <li><svg><use href="#i-check"/></svg><span>hol lesz a rendezvény, és be tud-e állni a kocsi</span></li>
       <li><svg><use href="#i-check"/></svg><span>nagyjából hány vendég jön</span></li>
       <li><svg><use href="#i-check"/></svg><span>mikortól meddig süssünk</span></li>
       <li><svg><use href="#i-check"/></svg><span>melyik ízek legyenek</span></li>
     </ul>
-    <p class="note"><svg><use href="#i-phone"/></svg><span>Sürgős? Hívj: <a href="tel:+36703829426">+36 70 382 9426</a></span></p></div>`;
+    <p class="note"><svg><use href="#i-phone"/></svg><span>Sürgős? <a href="tel:+36703829426">Hívj minket</a></span></p></div>`;
 }
 function renderForm(){
   const d = new Date(selected+'T12:00'); const b = statusFor(selected);

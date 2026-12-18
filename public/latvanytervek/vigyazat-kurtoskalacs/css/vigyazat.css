@@ -420,3 +420,6 @@ p{margin:0}
   .faq__list details p{padding-right:0}
   .vfree li{aspect-ratio:auto;padding:22px 8px}
 }
+
+.cta__more{display:inline-block;margin-top:18px;color:#FFE3E4;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.cta__more:hover{color:#fff}

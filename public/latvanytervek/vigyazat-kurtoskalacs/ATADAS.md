@@ -206,3 +206,8 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Íz-kártyák: ízenként saját színű háttér (vanília, kakaó, kókusz, színes, dió); mobilon 2 oszlop.
 - Javítva: a rendezvény-ikonok nem a kör közepén voltak (CSS span-ütközés); a mobil alsó sáv eltakarta a gombokat (most elrejtődik a gombok fölött).
 
+
+## V9.1 – kevesebb telefonszám, emberibb szöveg, színezett képek (2026-12-18)
+- A telefonszám már csak a láblécben szerepel; mindenhol máshol „Hívás” gomb (fejléc, hero, menü, kapcsolat, mobil sáv). A GYIK melletti szám és a nagy szám a kapcsolatnál kikerült.
+- Szövegek egyszerűsítve, rövid, hétköznapi mondatok; kitalált / reklámízű fordulatok törölve.
+- Kürtős-fotók ízenként színkorrigálva (meleg, aranyos tónus, vibrance, csúcsfény): export_k2.py grade().
