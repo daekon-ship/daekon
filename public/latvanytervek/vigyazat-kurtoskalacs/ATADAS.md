@@ -211,3 +211,9 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - A telefonszám már csak a láblécben szerepel; mindenhol máshol „Hívás” gomb (fejléc, hero, menü, kapcsolat, mobil sáv). A GYIK melletti szám és a nagy szám a kapcsolatnál kikerült.
 - Szövegek egyszerűsítve, rövid, hétköznapi mondatok; kitalált / reklámízű fordulatok törölve.
 - Kürtős-fotók ízenként színkorrigálva (meleg, aranyos tónus, vibrance, csúcsfény): export_k2.py grade().
+
+## V10.0 – sötét prémium nyitókép, gőz, fahéj-rajz (2026-12-18)
+- Sötét, meleg nyitókép (és sötét fejléc); a kürtősök fölött finom, animált gőz (reduced-motion esetén nincs).
+- Fahéjas kártya: rajzolt fahéjrudak „fotó hamarosan” jelöléssel (nem hamis fotó).
+- Vegán rész tömör, egysoros sávvá alakítva.
+- Alkalmak címkékként; mobilon a lépések és az üres foglalási panel elrejtve (rövidebb oldal).
