@@ -497,3 +497,30 @@ p{margin:0}
   .vegan__in{align-items:start}
   .vegan__ic{margin-top:2px}
 }
+
+/* ===== V11 – egységes stúdió, kevesebb sablonelem ===== */
+.kicker::before{display:none}
+.kicker{letter-spacing:.14em;font-size:12px}
+.fc__n{display:none}
+.fc__t{display:block}
+/* íz-kártyák: sötét, meleg stúdióháttér mindegyiknek */
+.fc{background:#fff;box-shadow:0 1px 2px rgba(60,35,20,.06),0 18px 40px -26px rgba(60,35,20,.45)}
+.fc .fc__media,.fc--kakao .fc__media,.fc--kokusz .fc__media,.fc--szines .fc__media,.fc--dio .fc__media{background:radial-gradient(55% 60% at 50% 42%,#6A4429 0%,#3A2416 55%,#1E130C 100%)}
+.fc__media::before{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.35));z-index:0}
+.fc__media::after{background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,0));width:52%;height:8%;bottom:6.5%}
+.fc__media .k img{filter:drop-shadow(0 0 22px rgba(255,190,110,.18)) drop-shadow(0 14px 12px rgba(0,0,0,.45))}
+.fc__media--ill{background:radial-gradient(55% 60% at 50% 42%,#6A4429 0%,#3A2416 55%,#1E130C 100%)!important}
+.fc__soon{color:rgba(255,230,200,.55)}
+.fc__t{padding:18px 20px 20px}
+.fc__t h3{font-size:19px}
+.fc__t p{margin-top:4px}
+/* tényes sáv: ikonkörök helyett finom vonalikon */
+.facts__ic{background:none;width:auto;height:auto;color:var(--red)}
+.facts__ic svg{width:22px;height:22px}
+/* rendezvény lista ikonok: kör nélkül */
+.ev__ic{background:none;box-shadow:none;width:auto;height:auto;padding-top:2px}
+/* hero pult: fa erezet + vignetta */
+.hero__counter{background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 23px),linear-gradient(180deg,#8E5F37 0%,#5E3A1F 100%)}
+.hero__stage{background:radial-gradient(55% 50% at 50% 40%,#D9362D 0%,#A8121A 48%,#5A080C 100%)}
+.hero__stage::after{background:rgba(255,255,255,.95);font-size:11px}
+@media (max-width:560px){.fc__t{padding:12px 12px 14px}.fc__t h3{font-size:16px}.fc__t p{font-size:13px}}

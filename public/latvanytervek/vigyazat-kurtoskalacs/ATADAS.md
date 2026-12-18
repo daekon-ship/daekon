@@ -223,3 +223,8 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Íz-kártyák: a vízszintes „pult-csík” helyett lágy talpárnyék, így nem vág át a kürtősön.
 - Foglalási panel: az üres hely helyett alul „Sürgős? Hívj minket” kártya.
 - Kapcsolat doboz: egyenletes belső tér; mobilon a vegán ikon a címhez igazítva.
+
+## V11.0 – egységes stúdió (2026-12-18)
+- Íz-kártyák: cukorka-színek (rózsaszín, kék stb.) helyett egységes sötét, meleg stúdióháttér, meleg peremfény és talpárnyék; fehér szövegrész.
+- Sablonelemek kivéve: szaggatott vonal a feliratok előtt, sorszámok, ikonok rózsaszín körökben.
+- Hero pult fa erezettel, mélyebb piros vignetta.
