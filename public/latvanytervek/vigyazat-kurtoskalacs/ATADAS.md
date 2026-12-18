@@ -217,3 +217,9 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Fahéjas kártya: rajzolt fahéjrudak „fotó hamarosan” jelöléssel (nem hamis fotó).
 - Vegán rész tömör, egysoros sávvá alakítva.
 - Alkalmak címkékként; mobilon a lépések és az üres foglalási panel elrejtve (rövidebb oldal).
+
+## V10.1 – teljes átnézés, finomítások (2026-12-18)
+- Kivágások széle simítva (kontúrsimítás + erősebb szélszűkítés): nincs csipkés szél és világos glória.
+- Íz-kártyák: a vízszintes „pult-csík” helyett lágy talpárnyék, így nem vág át a kürtősön.
+- Foglalási panel: az üres hely helyett alul „Sürgős? Hívj minket” kártya.
+- Kapcsolat doboz: egyenletes belső tér; mobilon a vegán ikon a címhez igazítva.

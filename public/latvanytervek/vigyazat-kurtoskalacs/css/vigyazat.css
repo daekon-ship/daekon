@@ -478,3 +478,22 @@ p{margin:0}
   .form:has(.form__empty){display:none}
   .vfree li{padding:9px 12px;font-size:12.5px}
 }
+
+/* ===== V10.1 finomítások ===== */
+/* íz-kártyák: csík helyett lágy talpárnyék */
+.fc__media::after{left:50%;right:auto;bottom:7%;width:46%;height:7%;transform:translateX(-50%);border:0;border-radius:50%;background:radial-gradient(closest-side,rgba(40,15,0,.38),rgba(40,15,0,0));filter:blur(2px)}
+.fc__media .k{z-index:1}
+.fc__media .k img{filter:drop-shadow(0 10px 10px rgba(50,20,0,.25))}
+.fc__t h3{letter-spacing:-.02em}
+/* foglalási panel: alul hívás-kártya, nem marad üres hely */
+.form__empty{display:flex;flex-direction:column;height:100%}
+.form__empty .note{margin-top:auto;padding:16px 18px;border-radius:14px;background:var(--cream);font-size:14.5px;display:flex;align-items:center;gap:10px}
+.form__empty .note a{color:var(--red);font-weight:700}
+/* kapcsolat doboz: egyenletes belső tér */
+.cta__box .contact__ctas{margin-top:0}
+.cta__box{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.cta__more{margin-top:0}
+@media (max-width:880px){
+  .vegan__in{align-items:start}
+  .vegan__ic{margin-top:2px}
+}
