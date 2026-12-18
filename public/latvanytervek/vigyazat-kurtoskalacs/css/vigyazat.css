@@ -524,3 +524,43 @@ p{margin:0}
 .hero__stage{background:radial-gradient(55% 50% at 50% 40%,#D9362D 0%,#A8121A 48%,#5A080C 100%)}
 .hero__stage::after{background:rgba(255,255,255,.95);font-size:11px}
 @media (max-width:560px){.fc__t{padding:12px 12px 14px}.fc__t h3{font-size:16px}.fc__t p{font-size:13px}}
+
+/* ===== V12 – két felületszín: sötét (eleje, vége) + egy krém alap ===== */
+body{background:var(--cream)}
+.menu,.ev,.book-sec,.faq-sec{background:transparent}
+.hero::after{background:var(--cream)}
+.sec{padding:84px 0}
+.menu{padding-top:88px}
+/* vegán: fehér kártya a krém alapon, nem sötét sáv */
+.vegan{background:transparent;color:var(--ink);padding:0}
+.vegan__in{background:#fff;border-radius:var(--r);padding:28px 32px;box-shadow:var(--shadow)}
+.vegan__ic{background:#E7F2E3;color:#2F6B3A}
+.vegan__txt p{color:var(--ink-2)}
+.vfree li{background:var(--cream);border-color:var(--line);color:var(--ink)}
+.vfree svg{color:#2F7D3E}
+/* rendezvény: fotó nélkül, szöveg + fehér kártya */
+.ev__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ev__card{background:#fff;border-radius:var(--r);padding:8px 28px;box-shadow:var(--shadow)}
+.ev__card .ev__list{margin:0;border-top:0}
+.ev__card .ev__list li:last-child{border-bottom:0}
+.ev__list li{padding:20px 0}
+.ev__occ{margin-top:24px}
+/* naptár szakasz elválasztása vonallal, nem színnel */
+.book-sec,.faq-sec{border-top:1px solid var(--line)}
+.vegan{padding-bottom:12px}
+/* kapcsolat: sötét, mint a nyitókép; összefolyik a lábléccel */
+.cta{background:var(--ink)}
+.cta__box{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.cta .kicker--light{color:var(--gold)}
+.cta__txt>p{color:#D4C6BA}
+.cta .btn--white{background:var(--red);color:#fff}
+.cta .btn--white:hover{background:var(--red-d)}
+.cta__more{color:#D4C6BA}
+.ftr{border-top:1px solid rgba(255,255,255,.08)}
+@media (max-width:880px){
+  .sec{padding:60px 0}
+  .vegan__in{padding:22px 20px}
+  .ev__in{grid-template-columns:1fr;gap:24px}
+  .ev__card{padding:4px 18px}
+  .ev__list li{padding:14px 0}
+}

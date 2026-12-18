@@ -228,3 +228,9 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Íz-kártyák: cukorka-színek (rózsaszín, kék stb.) helyett egységes sötét, meleg stúdióháttér, meleg peremfény és talpárnyék; fehér szövegrész.
 - Sablonelemek kivéve: szaggatott vonal a feliratok előtt, sorszámok, ikonok rózsaszín körökben.
 - Hero pult fa erezettel, mélyebb piros vignetta.
+
+## V12.0 – kevesebb színváltás, kocsi-fotó nélkül (2026-12-18)
+- Felületszínek: csak sötét (nyitókép, kapcsolat+lábléc) és egy krém alap; a fehér, bézs, piros és sötét szakaszváltások megszűntek, a szakaszokat vékony vonal választja el.
+- Vegán: fehér kártya a krém alapon.
+- Rendezvény: a büfékocsi fotója kikerült (img/kocsi-* törölve); szöveg + alkalmak + fehér kártya a 3 ponttal.
+- Kapcsolat: sötét, a piros „Hívás” gomb a fő gomb.
