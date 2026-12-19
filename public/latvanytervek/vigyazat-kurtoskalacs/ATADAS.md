@@ -252,3 +252,8 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - SMS-küldő kivéve. Új folyamat: a vásárló csak a szabad napokat választhatja; rövid űrlap (alkalom, település, vendégszám, név, telefon, megjegyzés) → „Félretettük neked a napot” + nagy „Felhívom most” (tel:) gomb; ha nem hív, a tulaj e-mailben kapja a kérést és visszahív.
 - Tulajdonosi nézet (éles oldalon jelszavas): bal oldalt naptár, egy koppintás = szabad ↔ foglalt (a vásárlók ezt látják); jobb oldalt beérkezett kérések „Visszahívom”, „Lefoglalom” (a napot foglaltra állítja), „Nem vállalom” gombbal, és az e-mail előnézete.
 - Éles működéshez: szerveroldali tárolás + e-mail küldés (pl. egyszerű PHP/serverless + SMTP), jelszavas admin. SMS nem kell.
+
+## V14.1 – átnézés (2026-12-19)
+- Vásárlói naptár egyszerűbb: csak Szabad / Foglalt (+ kedd: piacnap, csak este); az „egyeztetés alatt” állapot csak a tulajnál látszik. Minta foglalt napok már az aktuális hónapban is.
+- Rendezvény: a gomb a szöveg alá került, mobilon a kártya után.
+- Lábléc mobilon tagolt sorokban; tulajdonosi gomb naptár ikonnal.

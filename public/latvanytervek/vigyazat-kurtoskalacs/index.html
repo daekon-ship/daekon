@@ -10,7 +10,7 @@
 
 <link rel="preload" href="fonts/schibsted-var.woff" as="font" type="font/woff" crossorigin>
 
-<link rel="stylesheet" href="css/vigyazat.css?v=14.0">
+<link rel="stylesheet" href="css/vigyazat.css?v=14.1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -109,13 +109,13 @@
         <h2>Hívj ki minket a&nbsp;büfékocsival</h2>
         <p class="ev__lead">Lagzira, falunapra, céges napra, szülinapra. Odaállunk a kocsival, és amíg tart a buli, folyamatosan sütjük a kürtőst.</p>
       </div>
-      <div class="ev__ctas" data-rv><a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Megnézem a szabad napokat</a></div>
     </div>
     <div class="ev__card" data-rv><ul class="ev__list">
         <li><span class="ev__ic"><svg><use href="#i-flame"/></svg></span><div><b>Mindig frissen</b><span>Előre semmit nem sütünk meg, mindenki melegen kapja.</span></div></li>
         <li><span class="ev__ic"><svg><use href="#i-cup"/></svg></span><div><b>Ital is lesz</b><span>Kávét, teát és hideg italt is adunk a kocsiról.</span></div></li>
         <li><span class="ev__ic"><svg><use href="#i-phone"/></svg></span><div><b>Egy telefon az egész</b><span>Megbeszéljük a helyet, a vendégszámot és az időpontot.</span></div></li>
       </ul></div>
+      <div class="ev__ctas" data-rv><a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Megnézem a szabad napokat</a></div>
   </div>
 </section>
 
@@ -135,16 +135,15 @@
         <div class="cal__grid" id="calGrid" aria-labelledby="calTitle"></div>
         <div class="cal__legend">
           <span><i></i>Szabad</span>
-          <span><i class="lg-pend"></i>Egyeztetés alatt</span>
           <span><i class="lg-book"></i>Foglalt</span>
-          <span><i class="lg-mkt"></i>Kedd – piacnap</span>
+          <span><i class="lg-mkt"></i>Kedd: piacnap, csak este</span>
         </div>
       </div>
       <div class="form" id="bookPanel" aria-live="polite"></div>
     </div>
     <div class="ownerbar" data-rv>
       <p><b>Tulajdonosoknak:</b> itt jelölöd a foglalt napokat, és itt látod a kéréseket (e-mailben is megkapod őket).</p>
-      <button class="btn btn--ink btn--sm" id="openOwner"><svg><use href="#i-phone"/></svg>Tulajdonosi nézet</button>
+      <button class="btn btn--ink btn--sm" id="openOwner"><svg><use href="#i-cal"/></svg>Tulajdonosi nézet</button>
     </div>
   </div>
 </section>
@@ -181,7 +180,7 @@
 <footer class="ftr">
   <div class="wrap ftr__in">
     <span class="wm ftr__logo"><b>Vigyázat!</b><small>Kürtőskalács · Albertirsa</small></span>
-    <p>Albertirsa · keddenként a piacon · <a href="tel:+36703829426">+36 70 382 9426</a> · <a href="https://www.facebook.com/profile.php?id=61597710442243" target="_blank" rel="noopener">Facebook</a></p>
+    <p>Albertirsa · keddenként a piacon<span class="ftr__sep"> · </span><br class="ftr__br"><a href="tel:+36703829426">+36 70 382 9426</a> · <a href="https://www.facebook.com/profile.php?id=61597710442243" target="_blank" rel="noopener">Facebook</a></p>
     <p class="ftr__made">Weboldal: <a href="https://daekon.hu" target="_blank" rel="noopener">DAEKON</a></p>
   </div>
 </footer>
@@ -217,6 +216,6 @@
 </div>
 
 <script src="js/vendor/motion-11.18.2.min.js"></script>
-<script src="js/app.js?v=14.0"></script>
+<script src="js/app.js?v=14.1"></script>
 </body>
 </html>

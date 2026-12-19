@@ -61,14 +61,14 @@ const mio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? 
 addEventListener('scroll', updBar, {passive:true}); updBar();
 
 /* ---------- data (demo, localStorage) ---------- */
-const KEY = 'vk-latvanyterv-v2';
+const KEY = 'vk-latvanyterv-v3';
 const today = new Date(); today.setHours(0,0,0,0);
 /* db.marks: a tulaj által foglaltnak jelölt napok; db.reqs: beérkezett kérések */
 function seed(){
   const sats = []; const d = new Date(today); d.setDate(d.getDate()+1);
   while (sats.length < 8) { if (d.getDay() === 6) sats.push(iso(d)); d.setDate(d.getDate()+1); }
   return {
-    marks: {[sats[1]]:'booked', [sats[4]]:'booked'},
+    marks: {[sats[0]]:'booked', [sats[2]]:'booked', [sats[5]]:'booked'},
     reqs: [{id:'m1', minta:true, status:'new', date:sats[6], type:'Céges nap', place:'Monor', guests:'50–100 fő', name:'Minta Kft.', phone:'+36 20 000 0000', note:'Áram van, a parkolóba be tud állni a kocsi.', created:Date.now()-36e5*3}]
   };
 }
@@ -101,12 +101,11 @@ function renderCal(){
     const cls = ['day']; let lab = `${fmtLong(k)}`;
     if (tue) { cls.push('is-market'); lab += ', kedd: piacnap'; }
     if (b?.status === 'booked') { cls.push('is-booked'); lab += ', foglalt'; }
-    else if (b?.status === 'pending') { cls.push('is-pending'); lab += ', egyeztetés alatt'; }
     else if (!past) lab += ', szabad';
     if (+d === +today) cls.push('is-today');
     if (selected === k) cls.push('is-sel');
     const dis = past || b?.status === 'booked';
-    h += `<button type="button" class="${cls.join(' ')}" data-d="${k}" ${dis?'disabled':''} aria-label="${esc(lab)}" aria-pressed="${selected===k}">${n}${(tue||b)?'<i></i>':''}</button>`;
+    h += `<button type="button" class="${cls.join(' ')}" data-d="${k}" ${dis?'disabled':''} aria-label="${esc(lab)}" aria-pressed="${selected===k}">${n}${tue?'<i></i>':''}</button>`;
   }
   grid.innerHTML = h;
   if (canMove && dir) M.animate(grid, {opacity:[0,1], x:[dir*24,0]}, {duration:.35, ease:'easeOut'});
@@ -135,7 +134,7 @@ function emptyPanel(){
 }
 function renderForm(){
   const d = new Date(selected+'T12:00'); const b = statusFor(selected);
-  const warn = b?.status === 'pending' ? `<p class="note" style="color:#7A4E10"><svg><use href="#i-info"/></svg><span>Erre a napra már érdeklődött valaki. Küldd el nyugodtan, megbeszéljük.</span></p>` : '';
+  const warn = '';
   const tue = d.getDay() === 2 ? `<p class="note"><svg><use href="#i-info"/></svg><span>Kedden napközben a piacon vagyunk, erre a napra esti rendezvényt tudunk vállalni.</span></p>` : '';
   panel.innerHTML = `
   <div class="form__date"><div class="d"><b>${d.getDate()}</b><small>${MON_S[d.getMonth()]}</small></div><div><h3>${esc(fmtLong(selected))}</h3><p>Ez a nap még szabad</p></div></div>

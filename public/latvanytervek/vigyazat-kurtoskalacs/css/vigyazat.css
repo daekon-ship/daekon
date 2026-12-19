@@ -620,3 +620,17 @@ body{background:var(--cream)}
 .done__call{min-height:58px;padding:0 34px;font-size:17px;width:100%;max-width:360px}
 .done__alt{font-size:14px;color:var(--mute)!important}
 @media (max-width:880px){.ow__grid{grid-template-columns:1fr}.adm{padding:16px}}
+
+/* ===== V14.1 – átnézés ===== */
+.ev__in{grid-template-areas:"txt card" "cta card";grid-template-rows:auto auto;align-items:start}
+.ev__txt{grid-area:txt;align-self:end}
+.ev__card{grid-area:card;align-self:center}
+.ev__ctas{grid-area:cta;margin-top:0;align-self:start}
+.ftr__in p{line-height:1.7}
+@media (max-width:880px){
+  .ev__in{grid-template-areas:"txt" "card" "cta"}
+  .ftr__in{flex-direction:column;align-items:flex-start;gap:14px;padding:32px 0}
+}
+.ev__in{row-gap:24px}
+.ftr__br{display:none}
+@media (max-width:880px){.ftr__br{display:inline}.ftr__sep{display:none}}
