@@ -28,7 +28,7 @@ $('.mnav__x').addEventListener('click', () => setMenu(false));
 $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 const navLinks = $$('.hdr__nav a');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#'+e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-['izek','vegan','rendezveny','foglalas','kerdesek'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+['izek','vegan','rendezveny','foglalas','hol'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 /* ---------- motion: hero + reveals ---------- */
 if (canMove) {
@@ -50,6 +50,7 @@ if (canMove) {
   if ($('#nextMon')) $('#nextMon').textContent = MON_S[d.getMonth()];
   $('#nextTitle').textContent = add === 0 ? 'Ma piacnap van!' : (add === 1 ? 'Holnap piacnap' : 'Kedden a piacon');
   $('#nextText').textContent = add === 0 ? 'Albertirsa, a piacon' : `Legközelebb: ${MONTHS[d.getMonth()]} ${d.getDate()}., Albertirsa`;
+  if ($('#holNext')) $('#holNext').textContent = add === 0 ? 'ma' : `${MONTHS[d.getMonth()]} ${d.getDate()}.`;
 })();
 
 /* ---------- mobile sticky bar: hide over booking form, contact & when typing ---------- */

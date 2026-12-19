@@ -684,3 +684,136 @@ h2,.head h2{font-size:clamp(22px,2vw,28px)}
 .form__empty h3,.done h3{font-size:19px!important}
 .mnav nav a{font-size:20px;padding:13px 0}
 @media (max-width:880px){h1{font-size:26px}h2,.head h2{font-size:21px}.vegan__txt h2{font-size:19px}}
+
+/* =====================================================================
+   V19 – prémium tipográfia (Instrument Serif + Instrument Sans),
+   kisebb betűk, sokkal több levegő, több tartalom
+   ===================================================================== */
+@font-face{font-family:"ISerif";src:url(../fonts/instrumentserif.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"ISerif";src:url(../fonts/instrumentserif-italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"ISans";src:url(../fonts/instrumentsans-var.woff) format("woff");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+:root{--f:"ISans",Arial,Helvetica,sans-serif;--d:"ISerif",Georgia,serif}
+body{font:400 15.5px/1.7 var(--f);letter-spacing:.003em}
+/* címek: vékony, elegáns serif */
+h1,h2,.head h2{font-family:var(--d);font-weight:400;letter-spacing:-.01em;line-height:1.1}
+h1{font-size:clamp(34px,3.3vw,46px)}
+h2,.head h2{font-size:clamp(28px,2.6vw,36px)}
+h1 em,h2 em{font-style:italic;color:var(--red)}
+.hero h1 em{color:#FF7A6E}
+h3{font-family:var(--f);font-weight:600;font-size:16.5px;letter-spacing:-.005em}
+.kicker{font:600 11.5px/1.3 var(--f)!important;letter-spacing:.2em!important}
+.btn{font:600 14.5px/1 var(--f);letter-spacing:.01em}
+.wm b{font-family:var(--d);font-weight:400;font-size:23px;letter-spacing:0}
+.wm small{font-family:var(--f);font-weight:500}
+.hdr__nav a{font:500 14px/1 var(--f)}
+.hdr__tel{font:600 14px/1 var(--f)}
+/* több levegő */
+.sec{padding:128px 0}
+.menu{padding-top:120px}
+.head{margin-bottom:64px;max-width:620px}
+.head h2{margin-top:16px}
+.head>p{margin-top:20px;font-size:16px;line-height:1.75}
+.hero__lead{font-size:16.5px;line-height:1.75;margin-top:22px}
+.hero__ctas{margin-top:36px}
+.hero__txt{padding:56px 0 104px}
+.facts li{padding:24px 28px}
+.facts b{font:600 15px/1.3 var(--f)}
+/* ízek: étlap-szerű serif nevek */
+.fgrid{gap:28px}
+.fc__t{padding:22px 24px 26px}
+.fc__t h3{font-family:var(--d);font-weight:400;font-size:24px;letter-spacing:0}
+.fc__t p{margin-top:6px;font-size:14.5px;line-height:1.6}
+.fc__media--txt span{font-family:var(--d);font-weight:400}
+.vegan__txt h2{font-size:26px}
+/* rendezvény */
+.ev__list div>b{font:600 15.5px/1.35 var(--f)}
+.ev__list li{padding:22px 0}
+.ev__card{padding:12px 32px}
+/* foglalás */
+.cal__title{font-family:var(--d)!important;font-weight:400!important;font-size:26px!important}
+.form__empty h3,.done h3{font-family:var(--d)!important;font-weight:400!important;font-size:24px!important}
+.form__date .d b{font-family:var(--d);font-weight:400}
+.day{font-weight:500}
+/* GYIK */
+.faq{gap:96px}
+.faq__list summary{font:600 16px/1.4 var(--f);padding:22px 0}
+.faq__list details p{font-size:15px;line-height:1.75}
+/* kapcsolat */
+.cta{padding:112px 0}
+.mnav nav a{font-family:var(--d);font-weight:400;font-size:26px}
+
+/* --- Így készül --- */
+.proc{background:transparent;border-top:1px solid var(--line)}
+.proc__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:p}
+.proc__list li{position:relative;padding-top:28px;border-top:1px solid var(--ink)}
+.proc__n{display:block;font:400 44px/1 var(--d);color:var(--red);font-style:italic}
+.proc__list h3{margin-top:18px;font-size:17px}
+.proc__list p{margin-top:8px;color:var(--ink-2);font-size:15px;line-height:1.65}
+/* --- Hova hívhatsz --- */
+.occ{border-top:1px solid var(--line)}
+.occ__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.oc{background:#fff;border-radius:var(--r);padding:28px 28px 30px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.oc:hover{transform:translateY(-3px)}
+.oc h3{font-family:var(--d);font-weight:400;font-size:24px}
+.oc p{margin-top:8px;color:var(--ink-2);font-size:15px;line-height:1.65}
+.how{margin-top:72px;background:var(--ink);color:#fff;border-radius:var(--r);padding:44px 48px}
+.how h3{font-family:var(--d);font-weight:400;font-size:28px}
+.how ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.how li{display:flex;gap:14px;align-items:flex-start}
+.how b{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font:400 17px/1 var(--d);flex:none}
+.how span{font-size:14px;color:#CDBFB4;line-height:1.55}
+.how strong{display:block;color:#fff;font-weight:600;font-size:15px;margin-bottom:3px}
+/* --- Hol találsz meg --- */
+.hol{border-top:1px solid var(--line)}
+.hol__in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:80px;align-items:center}
+.hol__in h2{margin-top:16px}
+.hol__in>div>p{margin-top:20px;color:var(--ink-2);font-size:16px;line-height:1.75;max-width:52ch}
+.hol__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hol__card{background:#fff;border-radius:var(--r);padding:12px 32px;box-shadow:var(--shadow)}
+.hol__row{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hol__row:last-child{border-bottom:0}
+.hol__row span{color:var(--mute)}
+.hol__row b{font-family:var(--d);font-weight:400;font-size:21px;text-align:right}
+
+@media (max-width:1100px){
+  .proc__list,.how ol{grid-template-columns:1fr 1fr}
+  .occ__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:880px){
+  body{font-size:15px}
+  h1{font-size:32px}
+  h2,.head h2{font-size:27px}
+  .sec{padding:84px 0}
+  .menu{padding-top:80px}
+  .head{margin-bottom:40px}
+  .head>p,.hero__lead{font-size:15px}
+  .hero__txt{padding:24px 0 32px}
+  .fgrid{gap:12px}
+  .fc__t{padding:14px 14px 16px}
+  .fc__t h3{font-size:20px}
+  .fc__t p{font-size:13px}
+  .faq{gap:28px}
+  .proc__list{gap:28px 18px}
+  .proc__n{font-size:36px}
+  .occ__grid{grid-template-columns:1fr;gap:12px}
+  .oc{padding:22px}
+  .oc h3{font-size:22px}
+  .how{margin-top:40px;padding:30px 22px}
+  .how ol{grid-template-columns:1fr;gap:18px}
+  .hol__in{grid-template-columns:1fr;gap:36px}
+  .hol__card{padding:6px 22px}
+  .hol__row b{font-size:19px}
+  .cta{padding:80px 0}
+  .wm b{font-size:21px}
+  .ev__card{padding:6px 20px}
+}
+@media (max-width:560px){
+  .proc__list{grid-template-columns:1fr}
+  .hol__btns .btn{flex:1 1 100%}
+}
+.hero h1 em{font-style:italic}
+.proc{border-top:0;padding-top:96px}
+@media (max-width:880px){.proc{padding-top:64px}}
+@media (max-width:880px){.occ__grid{grid-template-columns:1fr 1fr;gap:10px}.oc{padding:18px 16px}.oc h3{font-size:19px}.oc p{font-size:13.5px}}
+@media (max-width:560px){.proc__list{grid-template-columns:1fr 1fr;gap:24px 16px}.proc__list p{font-size:14px}}
+@media (max-width:370px){.occ__grid,.proc__list{grid-template-columns:1fr}}

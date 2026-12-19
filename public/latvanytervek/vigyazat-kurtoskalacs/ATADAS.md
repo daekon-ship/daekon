@@ -277,3 +277,8 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 ## V18.0 – kisebb feliratok, egyszerű lábléc (2026-12-19)
 - Lábléc: a nagy „Vigyázat Kürtőskalács” felirat helyett egy-két sor kis szöveg (13,5 px).
 - Címméretek csökkentve: h1 max 40 px (mobil 26), h2 max 28 px (mobil 21), naptár- és panelcímek 19–20 px, mobilmenü 20 px; fejléc felirat 18 px.
+
+## V19.0 – prémium tipográfia, több levegő, több tartalom (2026-12-19)
+- Betűk: Instrument Serif (címek, ízek nevei, dőlt kiemelések) + Instrument Sans (szöveg, gombok) – mindkettő OFL, saját tárhelyen. Schibsted kivezetve.
+- Kisebb, finomabb betűk (alapszöveg 15,5 px, vékony serif címek), sokkal nagyobb térközök (szakaszok 128 px, mobil 84 px).
+- Új tartalom: „Így készül” (4 lépés), „Hova hívhatsz?” (6 alkalom) + „Rendezvényre így megy” (4 lépés), „Hol találsz meg?” (kedd, piac, következő piacnap, útvonal és Facebook gomb). Menüben „Hol vagyunk?”.
