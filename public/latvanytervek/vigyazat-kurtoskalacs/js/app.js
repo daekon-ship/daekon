@@ -1,4 +1,4 @@
-/* Vigyázat Kürtöskalács – látványterv (DAEKON). Bemutató: minden adat a böngészőben marad. */
+/* Vigyázat Kürtöskalács – nyilvános oldal (DAEKON látványterv). A foglalások a tulaj felületén (tulaj/) jelennek meg. */
 (function(){
 'use strict';
 const M = window.Motion || null;
@@ -57,7 +57,7 @@ const mbar = $('#mbar'), heroCtas = $('.hero__ctas');
 const hideZones = new Set();
 const updBar = () => { const pastHero = heroCtas.getBoundingClientRect().bottom < 0; mbar.classList.toggle('is-hidden', !pastHero || hideZones.size > 0); };
 const mio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? hideZones.add(e.target) : hideZones.delete(e.target)); updBar(); }, {threshold:0});
-[$('#bookPanel'), $('.contact__ctas'), $('.ftr'), $('.ev__ctas'), $('.ownerbar')].forEach(el => el && mio.observe(el));
+[$('#bookPanel'), $('.contact__ctas'), $('.ftr'), $('.ev__ctas')].forEach(el => el && mio.observe(el));
 addEventListener('scroll', updBar, {passive:true}); updBar();
 
 /* ---------- data (demo, localStorage) ---------- */
@@ -172,7 +172,7 @@ function renderForm(){
     if (!ok) { f.querySelector('.has-err input')?.focus(); return; }
     const rec = {id:'r'+Date.now(), status:'new', date:selected, type:form.type || 'Rendezvény', place:form.place?.trim() || '–', guests:form.guests || 'Még nem tudom', name:form.name.trim(), phone:form.phone.trim(), note:(form.note||'').trim(), created:Date.now(), mine:true};
     db.reqs.unshift(rec);
-    const day = selected; selected = null; save(); renderCal(); done(day, rec); renderOwner();
+    const day = selected; selected = null; save(); renderCal(); done(day, rec);
   });
 }
 function done(day, r){
@@ -182,79 +182,10 @@ function done(day, r){
     <p>${esc(fmtLong(day))} – ${esc(r.type)}${r.place !== '–' ? ', ' + esc(r.place) : ''}. Most már csak egy rövid telefon kell, és mindent megbeszélünk.</p>
     <a class="btn btn--red done__call" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>Felhívom most</a>
     <p class="done__alt">Most nem jó? Nem baj: a kérésed megjött hozzánk e-mailben, és mi hívunk vissza a ${esc(r.phone)} számon.</p>
-    <button class="btn btn--line btn--sm" type="button" id="newReq">Másik napot nézek</button>
-    <p class="note"><svg><use href="#i-info"/></svg><span>Bemutató: most nem megy ki e-mail, az adatok csak a te böngésződben maradnak. A tulajdonosi nézetben megnézheted, mit lát a tulaj.</span></p></div>`;
+    <button class="btn btn--line btn--sm" type="button" id="newReq">Másik napot nézek</button></div>`;
   if (canMove) M.animate('.done__ic', {scale:[.5,1], opacity:[0,1]}, {type:'spring', bounce:.35, duration:.6});
   $('#newReq').addEventListener('click', () => { selected = null; renderCal(); emptyPanel(); });
 }
-
-/* ---------- owner view: napok jelölése + beérkezett kérések ---------- */
-const ow = $('#owner'); let lastFocus = null;
-let oView = new Date(minMonth);
-function renderAdminCal(){
-  $('#aTitle').textContent = `${oView.getFullYear()}. ${MONTHS[oView.getMonth()]}`;
-  $('#aPrev').disabled = oView <= minMonth; $('#aNext').disabled = oView >= maxMonth;
-  const lead = (new Date(oView).getDay()+6)%7, dim = new Date(oView.getFullYear(), oView.getMonth()+1, 0).getDate();
-  let h = '';
-  for (let i=0;i<lead;i++) h += '<span class="day is-empty" aria-hidden="true"></span>';
-  for (let n=1;n<=dim;n++){
-    const d = new Date(oView.getFullYear(), oView.getMonth(), n), k = iso(d), past = d < today;
-    const st = statusFor(k)?.status; const cls = ['day'];
-    if (st === 'booked') cls.push('is-booked'); else if (st === 'pending') cls.push('is-pending');
-    if (+d === +today) cls.push('is-today');
-    h += `<button type="button" class="${cls.join(' ')}" data-a="${k}" ${past?'disabled':''} aria-pressed="${st==='booked'}" aria-label="${esc(fmtLong(k))}: ${st==='booked'?'foglalt':'szabad'} – koppints a váltáshoz">${n}${st==='pending'?'<i></i>':''}</button>`;
-  }
-  $('#aGrid').innerHTML = h;
-}
-function mailPreview(r){
-  return `<details class="req__mail"><summary>Így jön meg e-mailben</summary><div><small>Tárgy</small><b>Új foglalás: ${esc(fmtLong(r.date).split(',')[0])} – ${esc(r.type)}</b><p>${esc(r.name)} lefoglalná ezt a napot: ${esc(fmtLong(r.date))}.<br>Alkalom: ${esc(r.type)} · Helyszín: ${esc(r.place)} · Vendégek: ${esc(r.guests)}<br>Telefon: ${esc(r.phone)}${r.note?'<br>Megjegyzés: '+esc(r.note):''}</p></div></details>`;
-}
-function renderOwner(){
-  renderAdminCal();
-  const list = db.reqs.filter(r => new Date(r.date+'T12:00') >= today);
-  const nNew = list.filter(r => r.status === 'new').length;
-  $('#reqCount').textContent = nNew ? `${nNew} új` : 'nincs új';
-  $('#reqList').innerHTML = list.length ? list.map(r => {
-    const st = r.status === 'new' ? '<span class="st st--pend">Új – hívd vissza</span>' : r.status === 'booked' ? '<span class="st st--ok">Lefoglalva</span>' : '<span class="st st--no">Nem vállaltad</span>';
-    const tag = r.minta ? '<span class="st st--minta">Minta</span>' : (r.mine ? '<span class="st st--mine">A te próbád</span>' : '');
-    const tel = r.phone.replace(/[^\d+]/g,'');
-    const act = r.status === 'new' ? `<div class="req__act">
-        <a class="btn btn--red btn--sm" href="tel:${esc(tel)}"><svg><use href="#i-phone"/></svg>Visszahívom</a>
-        <button class="btn btn--ink btn--sm" data-acc="${esc(r.id)}"><svg><use href="#i-check"/></svg>Lefoglalom</button>
-        <button class="btn btn--sm btn--ghost" data-dec="${esc(r.id)}">Nem vállalom</button></div>` : '';
-    return `<article class="req" data-k="${esc(r.id)}"><div class="req__h"><h3>${esc(fmtLong(r.date))}</h3><div class="req__tags">${tag}${st}</div></div>
-      <div class="req__meta"><div><span>Alkalom</span><b>${esc(r.type)}</b></div><div><span>Helyszín</span><b>${esc(r.place)}</b></div><div><span>Vendégek</span><b>${esc(r.guests)}</b></div></div>
-      <p class="req__msg"><b>${esc(r.name)}</b> · ${esc(r.phone)}${r.note ? ' – „'+esc(r.note)+'”' : ''}</p>${act}${mailPreview(r)}</article>`;
-  }).join('') : '<p class="req__none">Még nincs kérés. Küldj egyet a naptárból, és itt megjelenik.</p>';
-}
-$('#aGrid').addEventListener('click', e => {
-  const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
-  const k = b.dataset.a;
-  if (db.marks[k] === 'booked') delete db.marks[k]; else db.marks[k] = 'booked';
-  save(); renderCal(); renderOwner();
-  const nb = $(`[data-a="${k}"]`); if (canMove && nb) M.animate(nb, {scale:[.86,1]}, {type:'spring', bounce:.4, duration:.4});
-});
-$('#aPrev').addEventListener('click', () => { if (oView > minMonth) { oView.setMonth(oView.getMonth()-1); renderAdminCal(); } });
-$('#aNext').addEventListener('click', () => { if (oView < maxMonth) { oView.setMonth(oView.getMonth()+1); renderAdminCal(); } });
-$('#reqList').addEventListener('click', e => {
-  const a = e.target.closest('[data-acc]'), d = e.target.closest('[data-dec]');
-  if (!a && !d) return;
-  const r = db.reqs.find(x => x.id === (a||d).dataset[a ? 'acc' : 'dec']); if (!r) return;
-  r.status = a ? 'booked' : 'declined';
-  if (a) db.marks[r.date] = 'booked';
-  save(); renderCal(); renderOwner();
-  const card = $(`.req[data-k="${CSS.escape(r.id)}"]`);
-  if (canMove && card) M.animate(card, {backgroundColor:['#E2F0E7','#FFFFFF']}, {duration:1.2});
-});
-function openOwner(){
-  lastFocus = document.activeElement; renderOwner(); ow.classList.add('is-open'); document.body.style.overflow = 'hidden';
-  if (canMove) { M.animate('.ow__panel', {x:['100%','0%']}, {duration:.45, ease:[.22,1,.36,1]}); M.animate('.ow__bg', {opacity:[0,1]}, {duration:.3}); }
-  $('.ow__x').focus();
-}
-function closeOwner(){ ow.classList.remove('is-open'); document.body.style.overflow = ''; lastFocus?.focus?.(); }
-$('#openOwner').addEventListener('click', openOwner);
-$$('[data-close]', ow).forEach(b => b.addEventListener('click', closeOwner));
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (ow.classList.contains('is-open')) closeOwner(); if (mnav.classList.contains('is-open')) setMenu(false); } });
 
 renderCal(); emptyPanel();
 })();

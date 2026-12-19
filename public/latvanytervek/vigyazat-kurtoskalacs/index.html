@@ -10,7 +10,7 @@
 
 <link rel="preload" href="fonts/schibsted-var.woff" as="font" type="font/woff" crossorigin>
 
-<link rel="stylesheet" href="css/vigyazat.css?v=14.1">
+<link rel="stylesheet" href="css/vigyazat.css?v=15.0">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -141,10 +141,6 @@
       </div>
       <div class="form" id="bookPanel" aria-live="polite"></div>
     </div>
-    <div class="ownerbar" data-rv>
-      <p><b>Tulajdonosoknak:</b> itt jelölöd a foglalt napokat, és itt látod a kéréseket (e-mailben is megkapod őket).</p>
-      <button class="btn btn--ink btn--sm" id="openOwner"><svg><use href="#i-cal"/></svg>Tulajdonosi nézet</button>
-    </div>
   </div>
 </section>
 
@@ -190,32 +186,7 @@
   <a class="btn btn--red" href="#foglalas"><svg><use href="#i-cal"/></svg>Szabad napok</a>
 </div>
 
-<div class="ow" id="owner" role="dialog" aria-modal="true" aria-labelledby="owTitle">
-  <div class="ow__bg" data-close></div>
-  <div class="ow__panel">
-    <div class="ow__top">
-      <div><span class="st st--mine">Bemutató</span><h2 id="owTitle" style="margin-top:12px">Tulajdonosi nézet</h2><p>Itt jelölöd, melyik nap foglalt, és itt látod a beérkezett kéréseket. Minden kérés e-mailben is megjön. Az éles oldalon ide jelszóval lépsz be.</p></div>
-      <button class="ow__x" data-close aria-label="Bezárás">×</button>
-    </div>
-    <div class="ow__grid">
-      <section class="adm">
-        <div class="adm__h"><h3>Napok</h3><p>Koppints egy napra: szabad ↔ foglalt. A vásárlók ezt látják.</p></div>
-        <div class="cal cal--adm">
-          <div class="cal__top"><h3 class="cal__title" id="aTitle">–</h3><div class="cal__nav"><button id="aPrev" aria-label="Előző hónap"><svg><use href="#i-left"/></svg></button><button id="aNext" aria-label="Következő hónap"><svg><use href="#i-right"/></svg></button></div></div>
-          <div class="cal__dow" aria-hidden="true"><span>H</span><span>K</span><span>Sze</span><span>Cs</span><span>P</span><span>Szo</span><span>V</span></div>
-          <div class="cal__grid" id="aGrid"></div>
-          <div class="cal__legend"><span><i></i>Szabad</span><span><i class="lg-book"></i>Foglalt</span><span><i class="lg-pend"></i>Új kérés jött rá</span></div>
-        </div>
-      </section>
-      <section class="adm">
-        <div class="adm__h"><h3>Kérések <span class="adm__count" id="reqCount"></span></h3><p>Hívd vissza, aztán egy gombbal foglald le a napot.</p></div>
-        <div class="req-list" id="reqList"></div>
-      </section>
-    </div>
-  </div>
-</div>
-
 <script src="js/vendor/motion-11.18.2.min.js"></script>
-<script src="js/app.js?v=14.1"></script>
+<script src="js/app.js?v=15.0"></script>
 </body>
 </html>

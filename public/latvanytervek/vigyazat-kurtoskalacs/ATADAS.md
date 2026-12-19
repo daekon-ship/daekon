@@ -257,3 +257,8 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Vásárlói naptár egyszerűbb: csak Szabad / Foglalt (+ kedd: piacnap, csak este); az „egyeztetés alatt” állapot csak a tulajnál látszik. Minta foglalt napok már az aktuális hónapban is.
 - Rendezvény: a gomb a szöveg alá került, mobilon a kártya után.
 - Lábléc mobilon tagolt sorokban; tulajdonosi gomb naptár ikonnal.
+
+## V15.0 – tulajdonosi felület külön linken (2026-12-19)
+- A nyilvános oldalról minden „bemutató/minta” jelzés és a tulajdonosi nézet kikerült, éles oldalként néz ki.
+- Külön tulaj felület: tulaj/ (https://daekon-ship.github.io/daekon/latvanytervek/vigyazat-kurtoskalacs/tulaj/), belépővel. Látványterv-jelszó: kurtos (csak böngészőben ellenőrizve; élesben szerveroldali belépés kell).
+- Felület: köszönés + dátum, 3 szám (új kérés, foglalt nap 30 napon belül, következő foglalás), Kérések (Új / Lefoglalt / Mind fülek; Visszahívom, Lefoglalom, Nem vállalom, Foglalás törlése, e-mail előnézet), Napok naptár (koppintás = szabad ↔ foglalt), visszajelző üzenetek. Ugyanazt a böngészőadatot használja, mint a weboldal, így a weboldalon leadott foglalás azonnal megjelenik.
