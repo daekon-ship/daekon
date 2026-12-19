@@ -273,3 +273,7 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Krém alap finom papírszemcsét kapott (nem lapos).
 - Foglalás: a jobb panel nem nyúlik üresen; naptárnapok rámutatásra kiemelődnek, kedd-jelölés halványabb.
 - Íz-kártyák rámutatásra emelkednek; tényes sáv levegősebb; GYIK nyitott kérdése piros.
+
+## V18.0 – kisebb feliratok, egyszerű lábléc (2026-12-19)
+- Lábléc: a nagy „Vigyázat Kürtőskalács” felirat helyett egy-két sor kis szöveg (13,5 px).
+- Címméretek csökkentve: h1 max 40 px (mobil 26), h2 max 28 px (mobil 21), naptár- és panelcímek 19–20 px, mobilmenü 20 px; fejléc felirat 18 px.

@@ -662,3 +662,25 @@ body{background-color:var(--cream);background-image:url("data:image/svg+xml,%3Cs
 .facts li{padding:20px 24px}
 /* GYIK: szebb nyitott állapot */
 .faq__list details[open] summary{color:var(--red)}
+
+/* ===== V18 – kisebb feliratok, egyszerű lábléc ===== */
+.wm b{font-size:18px}
+.wm small{font-size:9.5px;margin-top:4px}
+.ftr{font-size:13.5px;color:#A89A8F}
+.ftr__in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:26px 0}
+.ftr__in p{margin:0;line-height:1.6}
+.ftr b{color:#fff;font-weight:700}
+.ftr a{color:#E8DCD2;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.ftr a:hover{color:#fff}
+@media (max-width:880px){
+  .wm b{font-size:17px}
+  .ftr__in{flex-direction:column;align-items:flex-start;padding:22px 0 90px}
+}
+/* V18 – mérsékeltebb címméretek mindenhol */
+h1{font-size:clamp(28px,2.9vw,40px)}
+h2,.head h2{font-size:clamp(22px,2vw,28px)}
+.vegan__txt h2{font-size:22px}
+.cal__title{font-size:20px!important}
+.form__empty h3,.done h3{font-size:19px!important}
+.mnav nav a{font-size:20px;padding:13px 0}
+@media (max-width:880px){h1{font-size:26px}h2,.head h2{font-size:21px}.vegan__txt h2{font-size:19px}}
