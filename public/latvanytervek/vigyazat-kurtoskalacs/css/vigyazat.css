@@ -582,3 +582,15 @@ body{background:var(--cream)}
 .hdr__logo{text-decoration:none}
 .ftr__logo{height:auto!important;background:none!important;padding:0!important}
 @media (max-width:880px){.wm b{font-size:21px}.wm small{font-size:9.5px}}
+
+/* ===== V13.2 – saját átnézés ===== */
+.kicker{color:var(--red)}
+.hero .kicker,.cta .kicker,.kicker--light{color:var(--gold)}
+.vegan__txt p{max-width:72ch}
+.cta__box{background:none;border:0;padding:0}
+.contact__ctas{max-width:460px;margin-left:auto}
+.fc__media .k{height:92%}
+.fc__t p{min-height:2.9em}
+.form__empty ul{margin-bottom:24px}
+@media (max-width:880px){.contact__ctas{margin-left:0;max-width:none}.fc__t p{min-height:0}}
+.head>p.kicker,.faq__side>p.kicker{color:var(--red);margin-top:0;font-size:12px}

@@ -243,3 +243,7 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 ## V13.1 – szövegek újraírva, logó nélkül (2026-12-19)
 - Kérésre nincs logó az oldalon (a logót külön kapja az ügyfél): fejlécben, mobil menüben és láblécben csak HTML felirat – „Vigyázat!” + „Kürtőskalács · Albertirsa”. Favicon és apple-touch-icon link kivéve.
 - Szövegek újraírva, élőbb, hétköznapi hangon (pl. „Miben forgassuk meg?”, „Hívj ki minket a büfékocsival”, „Melyik nap legyünk ott?”), kitalált állítás nélkül.
+
+## V13.2 – saját átnézés (2026-12-19)
+- Minden kis felirat (kicker) egységesen piros (sötét részen arany); a naptár fejléce a többihez igazodó egyoszlopos.
+- Kapcsolat: a doboz kivéve, a két gomb jobbra igazítva; íz-kártyák szövegmagassága kiegyenlítve, kürtősök kicsit nagyobbak; vegán szöveg szélesebb.
