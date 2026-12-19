@@ -267,3 +267,9 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Fejléc: „Kürtőskalács / Albertirsa · piacon és rendezvényen”; lábléc: „Vigyázat Kürtőskalács”.
 - Vevőcsalogatóbb szövegek: hero („Ropogós, cukros kéreg, puha, foszlós belső…”), ízek, rendezvény („Vigyük ki a kürtőst a rendezvényedre”), foglalás („Foglald le a napot, mielőtt más teszi”), kapcsolat.
 - Tulaj felület mobilon: egymásba ágyazott dobozok megszüntetve, 3 szám egy sorban (rövid dátum), kérés-kártyán két nagy gomb egymás mellett + „Nem vállalom” szöveges link, naptár külön kártyán.
+
+## V17.0 – vizuális finomítás (2026-12-19)
+- Hero: kürtősök kisebbek, nem érnek a doboz tetejéig, látszik fölöttük a gőz.
+- Krém alap finom papírszemcsét kapott (nem lapos).
+- Foglalás: a jobb panel nem nyúlik üresen; naptárnapok rámutatásra kiemelődnek, kedd-jelölés halványabb.
+- Íz-kártyák rámutatásra emelkednek; tényes sáv levegősebb; GYIK nyitott kérdése piros.
