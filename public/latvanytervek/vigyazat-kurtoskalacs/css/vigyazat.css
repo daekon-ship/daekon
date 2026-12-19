@@ -634,3 +634,6 @@ body{background:var(--cream)}
 .ev__in{row-gap:24px}
 .ftr__br{display:none}
 @media (max-width:880px){.ftr__br{display:inline}.ftr__sep{display:none}}
+/* V16 – fejléc felirat „Vigyázat!” nélkül */
+.wm b{font-size:21px;letter-spacing:-.025em}
+.wm small{letter-spacing:.12em}

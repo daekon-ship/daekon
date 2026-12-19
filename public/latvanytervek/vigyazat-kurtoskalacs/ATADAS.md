@@ -262,3 +262,8 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - A nyilvános oldalról minden „bemutató/minta” jelzés és a tulajdonosi nézet kikerült, éles oldalként néz ki.
 - Külön tulaj felület: tulaj/ (https://daekon-ship.github.io/daekon/latvanytervek/vigyazat-kurtoskalacs/tulaj/), belépővel. Látványterv-jelszó: kurtos (csak böngészőben ellenőrizve; élesben szerveroldali belépés kell).
 - Felület: köszönés + dátum, 3 szám (új kérés, foglalt nap 30 napon belül, következő foglalás), Kérések (Új / Lefoglalt / Mind fülek; Visszahívom, Lefoglalom, Nem vállalom, Foglalás törlése, e-mail előnézet), Napok naptár (koppintás = szabad ↔ foglalt), visszajelző üzenetek. Ugyanazt a böngészőadatot használja, mint a weboldal, így a weboldalon leadott foglalás azonnal megjelenik.
+
+## V16.0 – fejléc „Vigyázat!” nélkül, csalogatóbb szöveg, telefonos tulaj nézet (2026-12-19)
+- Fejléc: „Kürtőskalács / Albertirsa · piacon és rendezvényen”; lábléc: „Vigyázat Kürtőskalács”.
+- Vevőcsalogatóbb szövegek: hero („Ropogós, cukros kéreg, puha, foszlós belső…”), ízek, rendezvény („Vigyük ki a kürtőst a rendezvényedre”), foglalás („Foglald le a napot, mielőtt más teszi”), kapcsolat.
+- Tulaj felület mobilon: egymásba ágyazott dobozok megszüntetve, 3 szám egy sorban (rövid dátum), kérés-kártyán két nagy gomb egymás mellett + „Nem vállalom” szöveges link, naptár külön kártyán.

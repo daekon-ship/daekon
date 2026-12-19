@@ -57,7 +57,7 @@ function renderStats(){
   const in30 = new Date(today); in30.setDate(in30.getDate()+30);
   const bookedDays = Object.keys(db.marks).filter(k => db.marks[k] === 'booked' && new Date(k+'T12:00') >= today).sort();
   $('#sBooked').textContent = bookedDays.filter(k => new Date(k+'T12:00') <= in30).length;
-  $('#sNext').textContent = bookedDays[0] ? fmtShort(bookedDays[0]) : '–';
+  $('#sNext').textContent = bookedDays[0] ? (()=>{const d=new Date(bookedDays[0]+'T12:00');return `${MONTHS[d.getMonth()].slice(0,3)}. ${d.getDate()}.`;})() : '–';
 }
 
 /* ---------- kérések ---------- */
@@ -78,7 +78,7 @@ function renderReqs(){
     const act = r.status === 'new' ? `<div class="req__act">
         <a class="btn btn--red btn--sm" href="tel:${esc(tel)}"><svg><use href="#i-phone"/></svg>Visszahívom</a>
         <button class="btn btn--ink btn--sm" data-acc="${esc(r.id)}"><svg><use href="#i-check"/></svg>Lefoglalom</button>
-        <button class="btn btn--sm btn--ghost" data-dec="${esc(r.id)}">Nem vállalom</button></div>`
+        <button class="req__no" data-dec="${esc(r.id)}">Nem vállalom</button></div>`
       : `<div class="req__act"><a class="btn btn--line btn--sm" href="tel:${esc(tel)}"><svg><use href="#i-phone"/></svg>Hívás</a>${r.status==='booked'?`<button class="btn btn--sm btn--ghost" data-undo="${esc(r.id)}">Foglalás törlése</button>`:''}</div>`;
     return `<article class="req" data-k="${esc(r.id)}"><div class="req__h"><h3>${esc(fmtLong(r.date))}</h3><div class="req__tags">${tag}${badge}</div></div>
       <div class="req__meta"><div><span>Alkalom</span><b>${esc(r.type)}</b></div><div><span>Helyszín</span><b>${esc(r.place)}</b></div><div><span>Vendégek</span><b>${esc(r.guests)}</b></div></div>
