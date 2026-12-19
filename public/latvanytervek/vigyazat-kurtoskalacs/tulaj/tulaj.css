@@ -72,3 +72,4 @@
 .ahead h1{font-size:34px}.apanel__h h2{font-size:28px}.stat b{font-family:var(--d);font-weight:400;font-size:26px}
 .login__box h1{font-size:32px}.req__h h3{font-family:var(--d);font-weight:400;font-size:22px}
 @media (max-width:880px){.ahead h1{font-size:28px}.apanel__h h2{font-size:25px}.stat b{font-size:21px}.req__h h3{font-size:19px}}
+.ahead h1{font-size:26px}.apanel__h h2{font-size:21px}.stat b{font-weight:700;font-size:21px}.login__box h1{font-size:24px}.req__h h3{font-weight:700;font-size:18px}

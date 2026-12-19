@@ -817,3 +817,14 @@ h3{font-family:var(--f);font-weight:600;font-size:16.5px;letter-spacing:-.005em}
 @media (max-width:880px){.occ__grid{grid-template-columns:1fr 1fr;gap:10px}.oc{padding:18px 16px}.oc h3{font-size:19px}.oc p{font-size:13.5px}}
 @media (max-width:560px){.proc__list{grid-template-columns:1fr 1fr;gap:24px 16px}.proc__list p{font-size:14px}}
 @media (max-width:370px){.occ__grid,.proc__list{grid-template-columns:1fr}}
+
+/* ===== V19.1 – talpas betű visszavonva, amíg a betűválasztó alapján döntés születik ===== */
+:root{--f:"Schibsted",Arial,Helvetica,sans-serif;--d:"Schibsted",Arial,Helvetica,sans-serif}
+h1,h2,.head h2{font-weight:700;letter-spacing:-.025em;line-height:1.12}
+h1{font-size:clamp(30px,2.9vw,40px)}
+h2,.head h2{font-size:clamp(24px,2.1vw,30px)}
+h1 em,h2 em,.hero h1 em{font-style:normal}
+.fc__t h3,.oc h3,.how h3,.hol__row b,.proc__n,.wm b,.cal__title,.form__empty h3,.done h3,.mnav nav a,.vegan__txt h2,.fc__media--txt span,.form__date .d b{font-weight:700!important;letter-spacing:-.02em}
+.fc__t h3{font-size:19px}.oc h3{font-size:19px}.how h3{font-size:22px}.hol__row b{font-size:16px}.proc__n{font-style:normal;font-size:30px}
+.wm b{font-size:19px}.cal__title{font-size:21px!important}.form__empty h3,.done h3{font-size:19px!important}.mnav nav a{font-size:21px}.vegan__txt h2{font-size:21px}
+@media (max-width:880px){h1{font-size:27px}h2,.head h2{font-size:22px}.fc__t h3{font-size:16.5px}.oc h3{font-size:17px}.wm b{font-size:18px}}

@@ -282,3 +282,7 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Betűk: Instrument Serif (címek, ízek nevei, dőlt kiemelések) + Instrument Sans (szöveg, gombok) – mindkettő OFL, saját tárhelyen. Schibsted kivezetve.
 - Kisebb, finomabb betűk (alapszöveg 15,5 px, vékony serif címek), sokkal nagyobb térközök (szakaszok 128 px, mobil 84 px).
 - Új tartalom: „Így készül” (4 lépés), „Hova hívhatsz?” (6 alkalom) + „Rendezvényre így megy” (4 lépés), „Hol találsz meg?” (kedd, piac, következő piacnap, útvonal és Facebook gomb). Menüben „Hol vagyunk?”.
+
+## V19.1 – talpas betű visszavonva, betűválasztó oldal (2026-12-19)
+- Az ügyfélnek nem tetszett az Instrument Serif: a weboldal ideiglenesen újra Schibsted Grotesk (a V19 térközei és új tartalma maradt).
+- Betűválasztó: betuk-oldal/ – ugyanaz a nyitókép + ízes rész 8 betűvel: 1 Manrope, 2 Plus Jakarta Sans, 3 Hanken Grotesk, 4 Albert Sans, 5 Inter Tight, 6 Onest, 7 Urbanist, 8 Figtree (mind OFL).
