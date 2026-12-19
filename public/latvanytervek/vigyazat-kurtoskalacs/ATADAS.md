@@ -239,3 +239,7 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Új, egyszerűsített webes logó (logo/web/): piros nyolcszög fehér, csíkos kürtőssel + VIGYÁZAT! felirat Schibsted Grotesk 800-zal (görbékké alakítva); fehér (sötét háttérre) és sötét változat, ikon + favicon + apple-touch-icon. A krém doboz a logó mögül kikerült.
 - Kivéve: „Frissen a nyársról” címke, dátumdoboz, 4 lépéses sor, vegán címkék, alkalom-címkék, kapcsolat alatti link, 2 ismétlő GYIK-kérdés.
 - A végleges arculati logó (logo/betuk/ 01–12) továbbra is választásra vár; a webes változat ehhez igazítható.
+
+## V13.1 – szövegek újraírva, logó nélkül (2026-12-19)
+- Kérésre nincs logó az oldalon (a logót külön kapja az ügyfél): fejlécben, mobil menüben és láblécben csak HTML felirat – „Vigyázat!” + „Kürtőskalács · Albertirsa”. Favicon és apple-touch-icon link kivéve.
+- Szövegek újraírva, élőbb, hétköznapi hangon (pl. „Miben forgassuk meg?”, „Hívj ki minket a büfékocsival”, „Melyik nap legyünk ott?”), kitalált állítás nélkül.

@@ -573,3 +573,12 @@ body{background:var(--cream)}
 .facts li div span{white-space:normal}
 .vegan__in{grid-template-columns:auto minmax(0,1fr)}
 @media (max-width:880px){.hdr__logo img{height:38px}}
+
+/* ===== V13.1 – logó nélkül, csak felirat ===== */
+.wm{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:#fff}
+.wm b{font:800 24px/1 var(--d);letter-spacing:-.02em}
+.wm small{margin-top:5px;font:600 10.5px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:#B9AA9E}
+.wm--dark{color:var(--ink)}.wm--dark small{color:var(--mute)}
+.hdr__logo{text-decoration:none}
+.ftr__logo{height:auto!important;background:none!important;padding:0!important}
+@media (max-width:880px){.wm b{font-size:21px}.wm small{font-size:9.5px}}

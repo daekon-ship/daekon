@@ -48,7 +48,7 @@ if (canMove) {
   const d = new Date(t); const add = (2 - d.getDay() + 7) % 7; d.setDate(d.getDate() + add);
   if ($('#nextDay')) $('#nextDay').textContent = d.getDate();
   if ($('#nextMon')) $('#nextMon').textContent = MON_S[d.getMonth()];
-  $('#nextTitle').textContent = add === 0 ? 'Ma piacnap van!' : (add === 1 ? 'Holnap piacnap' : 'Keddenként a piacon');
+  $('#nextTitle').textContent = add === 0 ? 'Ma piacnap van!' : (add === 1 ? 'Holnap piacnap' : 'Kedden a piacon');
   $('#nextText').textContent = add === 0 ? 'Albertirsa, a piacon' : `Legközelebb: ${MONTHS[d.getMonth()]} ${d.getDate()}., Albertirsa`;
 })();
 
@@ -124,8 +124,8 @@ let form = {type:'', call:'Bármikor'};
 function emptyPanel(){
   panel.innerHTML = `<div class="form__empty">
     <p class="kicker">1. lépés</p>
-    <h3>Válassz egy napot a naptárban</h3>
-    <p>Utána pár sorban leírod, milyen rendezvény lesz. Telefonon ezeket beszéljük meg:</p>
+    <h3>Bökj rá egy napra</h3>
+    <p>Utána pár sorban leírod, milyen alkalom lesz. A telefonban ezeket beszéljük meg:</p>
     <ul>
       <li><svg><use href="#i-check"/></svg><span>hol lesz a rendezvény, és be tud-e állni a kocsi</span></li>
       <li><svg><use href="#i-check"/></svg><span>nagyjából hány vendég jön</span></li>
@@ -217,7 +217,7 @@ function renderOwner(fresh){
   const now = new Date();
   $('#phTime').textContent = `${now.getHours()}:${pad(now.getMinutes())}`;
   $('#phDate').textContent = `${DAYS[now.getDay()]}, ${MONTHS[now.getMonth()]} ${now.getDate()}.`;
-  $('#phNotifs').innerHTML = pend.slice(0,3).map(r => `<div class="notif"><div class="notif__h"><img src="logo/ikon.svg" alt="">SMS · Vigyázat oldal<span>${r.mine?'most':'3 órája'}</span></div><b>Új rendezvénykérés: ${esc(fmtLong(r.date).split(',')[0])}</b><p>${esc(r.type)}, ${esc(r.place)}, ${esc(r.guests)}. ${esc(r.name)} – hívd: ${esc(r.phone)}</p></div>`).join('') || '<div class="notif"><b>Nincs új kérés</b><p>Küldj egyet a naptárból, és itt megjelenik.</p></div>';
+  $('#phNotifs').innerHTML = pend.slice(0,3).map(r => `<div class="notif"><div class="notif__h">SMS · Vigyázat oldal<span>${r.mine?'most':'3 órája'}</span></div><b>Új rendezvénykérés: ${esc(fmtLong(r.date).split(',')[0])}</b><p>${esc(r.type)}, ${esc(r.place)}, ${esc(r.guests)}. ${esc(r.name)} – hívd: ${esc(r.phone)}</p></div>`).join('') || '<div class="notif"><b>Nincs új kérés</b><p>Küldj egyet a naptárból, és itt megjelenik.</p></div>';
   $('#reqList').innerHTML = list.map(r => {
     const st = r.status === 'pending' ? '<span class="st st--pend">Egyeztetés alatt</span>' : r.status === 'booked' ? '<span class="st st--ok">Foglalt</span>' : '<span class="st st--no">Elutasítva</span>';
     const minta = r.minta ? '<span class="st st--minta">Minta</span>' : (r.mine ? '<span class="st st--mine">A te kérésed</span>' : '');
