@@ -46,8 +46,8 @@ if (canMove) {
 (function(){
   const t = new Date(); t.setHours(0,0,0,0);
   const d = new Date(t); const add = (2 - d.getDay() + 7) % 7; d.setDate(d.getDate() + add);
-  $('#nextDay').textContent = d.getDate();
-  $('#nextMon').textContent = MON_S[d.getMonth()];
+  if ($('#nextDay')) $('#nextDay').textContent = d.getDate();
+  if ($('#nextMon')) $('#nextMon').textContent = MON_S[d.getMonth()];
   $('#nextTitle').textContent = add === 0 ? 'Ma piacnap van!' : (add === 1 ? 'Holnap piacnap' : 'Keddenként a piacon');
   $('#nextText').textContent = add === 0 ? 'Albertirsa, a piacon' : `Legközelebb: ${MONTHS[d.getMonth()]} ${d.getDate()}., Albertirsa`;
 })();

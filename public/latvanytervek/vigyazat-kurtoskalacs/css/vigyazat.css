@@ -564,3 +564,12 @@ body{background:var(--cream)}
   .ev__card{padding:4px 18px}
   .ev__list li{padding:14px 0}
 }
+
+/* ===== V13 – egyszerű, kétszínű logó; letisztítás ===== */
+.hdr__logo img,.hdr__logo img:is(*){background:none;padding:0;border-radius:0;height:44px;width:auto}
+.ftr__logo{background:none;padding:0;border-radius:0;height:44px}
+.mnav__top img{height:40px}
+.hero__stage::after{display:none}
+.facts li div span{white-space:normal}
+.vegan__in{grid-template-columns:auto minmax(0,1fr)}
+@media (max-width:880px){.hdr__logo img{height:38px}}

@@ -234,3 +234,8 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 - Vegán: fehér kártya a krém alapon.
 - Rendezvény: a büfékocsi fotója kikerült (img/kocsi-* törölve); szöveg + alkalmak + fehér kártya a 3 ponttal.
 - Kapcsolat: sötét, a piros „Hívás” gomb a fő gomb.
+
+## V13.0 – egyszerű webes logó, letisztítás (2026-12-19)
+- Új, egyszerűsített webes logó (logo/web/): piros nyolcszög fehér, csíkos kürtőssel + VIGYÁZAT! felirat Schibsted Grotesk 800-zal (görbékké alakítva); fehér (sötét háttérre) és sötét változat, ikon + favicon + apple-touch-icon. A krém doboz a logó mögül kikerült.
+- Kivéve: „Frissen a nyársról” címke, dátumdoboz, 4 lépéses sor, vegán címkék, alkalom-címkék, kapcsolat alatti link, 2 ismétlő GYIK-kérdés.
+- A végleges arculati logó (logo/betuk/ 01–12) továbbra is választásra vár; a webes változat ehhez igazítható.
