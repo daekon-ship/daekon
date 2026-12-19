@@ -10,7 +10,7 @@
 
 <link rel="preload" href="fonts/schibsted-var.woff" as="font" type="font/woff" crossorigin>
 
-<link rel="stylesheet" href="css/vigyazat.css?v=13.2">
+<link rel="stylesheet" href="css/vigyazat.css?v=14.0">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -123,7 +123,7 @@
   <div class="wrap">
     <div class="head" data-rv>
       <p class="kicker">Időpontkérés</p><h2>Melyik nap legyünk ott?</h2>
-      <p>Bökj rá a napra, írd meg, milyen alkalom lesz, és hagyd meg a számod. Visszahívunk, és mindent megbeszélünk. Ezzel még semmit nem rendeltél meg.</p>
+      <p>Válassz egy szabad napot, írj meg pár adatot, és egy gombnyomással már hívhatsz is minket. Ha épp nem érsz rá, mi hívunk vissza. Fizetni most nem kell.</p>
     </div>
     <div class="book">
       <div class="cal">
@@ -143,7 +143,7 @@
       <div class="form" id="bookPanel" aria-live="polite"></div>
     </div>
     <div class="ownerbar" data-rv>
-      <p><b>Tulajdonosoknak:</b> küldj egy próbakérést, és nézd meg, hogyan jön meg a telefonodra, és hogyan fogadod el egy gombnyomással.</p>
+      <p><b>Tulajdonosoknak:</b> itt jelölöd a foglalt napokat, és itt látod a kéréseket (e-mailben is megkapod őket).</p>
       <button class="btn btn--ink btn--sm" id="openOwner"><svg><use href="#i-phone"/></svg>Tulajdonosi nézet</button>
     </div>
   </div>
@@ -195,17 +195,28 @@
   <div class="ow__bg" data-close></div>
   <div class="ow__panel">
     <div class="ow__top">
-      <div><span class="st st--mine">Demó – tervezett funkció</span><h2 id="owTitle" style="margin-top:12px">Tulajdonosi nézet</h2><p>Így jön a kérés a telefonodra, és innen kezeled. Éles működéshez szerver és SMS-küldő szolgáltatás kell, ezt a végleges oldalnál állítjuk be.</p></div>
+      <div><span class="st st--mine">Bemutató</span><h2 id="owTitle" style="margin-top:12px">Tulajdonosi nézet</h2><p>Itt jelölöd, melyik nap foglalt, és itt látod a beérkezett kéréseket. Minden kérés e-mailben is megjön. Az éles oldalon ide jelszóval lépsz be.</p></div>
       <button class="ow__x" data-close aria-label="Bezárás">×</button>
     </div>
     <div class="ow__grid">
-      <div class="phone" aria-label="Telefonos értesítés előnézete"><div class="phone__scr"><div class="phone__time" id="phTime">9:41</div><div class="phone__date" id="phDate"></div><div id="phNotifs"></div></div></div>
-      <div class="req-list" id="reqList"></div>
+      <section class="adm">
+        <div class="adm__h"><h3>Napok</h3><p>Koppints egy napra: szabad ↔ foglalt. A vásárlók ezt látják.</p></div>
+        <div class="cal cal--adm">
+          <div class="cal__top"><h3 class="cal__title" id="aTitle">–</h3><div class="cal__nav"><button id="aPrev" aria-label="Előző hónap"><svg><use href="#i-left"/></svg></button><button id="aNext" aria-label="Következő hónap"><svg><use href="#i-right"/></svg></button></div></div>
+          <div class="cal__dow" aria-hidden="true"><span>H</span><span>K</span><span>Sze</span><span>Cs</span><span>P</span><span>Szo</span><span>V</span></div>
+          <div class="cal__grid" id="aGrid"></div>
+          <div class="cal__legend"><span><i></i>Szabad</span><span><i class="lg-book"></i>Foglalt</span><span><i class="lg-pend"></i>Új kérés jött rá</span></div>
+        </div>
+      </section>
+      <section class="adm">
+        <div class="adm__h"><h3>Kérések <span class="adm__count" id="reqCount"></span></h3><p>Hívd vissza, aztán egy gombbal foglald le a napot.</p></div>
+        <div class="req-list" id="reqList"></div>
+      </section>
     </div>
   </div>
 </div>
 
 <script src="js/vendor/motion-11.18.2.min.js"></script>
-<script src="js/app.js?v=13.2"></script>
+<script src="js/app.js?v=14.0"></script>
 </body>
 </html>

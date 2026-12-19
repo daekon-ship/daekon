@@ -61,28 +61,27 @@ const mio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? 
 addEventListener('scroll', updBar, {passive:true}); updBar();
 
 /* ---------- data (demo, localStorage) ---------- */
-const KEY = 'vk-latvanyterv-v1';
+const KEY = 'vk-latvanyterv-v2';
 const today = new Date(); today.setHours(0,0,0,0);
+/* db.marks: a tulaj által foglaltnak jelölt napok; db.reqs: beérkezett kérések */
 function seed(){
-  // Minta foglalások a következő hetekből – csak a naptár állapotait mutatják.
   const sats = []; const d = new Date(today); d.setDate(d.getDate()+1);
   while (sats.length < 8) { if (d.getDay() === 6) sats.push(iso(d)); d.setDate(d.getDate()+1); }
-  const out = {};
-  out[sats[1]] = {status:'booked', minta:true, type:'Lagzi', place:'Pilis', guests:'100–150 fő', name:'Minta Anna', phone:'+36 30 000 0000', time:'22:00', len:'3 óra', note:'', created:Date.now()-864e5*6};
-  out[sats[4]] = {status:'booked', minta:true, type:'Falunap', place:'Ceglédbercel', guests:'300+ fő', name:'Minta Önkormányzat', phone:'+36 53 000 000', time:'10:00', len:'egész nap', note:'', created:Date.now()-864e5*9};
-  out[sats[6]] = {status:'pending', minta:true, type:'Céges nap', place:'Monor', guests:'50–100 fő', name:'Minta Kft.', phone:'+36 20 000 0000', time:'14:00', len:'4 óra', note:'Áram van, a parkolóba be tud állni a kocsi.', created:Date.now()-36e5*3};
-  return out;
+  return {
+    marks: {[sats[1]]:'booked', [sats[4]]:'booked'},
+    reqs: [{id:'m1', minta:true, status:'new', date:sats[6], type:'Céges nap', place:'Monor', guests:'50–100 fő', name:'Minta Kft.', phone:'+36 20 000 0000', note:'Áram van, a parkolóba be tud állni a kocsi.', created:Date.now()-36e5*3}]
+  };
 }
 let db;
 try { db = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch(e) { db = seed(); }
+if (!db.marks || !db.reqs) db = seed();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
 save();
 
 /* ---------- calendar ---------- */
 function statusFor(day){
-  const rs = Object.entries(db).filter(([k,v]) => (v.date || k) === day);
-  if (rs.some(([,v]) => v.status === 'booked')) return {status:'booked'};
-  if (rs.some(([,v]) => v.status === 'pending')) return {status:'pending'};
+  if (db.marks[day] === 'booked') return {status:'booked'};
+  if (db.reqs.some(r => r.date === day && r.status === 'new')) return {status:'pending'};
   return null;
 }
 const grid = $('#calGrid'), title = $('#calTitle'), prev = $('#calPrev'), next = $('#calNext'), panel = $('#bookPanel');
@@ -125,7 +124,7 @@ function emptyPanel(){
   panel.innerHTML = `<div class="form__empty">
     <p class="kicker">1. lépés</p>
     <h3>Bökj rá egy napra</h3>
-    <p>Utána pár sorban leírod, milyen alkalom lesz. A telefonban ezeket beszéljük meg:</p>
+    <p>A szabad napok közül választhatsz. Utána pár adat, és egy gombnyomással fel is hívhatsz minket. A telefonban ezeket beszéljük meg:</p>
     <ul>
       <li><svg><use href="#i-check"/></svg><span>hol lesz a rendezvény, és be tud-e állni a kocsi</span></li>
       <li><svg><use href="#i-check"/></svg><span>nagyjából hány vendég jön</span></li>
@@ -136,38 +135,32 @@ function emptyPanel(){
 }
 function renderForm(){
   const d = new Date(selected+'T12:00'); const b = statusFor(selected);
-  const warn = b?.status === 'pending' ? `<p class="note" style="color:#7A4E10"><svg><use href="#i-info"/></svg><span>Erre a napra már van egy egyeztetés alatt álló kérés. Küldd el nyugodtan, visszahívunk.</span></p>` : '';
-  const tue = d.getDay() === 2 ? `<p class="note"><svg><use href="#i-info"/></svg><span>Kedd: napközben a piacon vagyunk – esti rendezvényt érdemes kérni, vagy egyeztessük telefonon.</span></p>` : '';
+  const warn = b?.status === 'pending' ? `<p class="note" style="color:#7A4E10"><svg><use href="#i-info"/></svg><span>Erre a napra már érdeklődött valaki. Küldd el nyugodtan, megbeszéljük.</span></p>` : '';
+  const tue = d.getDay() === 2 ? `<p class="note"><svg><use href="#i-info"/></svg><span>Kedden napközben a piacon vagyunk, erre a napra esti rendezvényt tudunk vállalni.</span></p>` : '';
   panel.innerHTML = `
-  <div class="form__date"><div class="d"><b>${d.getDate()}</b><small>${MON_S[d.getMonth()]}</small></div><div><h3>${esc(fmtLong(selected))}</h3><p>Rendezvénykérés – nem végleges foglalás</p></div></div>
+  <div class="form__date"><div class="d"><b>${d.getDate()}</b><small>${MON_S[d.getMonth()]}</small></div><div><h3>${esc(fmtLong(selected))}</h3><p>Ez a nap még szabad</p></div></div>
   ${warn}${tue}
   <form id="bf" novalidate>
     <fieldset class="fs"><legend>Milyen alkalom?</legend><div class="chips">${TYPES.map(t=>`<button type="button" class="chip" data-type="${esc(t)}" aria-pressed="${form.type===t}">${esc(t)}</button>`).join('')}</div></fieldset>
     <div class="row">
-      <label class="fld"><span class="lbl">Helyszín (település)</span><input name="place" autocomplete="address-level2" placeholder="pl. Albertirsa" value="${esc(form.place||'')}"></label>
-      <label class="fld"><span class="lbl">Várható vendégszám</span><select name="guests">${['Még nem tudom','50 fő alatt','50–100 fő','100–150 fő','150–300 fő','300+ fő'].map(o=>`<option ${form.guests===o?'selected':''}>${o}</option>`).join('')}</select></label>
+      <label class="fld"><span class="lbl">Hol lesz? (település)</span><input name="place" autocomplete="address-level2" placeholder="pl. Albertirsa" value="${esc(form.place||'')}"></label>
+      <label class="fld"><span class="lbl">Hány vendég?</span><select name="guests">${['Még nem tudom','50 fő alatt','50–100 fő','100–150 fő','150–300 fő','300+ fő'].map(o=>`<option ${form.guests===o?'selected':''}>${o}</option>`).join('')}</select></label>
     </div>
     <div class="row">
-      <label class="fld"><span class="lbl">Mikortól kellene a kürtős?</span><select name="time">${['Még nem tudom','Délelőtt','Kora délután','Késő délután','Este','Éjfél körül'].map(o=>`<option ${form.time===o?'selected':''}>${o}</option>`).join('')}</select></label>
-      <label class="fld"><span class="lbl">Mennyi ideig?</span><select name="len">${['Még nem tudom','1–2 óra','3–4 óra','Fél nap','Egész nap'].map(o=>`<option ${form.len===o?'selected':''}>${o}</option>`).join('')}</select></label>
+      <label class="fld" id="fName"><span class="lbl">Neved</span><input name="name" autocomplete="name" required value="${esc(form.name||'')}"><span class="err">Írd be a neved.</span></label>
+      <label class="fld" id="fPhone"><span class="lbl">Telefonszámod</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+36 …" value="${esc(form.phone||'')}"><span class="err">Adj meg egy telefonszámot.</span></label>
     </div>
-    <div class="row">
-      <label class="fld" id="fName"><span class="lbl">Neved</span><input name="name" autocomplete="name" required value="${esc(form.name||'')}"><span class="err">Kérlek, add meg a neved.</span></label>
-      <label class="fld" id="fPhone"><span class="lbl">Telefonszámod</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+36 …" value="${esc(form.phone||'')}"><span class="err">Ezen hívunk vissza – adj meg egy érvényes számot.</span></label>
-    </div>
-    <fieldset class="fs"><legend>Mikor hívhatunk?</legend><div class="chips">${['Bármikor','Délelőtt','Délután','Este'].map(t=>`<button type="button" class="chip" data-call="${t}" aria-pressed="${form.call===t}">${t}</button>`).join('')}</div></fieldset>
-    <label class="fld" style="margin-top:16px"><span class="lbl">Megjegyzés (nem kötelező)</span><textarea name="note" placeholder="pl. udvari lagzi, áram van, a kapun be tud állni a kocsi">${esc(form.note||'')}</textarea></label>
+    <label class="fld" style="margin-top:14px"><span class="lbl">Megjegyzés (nem kötelező)</span><textarea name="note" placeholder="pl. udvari lagzi, este 10-től kellene">${esc(form.note||'')}</textarea></label>
     <div class="form__foot">
-      <button class="btn btn--red" type="submit"><svg><use href="#i-arrow"/></svg>Kérés elküldése</button>
-      <p class="form__fine">A kérés nem foglal le semmit és nem kötelez semmire. A számodat csak a visszahíváshoz használjuk.</p>
+      <button class="btn btn--red" type="submit"><svg><use href="#i-arrow"/></svg>Lefoglalom a napot</button>
+      <p class="form__fine">A következő lépésben egy gombnyomással fel is hívhatsz minket. Fizetni most nem kell.</p>
     </div>
   </form>`;
   if (canMove) M.animate(panel.children, {opacity:[0,1], y:[10,0]}, {delay:M.stagger(.04), duration:.35});
   const f = $('#bf');
   f.addEventListener('click', e => {
-    const t = e.target.closest('[data-type]'), c = e.target.closest('[data-call]');
+    const t = e.target.closest('[data-type]');
     if (t) { form.type = t.dataset.type; $$('[data-type]', f).forEach(x => x.setAttribute('aria-pressed', x === t)); }
-    if (c) { form.call = c.dataset.call; $$('[data-call]', f).forEach(x => x.setAttribute('aria-pressed', x === c)); }
   });
   f.addEventListener('input', e => { if (e.target.name) form[e.target.name] = e.target.value; e.target.closest('.fld')?.classList.remove('has-err'); });
   f.addEventListener('change', e => { if (e.target.name) form[e.target.name] = e.target.value; });
@@ -178,74 +171,85 @@ function renderForm(){
     if (!form.name?.trim()) { $('#fName').classList.add('has-err'); ok = false; }
     if ((form.phone||'').replace(/\D/g,'').length < 9) { $('#fPhone').classList.add('has-err'); ok = false; }
     if (!ok) { f.querySelector('.has-err input')?.focus(); return; }
-    const rec = {status:'pending', type:form.type || 'Rendezvény', place:form.place?.trim() || '–', guests:form.guests || 'Még nem tudom', time:form.time || 'Még nem tudom', len:form.len || 'Még nem tudom', name:form.name.trim(), phone:form.phone.trim(), call:form.call, note:(form.note||'').trim(), created:Date.now(), mine:true};
-    const day = selected; rec.date = day;
-    db[db[day] ? 'x-'+Date.now() : day] = rec;
-    selected = null; save(); renderCal(); done(day, rec); renderOwner(true);
+    const rec = {id:'r'+Date.now(), status:'new', date:selected, type:form.type || 'Rendezvény', place:form.place?.trim() || '–', guests:form.guests || 'Még nem tudom', name:form.name.trim(), phone:form.phone.trim(), note:(form.note||'').trim(), created:Date.now(), mine:true};
+    db.reqs.unshift(rec);
+    const day = selected; selected = null; save(); renderCal(); done(day, rec); renderOwner();
   });
 }
 function done(day, r){
   panel.innerHTML = `<div class="done">
     <div class="done__ic"><svg><use href="#i-check"/></svg></div>
-    <h3>Megkaptuk, hamarosan hívunk</h3>
-    <p>A kérésedről a tulajdonos most értesítést kapott a telefonjára. Amint tud, visszahív a megadott számon (${esc(r.phone)}). A nap addig „egyeztetés alatt” látszik.</p>
-    <div class="done__sum">
-      <div><span>Dátum</span><b>${esc(fmtLong(day))}</b></div>
-      <div><span>Alkalom</span><b>${esc(r.type)}</b></div>
-      <div><span>Helyszín</span><b>${esc(r.place)}</b></div>
-      <div><span>Vendégek</span><b>${esc(r.guests)}</b></div>
-    </div>
-    <div class="done__actions">
-      <button class="btn btn--red btn--sm" type="button" id="seeOwner"><svg><use href="#i-phone"/></svg>Nézd meg, mit lát a tulajdonos</button>
-      <button class="btn btn--line btn--sm" type="button" id="newReq">Másik nap</button>
-    </div>
-    <p class="note"><svg><use href="#i-info"/></svg><span>Bemutató: valódi SMS/e-mail most nem megy ki, minden adat csak a te böngésződben marad.</span></p></div>`;
+    <h3>Félretettük neked a napot</h3>
+    <p>${esc(fmtLong(day))} – ${esc(r.type)}${r.place !== '–' ? ', ' + esc(r.place) : ''}. Most már csak egy rövid telefon kell, és mindent megbeszélünk.</p>
+    <a class="btn btn--red done__call" href="tel:+36703829426"><svg><use href="#i-phone"/></svg>Felhívom most</a>
+    <p class="done__alt">Most nem jó? Nem baj: a kérésed megjött hozzánk e-mailben, és mi hívunk vissza a ${esc(r.phone)} számon.</p>
+    <button class="btn btn--line btn--sm" type="button" id="newReq">Másik napot nézek</button>
+    <p class="note"><svg><use href="#i-info"/></svg><span>Bemutató: most nem megy ki e-mail, az adatok csak a te böngésződben maradnak. A tulajdonosi nézetben megnézheted, mit lát a tulaj.</span></p></div>`;
   if (canMove) M.animate('.done__ic', {scale:[.5,1], opacity:[0,1]}, {type:'spring', bounce:.35, duration:.6});
-  $('#seeOwner').addEventListener('click', openOwner);
   $('#newReq').addEventListener('click', () => { selected = null; renderCal(); emptyPanel(); });
 }
 
-/* ---------- owner view ---------- */
+/* ---------- owner view: napok jelölése + beérkezett kérések ---------- */
 const ow = $('#owner'); let lastFocus = null;
-function reqs(){
-  return Object.entries(db).map(([k,v]) => ({...v, date: v.date || k, key:k})).filter(r => /^\d{4}-/.test(r.date) && new Date(r.date+'T12:00') >= today).sort((a,b) => (b.status==='pending') - (a.status==='pending') || b.created - a.created);
+let oView = new Date(minMonth);
+function renderAdminCal(){
+  $('#aTitle').textContent = `${oView.getFullYear()}. ${MONTHS[oView.getMonth()]}`;
+  $('#aPrev').disabled = oView <= minMonth; $('#aNext').disabled = oView >= maxMonth;
+  const lead = (new Date(oView).getDay()+6)%7, dim = new Date(oView.getFullYear(), oView.getMonth()+1, 0).getDate();
+  let h = '';
+  for (let i=0;i<lead;i++) h += '<span class="day is-empty" aria-hidden="true"></span>';
+  for (let n=1;n<=dim;n++){
+    const d = new Date(oView.getFullYear(), oView.getMonth(), n), k = iso(d), past = d < today;
+    const st = statusFor(k)?.status; const cls = ['day'];
+    if (st === 'booked') cls.push('is-booked'); else if (st === 'pending') cls.push('is-pending');
+    if (+d === +today) cls.push('is-today');
+    h += `<button type="button" class="${cls.join(' ')}" data-a="${k}" ${past?'disabled':''} aria-pressed="${st==='booked'}" aria-label="${esc(fmtLong(k))}: ${st==='booked'?'foglalt':'szabad'} – koppints a váltáshoz">${n}${st==='pending'?'<i></i>':''}</button>`;
+  }
+  $('#aGrid').innerHTML = h;
 }
-function smsAccept(r){ return `Szia ${esc(r.name.split(' ').pop())}! Visszaigazoljuk: ${esc(fmtLong(r.date))}, ${esc(r.place)} – ott leszünk a kürtőskaláccsal. Kérdés esetén: +36 70 382 9426. Vigyázat Kürtöskalács`; }
-function smsDecline(r){ return `Szia! Sajnos ${esc(fmtLong(r.date))} napra nem tudunk menni. Ha jó más nap is, válassz újat a naptárban, vagy hívj: +36 70 382 9426. Vigyázat Kürtöskalács`; }
-function renderOwner(fresh){
-  const list = reqs(); const pend = list.filter(r => r.status === 'pending');
-  const now = new Date();
-  $('#phTime').textContent = `${now.getHours()}:${pad(now.getMinutes())}`;
-  $('#phDate').textContent = `${DAYS[now.getDay()]}, ${MONTHS[now.getMonth()]} ${now.getDate()}.`;
-  $('#phNotifs').innerHTML = pend.slice(0,3).map(r => `<div class="notif"><div class="notif__h">SMS · Vigyázat oldal<span>${r.mine?'most':'3 órája'}</span></div><b>Új rendezvénykérés: ${esc(fmtLong(r.date).split(',')[0])}</b><p>${esc(r.type)}, ${esc(r.place)}, ${esc(r.guests)}. ${esc(r.name)} – hívd: ${esc(r.phone)}</p></div>`).join('') || '<div class="notif"><b>Nincs új kérés</b><p>Küldj egyet a naptárból, és itt megjelenik.</p></div>';
-  $('#reqList').innerHTML = list.map(r => {
-    const st = r.status === 'pending' ? '<span class="st st--pend">Egyeztetés alatt</span>' : r.status === 'booked' ? '<span class="st st--ok">Foglalt</span>' : '<span class="st st--no">Elutasítva</span>';
-    const minta = r.minta ? '<span class="st st--minta">Minta</span>' : (r.mine ? '<span class="st st--mine">A te kérésed</span>' : '');
+function mailPreview(r){
+  return `<details class="req__mail"><summary>Így jön meg e-mailben</summary><div><small>Tárgy</small><b>Új foglalás: ${esc(fmtLong(r.date).split(',')[0])} – ${esc(r.type)}</b><p>${esc(r.name)} lefoglalná ezt a napot: ${esc(fmtLong(r.date))}.<br>Alkalom: ${esc(r.type)} · Helyszín: ${esc(r.place)} · Vendégek: ${esc(r.guests)}<br>Telefon: ${esc(r.phone)}${r.note?'<br>Megjegyzés: '+esc(r.note):''}</p></div></details>`;
+}
+function renderOwner(){
+  renderAdminCal();
+  const list = db.reqs.filter(r => new Date(r.date+'T12:00') >= today);
+  const nNew = list.filter(r => r.status === 'new').length;
+  $('#reqCount').textContent = nNew ? `${nNew} új` : 'nincs új';
+  $('#reqList').innerHTML = list.length ? list.map(r => {
+    const st = r.status === 'new' ? '<span class="st st--pend">Új – hívd vissza</span>' : r.status === 'booked' ? '<span class="st st--ok">Lefoglalva</span>' : '<span class="st st--no">Nem vállaltad</span>';
+    const tag = r.minta ? '<span class="st st--minta">Minta</span>' : (r.mine ? '<span class="st st--mine">A te próbád</span>' : '');
     const tel = r.phone.replace(/[^\d+]/g,'');
-    const act = r.status === 'pending' ? `<div class="req__act">
-        <a class="btn btn--line btn--sm" href="tel:${esc(tel)}"><svg><use href="#i-phone"/></svg>Hívás: ${esc(r.phone)}</a>
-        <button class="btn btn--red btn--sm" data-acc="${esc(r.key)}"><svg><use href="#i-check"/></svg>Elfogadom</button>
-        <button class="btn btn--sm" style="border-color:var(--line);background:#fff" data-dec="${esc(r.key)}">Nem vállalom</button></div>` : '';
-    const sms = r.status === 'booked' && !r.minta ? `<div class="req__sms"><small>Az ügyfél ezt az SMS-t kapta</small>${smsAccept(r)}</div>` : r.status === 'declined' ? `<div class="req__sms is-no"><small>Az ügyfél ezt az SMS-t kapta</small>${smsDecline(r)}</div>` : '';
-    return `<article class="req" data-k="${esc(r.key)}"><div class="req__h"><h3>${esc(fmtLong(r.date))}</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${minta}${st}</div></div>
-      <div class="req__meta"><div><span>Alkalom</span><b>${esc(r.type)}</b></div><div><span>Helyszín</span><b>${esc(r.place)}</b></div><div><span>Vendégek</span><b>${esc(r.guests)}</b></div>
-      <div><span>Kezdés</span><b>${esc(r.time)}</b></div><div><span>Időtartam</span><b>${esc(r.len)}</b></div><div><span>Visszahívás</span><b>${esc(r.call || 'Bármikor')}</b></div></div>
-      <p class="req__msg"><b>${esc(r.name)}</b> · ${esc(r.phone)}${r.note ? ' – „'+esc(r.note)+'”' : ''}</p>${act}${sms}</article>`;
-  }).join('');
-  if (fresh && canMove && ow.classList.contains('is-open')) M.animate('.notif', {opacity:[0,1], y:[-14,0]}, {delay:M.stagger(.08), duration:.45});
+    const act = r.status === 'new' ? `<div class="req__act">
+        <a class="btn btn--red btn--sm" href="tel:${esc(tel)}"><svg><use href="#i-phone"/></svg>Visszahívom</a>
+        <button class="btn btn--ink btn--sm" data-acc="${esc(r.id)}"><svg><use href="#i-check"/></svg>Lefoglalom</button>
+        <button class="btn btn--sm btn--ghost" data-dec="${esc(r.id)}">Nem vállalom</button></div>` : '';
+    return `<article class="req" data-k="${esc(r.id)}"><div class="req__h"><h3>${esc(fmtLong(r.date))}</h3><div class="req__tags">${tag}${st}</div></div>
+      <div class="req__meta"><div><span>Alkalom</span><b>${esc(r.type)}</b></div><div><span>Helyszín</span><b>${esc(r.place)}</b></div><div><span>Vendégek</span><b>${esc(r.guests)}</b></div></div>
+      <p class="req__msg"><b>${esc(r.name)}</b> · ${esc(r.phone)}${r.note ? ' – „'+esc(r.note)+'”' : ''}</p>${act}${mailPreview(r)}</article>`;
+  }).join('') : '<p class="req__none">Még nincs kérés. Küldj egyet a naptárból, és itt megjelenik.</p>';
 }
+$('#aGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+  const k = b.dataset.a;
+  if (db.marks[k] === 'booked') delete db.marks[k]; else db.marks[k] = 'booked';
+  save(); renderCal(); renderOwner();
+  const nb = $(`[data-a="${k}"]`); if (canMove && nb) M.animate(nb, {scale:[.86,1]}, {type:'spring', bounce:.4, duration:.4});
+});
+$('#aPrev').addEventListener('click', () => { if (oView > minMonth) { oView.setMonth(oView.getMonth()-1); renderAdminCal(); } });
+$('#aNext').addEventListener('click', () => { if (oView < maxMonth) { oView.setMonth(oView.getMonth()+1); renderAdminCal(); } });
 $('#reqList').addEventListener('click', e => {
   const a = e.target.closest('[data-acc]'), d = e.target.closest('[data-dec]');
   if (!a && !d) return;
-  const k = (a||d).dataset[a ? 'acc' : 'dec']; const r = db[k]; if (!r) return;
+  const r = db.reqs.find(x => x.id === (a||d).dataset[a ? 'acc' : 'dec']); if (!r) return;
   r.status = a ? 'booked' : 'declined';
+  if (a) db.marks[r.date] = 'booked';
   save(); renderCal(); renderOwner();
-  const card = $(`.req[data-k="${CSS.escape(k)}"]`) || $('.req');
+  const card = $(`.req[data-k="${CSS.escape(r.id)}"]`);
   if (canMove && card) M.animate(card, {backgroundColor:['#E2F0E7','#FFFFFF']}, {duration:1.2});
 });
 function openOwner(){
   lastFocus = document.activeElement; renderOwner(); ow.classList.add('is-open'); document.body.style.overflow = 'hidden';
-  if (canMove) { M.animate('.ow__panel', {x:['100%','0%']}, {duration:.45, ease:[.22,1,.36,1]}); M.animate('.ow__bg', {opacity:[0,1]}, {duration:.3}); M.animate('.notif', {opacity:[0,1], y:[-14,0]}, {delay:M.stagger(.1,{startDelay:.35}), duration:.45}); }
+  if (canMove) { M.animate('.ow__panel', {x:['100%','0%']}, {duration:.45, ease:[.22,1,.36,1]}); M.animate('.ow__bg', {opacity:[0,1]}, {duration:.3}); }
   $('.ow__x').focus();
 }
 function closeOwner(){ ow.classList.remove('is-open'); document.body.style.overflow = ''; lastFocus?.focus?.(); }

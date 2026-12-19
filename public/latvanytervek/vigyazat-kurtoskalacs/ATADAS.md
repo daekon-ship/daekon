@@ -247,3 +247,8 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 ## V13.2 – saját átnézés (2026-12-19)
 - Minden kis felirat (kicker) egységesen piros (sötét részen arany); a naptár fejléce a többihez igazodó egyoszlopos.
 - Kapcsolat: a doboz kivéve, a két gomb jobbra igazítva; íz-kártyák szövegmagassága kiegyenlítve, kürtősök kicsit nagyobbak; vegán szöveg szélesebb.
+
+## V14.0 – foglalás SMS nélkül (2026-12-19)
+- SMS-küldő kivéve. Új folyamat: a vásárló csak a szabad napokat választhatja; rövid űrlap (alkalom, település, vendégszám, név, telefon, megjegyzés) → „Félretettük neked a napot” + nagy „Felhívom most” (tel:) gomb; ha nem hív, a tulaj e-mailben kapja a kérést és visszahív.
+- Tulajdonosi nézet (éles oldalon jelszavas): bal oldalt naptár, egy koppintás = szabad ↔ foglalt (a vásárlók ezt látják); jobb oldalt beérkezett kérések „Visszahívom”, „Lefoglalom” (a napot foglaltra állítja), „Nem vállalom” gombbal, és az e-mail előnézete.
+- Éles működéshez: szerveroldali tárolás + e-mail küldés (pl. egyszerű PHP/serverless + SMTP), jelszavas admin. SMS nem kell.

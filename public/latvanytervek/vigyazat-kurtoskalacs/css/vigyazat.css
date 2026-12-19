@@ -594,3 +594,29 @@ body{background:var(--cream)}
 .form__empty ul{margin-bottom:24px}
 @media (max-width:880px){.contact__ctas{margin-left:0;max-width:none}.fc__t p{min-height:0}}
 .head>p.kicker,.faq__side>p.kicker{color:var(--red);margin-top:0;font-size:12px}
+
+/* ===== V14 – foglalás SMS nélkül: hívás + e-mail, tulaj jelöli a napokat ===== */
+.ow__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.adm{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.adm__h h3{font-size:19px;display:flex;align-items:center;gap:10px}
+.adm__h p{margin-top:4px;font-size:14px;color:var(--ink-2)}
+.adm__count{font:700 12px/1 var(--f);background:#FCE7E8;color:var(--red);padding:5px 9px;border-radius:999px;letter-spacing:0}
+.cal--adm{box-shadow:none;padding:16px 0 0;background:none}
+.cal--adm .day{cursor:pointer}
+.cal--adm .day.is-booked{color:var(--red)}
+.req-list{display:grid;gap:12px;margin-top:14px}
+.req__tags{display:flex;gap:6px;flex-wrap:wrap}
+.req__none{padding:18px;border-radius:12px;background:var(--cream);font-size:14.5px;color:var(--ink-2)}
+.btn--ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn--ghost:hover{background:var(--cream)}
+.req__mail{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:13.5px}
+.req__mail summary{cursor:pointer;color:var(--ink-2);font-weight:600}
+.req__mail div{margin-top:10px;background:var(--cream);border-radius:10px;padding:12px 14px;line-height:1.5}
+.req__mail small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.1em}
+.req__mail b{display:block;margin:2px 0 6px}
+.done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.done h3{font-size:22px}
+.done>p{color:var(--ink-2);max-width:42ch}
+.done__call{min-height:58px;padding:0 34px;font-size:17px;width:100%;max-width:360px}
+.done__alt{font-size:14px;color:var(--mute)!important}
+@media (max-width:880px){.ow__grid{grid-template-columns:1fr}.adm{padding:16px}}
