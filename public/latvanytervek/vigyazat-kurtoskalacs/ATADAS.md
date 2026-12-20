@@ -292,3 +292,10 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 
 ## V20.1 – szövegcsiszolás (2026-12-20)
 - Ízek, alkalmak, „Így készül”, rendezvény és kapcsolat szövegei élőbbre írva, kitalált állítás nélkül.
+
+## V21 – javítások a Chrome-os átnézés után (2026-12-20)
+- Menü kiemelése: minden szakasz a legközelebbi menüpontot emeli ki (Így készül → Vegán, Alkalmak → Rendezvényre, GYIK/Kapcsolat → Hol vagyunk?), a nyitóképnél egyik sem aktív.
+- Íz-kártyák: a képek már nem átlátszóságból úsznak be (gyors görgetésnél egy pillanatra üres volt a kártya), csak finom elmozdulással.
+- Új oldal: `adatkezeles.html` – adatkezelési tájékoztató TERVEZET (sárgával a kitöltendő adatok: név, cím, adószám, e-mail, tárolási idő, szolgáltatók). Linkelve a foglalási űrlapon és a láblécben.
+- Tulaj felület böngészőfül-címe: „Vigyázat!” helyett „Vigyázat Kürtőskalács”.
+- QA: 1440/1024/768/390/360 px – 0 hiba, 0 túlcsordulás; foglalás → tulaj elfogadás folyamat OK.

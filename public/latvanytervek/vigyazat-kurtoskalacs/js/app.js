@@ -27,8 +27,11 @@ burger.addEventListener('click', () => setMenu(true));
 $('.mnav__x').addEventListener('click', () => setMenu(false));
 $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 const navLinks = $$('.hdr__nav a');
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#'+e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-['izek','vegan','rendezveny','foglalas','hol'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+/* minden szakasz a hozzá tartozó menüpontot emeli ki (a menü nélküli részek a legközelebbit) */
+const NAVMAP = {izek:'izek', vegan:'vegan', keszul:'vegan', rendezveny:'rendezveny', alkalmak:'rendezveny', foglalas:'foglalas', hol:'hol', kerdesek:'hol', kapcsolat:'hol'};
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const k = NAVMAP[e.target.id]; navLinks.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#'+k)); } }), {rootMargin:'-45% 0px -50% 0px'});
+Object.keys(NAVMAP).forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+const heroEl = $('.hero'); if (heroEl) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.remove('is-on')); }), {rootMargin:'-45% 0px -50% 0px'}).observe(heroEl);
 
 /* ---------- motion: hero + reveals ---------- */
 if (canMove) {
@@ -36,7 +39,7 @@ if (canMove) {
   M.animate($$('[data-hero]'), {opacity:[0,1], y:[18,0]}, {delay:M.stagger(.08, {startDelay:.1}), duration:.75, ease});
   M.animate($$('.hk'), {opacity:[0,1], y:[60,0]}, {delay:M.stagger(.12, {startDelay:.35}), duration:.9, ease});
   M.inView('[data-rv]', e => { const el = e.target || e; M.animate(el, {opacity:[0,1], y:[18,0]}, {duration:.75, ease}); }, {amount:0, margin:'0px 0px -10% 0px'});
-  M.inView('.fgrid', () => { M.animate($$('.fc__media .k'), {y:[40,0], opacity:[0,1]}, {delay:M.stagger(.08), duration:.8, ease}); }, {amount:.15});
+  M.inView('.fgrid', () => { M.animate($$('.fc__media .k'), {y:[24,0]}, {delay:M.stagger(.06), duration:.7, ease}); }, {amount:.15});
   M.inView('.vfree', () => { M.animate($$('.vfree li'), {opacity:[0,1], scale:[.9,1]}, {delay:M.stagger(.1), duration:.5, ease}); }, {amount:.3});
   /* biztonsági háló: ha bármi miatt nem futna le a beúszás, 2,5 mp múlva minden látható */
   setTimeout(() => $$('[data-rv],[data-hero],.hk,.fc__media .k,.vfree li').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && +getComputedStyle(el).opacity < .05) { el.style.opacity = 1; el.style.transform = 'none'; } }), 2500);
@@ -153,7 +156,7 @@ function renderForm(){
     <label class="fld" style="margin-top:14px"><span class="lbl">Megjegyzés (nem kötelező)</span><textarea name="note" placeholder="pl. udvari lagzi, este 10-től kellene">${esc(form.note||'')}</textarea></label>
     <div class="form__foot">
       <button class="btn btn--red" type="submit"><svg><use href="#i-arrow"/></svg>Lefoglalom a napot</button>
-      <p class="form__fine">A következő lépésben egy gombnyomással fel is hívhatsz minket. Fizetni most nem kell.</p>
+      <p class="form__fine">A következő lépésben egy gombnyomással fel is hívhatsz minket. Fizetni most nem kell. Az adataidat csak a foglalás egyeztetéséhez használjuk – <a href="adatkezeles.html" target="_blank" rel="noopener">adatkezelési tájékoztató</a>.</p>
     </div>
   </form>`;
   if (canMove) M.animate(panel.children, {opacity:[0,1], y:[10,0]}, {delay:M.stagger(.04), duration:.35});

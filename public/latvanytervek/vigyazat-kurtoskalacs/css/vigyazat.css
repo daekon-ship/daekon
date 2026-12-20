@@ -844,3 +844,4 @@ h3{font-family:var(--f);font-weight:700;letter-spacing:-.01em}
 .faq__list summary{font-family:var(--f);font-weight:600}
 .fc__t h3,.oc h3{letter-spacing:-.02em}
 @media (max-width:880px){body{font-size:15px}h1{font-size:27px}h2,.head h2{font-size:22px}}
+.form__fine a{color:var(--red);text-decoration:underline;text-underline-offset:2px}
