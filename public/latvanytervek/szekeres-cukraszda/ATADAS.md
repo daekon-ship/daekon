@@ -1,5 +1,17 @@
 # Szekeres Cukrászda – látványterv
 
+## V2 – „Kirakat” irány (2026.12.20.)
+Külön változat: `v2/` (https://daekon-ship.github.io/daekon/latvanytervek/szekeres-cukraszda/v2/). A V1 változatlanul megmaradt.
+- **Ötlet:** a cukrászda kirakata. Világos kavicsszürke alap (#efebe2, #e3ded2), a méregzöld a „tinta” és két mély sáv (Történet, Kapcsolat). Vékony sárgaréz vonalak. Egy betűcsalád: Jost, mérsékelt méretek.
+- **Nyitókép:** a film boltíves kirakatablakban fut (gépen jobb oldalt, telefonon felül, közel négyzetes ívben, kevesebb vágással, élesebb kép). A zene-választó kis tábla az ablak alján, a hang/szünet gomb az ablak alatt. A videó- és hanglogika ugyanaz, mint a V1 20. körében (telefonon csendes indulás a választó mögött, elhalványuló töltés, finom ismétlődés).
+- **Fejléc:** középen a logó, balra a menü, jobbra a telefonszám. Telefonon logó balra, telefon-ikon és menü jobbra.
+- **Kínálat:** étlap-szerű, kétoszlopos lista a saját vonalas rajzokkal, bal oldalt ragadó cím és tortarendelés-telefon.
+- **Történet:** méregzöld sáv, évszám-szalag (10 év), a három nemzedék egymás mellett (telefonon egymás alatt).
+- **Régen:** boltíves tábla „1 gombóc 50 fillér”, az akkori ízek.
+- **Kapcsolat:** zöld sáv, cím, nyitvatartás-link, telefon, útvonal, térkép kattintásra.
+- Szöveg és tények: azonosak a V1-gyel (ugyanazok a források). Vélemény-kártyák: valódi szöveg nélkül nincsenek kint.
+- Tesztek: videó-folyamat 10/10 (telefon, gép), funkció 8/8 (menü, görgetés, mobilsáv, térkép, horgonyok, noindex, telefonszám, külső linkek), 320–1920 px kicsúszás nélkül.
+
 ## 21. kör (2026.12.10.) – vélemény-gomb
 - A „Vélemények megnyitása” gomb a Facebook-oldal főoldalára mutat (`facebook.com/szekerescukraszda/`). A `/reviews` cím a Facebook mostani oldalain gyakran „nem elérhető” üzenetet ad, főleg bejelentkezés nélkül és a mobilos alkalmazásban.
 - Vélemény-kártyák: a 4/2/1 oszlopos kártyarács (`.quote`) és a sablon (HTML-megjegyzés a `#velemenyek` előtt) kész. Valódi szöveg nélkül nem töltjük fel. A Facebook-értékelések szövegét a munkakörnyezetből nem lehet elérni, és máshol sem találtunk nyilvános, névvel ellátott vélemény-szöveget. Kell: képernyőképek a Facebook-értékelésekről, és az ügyfél hozzájárulása.
