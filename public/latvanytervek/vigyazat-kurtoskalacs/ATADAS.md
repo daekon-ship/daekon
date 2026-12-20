@@ -289,3 +289,6 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 
 ## V20.0 – Plus Jakarta Sans (2026-12-20)
 - Az ügyfél nem tudott választani a 8 betű közül („mind jobb”), így a betűválasztó 2-es változata lett: Plus Jakarta Sans (OFL, fonts/plusjakartasans-var.woff) a weboldalon és a tulaj felületen. Címek 700, szöveg 400, gombok 600.
+
+## V20.1 – szövegcsiszolás (2026-12-20)
+- Ízek, alkalmak, „Így készül”, rendezvény és kapcsolat szövegei élőbbre írva, kitalált állítás nélkül.
