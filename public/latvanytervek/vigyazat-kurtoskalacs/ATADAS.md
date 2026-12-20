@@ -286,3 +286,6 @@ Visszajelzés V7-re: „minden el van csúszva, a képek rosszak, nem elég éle
 ## V19.1 – talpas betű visszavonva, betűválasztó oldal (2026-12-19)
 - Az ügyfélnek nem tetszett az Instrument Serif: a weboldal ideiglenesen újra Schibsted Grotesk (a V19 térközei és új tartalma maradt).
 - Betűválasztó: betuk-oldal/ – ugyanaz a nyitókép + ízes rész 8 betűvel: 1 Manrope, 2 Plus Jakarta Sans, 3 Hanken Grotesk, 4 Albert Sans, 5 Inter Tight, 6 Onest, 7 Urbanist, 8 Figtree (mind OFL).
+
+## V20.0 – Plus Jakarta Sans (2026-12-20)
+- Az ügyfél nem tudott választani a 8 betű közül („mind jobb”), így a betűválasztó 2-es változata lett: Plus Jakarta Sans (OFL, fonts/plusjakartasans-var.woff) a weboldalon és a tulaj felületen. Címek 700, szöveg 400, gombok 600.

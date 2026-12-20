@@ -828,3 +828,19 @@ h1 em,h2 em,.hero h1 em{font-style:normal}
 .fc__t h3{font-size:19px}.oc h3{font-size:19px}.how h3{font-size:22px}.hol__row b{font-size:16px}.proc__n{font-style:normal;font-size:30px}
 .wm b{font-size:19px}.cal__title{font-size:21px!important}.form__empty h3,.done h3{font-size:19px!important}.mnav nav a{font-size:21px}.vegan__txt h2{font-size:21px}
 @media (max-width:880px){h1{font-size:27px}h2,.head h2{font-size:22px}.fc__t h3{font-size:16.5px}.oc h3{font-size:17px}.wm b{font-size:18px}}
+
+/* ===== V20 – Plus Jakarta Sans (a betűválasztó 2-es változata) ===== */
+@font-face{font-family:"Jakarta";src:url(../fonts/plusjakartasans-var.woff) format("woff");font-weight:200 800;font-display:swap}
+:root{--f:"Jakarta",Arial,Helvetica,sans-serif;--d:"Jakarta",Arial,Helvetica,sans-serif}
+body{font-family:var(--f);font-size:15.5px;line-height:1.7;letter-spacing:0}
+h1,h2,.head h2{font-family:var(--d);font-weight:700;letter-spacing:-.025em;line-height:1.14}
+h1{font-size:clamp(30px,2.8vw,40px)}
+h2,.head h2{font-size:clamp(24px,2.1vw,30px)}
+h3{font-family:var(--f);font-weight:700;letter-spacing:-.01em}
+.btn{font-family:var(--f);font-weight:600}
+.kicker{font-family:var(--f)!important;font-weight:700!important}
+.wm b{font-weight:800!important;letter-spacing:-.03em}
+.hdr__nav a{font-family:var(--f);font-weight:500}
+.faq__list summary{font-family:var(--f);font-weight:600}
+.fc__t h3,.oc h3{letter-spacing:-.02em}
+@media (max-width:880px){body{font-size:15px}h1{font-size:27px}h2,.head h2{font-size:22px}}
