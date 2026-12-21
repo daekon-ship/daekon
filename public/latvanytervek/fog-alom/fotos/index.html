@@ -26,8 +26,8 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/crimson-pro-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=33">
-<link rel="stylesheet" href="../css/fotos.css?v=33">
+<link rel="stylesheet" href="../css/site.css?v=37">
+<link rel="stylesheet" href="../css/fotos.css?v=37">
 <link rel="preconnect" href="https://images.unsplash.com">
 <script src="../js/early.js"></script>
 <!-- Strukturált adat: Organization (NEM Dentist / MedicalClinic / LocalBusiness) – a labor nem fogad pácienst.
@@ -61,7 +61,7 @@
 
 <div class="demo" role="note">
   <div class="wrap demo__in">
-    <p><b>Látványterv V3.0</b></p>
+    <p><b>Látványterv V3.1</b></p>
   </div>
 </div>
 
@@ -187,6 +187,7 @@
 
       <div class="potlas__panelek">
         <article class="panel" role="tabpanel" id="p-teleszkop" aria-labelledby="t-teleszkop" tabindex="0">
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin" transform="translate(30 -13) scale(1.3)">
               <path class="ab-iny-ter" d="M-400 150L40 150C60 147 90 152 110 150C150 146 190 153 240 149L760 149L760 230L-400 230Z"/>
@@ -200,8 +201,10 @@
               <path class="ab-primer ab-atlatszo" d="M62 150L66 104Q67 96 75 96H85Q93 96 94 104L98 150Z"/>
               <path class="ab-csonk ab-atlatszo" d="M67 150L70 112Q71 106 77 106H83Q89 106 90 112L93 150Z"/>
             </g>
-            <g class="ab ab--szin"><path class="ab-vezeto" d="M76 96H100M76 150H112M300 188V214"/><text x="10" y="86">szekunder</text><text x="10" y="102">korona</text><text x="10" y="140">primer</text><text x="10" y="156">korona</text><text x="300" y="232" text-anchor="middle">alaplemez</text></g></svg>
+            <g class="jel-pont"><circle cx="134" cy="92" r="9"/><text x="134" y="96" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="134" cy="146" r="9"/><text x="134" y="150" text-anchor="middle">2</text></g><g class="jel-pont"><circle cx="298" cy="168" r="9"/><text x="298" y="172" text-anchor="middle">3</text></g><g class="jel-pont"><circle cx="218" cy="116" r="9"/><text x="218" y="120" text-anchor="middle">4</text></g></svg>
           </figure>
+            <ol class="jelm"><li>szekunder (külső) korona</li><li>primer (belső) korona a pillérfogon</li><li>alaplemez fém vázzal</li><li>műfog</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Teleszkópos fogpótlás</h3>
             <p>Kettős koronás, kombinált fogpótlás: a megmaradt fogakra belső (primer) korona kerül, erre illeszkedik a kivehető fogsorba épített külső (szekunder) korona.</p>
@@ -211,7 +214,7 @@
             <p class="lepes__cim">Így működik</p>
             <ol class="tele__lepesek">
           <li>
-            <svg class="tele__abra" viewBox="0 18 240 190" aria-hidden="true"><g class="ab ab--szin">
+            <svg class="tele__abra" viewBox="0 54 240 154" aria-hidden="true"><g class="ab ab--szin">
           <path class="ab-iny-ter" d="M-400 150L40 150C60 147 90 152 110 150C150 146 190 153 240 149L760 149L760 230L-400 230Z"/>
           <path class="ab-iny" d="M-400 150L40 150C60 147 90 152 110 150C150 146 190 153 240 149L760 149"/>
           <path class="ab-mely" d="M64 151C64 176 71 192 80 198C89 192 96 176 96 151"/><path class="ab-csonk" d="M67 150L70 112Q71 106 77 106H83Q89 106 90 112L93 150Z"/><path class="ab-primer ab-atlatszo" d="M62 150L66 104Q67 96 75 96H85Q93 96 94 104L98 150Z"/><path class="ab-vezeto" d="M100 118H126"/><text x="130" y="122">primer korona</text>
@@ -234,7 +237,7 @@
             <h4>2. A fogsorban: szekunder korona</h4>
             <p>A külső, szekunder korona a kivehető fogsor fém vázához kapcsolódik, amelyet az alaplemez takar. A belseje a primer korona pontos ellenpárja.</p>
           </li><li>
-            <svg class="tele__abra" viewBox="0 18 240 190" aria-hidden="true"><g class="ab ab--szin">
+            <svg class="tele__abra" viewBox="0 54 240 154" aria-hidden="true"><g class="ab ab--szin">
           <path class="ab-iny-ter" d="M-400 150L40 150C60 147 90 152 110 150C150 146 190 153 240 149L760 149L760 230L-400 230Z"/>
           <path class="ab-iny" d="M-400 150L40 150C60 147 90 152 110 150C150 146 190 153 240 149L760 149"/>
           <path class="ab-mely" d="M64 151C64 176 71 192 80 198C89 192 96 176 96 151"/><g>
@@ -276,6 +279,7 @@
           </div>
         </article>
         <article class="panel" role="tabpanel" id="p-komb" aria-labelledby="t-komb" tabindex="0" hidden>
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin">
               <path class="ab-iny-ter" d="M-400 178L20 178C64 170 104 186 148 176C168 171 192 171 212 176C256 186 296 170 340 178L760 178L760 262L-400 262Z"/>
@@ -291,12 +295,14 @@
               <path class="ab-fo" d="M156 150L154 112C153 96 164 90 174 92H188C198 90 209 96 208 112L206 150"/>
               <path class="ab-fo" d="M222 149L220 111C219 95 230 89 240 91H254C264 89 275 95 274 111L272 149"/>
               <path class="ab-fo" d="M286 149L284 113C283 97 294 91 304 93H316C326 91 336 97 335 113L333 150"/>
-              <path class="ab-vezeto" d="M88 70V90M133 172V214M290 190V214"/>
-              <text x="88" y="62" text-anchor="middle">rögzített korona</text>
-              <text x="133" y="230" text-anchor="middle">rejtett elhorgonyzás</text>
-              <text x="290" y="230" text-anchor="middle">kivehető rész</text>
-            </g></svg>
+              
+              
+              
+              
+            </g><g class="jel-pont"><circle cx="88" cy="112" r="9"/><text x="88" y="116" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="133" cy="160" r="9"/><text x="133" y="164" text-anchor="middle">2</text></g><g class="jel-pont"><circle cx="248" cy="164" r="9"/><text x="248" y="168" text-anchor="middle">3</text></g><g class="jel-pont"><circle cx="181" cy="120" r="9"/><text x="181" y="124" text-anchor="middle">4</text></g></svg>
           </figure>
+            <ol class="jelm"><li>rögzített korona a pillérfogon</li><li>rejtett elhorgonyzás: rögzítőelem + műanyag betét</li><li>kivehető rész (alaplemez)</li><li>műfog</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Kombinált fogpótlás</h3>
             <p>Félig rögzített, félig kivehető fogpótlás. A megmaradt fogakra rögzített korona vagy híd kerül, ehhez kapcsolódik a kivehető rész egy rejtett elhorgonyzáson keresztül – kívülről nem látszik kapocs.</p>
@@ -306,7 +312,7 @@
             <p class="lepes__cim">Így működik</p>
             <ol class="tele__lepesek">
           <li>
-            <svg class="tele__abra" viewBox="0 18 240 190" aria-hidden="true"><g class="ab ab--szin">
+            <svg class="tele__abra" viewBox="0 54 240 154" aria-hidden="true"><g class="ab ab--szin">
           <path class="ab-iny-ter" d="M-400 150L40 150C60 147 90 152 110 150C150 146 190 153 240 149L760 149L760 230L-400 230Z"/>
           <path class="ab-iny" d="M-400 150L40 150C60 147 90 152 110 150C150 146 190 153 240 149L760 149"/>
           <path class="ab-mely" d="M64 151C64 176 71 192 80 198C89 192 96 176 96 151"/><path class="ab-fo ab-vastag" d="M56 150L54 96C53 76 64 66 74 68C77 69 78 71 80 71C82 71 83 69 86 68C96 66 107 76 106 96L104 150Z"/>
@@ -331,7 +337,7 @@
             <h4>2. Kivehető rész</h4>
             <p>A kivehető fogsorba az elem ellenpárja kerül, benne egy cserélhető műanyag betéttel.</p>
           </li><li>
-            <svg class="tele__abra" viewBox="0 18 240 190" aria-hidden="true"><g class="ab ab--szin">
+            <svg class="tele__abra" viewBox="0 54 240 154" aria-hidden="true"><g class="ab ab--szin">
           <path class="ab-iny-ter" d="M-400 150L40 150C60 147 90 152 110 150C150 146 190 153 240 149L760 149L760 230L-400 230Z"/>
           <path class="ab-iny" d="M-400 150L40 150C60 147 90 152 110 150C150 146 190 153 240 149L760 149"/>
           <path class="ab-mely" d="M64 151C64 176 71 192 80 198C89 192 96 176 96 151"/><path class="ab-fo ab-vastag" d="M56 150L54 96C53 76 64 66 74 68C77 69 78 71 80 71C82 71 83 69 86 68C96 66 107 76 106 96L104 150Z"/>
@@ -350,6 +356,7 @@
           </div>
         </article>
         <article class="panel" role="tabpanel" id="p-korona" aria-labelledby="t-korona" tabindex="0" hidden>
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin">
               <path class="ab-iny-ter" d="M-400 178L20 178C64 170 104 186 148 176C168 171 192 171 212 176C256 186 296 170 340 178L760 178L760 262L-400 262Z"/>
@@ -361,12 +368,14 @@
                 <path class="ab-rejt" d="M150 160L156 112Q158 102 168 102H192Q202 102 204 112L210 160"/>
               </g>
               <path class="ab-nyil" d="M250 108V140M244 134L250 140L256 134"/>
-              <path class="ab-vezeto" d="M226 96H262M214 152H262"/>
-              <text x="268" y="100">korona</text>
-              <text x="268" y="156">csiszolt fog</text>
-              <text x="24" y="200">fogíny</text>
-            </g></svg>
+              
+              
+              
+              
+            </g><g class="jel-pont"><circle cx="180" cy="98" r="9"/><text x="180" y="102" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="206" cy="170" r="9"/><text x="206" y="174" text-anchor="middle">2</text></g><g class="jel-pont"><circle cx="56" cy="206" r="9"/><text x="56" y="210" text-anchor="middle">3</text></g></svg>
           </figure>
+            <ol class="jelm"><li>korona</li><li>csiszolt fog (pillér)</li><li>fogíny</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Fogkoronák</h3>
             <p>A korona a sérült vagy erősen megviselt fogat fedi be teljesen, és visszaadja a formáját és a rágófelszínét.</p>
@@ -374,6 +383,7 @@
           </div>
         </article>
         <article class="panel" role="tabpanel" id="p-hid" aria-labelledby="t-hid" tabindex="0" hidden>
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin">
               <path class="ab-iny-ter" d="M-400 178L20 178C50 172 74 184 90 180C110 176 130 186 180 186C230 186 250 176 270 180C286 184 310 172 340 178L760 178L760 262L-400 262Z"/>
@@ -384,11 +394,13 @@
                 <path class="ab-fo ab-vastag" d="M60 164L56 122C54 100 66 88 80 90C86 91 90 95 96 94C104 93 110 90 118 92C128 94 134 98 142 96C150 92 158 90 166 92C172 94 176 97 180 97C184 97 188 94 194 92C202 90 210 92 218 96C226 98 232 94 242 92C250 90 256 93 264 94C270 95 274 91 280 90C294 88 306 100 304 122L300 164H240C236 174 228 180 214 180H146C132 180 124 174 120 164Z"/>
                 <path class="ab-rejt" d="M66 164L71 118Q73 108 82 108H98Q107 108 109 118L114 164M246 164L251 118Q253 108 262 108H278Q287 108 289 118L294 164M124 100V160M236 100V160"/>
               </g>
-              <text x="90" y="72" text-anchor="middle">pillér</text>
-              <text x="180" y="72" text-anchor="middle">hídtag</text>
-              <text x="270" y="72" text-anchor="middle">pillér</text>
-            </g></svg>
+              
+              
+              
+            </g><g class="jel-pont"><circle cx="90" cy="170" r="9"/><text x="90" y="174" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="180" cy="138" r="9"/><text x="180" y="142" text-anchor="middle">2</text></g><g class="jel-pont"><circle cx="270" cy="170" r="9"/><text x="270" y="174" text-anchor="middle">3</text></g></svg>
           </figure>
+            <ol class="jelm"><li>pillérfog (csiszolt)</li><li>hídtag – a hiányzó fog helyén</li><li>pillérfog (csiszolt)</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Fogászati hidak</h3>
             <p>A híd egy vagy több hiányzó fogat pótol. A hiány két oldalán lévő fogakra vagy implantátumokra támaszkodik.</p>
@@ -396,6 +408,7 @@
           </div>
         </article>
         <article class="panel" role="tabpanel" id="p-femmentes" aria-labelledby="t-femmentes" tabindex="0" hidden>
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin">
               <path class="ab-iny-ter" d="M-400 178L20 178C64 170 104 186 148 176C168 171 192 171 212 176C256 186 296 170 340 178L760 178L760 262L-400 262Z"/>
@@ -404,13 +417,15 @@
               <path class="ab-fo ab-vastag" d="M144 178L139 134C136 110 150 96 164 98C171 99 175 104 180 104C185 104 189 99 196 98C210 96 224 110 221 134L216 178Z"/>
               <path class="ab-cirkon" d="M146 178L151 126Q153 112 166 112H194Q207 112 209 126L214 178Z"/>
               <path class="ab-csonk" d="M151 178L156 132Q158 122 168 122H192Q202 122 204 132L209 178Z"/>
-              <path class="ab-vezeto" d="M222 110H262M210 120H262M204 150H262"/>
-              <text x="268" y="114">kerámia</text>
-              <text x="268" y="134">cirkon váz</text>
-              <text x="268" y="154">csiszolt fog</text>
-              <text x="24" y="200">fogíny</text>
-            </g></svg>
+              
+              
+              
+              
+              
+            </g><g class="jel-pont"><circle cx="180" cy="110" r="9"/><text x="180" y="114" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="149" cy="150" r="9"/><text x="149" y="154" text-anchor="middle">2</text></g><g class="jel-pont"><circle cx="180" cy="160" r="9"/><text x="180" y="164" text-anchor="middle">3</text></g><g class="jel-pont"><circle cx="56" cy="206" r="9"/><text x="56" y="210" text-anchor="middle">4</text></g></svg>
           </figure>
+            <ol class="jelm"><li>kerámia réteg</li><li>cirkon váz</li><li>csiszolt fog</li><li>fogíny</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Fémmentes fogpótlás – cirkon</h3>
             <p>Cirkónium-oxid (cirkon) vázra épülő koronák és hidak, fém nélkül. A cirkon nagy szilárdságú, szövetbarát anyag; a fogíny szélénél nem látszik sötét szegély.</p>
@@ -418,6 +433,7 @@
           </div>
         </article>
         <article class="panel" role="tabpanel" id="p-femlemez" aria-labelledby="t-femlemez" tabindex="0" hidden>
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin">
               <path class="ab-iny-ter" d="M-400 176L20 176C50 170 80 180 100 178C140 174 160 184 220 184C280 184 310 176 340 180L760 180L760 262L-400 262Z"/>
@@ -428,10 +444,12 @@
               <path class="ab-vaz" d="M112 178H326"/>
               <path class="ab-fo" d="M146 168L144 130C143 112 154 104 164 106H176C186 104 196 112 195 130L193 168M206 168L204 130C203 112 214 104 224 106H236C246 104 256 112 255 130L253 168M266 168L264 132C263 114 274 106 284 108H294C304 106 314 114 313 132L311 170"/>
               <path class="ab-kapocs" d="M120 176C118 150 112 136 104 132C98 130 90 130 84 134"/>
-              <path class="ab-vezeto" d="M224 196V222M150 196V212"/>
-              <text x="114" y="98">kapocs</text><text x="150" y="226" text-anchor="middle">fémváz</text><text x="250" y="238" text-anchor="middle">alaplemez műfogakkal</text>
-            </g></svg>
+              
+              
+            </g><g class="jel-pont"><circle cx="112" cy="150" r="9"/><text x="112" y="154" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="210" cy="178" r="9"/><text x="210" y="182" text-anchor="middle">2</text></g><g class="jel-pont"><circle cx="230" cy="134" r="9"/><text x="230" y="138" text-anchor="middle">3</text></g><g class="jel-pont"><circle cx="300" cy="182" r="9"/><text x="300" y="186" text-anchor="middle">4</text></g></svg>
           </figure>
+            <ol class="jelm"><li>kapocs</li><li>fémváz</li><li>műfog</li><li>alaplemez</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Fémlemezes fogpótlás</h3>
             <p>Öntött fémvázas részleges fogsor. A vékony, erős fémváz miatt kisebb és kényelmesebb, mint a teljesen műanyag fogsor.</p>
@@ -439,6 +457,7 @@
           </div>
         </article>
         <article class="panel" role="tabpanel" id="p-kivehet" aria-labelledby="t-kivehet" tabindex="0" hidden>
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin">
               <path class="ab-iny-ter" d="M-400 196L20 196C80 186 140 182 180 182C220 182 280 186 340 196L760 196L760 262L-400 262Z"/>
@@ -448,10 +467,12 @@
               <path class="ab-fo" d="M124 166L122 126C121 110 132 104 142 106H154C164 104 174 110 173 126L171 162"/>
               <path class="ab-fo" d="M187 162L185 126C184 110 195 104 205 106H217C227 104 238 110 237 126L234 166"/>
               <path class="ab-fo" d="M244 172L241 140C240 124 251 118 261 120H273C283 118 294 124 293 140L289 178"/>
-              <path class="ab-vezeto" d="M180 186V214"/>
-              <text x="180" y="230" text-anchor="middle">teljes lemezes fogsor</text>
-            </g></svg>
+              
+              
+            </g><g class="jel-pont"><circle cx="148" cy="138" r="9"/><text x="148" y="142" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="262" cy="186" r="9"/><text x="262" y="190" text-anchor="middle">2</text></g><g class="jel-pont"><circle cx="180" cy="232" r="9"/><text x="180" y="236" text-anchor="middle">3</text></g></svg>
           </figure>
+            <ol class="jelm"><li>műfog</li><li>akrilát alaplemez</li><li>fogíny (foghiányos gerinc)</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Kivehető fogpótlás</h3>
             <p>Akrilát alapú részleges vagy teljes fogsor, amelyet a viselője maga vesz ki és tesz vissza.</p>
@@ -459,6 +480,7 @@
           </div>
         </article>
         <article class="panel" role="tabpanel" id="p-implant" aria-labelledby="t-implant" tabindex="0" hidden>
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin">
               <path class="ab-csont-ter" d="M-400 166L760 166L760 262L-400 262Z"/>
@@ -471,11 +493,13 @@
               <path class="ab-fo ab-vastag" d="M144 150L139 108C136 84 150 70 164 72C171 73 175 78 180 78C185 78 189 73 196 72C210 70 224 84 221 108L216 150Z"/>
               <path class="ab-rejt" d="M175 80V150M185 80V150"/>
               <path class="ab-implant" d="M173 118H187V126H173Z"/>
-              <path class="ab-vezeto" d="M222 84H262M186 112H262M198 140H262M204 210H262"/>
-              <text x="268" y="88">korona</text><text x="268" y="116">átmenőcsavar</text><text x="268" y="144">felépítmény</text><text x="268" y="214">implantátum</text>
-              <text x="24" y="246">csont</text>
-            </g></svg>
+              
+              
+              
+            </g><g class="jel-pont"><circle cx="180" cy="100" r="9"/><text x="180" y="104" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="214" cy="122" r="9"/><text x="214" y="126" text-anchor="middle">2</text></g><g class="jel-pont"><circle cx="214" cy="155" r="9"/><text x="214" y="159" text-anchor="middle">3</text></g><g class="jel-pont"><circle cx="180" cy="204" r="9"/><text x="180" y="208" text-anchor="middle">4</text></g><g class="jel-pont"><circle cx="56" cy="230" r="9"/><text x="56" y="234" text-anchor="middle">5</text></g></svg>
           </figure>
+            <ol class="jelm"><li>korona</li><li>átmenőcsavar</li><li>felépítmény</li><li>implantátum</li><li>csont</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Implantátumos fogpótlás</h3>
             <p><b>Rögzített:</b> korona vagy híd, amely ragasztva (cementezve) vagy átmenőcsavarral rögzül. Az átmenőcsavaros megoldást ajánlom: ha bármi történik a pótlással, a fogorvos kicsavarja, és javítható. A ragasztott pótlást csak levágni és újra elkészíteni lehet.</p>
@@ -483,6 +507,7 @@
           </div>
         </article>
         <article class="panel" role="tabpanel" id="p-iranyitott" aria-labelledby="t-iranyitott" tabindex="0" hidden>
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin">
               <path class="ab-csont-ter" d="M-400 166L760 166L760 262L-400 262Z"/>
@@ -496,12 +521,14 @@
               <path class="ab-primer" d="M168 108H192V136H168Z"/>
               <path class="ab-tengely" d="M180 54V252"/>
               <path class="ab-terv" d="M166 172V224Q166 236 180 240Q194 236 194 224V172Z"/>
-              <path class="ab-vezeto" d="M272 46V88"/>
-              <text x="272" y="26" text-anchor="middle">3D nyomtatott</text><text x="272" y="40" text-anchor="middle">fúrósablon hüvellyel</text>
-              <text x="180" y="256" text-anchor="middle">tervezett implantátum</text>
-              <text x="24" y="246">csont</text>
-            </g></svg>
+              
+              
+              
+              
+            </g><g class="jel-pont"><circle cx="300" cy="118" r="9"/><text x="300" y="122" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="180" cy="122" r="9"/><text x="180" y="126" text-anchor="middle">2</text></g><g class="jel-pont"><circle cx="180" cy="205" r="9"/><text x="180" y="209" text-anchor="middle">3</text></g><g class="jel-pont"><circle cx="56" cy="230" r="9"/><text x="56" y="234" text-anchor="middle">4</text></g></svg>
           </figure>
+            <ol class="jelm"><li>3D nyomtatott fúrósablon</li><li>fúróhüvely</li><li>tervezett implantátum</li><li>csont</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Irányított implantáció</h3>
             <p>A beültetés előtt CBCT-felvétel (háromdimenziós, koponya-CT jellegű röntgen) készül. Ezen számítógépes tervezőprogrammal megtervezzük az implantátum helyét, irányát és mélységét, majd a tervből 3D nyomtatással fúrósablon készül.</p>
@@ -517,6 +544,7 @@
           </div>
         </article>
         <article class="panel" role="tabpanel" id="p-digit" aria-labelledby="t-digit" tabindex="0" hidden>
+          <div class="abra">
           <figure class="tabla" aria-hidden="true">
             <svg viewBox="0 0 360 260"><g class="ab ab--szin">
               <rect class="ab-monitor" x="50" y="28" width="260" height="170" rx="6"/>
@@ -525,9 +553,11 @@
               <path class="ab-halo" d="M124 128C150 120 210 120 238 128M122 100C150 92 210 92 240 100M152 70V168M180 76V170M208 70V168"/>
               <path class="ab-kek ab-szagg ab-ures" d="M124 170C150 178 210 178 236 170"/>
               <circle class="ab-pont" cx="152" cy="100" r="3"/><circle class="ab-pont" cx="208" cy="128" r="3"/><circle class="ab-pont" cx="180" cy="174" r="3"/>
-              <text x="236" y="190" class="ab-kek-txt">határvonal</text>
-            </g></svg>
+              
+            </g><g class="jel-pont"><circle cx="180" cy="120" r="9"/><text x="180" y="124" text-anchor="middle">1</text></g><g class="jel-pont"><circle cx="180" cy="178" r="9"/><text x="180" y="182" text-anchor="middle">2</text></g></svg>
           </figure>
+            <ol class="jelm"><li>a fogpótlás digitális terve</li><li>határvonal (a csiszolás széle)</li></ol>
+          </div>
           <div class="panel__txt">
             <h3>Digitális fogtechnikai tervezés</h3>
             <p>A fogpótlást számítógépen tervezem meg: a fog alakját, az illeszkedést és az ellenoldali fogakhoz való igazodást.</p>
@@ -582,7 +612,7 @@
       <div class="kapcs__gombok" data-rv>
         <a class="btn btn--solid btn--nagy" href="tel:+36302660604">Hívás: +36 30 266 0604</a>
       </div>
-      <p class="kapcs__paciens" data-rv><b>Páciensként keres?</b> Pácienseket nem fogadok, de szívesen segítek elindulni: fogpótlással kapcsolatban forduljon fogorvosához, vagy hívjon munkaidőben, és megbeszéljük, hogyan juthat jó minőségű fogpótláshoz.</p>
+      <p class="kapcs__paciens" data-rv><b>Páciensként keres?</b> Pácienseket nem fogadok, de szívesen segítek elindulni: fogpótlással kapcsolatban forduljon fogorvosához, vagy hívjon fel, és megbeszéljük, hogyan juthat jó minőségű fogpótláshoz.</p>
     </div>
     <div class="kapcs__adat" data-rv>
       <h3>Elérhetőség</h3>
@@ -623,7 +653,7 @@
 <script src="../js/config.js"></script>
 <script src="../js/site.js"></script>
 <script src="../js/vendor/motion-11.18.2.min.js" defer></script>
-<script src="../js/motion.js?v=33" defer></script>
-<script src="../js/fotos.js?v=33" defer></script>
+<script src="../js/motion.js?v=37" defer></script>
+<script src="../js/fotos.js?v=37" defer></script>
 </body>
 </html>

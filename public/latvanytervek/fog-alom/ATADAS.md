@@ -2,10 +2,16 @@
 
 **Ügyfél:** FOG-ALOM Kft. (márkanév: **Fog-alom**) – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** **V3.0 fotós változat (Tamás 2026.12.21-i kérései beépítve) – ezt mutatjuk az ügyfélnek:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ (2026.12.16.). A rajzos V1.5 a fenti címen archívumként marad. Nincs élesítve, nincs domain vásárolva.
+**Állapot:** **V3.1 fotós változat (Tamás 2026.12.21-i kérései beépítve) – ezt mutatjuk az ügyfélnek:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ (2026.12.16.). A rajzos V1.5 a fenti címen archívumként marad. Nincs élesítve, nincs domain vásárolva.
 **Belső anyagok:** `belso/latvanytervek/fog-alom/` – élesítési csomag (`eles/`), képernyőképek, logó- és vektorgenerátor (`_forras/`)
 
 > **Hozzáférés:** az előnézet GitHub Pagesen fut, **nincs jelszavas védelme** – a link birtokában bárki megnyithatja. Csak a keresők elől van elrejtve (`noindex, nofollow, noarchive`, nincs sitemap). Valódi hozzáférés-védelem a DAEKON VPS-en, izolált beállításként adható – csak Roland jóváhagyásával.
+
+## 2/000000000000. V3.1 – teljes vizuális javítás (2026.12.21.)
+- **Feliratok nem lógnak bele a rajzokba:** a fogpótlás-ábrákon a szöveges címkék helyett számozott kék jelölők vannak, a magyarázat (jelmagyarázat) a rajz alatt, külön sorban. Ellenőrizve géppel: egyetlen felirat sem takar rajzelemet, és egyik sem lóg ki a rajzból.
+- **Szöveg nem fut rá fotóra:** a nyitókép fotója asztalin a jobb hasábban van, a szöveg és a tényezősor mellett/alatt – nem rajta. A jelmondat-sáv asztalin két hasábos (szöveg | fotó), mobilon a fotó felül, a szöveg alatta.
+- **Lépésábrák:** egységes magasság, nincs nagy üres sáv a rajz fölött (mobilon sem).
+- **Páciensszöveg:** „hívjon fel” – munkaidő nem kell (Roland, 2026.12.21.).
 
 ## 2/00000000000. V3.0 – Hámori Tamás kérései (2026.12.21., „Weboldal.txt” + telefonhívás)
 - **Fejléc/lábléc:** „Fog-alom Kft.” felirat (új fájl: `arculat/logo-fekvo-kft-eredeti|vilagos.svg`, generátor: `belso/.../_forras/logo_kft.py`; a jel változatlan).
@@ -18,7 +24,7 @@
 - **TK-Soft:** saját szöveg a Si-tec tájékoztató alapján (állítható/visszaállítható tartóerő aktiváló csavarral; cirkon csavaros változat fémmentes pótláshoz). A tájékoztató képeit (Si-tec GmbH, freepik) **nem használjuk** – ha Tamás küld saját fotót a TK-Softos munkájáról, az kerülhet be.
 - **Jelmondat:** „A munkám során nem érem be az elfogadhatóval. Arra törekszem, amit büszkén és jó szívvel adhatok ki a kezemből.” (sáv; láblécben rövidítve).
 - **Kapcsolat:** a munka analóg vagy digitális érkezése; páciensszöveg: „Páciensként keres? … hívjon munkaidőben, és megbeszéljük, hogyan juthat jó minőségű fogpótláshoz.”
-- **Hiányzik:** nyitvatartás/munkaidő (a szöveg „munkaidőben” szót használ – ha megadja, kiírjuk); TK-Soft saját fotó.
+- **Hiányzik:** TK-Soft saját fotó (opcionális).
 - Kikerült: a teleszkópos szakasz külön fotója (kivehető fogsor kézben, Peter Kasprzyk).
 
 ## 0. Átadás előtti ellenőrzőlista (V2.4, 2026.12.16.)
