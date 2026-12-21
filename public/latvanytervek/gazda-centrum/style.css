@@ -12,182 +12,214 @@
 :root{
   --papir:#f4eee3; --papir2:#ebe2d2; --tinta:#1f221d; --halvany:#5b5f55;
   --zold:#1f4a34; --zold2:#173a29; --sarga:#e5a92b; --sarga2:#c98d14; --vonal:#d6cbb6;
-  --r:14px; --max:1180px;
-  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
+  --feher:#fffcf6; --r:10px; --szek:48px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--papir);color:var(--tinta);font:400 17px/1.6 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--papir);color:var(--tinta);font:400 15.5px/1.55 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:"Barlow SC",Barlow,sans-serif;font-weight:700;line-height:1.12;margin:0;letter-spacing:-.005em}
-h1{font-size:clamp(30px,4.2vw,48px)}
-h2{font-size:clamp(26px,3vw,36px)}
-h3{font-size:21px}
+h1,h2,h3,h4{font-family:"Barlow SC",Barlow,sans-serif;font-weight:700;line-height:1.15;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(26px,3vw,34px)}
+h2{font-size:clamp(21px,2.2vw,26px)}
+h3{font-size:16px}
 p{margin:0}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--s3)}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sarga2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:8px;transform:translateY(-200%);top:8px;background:var(--tinta);color:#fff;padding:8px 12px;z-index:50}
+.skip:focus{transform:none}
+.felcim{display:block;font:600 12px/1.3 "Barlow SC",Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--zold);margin-bottom:6px}
+.egyeztet{display:inline-block;font-size:12px;line-height:1.3;color:var(--halvany);border:1px dashed #a89c84;border-radius:4px;padding:2px 6px;background:rgba(255,255,255,.4)}
 
-.tervsav{background:var(--tinta);color:#efe8da;font-size:14px;text-align:center;padding:7px 12px}
+/* tervsáv + fejléc */
+.tervsav{background:var(--tinta);color:#e9e3d6;font-size:12.5px;text-align:center;padding:5px 12px}
 .tervsav b{color:var(--sarga)}
+.fej{position:sticky;top:0;z-index:20;background:rgba(244,238,227,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--vonal)}
+.fej .wrap{display:flex;align-items:center;gap:20px;height:58px}
+.jegy{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.pecset{width:36px;height:36px;border-radius:8px;background:var(--zold);color:var(--sarga);display:grid;place-items:center;font:700 15px "Barlow SC",sans-serif;letter-spacing:.04em}
+.nev{font:700 16px/1.1 "Barlow SC",sans-serif}
+.nev small{display:block;font:400 12px/1.2 Barlow,sans-serif;color:var(--halvany);margin-top:2px}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 10px;border-radius:6px}
+.menu a:hover{background:var(--papir2)}
 
-.fej{position:sticky;top:0;z-index:30;background:rgba(244,238,227,.94);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--vonal)}
-.fej .wrap{display:flex;align-items:center;gap:var(--s3);min-height:72px}
-.jegy{display:flex;align-items:center;gap:12px;text-decoration:none}
-.jegy .pecset{width:44px;height:44px;border-radius:10px;background:var(--zold);display:grid;place-items:center;color:var(--sarga);font:700 15px "Barlow SC";letter-spacing:.02em}
-.jegy .nev{font:700 19px/1.05 "Barlow SC"}
-.jegy .nev small{display:block;font:600 12.5px Barlow;color:var(--halvany);letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
-.menu{display:flex;gap:var(--s3);margin-left:auto}
-.menu a{text-decoration:none;font-weight:600;font-size:16px;padding:8px 2px;border-bottom:2px solid transparent}
-.menu a:hover{border-color:var(--sarga)}
-.gomb{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;font:700 16px Barlow;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
-.gomb svg{width:18px;height:18px;flex:none}
+/* gombok */
+.gomb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s}
+.gomb svg{width:18px;height:18px}
+.gomb.kicsi{min-height:40px;padding:0 14px;font-size:14px}
 .gomb.tele{background:var(--zold);color:#fff}
 .gomb.tele:hover{background:var(--zold2)}
 .gomb.sarga{background:var(--sarga);color:var(--tinta)}
 .gomb.sarga:hover{background:var(--sarga2)}
-.gomb.korvonal{border-color:var(--tinta);color:var(--tinta);background:transparent}
-.gomb.korvonal:hover{background:var(--tinta);color:var(--papir)}
+.gomb.korvonal{border-color:var(--zold);color:var(--zold);background:transparent}
+.gomb.korvonal:hover{background:rgba(31,74,52,.07)}
+.gomb.vilagos{border-color:rgba(255,255,255,.6);color:#fff}
+.gomb.vilagos:hover{background:rgba(255,255,255,.1)}
 
-.nyitas{padding:var(--s5) 0 var(--s4)}
-.nyitas .bev{max-width:720px}
-.felcim{display:inline-block;font:600 14px Barlow;letter-spacing:.08em;text-transform:uppercase;color:var(--zold);margin-bottom:var(--s2)}
-.nyitas p.lead{font-size:19px;color:var(--halvany);margin-top:var(--s2);max-width:600px}
-.nyitas .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s3)}
+/* nyitás */
+.nyitas{padding:36px 0 var(--szek)}
+.nyitas .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:start}
+.bev h1{max-width:18ch}
+.lead{margin-top:12px;font-size:16.5px;color:#3a3e36;max-width:52ch}
+.gyors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;max-width:520px}
+.gyorsgomb{display:block;text-decoration:none;padding:14px 16px;border-radius:var(--r);border:1px solid var(--vonal);background:var(--feher);transition:border-color .15s,transform .15s}
+.gyorsgomb b{display:block;font:700 18px "Barlow SC",sans-serif}
+.gyorsgomb span{display:block;font-size:13.5px;color:var(--halvany);margin-top:2px}
+.gyorsgomb.barkacs{border-left:5px solid var(--sarga)}
+.gyorsgomb.kert{border-left:5px solid var(--zold)}
+.gyorsgomb:hover{border-color:var(--zold);transform:translateY(-1px)}
 
-.ajtok{display:flex;gap:var(--s2);margin-top:var(--s5);min-height:400px}
-.ajto{position:relative;flex:1;border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--s4);transition:flex .55s cubic-bezier(.2,.7,.2,1),box-shadow .3s;isolation:isolate}
-.ajto:hover,.ajto:focus-visible{flex:1.35;box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
-.ajto.barkacs{background:var(--sarga);color:var(--tinta)}
-.ajto.kert{background:var(--zold);color:#f4eee3}
-.ajto .rajz{position:absolute;inset:0;z-index:-1;display:grid;place-items:start end;padding:28px 32px 0 0}
-.ajto .rajz svg{width:min(42%,230px);height:auto;opacity:.9;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-.ajto:hover .rajz svg{transform:translateX(-14px) rotate(-2deg)}
-.ajto .cimke{font:600 13.5px Barlow;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.ajto h2{font-size:clamp(30px,3.4vw,42px);margin:6px 0 10px}
-.ajto p{max-width:330px;font-size:17px}
-.ajto .tovabb{margin-top:var(--s3);display:inline-flex;align-items:center;gap:8px;font-weight:700}
-.ajto .tovabb i{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;transition:transform .3s}
-.ajto:hover .tovabb i{transform:translateX(6px)}
+.gkartya{background:var(--feher);border:1px solid var(--vonal);border-radius:12px;padding:18px;box-shadow:0 6px 20px -14px rgba(31,34,29,.35)}
+.gfej{display:flex;gap:10px;align-items:center}
+.gfej b{display:block;font-size:15px}
+.gfej span{font-size:12.5px;color:var(--halvany)}
+.gpin{width:34px;height:34px;border-radius:50%;background:#e8f0ea;color:var(--zold);display:grid;place-items:center;flex:none}
+.gpin svg{width:18px;height:18px}
+.ertekeles{display:flex;align-items:baseline;gap:8px;margin:12px 0 4px}
+.ertekeles .szam{font:700 26px/1 "Barlow SC",sans-serif}
+.csillagok{color:#94650a;letter-spacing:2px;font-size:16px}
+.ertekeles .db{font-size:13.5px;color:var(--halvany)}
+.gmegj{font-size:12.5px;color:var(--halvany)}
+.gsor{display:flex;gap:8px;margin:14px 0 12px;flex-wrap:wrap}
+.gadat{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px;border-top:1px solid var(--vonal);padding-top:10px}
+.gadat dt{color:var(--halvany)}
+.gadat dd{margin:0;font-weight:600}
 
-.tenyek{border-top:1px solid var(--vonal);border-bottom:1px solid var(--vonal);margin-top:var(--s5)}
-.tenyek .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
-.teny{padding:var(--s3) var(--s3) var(--s3) 0;display:flex;gap:14px;align-items:flex-start}
-.teny+.teny{border-left:1px solid var(--vonal);padding-left:var(--s3)}
-.teny svg{width:26px;height:26px;flex:none;color:var(--zold);margin-top:2px}
-.teny b{display:block;font-size:16px}
-.teny span{color:var(--halvany);font-size:15.5px}
+/* szakaszok */
+.szek{padding:var(--szek) 0;border-top:1px solid var(--vonal)}
+.fejlec{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.fulek{display:inline-flex;background:var(--papir2);border-radius:9px;padding:3px}
+.fulek button{border:0;background:transparent;min-height:40px;padding:0 22px;border-radius:7px;font-weight:700;font-size:15px;color:var(--halvany)}
+.fulek button[aria-selected=true]{background:var(--zold);color:#fff;box-shadow:0 2px 6px -2px rgba(0,0,0,.3)}
+.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.panel[hidden]{display:none}
+.kor{display:flex;gap:14px;align-items:center;background:var(--feher);border:1px solid var(--vonal);border-radius:var(--r);padding:12px;text-decoration:none;min-width:0}
+.kep{flex:none;width:92px;height:92px;border-radius:8px;overflow:hidden;background:#fff;display:grid;place-items:center}
+.kep img{width:100%;height:100%;object-fit:contain}
+.rajz,.tkep.rajz{background:repeating-linear-gradient(135deg,#efe7d7 0 8px,#f6f0e4 8px 16px);border:1.5px dashed #a89c84;position:relative;flex-direction:column}
+.rajz svg{width:44%;height:auto;fill:none;stroke:#7d735f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rajz span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--halvany)}
+.rajz.kertes{background:repeating-linear-gradient(135deg,#e3eadf 0 8px,#eef2ea 8px 16px);border-color:#88a08f}
+.rajz.kertes svg{stroke:#4d6b58}
+.szov{min-width:0}
+.szov h3{margin-bottom:3px}
+.szov p{font-size:13.5px;color:var(--halvany);line-height:1.45;margin-bottom:7px}
+.markacimke{border:0;background:#f3e3bd;color:#5c4206;font-weight:700;font-size:13px;min-height:32px;padding:0 10px;border-radius:6px}
+.markacimke:hover{background:var(--sarga)}
+.kor.hivo{background:var(--zold);border-color:var(--zold);color:#fff}
+.kor.hivo .kep{background:rgba(255,255,255,.12);color:var(--sarga)}
+.kor.hivo .kep svg{width:36px;height:36px}
+.kor.hivo p{color:#d7e2da}
+.kor.hivo b{color:var(--sarga);font-size:15px}
 
-.szek{padding:var(--s6) 0}
-.szek .fejlec{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:end;margin-bottom:var(--s4)}
-.szek .fejlec p{color:var(--halvany);font-size:18px}
-.egyeztet{display:inline-flex;align-items:center;gap:6px;font:600 12.5px Barlow;letter-spacing:.04em;text-transform:uppercase;color:#8a5a00;background:#fbe9c3;border:1px dashed #c98d14;border-radius:999px;padding:4px 10px;margin-top:10px}
-.szek.kertszek{background:var(--zold);color:#f4eee3}
-.szek.kertszek .fejlec p{color:#cfdcd2}
-.szek.kertszek .felcim{color:var(--sarga)}
-.szek.kertszek .egyeztet{background:rgba(229,169,43,.16);color:#f3cf7e;border-color:#e5a92b}
+/* márkák */
+.markasor{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.logo{height:72px;border-radius:var(--r);border:1.5px solid var(--vonal);background:#fff;display:grid;place-items:center;padding:10px 14px;transition:border-color .15s,box-shadow .15s}
+button.logo:hover{border-color:var(--zold)}
+.logo[aria-selected=true]{border-color:var(--zold);box-shadow:0 0 0 2px var(--zold) inset}
+.logo img{max-height:52px;width:auto;max-width:100%;object-fit:contain}
+.szojel{font:700 22px "Barlow SC",sans-serif;letter-spacing:.06em;color:#c1121f}
+.logo.ures{background:transparent;border-style:dashed;border-color:#b5a98f;color:var(--halvany);font-size:12.5px;text-align:center;line-height:1.25;place-content:center}
+.logo.ures small{display:block;font-size:12px}
+.fiok{display:grid;grid-template-columns:minmax(220px,1fr) 2.6fr;gap:20px;background:var(--feher);border:1px solid var(--vonal);border-radius:12px;padding:18px}
+.finfo h3{font-size:18px;margin-bottom:6px}
+.finfo p{font-size:14px;color:#3a3e36;margin-bottom:8px}
+.finfo .fmegj{font-size:12.5px;color:var(--halvany)}
+.finfo .gomb{margin-top:4px}
+.termekek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-height:240px}
+.termek{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--vonal);border-radius:9px;padding:8px;background:#fff;transition:border-color .15s,transform .15s;min-width:0}
+.termek:hover{border-color:var(--zold);transform:translateY(-2px)}
+.tkep{aspect-ratio:1;border-radius:6px;overflow:hidden;display:grid;place-items:center;margin-bottom:8px}
+.tkep img{width:100%;height:100%;object-fit:contain}
+.termek b{font-size:14px;line-height:1.25}
+.termek span{font-size:12.5px;color:var(--halvany);line-height:1.4;margin:3px 0 6px;flex:1}
+.termek i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--zold)}
 
-.polc{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
-.kor{background:#fffaf1;border:1px solid var(--vonal);border-radius:var(--r);padding:var(--s3);display:flex;flex-direction:column;gap:10px;min-height:208px;position:relative;transition:transform .25s,box-shadow .25s}
-.kor:hover{transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(0,0,0,.35)}
-.kor .ikon{width:52px;height:52px;border-radius:12px;background:var(--papir2);display:grid;place-items:center}
-.kor .ikon svg{width:30px;height:30px;color:var(--zold)}
-.kor p{color:var(--halvany);font-size:16px}
-.kor .marka{margin-top:auto;font:600 13.5px Barlow;color:var(--zold);letter-spacing:.02em}
-.kertszek .kor{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
-.kertszek .kor .ikon{background:rgba(255,255,255,.1)}
-.kertszek .kor .ikon svg{color:var(--sarga)}
-.kertszek .kor p{color:#cfdcd2}
-.kertszek .kor .marka{color:var(--sarga)}
-.kor.fotohely{border-style:dashed;background:transparent;justify-content:center;align-items:flex-start}
-.kor.fotohely .ikon{background:transparent;border:2px dashed var(--vonal)}
+/* katalógus */
+.katalogus{background:var(--zold);color:#fff;padding:var(--szek) 0}
+.katalogus .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:center}
+.katalogus .felcim{color:var(--sarga)}
+.kszov p{color:#d7e2da;margin:10px 0 16px;max-width:44ch;font-size:15px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.lapok{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lap{aspect-ratio:3/4;border:1.5px dashed rgba(255,255,255,.45);border-radius:8px;background:rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#cfdcd3;line-height:1.35;padding:6px}
+.lap span{font:700 20px "Barlow SC",sans-serif;color:var(--sarga);margin-bottom:4px}
 
-.markak{background:var(--papir2)}
-.markafal{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s2)}
-.markagomb{appearance:none;border:1px solid var(--vonal);background:#fffaf1;border-radius:var(--r);min-height:120px;display:grid;place-items:center;padding:var(--s3);cursor:pointer;font:inherit;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}
-.markagomb:hover,.markagomb[aria-expanded=true]{transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(0,0,0,.35);border-color:var(--tinta)}
-.markagomb[aria-expanded=true]::after{content:"";position:absolute;bottom:-12px;left:50%;width:18px;height:18px;background:#fffaf1;border-right:1px solid var(--tinta);border-bottom:1px solid var(--tinta);transform:translateX(-50%) rotate(45deg)}
-.markagomb img{max-height:52px;width:auto}
-.szojel{font:700 22px "Barlow SC";letter-spacing:.06em}
-.szojel.hecht{color:#d4202a;letter-spacing:.14em}
-.szojel.gorilla{color:#111;letter-spacing:.1em}
-.markagomb.ures{border-style:dashed;background:transparent;cursor:default;color:var(--halvany);font-size:14px;text-align:center}
-.markagomb.ures:hover{transform:none;box-shadow:none;border-color:var(--vonal)}
-.fiok{grid-column:1/-1;background:#fffaf1;border:1px solid var(--tinta);border-radius:18px;padding:var(--s4);display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s4);margin-top:4px}
-.fiok[hidden]{display:none}
-.fiok h3{font-size:26px}
-.fiok p{color:var(--halvany);margin-top:10px}
-.fiok ul{list-style:none;margin:var(--s3) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.fiok li{border:1px solid var(--vonal);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;background:var(--papir)}
-.fiok .jobb{display:flex;flex-direction:column;gap:12px;justify-content:center}
-.fiok .fotokeret{border:2px dashed var(--vonal);border-radius:var(--r);min-height:150px;display:grid;place-items:center;color:var(--halvany);font-size:14.5px;text-align:center;padding:var(--s2)}
+/* bolt */
+.bolt .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:center}
+.adat dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:16px 0 0;font-size:15px}
+.adat dt{color:var(--halvany)}
+.adat dd{margin:0;font-weight:600}
+.terkep{position:relative;display:block;height:220px;border-radius:12px;overflow:hidden;border:1px solid var(--vonal)}
+.terkep svg{width:100%;height:100%}
+.terkep .tu{position:absolute;left:52%;top:44%;transform:translate(-50%,-100%);background:var(--zold);color:#fff;font-weight:700;font-size:13.5px;padding:6px 10px;border-radius:7px;white-space:nowrap}
+.terkep .tu::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--zold)}
+.terkep .nyit{position:absolute;right:10px;bottom:10px;background:#fff;font-weight:700;font-size:13px;padding:6px 10px;border-radius:7px;box-shadow:0 2px 8px -3px rgba(0,0,0,.3)}
+.terkep:hover .nyit{background:var(--sarga)}
 
-.katalogus .lapok{display:flex;gap:var(--s2);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s2)}
-.lap{flex:0 0 220px;aspect-ratio:3/4;border-radius:10px;background:#fffaf1;border:1px solid var(--vonal);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s2);box-shadow:4px 4px 0 var(--papir2)}
-.lap .sor{height:8px;border-radius:4px;background:var(--papir2);margin-top:8px}
-.lap .sor.r{width:60%}
-.lap .hely{border:2px dashed var(--vonal);border-radius:8px;flex:1;margin:12px 0;display:grid;place-items:center;color:var(--halvany);font-size:13.5px;text-align:center;padding:8px}
-.lap small{font-weight:600;color:var(--halvany)}
-
-.bolt .racs{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--s4);align-items:stretch}
-.adat{display:flex;flex-direction:column;gap:var(--s3)}
-.adat dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:14px 20px;font-size:17px}
-.adat dt{font-weight:700}
-.adat dd{margin:0;color:var(--halvany)}
-.adat dd a{color:var(--tinta);font-weight:600;display:inline-block;padding:10px 0;margin:-10px 0}
-.terkep{border-radius:22px;overflow:hidden;background:#e4dccb;position:relative;min-height:360px;border:1px solid var(--vonal)}
-.terkep svg{position:absolute;inset:0;width:100%;height:100%}
-.terkep .tu{position:absolute;left:52%;top:46%;transform:translate(-50%,-100%);background:var(--zold);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);white-space:nowrap}
-.terkep .tu::after{content:"";position:absolute;left:50%;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--zold);transform:translateX(-50%)}
-.terkep .gombok{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-wrap:wrap;gap:10px}
-.terkep .gomb{background:#fffaf1;color:var(--tinta);border-color:var(--tinta);min-height:44px}
-
-.lab{background:var(--tinta);color:#d9d2c3;padding:var(--s5) 0 calc(var(--s4) + env(safe-area-inset-bottom))}
-.lab .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--s4)}
-.lab b{color:#fff;display:block;margin-bottom:8px}
-.lab a{color:#fff;display:inline-block;padding:8px 0}
-.lab .also{grid-column:1/-1;border-top:1px solid #3a3d36;padding-top:var(--s3);font-size:14px;color:#a7a191}
-
+/* lábléc */
+.lab{background:var(--tinta);color:#cfcabd;font-size:13.5px;padding:24px 0}
+.lab .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.lab b{display:block;color:#fff;margin-bottom:2px}
+.lab a{color:#fff}
+.lab .also{grid-column:1/-1;font-size:12px;color:#9b978c;border-top:1px solid #3a3d36;padding-top:10px}
+.halv{color:#9b978c}
 .hivosav{display:none}
 
-.be{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.be.lat{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.be{opacity:1;transform:none}}
-
-@media (max-width:1020px){
-  .markafal{grid-template-columns:repeat(3,1fr)}
-  .polc{grid-template-columns:repeat(2,1fr)}
+/* tablet */
+@media (max-width:980px){
   .menu{display:none}
-  .fej .gomb.tele{margin-left:auto}
+  .fej .wrap{justify-content:space-between}
+  .nyitas .wrap{grid-template-columns:1fr}
+  .gkartya{max-width:560px}
+  .panel{grid-template-columns:repeat(2,1fr)}
+  .markasor{grid-template-columns:repeat(3,1fr)}
+  .fiok{grid-template-columns:1fr}
+  .katalogus .wrap,.bolt .wrap{grid-template-columns:minmax(0,1fr)}
+  .nyitas .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:760px){
-  body{font-size:16.5px}
-  .wrap{padding:0 20px}
-  .nyitas{padding:var(--s4) 0 var(--s3)}
-  .ajtok{flex-direction:column;min-height:0;margin-top:var(--s4)}
-  .ajto{min-height:300px;padding:var(--s3)}
-  .ajto:hover,.ajto:focus-visible{flex:1}
-  .ajto .rajz{place-items:start end;padding:18px 18px 0 0}
-  .ajto .rajz svg{width:46%}
-  .tenyek .wrap{grid-template-columns:1fr}
-  .teny+.teny{border-left:0;border-top:1px solid var(--vonal);padding-left:0}
-  .szek{padding:var(--s5) 0}
-  .szek .fejlec{grid-template-columns:1fr;gap:var(--s2)}
-  .polc{grid-template-columns:1fr}
-  .kor{min-height:0}
-  .markafal{grid-template-columns:repeat(2,1fr)}
-  .fiok{grid-template-columns:1fr;padding:var(--s3)}
-  .bolt .racs{grid-template-columns:1fr}
-  .adat dl{grid-template-columns:1fr;gap:4px}
-  .adat dd{margin-bottom:12px}
+/* mobil */
+@media (max-width:640px){
+  :root{--szek:36px}
+  body{font-size:15px;padding-bottom:68px}
+  .wrap{padding:0 16px}
+  .fejhivo span{display:none}
+  .fejhivo{min-width:44px;min-height:44px;padding:0 12px}
+  .nev small{display:none}
+  .nyitas{padding-top:24px}
+  .lead{font-size:15.5px}
+  .gyors{grid-template-columns:1fr 1fr;gap:8px}
+  .gyorsgomb{padding:12px}
+  .gyorsgomb b{font-size:16.5px}
+  .gyorsgomb span{font-size:12.5px}
+  .panel{grid-template-columns:1fr;gap:10px}
+  .kep{width:80px;height:80px}
+  .markacimke{min-height:44px}
+  .fulek button{min-height:44px}
+  .gomb.kicsi{min-height:44px}
+  .markasor{grid-template-columns:repeat(3,1fr);gap:8px}
+  .logo{height:60px;padding:8px}
+  .logo img{max-height:36px}
+  .szojel{font-size:18px}
+  .fiok{padding:14px}
+  .termekek{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}
+  .kszov h2{overflow-wrap:anywhere}
+  .lapok{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lap{aspect-ratio:16/9}
+  .lap{font-size:12px;line-height:1.2}
+  .lap br{display:none}
+  .terkep{height:190px}
   .lab .wrap{grid-template-columns:1fr}
-  .fej .gomb.tele span.hosszu{display:none}
-  .jegy .nev small{display:none}
-  .ajto .rajz svg{width:34%}
-  .hivosav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(31,34,29,.96)}
-  .hivosav .gomb{flex:1;justify-content:center;min-height:50px}
-  .hivosav .gomb.korvonal{border-color:#efe8da;color:#efe8da}
-  .lab{padding-bottom:calc(var(--s4) + 76px + env(safe-area-inset-bottom))}
+  .hivosav{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,238,227,.97);border-top:1px solid var(--vonal)}
+  .hivosav .gomb{min-height:46px}
 }
-@media (max-width:380px){.jegy .nev small{display:none}.fej .gomb{padding:0 14px}}
+@media (max-width:380px){
+  .gyors{grid-template-columns:1fr}
+  .logo.ures small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
