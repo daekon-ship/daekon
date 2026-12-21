@@ -2,10 +2,24 @@
 
 **Ügyfél:** FOG-ALOM Kft. (márkanév: **Fog-alom**) – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** **V2.4 fotós változat – ezt mutatjuk az ügyfélnek:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ (2026.12.16.). A rajzos V1.5 a fenti címen archívumként marad. Nincs élesítve, nincs domain vásárolva.
+**Állapot:** **V3.0 fotós változat (Tamás 2026.12.21-i kérései beépítve) – ezt mutatjuk az ügyfélnek:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ (2026.12.16.). A rajzos V1.5 a fenti címen archívumként marad. Nincs élesítve, nincs domain vásárolva.
 **Belső anyagok:** `belso/latvanytervek/fog-alom/` – élesítési csomag (`eles/`), képernyőképek, logó- és vektorgenerátor (`_forras/`)
 
 > **Hozzáférés:** az előnézet GitHub Pagesen fut, **nincs jelszavas védelme** – a link birtokában bárki megnyithatja. Csak a keresők elől van elrejtve (`noindex, nofollow, noarchive`, nincs sitemap). Valódi hozzáférés-védelem a DAEKON VPS-en, izolált beállításként adható – csak Roland jóváhagyásával.
+
+## 2/00000000000. V3.0 – Hámori Tamás kérései (2026.12.21., „Weboldal.txt” + telefonhívás)
+- **Fejléc/lábléc:** „Fog-alom Kft.” felirat (új fájl: `arculat/logo-fekvo-kft-eredeti|vilagos.svg`, generátor: `belso/.../_forras/logo_kft.py`; a jel változatlan).
+- **Menü és sorrend:** Munkamódszer → Fogpótlások → Rólam (a „Teleszkópos” menüpont kikerült; a teleszkópos magyarázat a Fogpótlások „Teleszkópos” fülébe került).
+- **Nyitókép:** „Németország – rendszeres tanulás négy mestertől” helyett „Fejlődés – rendszeres továbbképzés”.
+- **Rólam:** „a bajor régió egyik legjobb laborjában” (Tamás megfogalmazása).
+- **Munkamódszer:** új „Anyagok és igazolás” blokk (EU-ban engedélyezett, Lot-számos anyagok; minden munkához megfelelőségi és biokompatibilitási igazolás, MDR 2017/745, ISO 10993 – Tamás saját igazolása alapján); fejlődés-mondat: „…amit a továbbképzéseken tanulok…”.
+- **Fogpótlások – világos szekció, 10 fül** (asztalin bal oldali függőleges lista, mobilon 2 oszlopos rács): Teleszkópos (fő profil, 3 lépéses ábra + TK-Soft blokk), Kombinált (fő profil, 3 lépéses ábra: patrix + műanyag betét), Koronák, Hidak, Fémmentes (cirkon), Fémlemezes (kapcsos és rejtett elhorgonyzású), Kivehető, Implantátumos (rögzített: ragasztott vs. átmenőcsavaros – ajánlott; kivehető: betéttel, pl. alsó fogsor 2 implantátumon), Irányított implantáció (CBCT → tervezés → 3D nyomtatott sablon; partner fogorvosok kizárólag kétfázisú implantátumot használnak, 3–4 hónap gyógyulás), Digitális fogtechnikai tervezés (Tamás szövege alapján).
+- **Élethű színes ábrák** (Tamás: „íny ínyszínű, fog fehér, pillér sárga, implantátum szürke”): íny rózsaszín, fog/korona fehér, gyökér elefántcsont, csiszolt csonk sárga, fém (primer, váz, kapocs, implantátum) szürke, alaplemez rózsaszín akrilát, műanyag betét sárga, TK-Soft elem piros, sablon áttetsző kék.
+- **TK-Soft:** saját szöveg a Si-tec tájékoztató alapján (állítható/visszaállítható tartóerő aktiváló csavarral; cirkon csavaros változat fémmentes pótláshoz). A tájékoztató képeit (Si-tec GmbH, freepik) **nem használjuk** – ha Tamás küld saját fotót a TK-Softos munkájáról, az kerülhet be.
+- **Jelmondat:** „A munkám során nem érem be az elfogadhatóval. Arra törekszem, amit büszkén és jó szívvel adhatok ki a kezemből.” (sáv; láblécben rövidítve).
+- **Kapcsolat:** a munka analóg vagy digitális érkezése; páciensszöveg: „Páciensként keres? … hívjon munkaidőben, és megbeszéljük, hogyan juthat jó minőségű fogpótláshoz.”
+- **Hiányzik:** nyitvatartás/munkaidő (a szöveg „munkaidőben” szót használ – ha megadja, kiírjuk); TK-Soft saját fotó.
+- Kikerült: a teleszkópos szakasz külön fotója (kivehető fogsor kézben, Peter Kasprzyk).
 
 ## 0. Átadás előtti ellenőrzőlista (V2.4, 2026.12.16.)
 

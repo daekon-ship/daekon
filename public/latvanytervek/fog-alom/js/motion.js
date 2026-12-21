@@ -56,7 +56,7 @@
       p.setAttribute('pathLength', '1');
       p.style.transition = 'none'; p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1';
       p.getBoundingClientRect();
-      p.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1) ' + ((kesleltetes || 0) + i * 0.06) + 's';
+      p.style.transition = 'stroke-dashoffset 0.9s cubic-bezier(.22,1,.36,1) ' + ((kesleltetes || 0) + Math.min(i * 0.03, 0.6)) + 's';
       requestAnimationFrame(function () { p.style.strokeDashoffset = '0'; });
     });
   }

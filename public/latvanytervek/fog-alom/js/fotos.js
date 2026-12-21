@@ -12,3 +12,21 @@
     }, { margin: '0px 0px -12% 0px' });
   });
 })();
+
+/* Fülváltáskor (kattintás) a kiválasztott fogpótlás eleje látható helyre kerül – főleg mobilon, ahol a fülrács a panel fölött van. */
+(function () {
+  'use strict';
+  var lista = document.getElementById('potlasLista');
+  if (!lista) return;
+  lista.addEventListener('click', function (e) {
+    var t = e.target.closest('[role=tab]'); if (!t) return;
+    var panel = document.getElementById(t.getAttribute('aria-controls')); if (!panel) return;
+    requestAnimationFrame(function () {
+      var r = panel.getBoundingClientRect(), fejlec = 90;
+      if (r.top < fejlec || r.top > window.innerHeight * 0.55) {
+        var simit = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - fejlec - 12, behavior: simit ? 'smooth' : 'auto' });
+      }
+    });
+  });
+})();
