@@ -2,10 +2,14 @@
 
 **Ügyfél:** FOG-ALOM Kft. (márkanév: **Fog-alom**) – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** **V3.1 fotós változat (Tamás 2026.12.21-i kérései beépítve) – ezt mutatjuk az ügyfélnek:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ (2026.12.16.). A rajzos V1.5 a fenti címen archívumként marad. Nincs élesítve, nincs domain vásárolva.
+**Állapot:** **V3.2 fotós változat (Tamás 2026.12.21-i kérései beépítve) – ezt mutatjuk az ügyfélnek:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ (2026.12.16.). A rajzos V1.5 a fenti címen archívumként marad. Nincs élesítve, nincs domain vásárolva.
 **Belső anyagok:** `belso/latvanytervek/fog-alom/` – élesítési csomag (`eles/`), képernyőképek, logó- és vektorgenerátor (`_forras/`)
 
 > **Hozzáférés:** az előnézet GitHub Pagesen fut, **nincs jelszavas védelme** – a link birtokában bárki megnyithatja. Csak a keresők elől van elrejtve (`noindex, nofollow, noarchive`, nincs sitemap). Valódi hozzáférés-védelem a DAEKON VPS-en, izolált beállításként adható – csak Roland jóváhagyásával.
+
+## 2/0000000000000. V3.2 – Chrome-os élő ellenőrzés (2026.12.22.)
+- Élesben, Chrome-ban átnézve asztalin (mind a 10 fül) és 4 mobil nézetben, valódi fotókkal: minden fotó betölt, szöveg nem fut fotóra, a rajzokon nincs rálógó felirat.
+- Javítva: asztalin nagyobb fogpótlás-ábrák (szélesebb rajzhasáb, keskenyebb fülsor); TK-Soft rajz feliratai a forgásnyíltól jobbra; a lépésábrák 2. lépéséből kikerült a félreérthető „műanyag betét” / „alaplemez” felirat (a panel jelmagyarázata megnevezi).
 
 ## 2/000000000000. V3.1 – teljes vizuális javítás (2026.12.21.)
 - **Feliratok nem lógnak bele a rajzokba:** a fogpótlás-ábrákon a szöveges címkék helyett számozott kék jelölők vannak, a magyarázat (jelmagyarázat) a rajz alatt, külön sorban. Ellenőrizve géppel: egyetlen felirat sem takar rajzelemet, és egyik sem lóg ki a rajzból.
