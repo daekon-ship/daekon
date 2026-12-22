@@ -392,3 +392,10 @@ html.motion-done [data-kep]{clip-path:none}
 .panel__extra .tele__abra{display:block;width:100%;max-width:none;height:170px;margin:0 0 12px}
 @media (max-width:600px){.panel__extra .tele__abra{height:180px;max-width:none}}
 @media (min-width:601px) and (max-width:860px){.panel__extra .tele__abra{height:150px}}
+/* V3.2 – nagyobb ábrák asztalin */
+@media (min-width:1101px){
+  .potlas--vilagos .potlas__ui{grid-template-columns:210px minmax(0,1fr)}
+  .potlas--vilagos .panel{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+}
+.tk{grid-template-columns:300px minmax(0,1fr)}
+@media (max-width:900px){.tk{grid-template-columns:1fr}.tk__abra{max-width:320px}}
