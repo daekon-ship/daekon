@@ -32,6 +32,7 @@ Mobil hossz 390 px-en: 7266 px helyett kb. 5650 px.
 Csökkentett mozgásnál minden azonnal látszik. GSAP, WebGL, fizetős komponens nincs.
 
 ## Logó (4. kör)
+**Roland 2026.12.22-én az arany villámos változatot választotta. István jóváhagyása még hiányzik.**
 Az ügyfél logójának ötlete marad (izzó, átlós villám, zöld kör, alul ívelt „Villanyszerelés”), új rajzzal: vonalas izzó, arany villám a piros helyett, vékony arany gyűrű. Név nincs benne. Fájlok a `public/latvanytervek/bognar-istvan/logo/` mappában: pecsét (fő logó), profilkép, ikon, fekete-fehér, bélyegző. **A szín változott (piros → arany), ezt az ügyfélnek jóvá kell hagynia.**
 
 ## Fotók
