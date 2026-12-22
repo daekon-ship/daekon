@@ -2,10 +2,14 @@
 
 **Ügyfél:** FOG-ALOM Kft. (márkanév: **Fog-alom**) – Hámori Tamás, digitális fogtechnikai labor, Gyula
 **Előnézet:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/
-**Állapot:** **V3.2 fotós változat (Tamás 2026.12.21-i kérései beépítve) – ezt mutatjuk az ügyfélnek:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ (2026.12.16.). A rajzos V1.5 a fenti címen archívumként marad. Nincs élesítve, nincs domain vásárolva.
+**Állapot:** **V3.3 fotós változat (Tamás 2026.12.21-i kérései beépítve) – ezt mutatjuk az ügyfélnek:** https://daekon-ship.github.io/daekon/latvanytervek/fog-alom/fotos/ (2026.12.16.). A rajzos V1.5 a fenti címen archívumként marad. Nincs élesítve, nincs domain vásárolva.
 **Belső anyagok:** `belso/latvanytervek/fog-alom/` – élesítési csomag (`eles/`), képernyőképek, logó- és vektorgenerátor (`_forras/`)
 
 > **Hozzáférés:** az előnézet GitHub Pagesen fut, **nincs jelszavas védelme** – a link birtokában bárki megnyithatja. Csak a keresők elől van elrejtve (`noindex, nofollow, noarchive`, nincs sitemap). Valódi hozzáférés-védelem a DAEKON VPS-en, izolált beállításként adható – csak Roland jóváhagyásával.
+
+## 2/00000000000000. V3.3 (2026.12.22.)
+- Fejléc-logó kisebb és kiegyensúlyozott: jel + „Fog-alom Kft.” egy sorban, a jel közepére igazítva, alcím nélkül (`arculat/logo-fekvo-kft-fejlec.svg`, generátor: `logo_kft.py`). A láblécben a teljes változat maradt.
+- Hívás gombok (fejléc, nyitókép, kapcsolat, mobil alsó sáv): csak „Hívás” felirat telefon-ikonnal, szám nélkül; a telefonszám az elérhetőségek között szövegként szerepel.
 
 ## 2/0000000000000. V3.2 – Chrome-os élő ellenőrzés (2026.12.22.)
 - Élesben, Chrome-ban átnézve asztalin (mind a 10 fül) és 4 mobil nézetben, valódi fotókkal: minden fotó betölt, szöveg nem fut fotóra, a rajzokon nincs rálógó felirat.

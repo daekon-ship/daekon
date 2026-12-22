@@ -399,3 +399,9 @@ html.motion-done [data-kep]{clip-path:none}
 }
 .tk{grid-template-columns:300px minmax(0,1fr)}
 @media (max-width:900px){.tk{grid-template-columns:1fr}.tk__abra{max-width:320px}}
+/* V3.3 – kisebb, kiegyensúlyozott fejléc-logó; hívás gombok szám nélkül, ikonnal */
+.brand img{height:36px;width:auto}
+@media (max-width:600px){.brand img{height:32px}}
+.btn--tel{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn--tel .ikon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;flex:none}
+.mobilsav .btn--tel .ikon{width:17px;height:17px}

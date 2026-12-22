@@ -27,3 +27,14 @@ for n,(cf,cw,ct,cs) in {'eredeti':('#5AABDA','#FFFFFF','#F5F5F3','#B9BDC3'),'vil
       f'<g transform="scale({sc:.5f}) translate({-x0} {-y0})">{mark}</g>'
       f'<path fill="{ct}" d="{name}"/><path fill="{cs}" d="{sub}"/></svg>')
     print(n,W)
+
+# Fejléc-változat (2026.12.22.): kisebb, kiegyensúlyozott – jel + „Fog-alom Kft.” egy sorban, függőlegesen a jel közepére igazítva, alcím nélkül
+for n,(cf,cw,ct) in {'fejlec':('#5AABDA','#FFFFFF','#F5F5F3')}.items():
+    mark=f'<path fill="{cf}" fill-rule="evenodd" d="{pb}"/><path fill="{cw}" fill-rule="evenodd" d="{pw}"/>'
+    H=40; sc=H/h; mw=w*sc; tx=mw+9
+    name,w1=text_path(S+'CrimsonPro-Regular.ttf','Fog-alom Kft.',tx,H/2+6.6,20,0.15)
+    W=int(w1+2)
+    open(f'{D}/arculat/logo-fekvo-kft-{n}.svg','w').write(
+      f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Fog-alom Kft.">'
+      f'<g transform="scale({sc:.5f}) translate({-x0} {-y0})">{mark}</g><path fill="{ct}" d="{name}"/></svg>')
+    print(n,W,H)
