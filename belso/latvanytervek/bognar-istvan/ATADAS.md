@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-4. kör, 2026.12.22. Ügyfél-jóváhagyás nincs, éles domain nincs.
+5. kör, 2026.12.22. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,35 +8,25 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 2–4. kör – Roland kérései
-4. kör: István csak a nyitóképen látszik, máshol a munkája (kivágások a saját fotóiból); a logóból kikerült a neve.
-Sokkal prémiumabb logó és oldal, jobb képelosztás, javított szövegek, kompaktabb oldal, a Munkáim mobilon ne legyen lapozós.
-Mobil hossz 390 px-en: 7266 px helyett kb. 5650 px.
+## 5. kör – letisztítás
+Roland a 3–4. kört zavarosnak találta (túl sok kép, kivágott testrészek, vegyes hátterek, rossz képminőség). Az oldal újraírva: világos, egy rács, összesen 4 fotó, István egyszer szerepel.
+Mobil hossz 390 px-en: kb. 4100 px (az 1. kör 7266 px volt).
 
 ## Rendszer
-- Betű: Host Grotesk, helyben. H1 54/42/36 px, H2 42/34/30, szöveg 17/16,5.
-- Színek: éjzöld #0A1510, zöld #1A7048, arany #EDB548 (hívógomb, kiemelés), papír #F2F0E9, tinta #13201A.
-- Töréspontok: 1300, 1000, 760 px. 760 alatt rögzített alsó sáv: Hívás + Messenger.
-- Szolgáltatások: 4 képes panel, egyszerre egy nyitott (asztalon vízszintesen tágul, 1000 px alatt függőleges lista). JavaScript nélkül mind nyitva.
-- Munkáim: 5 kép, kattintásra nagyítás (`<dialog>`).
+- Betű: Host Grotesk, helyben. H1 48/40/34 px, H2 34/28, szöveg 17/16,5.
+- Színek: zöld #14563A, tinta #13221A, halvány #F4F7F5; arany #EDB548 csak a logóban és a zöld részek hívógombján.
+- Töréspontok: 1000, 760 px. 760 alatt rögzített alsó sáv: Hívás + Messenger.
+- Szekciók: nyitó (fehér), eladás/kiadás (zöld), szolgáltatások (fehér, 6 tétel), munkáim (3 egyforma kép), kapcsolat (zöld).
 
 ## Mozgás (Motion, helyben, `js/motion.js`)
-| Mi | Mikor | Hogyan |
-|---|---|---|
-| Nyitókép „felkapcsol” | betöltés | sötétből kivilágosodik, a szöveg felúszik |
-| Jegyzőkönyv lapja, pecsét | görgetés | a lap felúszik, a pecsét rákerül |
-| Műszeres fotó | görgetés | enyhe elmozdulás, csak asztalon |
-| Szolgáltatáspanel | kattintás | kitágul (CSS) |
-| Galéria | görgetés | elemenként, egyszer |
-
-Csökkentett mozgásnál minden azonnal látszik. GSAP, WebGL, fizetős komponens nincs.
+Betöltéskor a nyitókép, görgetéskor a három munkafotó finoman beúszik. Csökkentett mozgásnál és JavaScript nélkül minden azonnal látszik.
 
 ## Logó (4. kör)
 **Roland 2026.12.22-én az arany villámos változatot választotta. István jóváhagyása még hiányzik.**
 Az ügyfél logójának ötlete marad (izzó, átlós villám, zöld kör, alul ívelt „Villanyszerelés”), új rajzzal: vonalas izzó, arany villám a piros helyett, vékony arany gyűrű. Név nincs benne. Fájlok a `public/latvanytervek/bognar-istvan/logo/` mappában: pecsét (fő logó), profilkép, ikon, fekete-fehér, bélyegző. **A szín változott (piros → arany), ezt az ügyfélnek jóvá kell hagynia.**
 
 ## Fotók
-Kizárólag az ügyfél Facebook-fotói, böngészőből lementve (kb. 780 px széles álló képek). Egységes színezést és élesítést kaptak, tartalmuk nem változott, AI-felskálázás nem volt. Élesítéshez az eredeti fájlok kellenek. A plombabontós képen a mérő száma elmosva. A borítókép második, kábelvágós fotója stockgyanús, ezért kimaradt. A földmunkás képből csak a felső rész van fent, ahol más ember nem látszik. A részletképek kisebb kivágások, ezért nagy monitoron lágyabbak.
+4 saját Facebook-fotó, böngészőből nagy méretben mentve (1000–1300 px), színezés, élesítés és AI nélkül. A mérőórák azonosítói elmosva. A borítókép kábelvágós fotója stockgyanús, ezért kimaradt.
 
 ## Honnan van az adat
 - Szolgáltatások: 2024.05.04., 2024.07.13., 2025.01.21./02.09., 2025.02.25. bejegyzések és a szórólap.
