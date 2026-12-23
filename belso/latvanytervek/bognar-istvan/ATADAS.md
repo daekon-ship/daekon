@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-15. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+16. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,7 +8,13 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 15. kör: csillagok, profilkártya, prémiumabb megjelenés (ez az érvényes állapot)
+## 16. kör: logó a fejlécben, kisebb betűk (ez az érvényes állapot)
+- Roland kérésére a jóváhagyott logó visszakerült a fejlécbe: `logo/ikon-fejlec.svg` (felirat nélküli változat, vastagabb gyűrűvel, 52 px, telefonon 44 px). Ugyanez a böngészőfül ikonja.
+- Betűk: H1 33/28/24,5, H2 25/23/21, szöveg 14,5–15,5, legkisebb 14 px.
+- Hossz: 390 px-en kb. 9020 px, asztalin 6780 px. Megosztási kép: megosztas-3.jpg.
+- Ellenőrizve: 8 szélesség, telefonos menü, csúszkák.
+
+## 15. kör: csillagok, profilkártya, prémiumabb megjelenés
 - Roland kérésére kikerült az Áramkapocs 5 csillagos értékelése: sor a nyitóban, és kis profilkártya a Rólam részben, linkkel a forrásra. 2026.12.23-án ellenőrizve. Az értékelések száma nem látszik. A változó 95%-os mutató nincs kint. Ha a profil változik, a kártyát is át kell írni (kézi adat, nem élő kapcsolat).
 - Fejléc: „Több mint 40 éve villanyszerelő”. Nyitócím: „Biztonságos villanyszerelés, több mint 40 év tapasztalattal”.
 - Minden munkakép újravágva, egységes színvilággal (`kepek-vagas.py`, `-v2-hd` fájlok; a `-hd` képekből készült). A műhelykocsi-fotó kikerült.

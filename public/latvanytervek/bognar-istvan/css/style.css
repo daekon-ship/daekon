@@ -221,3 +221,31 @@ h1,h2{font-weight:500;letter-spacing:-.03em}h1{font-size:37px;line-height:1.14}
  .rolam-r{grid-template-columns:1fr}.rolam .prof{grid-column:1;grid-row:auto;margin-top:28px}.rolam-t{margin-top:18px}.rolam-f img{width:84px;height:84px;padding:3px}
  .prof>.prof-f{margin:0 20px;padding:14px 0}.prof>span{padding-inline:20px}}
 .fejtel{padding:0 24px}@media(max-width:760px){.fe-j{display:none}}
+
+/* 16. kör: logó a fejlécben, kisebb betűk */
+body{font-size:15px}h1{font-size:33px}h2{font-size:25px}h3{font-size:18px}
+.nev{display:flex;align-items:center;gap:14px}.nev img{width:52px;height:52px;flex:none;border-radius:50%;box-shadow:0 0 0 4px #ffffff0a,0 6px 18px #0006;transition:rotate .5s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.nev:hover img{rotate:-8deg}}
+.nev b{font-size:19px;line-height:1.2}.nev span span{font-size:14px;line-height:1.3;margin-top:2px}
+.fej-b{height:80px}
+.hero p{font-size:15.5px}.hero-e b{font-size:15.5px}.hero-e span{font-size:14.5px}
+.gomb{height:45px;font-size:15px}.biz b{font-size:16px}.biz li{padding-block:22px 24px;font-size:14px}
+.elad-sz p.nagyobb{font-size:16.5px}.lista h3{font-size:16px}.lista li{font-size:14.5px}.drot h3{font-size:16.5px}.drot p,.tobb p{font-size:14.5px}
+.szo-l h3{font-size:20px}.szo-l li{font-size:14.5px}.szo-l li::before{top:14px}.szo-l article{min-height:min(430px,66vh)}
+.cs figcaption b{font-size:16.5px}.cs figcaption{font-size:14.5px}.munk-h{font-size:19px}.munk-r figcaption{font-size:14.5px}
+.munk-r figure::after{inset:68% 0 0}
+.rolam p:first-child{font-size:16px}.prof-n b{font-size:18px}.prof .cs5 svg{width:18px;height:18px}.prof>.prof-l{font-size:14.5px}.prof>.prof-g{font-size:14.5px}
+.kerd summary{font-size:15px;padding:16px 0}
+.kapcs dl>div:last-child{border-bottom:0}
+@media(max-width:1000px){h1{font-size:28px}h2{font-size:23px}}
+@media(max-width:760px){
+ h1{font-size:24.5px}h2{font-size:21px}h3{font-size:17px}
+ .fej-b{height:70px}.nev{gap:11px}.nev img{width:44px;height:44px}.nev b{font-size:17.5px}
+ .hero p{font-size:15px}.biz b{font-size:15.5px}.rajz{max-width:380px}
+ .elad-sz p.nagyobb{font-size:15.5px}.szo-l h3{font-size:18px}.szo-l .kep{aspect-ratio:10/9;margin-bottom:18px}.szo-l li{font-size:14px}
+ .rolam-f h2{font-size:18.5px}.rolam p:first-child{font-size:15px}.munk-h{font-size:18px}
+ .munk-r figure:first-child{height:260px}.munk-r figure{height:350px}
+ .kerd summary{font-size:15px;padding:15px 0}
+}
+.nev-t,.nev-t b{color:#fff}.nev .nev-t>span{color:#D9BE85}
+.munk-r figure::after{inset:58% 0 0;background:linear-gradient(0deg,#08180ff2,#08180f99 38%,#08180f00)}
