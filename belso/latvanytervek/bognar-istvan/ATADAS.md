@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-16. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+17. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,7 +8,14 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 16. kör: logó a fejlécben, kisebb betűk (ez az érvényes állapot)
+## 17. kör: végső igazítások küldés előtt (ez az érvényes állapot)
+- „Két munkám” helyett: „Így lesz a régi elosztóból rendezett hálózat. Húzd el a csúszkát, és nézd meg!”
+- Áramkapocs-kártya a profil szövegével és sorrendjével egyezően (2026.12.23. 14:06-kor újra ellenőrizve), a plombabontásnál az E.ON területével.
+- Kiegyenesítve: elosztó és földkábeles szekrény fotója (`-v3-hd`). A társasházi csúszka 42%-on áll meg, így látszik a teljes matrica. Telefonon az E.ON és MVM egy magasságban.
+- Két rövidebb kérdés a GYIK-ben.
+- Az üzenetet Roland maga küldi Istvánnak.
+
+## 16. kör: logó a fejlécben, kisebb betűk
 - Roland kérésére a jóváhagyott logó visszakerült a fejlécbe: `logo/ikon-fejlec.svg` (felirat nélküli változat, vastagabb gyűrűvel, 52 px, telefonon 44 px). Ugyanez a böngészőfül ikonja.
 - Betűk: H1 33/28/24,5, H2 25/23/21, szöveg 14,5–15,5, legkisebb 14 px.
 - Hossz: 390 px-en kb. 9020 px, asztalin 6780 px. Megosztási kép: megosztas-3.jpg.

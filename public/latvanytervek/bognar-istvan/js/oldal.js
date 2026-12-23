@@ -35,7 +35,7 @@ document.querySelectorAll('.cs-k').forEach(k=>{
 if(window.Motion&&document.documentElement.classList.contains('js')){
   const {inView,animate}=Motion;
   // A csúszka egyszer megmozdul, hogy látszódjon: húzható
-  document.querySelectorAll('.cs-k').forEach(k=>inView(k,()=>{animate(50,[50,28,72,50],{duration:2.2,delay:.4,ease:'easeInOut',onUpdate:v=>{if(!k.dataset.volt)k.all(v)}})},{amount:.6}));
+  document.querySelectorAll('.cs-k').forEach(k=>inView(k,()=>{animate(+k.dataset.v,[+k.dataset.v,28,72,+k.dataset.v],{duration:2.2,delay:.4,ease:'easeInOut',onUpdate:v=>{if(!k.dataset.volt)k.all(v)}})},{amount:.6}));
   // Képek alulról felfelé nyílnak ki; ami már látszik, azt nem rejtjük el
   const nyit=[...document.querySelectorAll('.kep')].filter(k=>k.offsetParent&&k.getBoundingClientRect().top>innerHeight);
   nyit.forEach(k=>{k.classList.add('zart');inView(k,()=>{k.classList.remove('zart')},{amount:.12})});
