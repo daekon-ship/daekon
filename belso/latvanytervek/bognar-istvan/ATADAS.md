@@ -18,7 +18,7 @@ Mobil hossz 390 px-en: kb. 2660 px, asztali 1930 px.
 - Töréspontok: 1000, 760 px. 760 alatt rögzített alsó sáv: Hívás + Messenger.
 
 ## Mozgás (Motion, helyben, `js/motion.js`)
-Betöltéskor a nyitókép és a panel, görgetéskor a munkafotók finoman beúsznak. Csökkentett mozgásnál és JavaScript nélkül minden azonnal látszik.
+Betöltéskor a nyitókép és a panel, görgetéskor a munkafotók finoman elmozdulnak; semmi nincs elrejtve előtte. Csökkentett mozgásnál és JavaScript nélkül minden azonnal látszik.
 
 ## Logó (4. kör)
 **Roland 2026.12.22-én az arany villámos változatot választotta. István jóváhagyása még hiányzik.**
