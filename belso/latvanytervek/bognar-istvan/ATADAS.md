@@ -1,12 +1,22 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-8. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+9. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
 - **A – Jegyzőkönyv (választott):** István a műszerével, előtte a lap, amin a pipák sorban meghúzódnak. A fő szolgáltatást (papír eladáshoz, kiadáshoz) azonnal érthetővé teszi.
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
+
+## 9. kör: látványosabb oldal, GT-féle betöltés (ez az érvényes állapot)
+- Betöltés: sötétzöld függöny, név, végigfutó arany vonal, felhúzódik (kb. 2,5 mp, tiszta CSS). Utána a nyitóképen „felkapcsol a fény”. JS nélkül és csökkentett mozgásnál nincs függöny, minden azonnal látszik.
+- Szolgáltatások: asztalin rögzített kép vált a szöveggel együtt, 1000 px alatt minden szöveg fölött/mellett saját kép.
+- Eladás/kiadás: mérőműszeres fotó + „Ezt nézem át” lista, alatta három lépés, amin végigfut az áram.
+- Új: „Munka közben” képrács (4 fotó, nem lapozható). Rólam: továbbra is egyetlen kis portré.
+- Képek: eloszto-nagy, muszer, eloszto-kesz, oszlop-3, plomba, szauna-3, merohely-2, oszlopallitas, szekreny, muhely, istvan-2. Mind a saját Facebook-oldaláról.
+- Hossz: 390 px-en kb. 8500 px, asztalin 7150 px.
+- A Facebook-fotók egyenként bejelentkezés nélkül nem nyithatók meg, ezért a korábban lementett képekből készült.
+- Istvánnal ellenőrizendő új mondatok: plombát nem bonthat bárki; hibánál előbb megkeresi az okot, csak utána szerel; képaláírások.
 
 ## 8. kör: eladás/kiadás szakmai háttere, képek újravágva
 - A papír neve: villamosbiztonsági felülvizsgálat (VBF) **minősítő irata**, mellékletei a mérési jegyzőkönyvek. Biztonságot érintő, helyben nem javítható hibánál hibajegyzék készül, a minősítő irat a javítás után adható ki.

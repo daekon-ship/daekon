@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0F2E20">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
@@ -20,6 +20,16 @@
   <symbol id="nyil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
 </svg>
 
+<script>
+// Nyitó függöny: sötét képernyő, név, végigfutó vonal, majd felhúzódik. JS nélkül és csökkentett mozgásnál nincs.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');
+document.write('<div class="intro" aria-hidden="true"><b><span>Bognár István</span></b><i><u></u></i><small>villanyszerelő, Gyöngyös</small></div>')}
+</script>
+<script>
+// Nyitó függöny: sötét képernyő, név, végigfutó vonal, majd felhúzódik. JS nélkül és csökkentett mozgásnál nincs.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');
+document.write('<div class="intro" aria-hidden="true"><b><span>Bognár István</span></b><i><u></u></i><small>villanyszerelő, Gyöngyös</small></div>')}
+</script>
 <header class="fej">
   <div class="felso"><div class="w"><span>Gyöngyös, Mezőkövesd és környéke</span><a href="mailto:ibogesz@gmail.com">ibogesz@gmail.com</a></div></div>
   <div class="w fej-b">
@@ -31,56 +41,74 @@
 </header>
 
 <main id="tartalom">
-<section class="nyito" id="teteje">
-  <div class="nyito-k"><img src="img/merohely-2.webp" width="1220" height="705" alt="Kész mérőhely egy családi ház falán"></div>
-  <div class="w"><div class="nyito-sz">
+<section class="hero" id="teteje">
+  <div class="hero-k"><img src="img/eloszto-nagy.webp" width="1568" height="705" alt="Lakáselosztó bekötés közben"></div>
+  <div class="w"><div class="hero-sz">
     <h1>Villanyszerelés és felülvizsgálat Gyöngyösön</h1>
-    <p>Bognár István vagyok, több mint 40&nbsp;éve dolgozom a szakmában. Hibát javítok, mérőhelyet építek, szaunát kötök be, és ha eladod vagy kiadod a lakásodat, elintézem hozzá a villamos felülvizsgálatot és a papírt.</p>
+    <p>Bognár István vagyok, több mint 40&nbsp;éve dolgozom a szakmában. Hibát javítok, mérőhelyet építek, szaunát kötök be. Ha pedig eladod vagy kiadod a lakásodat, elintézem hozzá a villamos felülvizsgálatot és a papírt is.</p>
     <div class="gombok"><a class="gomb" href="tel:+36309127198"><svg aria-hidden="true"><use href="#tel"/></svg>Hívás</a><a class="gomb vonal" href="https://m.me/BognarIstvanVillany" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#msg"/></svg>Messenger</a></div>
   </div></div>
 </section>
 <div class="biz"><ul class="w"><li><b>40+ év</b>a szakmában</li><li><b>Felülvizsgáló</b>villamosbiztonság</li><li><b>E.ON</b>minősített szerelő</li><li><b>MVM Émász</b>ajánlott szerelő</li></ul></div>
 
-<section class="eladas" id="eladas">
-  <div class="w">
-    <div class="eladas-r">
-      <div>
-        <h2>Eladod vagy kiadod a&nbsp;lakásod?</h2>
-        <p>Elintézem a szükséges villamos felülvizsgálatot és a jegyzőkönyvet. A papír pontos neve <b>minősítő irat</b>, és a villamosbiztonsági felülvizsgálat (VBF) végén állítom ki.</p>
-        <p>Ezt szokta kérni az ügyvéd, a vevő vagy a bérlő. Sokan még érintésvédelmi jegyzőkönyvként emlegetik, ma már egy vizsgálatban és egy dokumentumban van benne minden.</p>
-        <p>Neked annyi a dolgod, hogy felhívsz, és megbeszéljük, mikor mehetek.</p>
-        <a class="gomb" href="tel:+36309127198"><svg aria-hidden="true"><use href="#tel"/></svg>Hívás</a>
-      </div>
-      <img src="img/muszer.webp" width="650" height="550" alt="Műszeres felülvizsgálat egy elosztószekrénynél">
+<section class="elad" id="eladas">
+  <div class="w elad-r">
+    <div class="elad-k">
+      <div class="kep"><img src="img/muszer.webp" width="650" height="550" alt="Műszeres felülvizsgálat egy elosztószekrénynél"></div>
+      <div class="lista"><h3>Ezt nézem át</h3><ul><li>Elosztó és kötések</li><li>Vezetékek állapota</li><li>Védőföldelés</li><li>Szigetelés</li><li>Fi-relé</li></ul></div>
     </div>
-    <ol class="lepes">
-      <li><h3>Megmérem</h3><p>Átnézem az elosztót, a kötéseket és a vezetékeket, aztán műszerrel mérem a védőföldelést, a szigetelést és a <span class="egy">Fi-relét.</span></p></li>
-      <li><h3>Megkapod a minősítő iratot</h3><p>Ha minden rendben van, ezt adom át a mérési jegyzőkönyvekkel együtt. Eladáshoz és kiadáshoz is ez a papír kell.</p></li>
-      <li><h3>Ha hibát találok, kijavítom</h3><p>Hibajegyzéket írok, elmondom, mi a teendő. Javítás után újramérem, és akkor állítom ki az iratot.</p></li>
-    </ol>
+    <div class="elad-sz">
+      <h2>Eladod vagy kiadod a&nbsp;lakásod?</h2>
+      <p class="nagyobb">Elintézem a szükséges villamos felülvizsgálatot és a jegyzőkönyvet.</p>
+      <p>A papír pontos neve <b>minősítő irat</b>. A villamosbiztonsági felülvizsgálat (VBF) végén állítom ki, és eladáshoz, kiadáshoz ugyanez kell.</p>
+      <p>Ezt szokta kérni az ügyvéd, a vevő vagy a bérlő. Sokan még érintésvédelmi jegyzőkönyvként emlegetik, ma már egy vizsgálatban és egy dokumentumban van benne minden.</p>
+      <p>Neked annyi a dolgod, hogy felhívsz, és megbeszéljük, mikor mehetek.</p>
+      <a class="gomb" href="tel:+36309127198"><svg aria-hidden="true"><use href="#tel"/></svg>Hívás</a>
+    </div>
+  </div>
+  <ol class="w drot">
+    <li><h3>Megmérem</h3><p>Végignézem az elosztót, a kötéseket és a vezetékeket, aztán műszerrel is bemérem a hálózatot.</p></li>
+    <li><h3>Ha hibát találok, kijavítom</h3><p>Hibajegyzéket írok, és elmondom, mi a teendő. A javítást is vállalom, utána újramérek.</p></li>
+    <li><h3>Megkapod a minősítő iratot</h3><p>Ha minden rendben van, átadom a mérési jegyzőkönyvekkel együtt. Ezzel mehetsz az ügyvédhez.</p></li>
+  </ol>
+</section>
+
+<section class="szo" id="szolgaltatasok">
+  <div class="w">
+    <div class="szo-c"><h2>Miben segíthetek?</h2><p>Kisebb javítást és nagyobb szerelést is vállalok, magánszemélyeknek és cégeknek. A műhelykocsim jól felszerelt, ezért a nehezebb munkákat is a helyszínen oldom meg.</p></div>
+    <div class="szo-r">
+      <div class="keret" aria-hidden="true"><img class="on" src="img/eloszto-kesz.webp" width="900" height="705" alt=""><img class="" src="img/oszlop-3.webp" width="782" height="940" alt=""><img class="" src="img/plomba.webp" width="782" height="751" alt=""><img class="" src="img/szauna-3.webp" width="1180" height="640" alt=""></div>
+      <div class="szo-l">
+        <article>
+          <div class="kep"><img src="img/eloszto-kesz.webp" width="900" height="705" alt="Frissen felszerelt lakáselosztó"></div>
+          <h3>Villanyszerelés lakásban, házban</h3><p>Egy leoldó kismegszakítótól a teljes átvezetékelésig bármivel hívhatsz. Bekötöm az új sütőt és főzőlapot, megjavítom a villanybojlert, kicserélem a régi elosztót.</p><p>Ha valahol elmegy az áram, először a hibát keresem meg, és elmondom, mi okozta. Csak azután kezdek szerelni.</p><ul><li>Hibaelhárítás és javítás</li><li>Sütő, főzőlap bekötése</li><li>Villanybojler javítása</li><li>Lakáselosztó cseréje</li><li>Védőföldelés</li><li>Lakás, ház átvezetékelése</li></ul>
+        </article>
+        <article>
+          <div class="kep"><img src="img/oszlop-3.webp" width="782" height="940" alt="Oszlopra szerelt új mérőhely"></div>
+          <h3>Mérőhely, teljesítménybővítés, <span class="egy">H-tarifa</span></h3><p>Kevés az áram az új tűzhelyhez? Klímához kérnél H-tarifát? A kivitelezést és a papírmunkát is rám bízhatod, az igénybejelentéstől a készre jelentésig.</p><p>Üres telekre oszlopot is állítok földmunkával, és a földkábeles csatlakozást is megcsinálom.</p><ul><li>Új mérőhely kiépítése</li><li>Mérőhely szabványosítása</li><li>Teljesítménybővítés</li><li>H-tarifa klímához</li><li>Vezérelt mérés bojlerhez</li><li>Mért fővezeték cseréje</li></ul>
+        </article>
+        <article>
+          <div class="kep"><img src="img/plomba.webp" width="782" height="751" alt="Plombabontás egy villanyórán"></div>
+          <h3>Plombabontás engedéllyel</h3><p>A villanyórán lévő plombát nem bonthatja meg bárki. Nekem van rá engedélyem, így nem kell külön embert keresned hozzá.</p><p>Akkor lehet rá szükség, ha a mérőhelyet bővíteni, átvezetékelni vagy szabványosítani kell, védőföldelés készül, vagy épp hibát kell elhárítani.</p>
+        </article>
+        <article>
+          <div class="kep"><img src="img/szauna-3.webp" width="1180" height="640" alt="Kültéri szauna a bekötés szerelvényeivel"></div>
+          <h3>Szauna és jakuzzi bekötése</h3><p>A szauna és a jakuzzi külön figyelmet kíván, mert víz, pára és nagy teljesítmény találkozik.</p><p>Bekötöm, műszerrel bemérem, és a villamosbiztonsági felülvizsgálatát is elvégzem, így az egész egy kézben van.</p>
+        </article>
+      </div>
+    </div>
+    <div class="tobb">
+      <article><h3>EPH</h3><p>Kialakítom az EPH-védelmet a gázkazánhoz, és kiállítom a jegyzőkönyvet a gázszolgáltató felé.</p></article>
+      <article><h3>Villámvédelem</h3><p>Villámhárítót építek ki, és a meglévőt is felülvizsgálom, jegyzőkönyvvel.</p></article>
+      <article><h3>Cégeknek</h3><p>Villamosbiztonsági felülvizsgálat, áramváltós mérőhely telepítése, lejárt hitelesítésű áramváltók cseréje.</p></article>
+    </div>
   </div>
 </section>
 
-<section class="szolg" id="szolgaltatasok">
+<section class="munk" id="munkak">
   <div class="w">
-    <div class="szc"><h2>Miben segíthetek?</h2><p>Kisebb javítást és nagyobb szerelést is vállalok. A műhelykocsim jól felszerelt, ezért a nehezebb munkákat is a helyszínen oldom meg.</p></div>
-    <article class="sor s-el">
-      <img src="img/eloszto-2.webp" width="1057" height="705" alt="Lakáselosztó bekötés közben">
-      <div><h3>Villanyszerelés lakásban, házban</h3><p>Egy leoldó kismegszakítótól a teljes átvezetékelésig bármivel hívhatsz. Bekötöm az új sütőt és főzőlapot, megjavítom a villanybojlert, megkeresem a hibát, ha valahol elmegy az áram.</p><ul><li>Hibaelhárítás és javítás</li><li>Sütő, főzőlap bekötése</li><li>Villanybojler javítása</li><li>Lakáselosztó cseréje</li><li>Kismegszakítók cseréje</li><li>Védőföldelés</li><li>Lakás, ház átvezetékelése</li><li>Épületvillamossági szerelés</li></ul></div>
-    </article>
-    <article class="sor s-os">
-      <img src="img/oszlop-3.webp" width="782" height="940" alt="Oszlopra szerelt új mérőhely">
-      <div><h3>Mérőhely, teljesítménybővítés, <span class="egy">H-tarifa</span></h3><p>Ha kevés az áram az új tűzhelyhez, vagy klímához kérnél H-tarifát, a kivitelezést és a papírmunkát is rám bízhatod, az igénybejelentéstől a készre jelentésig. Üres telekre oszlopot is állítok, földmunkával.</p><ul><li>Új mérőhely kiépítése</li><li>Mérőhely szabványosítása</li><li>Teljesítménybővítés</li><li>H-tarifa klímához</li><li>Vezérelt mérés bojlerhez</li><li>Oszlopállítás telekre</li><li>Földkábeles csatlakozás</li><li>Mért fővezeték cseréje</li></ul></div>
-    </article>
-    <article class="sor s-sz">
-      <img src="img/szauna-3.webp" width="1180" height="640" alt="Kültéri szauna a bekötés szerelvényeivel">
-      <div><h3>Szauna és jakuzzi bekötése</h3><p>A szauna és a jakuzzi külön figyelmet kíván, mert víz, pára és nagy teljesítmény találkozik. Bekötöm, műszerrel bemérem, és a villamosbiztonsági felülvizsgálatát is elvégzem, így egy kézben van az egész.</p></div>
-    </article>
-    <div class="harom">
-      <article><h3>Plombabontás</h3><p>Engedéllyel bontok plombát, ha a mérőhelyet bővíteni, átvezetékelni vagy szabványosítani kell, vagy ha hibát kell elhárítani.</p></article>
-      <article><h3>EPH és villámvédelem</h3><p>EPH-védelem gázkazánhoz, jegyzőkönyvvel a gázszolgáltató felé. Villámhárító kialakítása és felülvizsgálata.</p></article>
-      <article><h3>Cégeknek</h3><p>Villamosbiztonsági felülvizsgálat jegyzőkönyvvel, áramváltós mérőhely telepítése, lejárt hitelesítésű áramváltók cseréje.</p></article>
-    </div>
+    <div class="munk-c"><h2>Munka közben</h2><p>Mérőhelyet építek, oszlopot állítok, vagy épp egy hibás kötést keresek. Pár kép a munkáimról.</p></div>
+    <div class="munk-r"><figure class="kep"><img src="img/merohely-2.webp" width="1220" height="705" alt="Új mérőhely családi ház falán"><figcaption>Új mérőhely családi ház falán</figcaption></figure><figure class="kep"><img src="img/oszlopallitas.webp" width="782" height="751" alt="Oszlopállítás géppel"><figcaption>Oszlopállítás géppel</figcaption></figure><figure class="kep"><img src="img/szekreny.webp" width="782" height="691" alt="Kültéri szekrény este"><figcaption>Kültéri szekrény este</figcaption></figure><figure class="kep"><img src="img/muhely.webp" width="782" height="751" alt="A műhelykocsi fiókja"><figcaption>A műhelykocsi fiókja</figcaption></figure></div>
   </div>
 </section>
 
@@ -129,6 +157,6 @@
 
 <div class="also"><a class="gomb" href="tel:+36309127198"><svg aria-hidden="true"><use href="#tel"/></svg>Hívás</a><a class="gomb vonal" href="https://m.me/BognarIstvanVillany" target="_blank" rel="noopener" aria-label="Üzenet Messengeren"><svg aria-hidden="true"><use href="#msg"/></svg></a></div>
 <script src="js/motion.js" defer></script>
-<script src="js/oldal.js?v=10" defer></script>
+<script src="js/oldal.js?v=11" defer></script>
 </body>
 </html>
