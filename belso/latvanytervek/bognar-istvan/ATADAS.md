@@ -1,7 +1,7 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
 18. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
-**Elküldve Istvánnak: 2026.12.23. 15:34, Messengeren (?v=23 link + új logó képként). Válaszra vár.** A VBF-bizonyítvány és a plombabontás kérdése nem ment ki, élesítés előtt meg kell kérdezni.
+**Elküldve Istvánnak: 2026.12.23. 15:34, Messengeren, majd e-mailben is (octopusbethun fiók → ibogesz@gmail.com, az első megkeresés szálában; ?v=23 link + új logó). Válaszra vár.** A VBF-bizonyítvány és a plombabontás kérdése nem ment ki, élesítés előtt meg kell kérdezni.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
