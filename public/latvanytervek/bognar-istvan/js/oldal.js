@@ -15,9 +15,7 @@ addEventListener('scroll',valt,{passive:true});valt();
 
 // Mozgás (Motion, motion.dev)
 if(window.Motion&&document.documentElement.classList.contains('js')){
-  const {animate,inView,scroll}=Motion,ease=[.22,1,.36,1];
-  // Nyitókép: a függöny után felkapcsol a fény
-  animate('.hero-k img',{filter:['brightness(.12)','brightness(.12)','brightness(.75)','brightness(.2)','brightness(1)']},{duration:2.5,times:[0,.56,.6,.66,1],ease:'easeOut'});
+  const {inView}=Motion;
   // Képek alulról felfelé nyílnak ki; ami már látszik, azt nem rejtjük el
   const nyit=[...document.querySelectorAll('.kep')].filter(k=>k.offsetParent&&k.getBoundingClientRect().top>innerHeight);
   nyit.forEach(k=>{k.classList.add('zart');inView(k,()=>{k.classList.remove('zart')},{amount:.12})});
@@ -25,6 +23,4 @@ if(window.Motion&&document.documentElement.classList.contains('js')){
   // Az áram végigfut a három lépésen
   const d=document.querySelector('.drot');
   if(d.getBoundingClientRect().top>innerHeight){d.classList.add('ki');inView(d,()=>{d.classList.remove('ki')},{amount:.35});setTimeout(()=>d.classList.remove('ki'),9000)}
-  // Asztali nyitókép finoman elmarad görgetéskor
-  if(innerWidth>1000)scroll(animate('.hero-k img',{y:[0,70]},{ease:'linear'}),{target:document.querySelector('.hero'),offset:['start start','end start']});
 }
