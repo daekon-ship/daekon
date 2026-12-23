@@ -177,3 +177,12 @@ section{padding-block:76px}
 .cs figcaption{margin-top:14px;color:var(--vil)}.cs figcaption b{display:block;font-size:18px;font-weight:600;color:#fff;letter-spacing:-.01em}
 .munk-h{margin:56px 0 20px;font-size:22.5px}
 @media(max-width:760px){.cs-r{grid-template-columns:1fr;gap:28px}.munk-h{margin:40px 0 16px;font-size:20px}}
+
+/* Kiemelt sor a nyitóban, minősítések */
+.hero-e{position:relative;display:block;margin-top:26px;padding:14px 48px 15px 18px;border:1px solid #edb54880;border-left:3px solid var(--arany);border-radius:4px;text-decoration:none;color:#fff;transition:background .2s}
+.hero-e:hover{background:#edb5481f}.hero-e b{display:block;color:var(--arany);font-size:16.5px;font-weight:600}.hero-e span{font-size:15px;color:#D6E2DB}
+.hero-e::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-8px;border:solid var(--arany);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.js .hero-sz .hero-e{animation-delay:1.5s}
+.min{margin-top:26px;padding-top:22px;border-top:1px solid #ffffff38}.min h3{font-size:17px}.min ul{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.min li{padding:6px 13px;border:1px solid #edb548a6;border-radius:4px;font-size:14.5px}.rolam .min p{font-size:15px;line-height:1.55}.min a{color:#fff;font-weight:600;text-underline-offset:4px;display:inline-block;padding:9px 0;margin:-9px 0}
+@media(max-width:760px){.hero-e{margin-top:20px}}

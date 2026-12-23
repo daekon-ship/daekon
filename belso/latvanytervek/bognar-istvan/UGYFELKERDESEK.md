@@ -9,3 +9,6 @@
 7. Eredeti fotók nagy méretben, plusz egy kép jakuzziról és egy kitakart adatú jegyzőkönyvről.
 8. Impresszumhoz: székhely, adószám, nyilvántartási szám.
 9. Domain: van-e, vagy mi legyen?
+10. **Élesítés előtt kell:** van-e villamosbiztonsági felülvizsgáló (VBF) bizonyítványa, vagy az érintésvédelmi + erősáramú végzettségével adja ki a minősítő iratot? Az Áramkapocson VBF nem szerepel.
+11. A plombabontási jogosultság Gyöngyösön is érvényes, vagy csak az E.ON területén?
+12. Regisztrált-e már a regszerelok.hu-n? Névre nem található (2026.12.23.).

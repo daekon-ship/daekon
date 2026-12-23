@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-13. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+14. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,7 +8,15 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 13. kör: képek eredeti részletességgel (ez az érvényes állapot)
+## 14. kör: pontosítás az Áramkapocs-profil alapján (ez az érvényes állapot)
+- Forrás: aramkapocs.hu, a Magyar Elektrotechnikai Egyesület (MEE) szakemberkeresője, Heves / Gyöngyös, Bognár István (a fénykép egyezik). Ott szereplő szakterületek: minősített szerelő (E.ON területén plombabontási jogosultsággal), érintésvédelmi felülvizsgáló, erősáramú berendezések felülvizsgálója, villámvédelmi felülvizsgáló, MVM ajánlott szerelő.
+- Oldalon: bizalmi sáv pontosítva („MVM Émász” helyett „MVM”), Rólam: minősítések listája és link az Áramkapocsra. Nyitó: kiemelt sor az eladás/kiadás részhez. A megismételt első kérdés kikerült, 6 kérdés maradt.
+- NEM került ki: 5 csillagos értékelés (az értékelések száma nem látszik), 95%-os határidő-mutató (változó érték).
+- NYITOTT: a profil „villamos biztonsági felülvizsgáló” (VBF) végzettséget nem ír. Az oldal és a Facebook viszont VBF-et hirdet. Élesítés előtt a bizonyítványt látni kell.
+- NYITOTT: a plombabontást a profil az E.ON területére írja, az oldal és a borítóképe terület nélkül. Tisztázandó, Gyöngyösön is érvényes-e.
+- regszerelok.hu (új országos kereső): 2026.12.23-án „Bognár István” névre 0 találat. Az Áramkapocs szerint oda minden regisztrált szerelőnek külön regisztrálnia kell.
+
+## 13. kör: képek eredeti részletességgel
 - Minden fotó újra lementve a Facebook teljes méretű képéből (többnyire 2996×1399 px, csempékben), kb. kétszeres részletesség. Nem mesterséges felnagyítás. Kivétel: plomba (931 px széles eredeti) és műhelykocsi (957 px).
 - Finom javítás: zajszűrés, fehéregyensúly, kontraszt, élesítés (`kepek-hd.py`). A tartalmuk nem változott; a villanyórák gyári száma és vonalkódja ki van takarva.
 - Méretek: 1400 px-es és 760 px-es (telefon) változat, késleltetett betöltéssel.
