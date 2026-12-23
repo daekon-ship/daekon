@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-6. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+7. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,24 +8,31 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 6. kör
-Roland szerint a főoldalon túl nagy volt a hangsúly egy dolgon, és István képe még mindig sok volt. A nyitórész most a szakmával indul, mellette zöld panelben az eladás/kiadás. István csak egy 92 px-es kerek képen látszik, a telefonszám mellett.
-Mobil hossz 390 px-en: kb. 2660 px, asztali 1930 px.
+## 7. kör
+Roland: a 6. kör túl egyszerű lett, több szöveg kell, jobb fejléc, a logó kerüljön le az oldalról. A logófájlok a `logo/` mappában megmaradtak, de az oldal nem használja őket.
+Mobil hossz 390 px-en: kb. 6270 px, asztali 4550 px.
 
 ## Rendszer
-- Betű: Host Grotesk, helyben. H1 36/32/28 px, H2 27/24, szöveg 16,5.
-- Színek: zöld #14563A, tinta #13221A, halvány #F4F7F5; arany #EDB548 a logóban, a zöld részek hívógombján és a telefonszámon.
-- Töréspontok: 1000, 760 px. 760 alatt rögzített alsó sáv: Hívás + Messenger.
+- Betű: Host Grotesk, helyben. H1 42/35/30 px, H2 32/28/26, szöveg 17/16,5.
+- Színek: mélyzöld #0F2E20, zöld #14563A, arany #EDB548, papír #F7F5EF, tinta #13221A.
+- Töréspontok: 1120 (menügomb), 1000, 760 px. 760 alatt rögzített alsó sáv: Hívás + Messenger.
+- Szekciók: kétsoros fejléc névvel és telefonszámmal, nyitó, bizalmi sáv, eladás/kiadás, szolgáltatások (3 képes sor + 3 kártya), rólam, kérdések, kapcsolat.
 
 ## Mozgás (Motion, helyben, `js/motion.js`)
-Betöltéskor a nyitókép és a panel, görgetéskor a munkafotók finoman elmozdulnak; semmi nincs elrejtve előtte. Csökkentett mozgásnál és JavaScript nélkül minden azonnal látszik.
+Betöltéskor a nyitókép és a szöveg, görgetéskor a szolgáltatásképek finoman mozdulnak; semmi nincs elrejtve előtte. Csökkentett mozgásnál nincs animáció.
+
+## Istvánnal átolvastatandó új szövegek
+- A VBF három pontjának közérthető leírása (mit mér, mit néz meg).
+- Szauna/jakuzzi: „víz, pára és nagy teljesítmény találkozik”.
+- Kérdések: hiba esetén a javítást is vállalja; H-tarifa ügyintézéssel; ár a munkától függ.
+Ezek a Facebook-bejegyzéseire épülnek, de nem szó szerinti idézetek.
 
 ## Logó (4. kör)
 **Roland 2026.12.22-én az arany villámos változatot választotta. István jóváhagyása még hiányzik.**
 Az ügyfél logójának ötlete marad (izzó, átlós villám, zöld kör, alul ívelt „Villanyszerelés”), új rajzzal: vonalas izzó, arany villám a piros helyett, vékony arany gyűrű. Név nincs benne. Fájlok a `public/latvanytervek/bognar-istvan/logo/` mappában: pecsét (fő logó), profilkép, ikon, fekete-fehér, bélyegző. **A szín változott (piros → arany), ezt az ügyfélnek jóvá kell hagynia.**
 
 ## Fotók
-5 saját Facebook-fotó, böngészőből nagy méretben mentve (4 munkafotó kb. 1000–1200 px, 1 kis portré), színezés, élesítés és AI nélkül. A mérőórák azonosítói elmosva. A borítókép kábelvágós fotója stockgyanús, ezért kimaradt.
+5 saját Facebook-fotó, böngészőből mentve (4 munkafotó kb. 780–1220 px, 1 kis portré), színezés, élesítés és AI nélkül. A mérőórák azonosítói elmosva. A borítókép kábelvágós fotója stockgyanús, ezért kimaradt.
 
 ## Honnan van az adat
 - Szolgáltatások: 2024.05.04., 2024.07.13., 2025.01.21./02.09., 2025.02.25. bejegyzések és a szórólap.
