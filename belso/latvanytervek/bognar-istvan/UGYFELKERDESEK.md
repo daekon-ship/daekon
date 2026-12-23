@@ -1,6 +1,6 @@
 # Ügyféllel egyeztetendő – Bognár István
 
-1. Eladáshoz, kiadáshoz pontosan milyen papírt ad: VBF-jegyzőkönyvet, vagy külön tanúsítványt is? Mi a hivatalos neve?
+1. Eladáshoz, kiadáshoz a VBF minősítő iratát adja-e, mérési jegyzőkönyvekkel? Az oldalon most ez szerepel. Hiba javítása után újramér-e, és az külön díj-e?
 2. Ár vagy induló ár, és mennyi idő alatt van kész a jegyzőkönyv?
 3. Végzettségek, felülvizsgálói bizonyítvány száma; érvényes-e most is az E.ON minősítés, az MVM Émász ajánlás és a plombabontási engedély?
 4. Nyitvatartás: a Facebook csak annyit ír, hogy „Most nyitva”. Mikor hívható, van-e hétvége vagy sürgősségi munka?

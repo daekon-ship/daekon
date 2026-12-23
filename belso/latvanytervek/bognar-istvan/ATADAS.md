@@ -1,12 +1,18 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-7. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+8. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
 - **A – Jegyzőkönyv (választott):** István a műszerével, előtte a lap, amin a pipák sorban meghúzódnak. A fő szolgáltatást (papír eladáshoz, kiadáshoz) azonnal érthetővé teszi.
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
+
+## 8. kör: eladás/kiadás szakmai háttere, képek újravágva
+- A papír neve: villamosbiztonsági felülvizsgálat (VBF) **minősítő irata**, mellékletei a mérési jegyzőkönyvek. Biztonságot érintő, helyben nem javítható hibánál hibajegyzék készül, a minősítő irat a javítás után adható ki.
+- Háttér: 40/2017. (XII. 4.) NGM rendelet, VMBSZ 1.13.2. f) pont: bérbeadáskor és tulajdonosváltáskor kell, ha nincs 6 évnél nem régebbi minősítő irat. Szakmai oldalakból ellenőrizve (techpro.hu, joszaki.hu, MEE felülvizsgálói tagozat), a hivatalos jogszabályszöveget közvetlenül nem sikerült megnyitni. Az oldalon jogszabályi hivatkozás és „kötelező” szó nincs.
+- Képek: muszer.webp (új, mérőműszer), oszlop-3.webp (teljes szekrény látszik), szauna-3.webp (szélesebb, a bekötéssel). Mobil hossz 390 px-en kb. 6770 px, asztali 5010 px.
+- Istvánnal ellenőrizendő: valóban minősítő iratot állít-e ki, javítás után újramér-e, és a régi jegyzőkönyvről szóló válasz.
 
 ## 7. kör
 Roland: a 6. kör túl egyszerű lett, több szöveg kell, jobb fejléc, a logó kerüljön le az oldalról. A logófájlok a `logo/` mappában megmaradtak, de az oldal nem használja őket.
@@ -32,7 +38,7 @@ Ezek a Facebook-bejegyzéseire épülnek, de nem szó szerinti idézetek.
 Az ügyfél logójának ötlete marad (izzó, átlós villám, zöld kör, alul ívelt „Villanyszerelés”), új rajzzal: vonalas izzó, arany villám a piros helyett, vékony arany gyűrű. Név nincs benne. Fájlok a `public/latvanytervek/bognar-istvan/logo/` mappában: pecsét (fő logó), profilkép, ikon, fekete-fehér, bélyegző. **A szín változott (piros → arany), ezt az ügyfélnek jóvá kell hagynia.**
 
 ## Fotók
-5 saját Facebook-fotó, böngészőből mentve (4 munkafotó kb. 780–1220 px, 1 kis portré), színezés, élesítés és AI nélkül. A mérőórák azonosítói elmosva. A borítókép kábelvágós fotója stockgyanús, ezért kimaradt.
+6 saját Facebook-fotó, böngészőből mentve (5 munkafotó kb. 650–1220 px, 1 kis portré), színezés, élesítés és AI nélkül. A mérőórák azonosítói elmosva. A borítókép kábelvágós fotója stockgyanús, ezért kimaradt.
 
 ## Honnan van az adat
 - Szolgáltatások: 2024.05.04., 2024.07.13., 2025.01.21./02.09., 2025.02.25. bejegyzések és a szórólap.
