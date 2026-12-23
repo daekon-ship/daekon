@@ -220,3 +220,4 @@ h1,h2{font-weight:500;letter-spacing:-.03em}h1{font-size:37px;line-height:1.14}
  .munk-r{grid-template-columns:1fr;gap:14px}.munk-r figure:first-child{grid-column:auto;height:290px}.munk-r figure{height:400px}
  .rolam-r{grid-template-columns:1fr}.rolam .prof{grid-column:1;grid-row:auto;margin-top:28px}.rolam-t{margin-top:18px}.rolam-f img{width:84px;height:84px;padding:3px}
  .prof>.prof-f{margin:0 20px;padding:14px 0}.prof>span{padding-inline:20px}}
+.fejtel{padding:0 24px}@media(max-width:760px){.fe-j{display:none}}

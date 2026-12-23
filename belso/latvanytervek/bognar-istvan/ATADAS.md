@@ -12,6 +12,7 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - Roland kérésére kikerült az Áramkapocs 5 csillagos értékelése: sor a nyitóban, és kis profilkártya a Rólam részben, linkkel a forrásra. 2026.12.23-án ellenőrizve. Az értékelések száma nem látszik. A változó 95%-os mutató nincs kint. Ha a profil változik, a kártyát is át kell írni (kézi adat, nem élő kapcsolat).
 - Fejléc: „Több mint 40 éve villanyszerelő”. Nyitócím: „Biztonságos villanyszerelés, több mint 40 év tapasztalattal”.
 - Minden munkakép újravágva, egységes színvilággal (`kepek-vagas.py`, `-v2-hd` fájlok; a `-hd` képekből készült). A műhelykocsi-fotó kikerült.
+- Fejléc (Roland kérése): az e-mail kikerült a felső sávból, a telefonszám helyén „Hívás” gomb van. A szám és az e-mail a Kapcsolat részben látszik.
 - Vékonyabb címbetűk, finomabb vonalak, színátmenet a nyitóban és a Rólam mögött. Új megosztási kép: megosztas-2.jpg.
 
 ## 14. kör: pontosítás az Áramkapocs-profil alapján
