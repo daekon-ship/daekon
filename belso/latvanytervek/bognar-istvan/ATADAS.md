@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-17. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+18. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,7 +8,14 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 17. kör: végső igazítások küldés előtt (ez az érvényes állapot)
+## 18. kör: kisebb képek, prémium részletek (ez az érvényes állapot)
+- Roland: a képek túl nagyok voltak. Asztalin kb. harmadával kisebbek; telefonon a szolgáltatások képe 104 px-es négyzet a cím mellett, a többi 160–200 px magas. Hossz: 390 px-en kb. 7360 px, asztalin 5790 px.
+- „Előtte és utána”, „Munka közben”: asztalin bal oldalt a cím, jobbra a képek.
+- Nyitó rajz: szobánként kapcsolható lámpa (kattintás, koppintás). Fejléc alján a görgetéssel haladó arany vezeték, a menüben az aktuális rész aláhúzva. Finoman beúszó szövegek, nyíló kérdések.
+- Kapcsolat: kiemelt telefonszám, a lábrészben a teljes logó.
+- Istvánnak küldhető logófájlok: PNG 2048 px (átlátszó) és profilkép, a `logo/` SVG-kből.
+
+## 17. kör: végső igazítások küldés előtt
 - „Két munkám” helyett: „Így lesz a régi elosztóból rendezett hálózat. Húzd el a csúszkát, és nézd meg!”
 - Áramkapocs-kártya a profil szövegével és sorrendjével egyezően (2026.12.23. 14:06-kor újra ellenőrizve), a plombabontásnál az E.ON területével.
 - Kiegyenesítve: elosztó és földkábeles szekrény fotója (`-v3-hd`). A társasházi csúszka 42%-on áll meg, így látszik a teljes matrica. Telefonon az E.ON és MVM egy magasságban.

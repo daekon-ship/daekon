@@ -31,6 +31,23 @@ document.querySelectorAll('.cs-k').forEach(k=>{
   k.all=all;
 });
 
+// Nyitó rajz: szobánként kapcsolható a lámpa
+const lampak=[...document.querySelectorAll('.rajz .lampa')];
+document.querySelectorAll('.szoba').forEach(s=>s.addEventListener('click',()=>{
+  const l=lampak[s.dataset.i],le=l.classList.toggle('le');l.classList.toggle('be',!le);
+}));
+
+// Fejléc: az arany vezeték a görgetéssel halad, a menüben az aktuális rész aláhúzva
+const szal=document.querySelector('.aramszal'),menuk=[...document.querySelectorAll('.nagy a')],reszek=menuk.map(a=>document.querySelector(a.hash));
+let var_=0;
+const halad=()=>{var_=0;
+  const h=document.documentElement;szal.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,h.scrollHeight-innerHeight))})`;
+  let n=-1;reszek.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.4)n=i});
+  if(scrollY+innerHeight>h.scrollHeight-4)n=reszek.length-1;
+  menuk.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+};
+addEventListener('scroll',()=>{if(!var_)var_=requestAnimationFrame(halad)},{passive:true});halad();
+
 // Mozgás (Motion, motion.dev)
 if(window.Motion&&document.documentElement.classList.contains('js')){
   const {inView,animate}=Motion;
@@ -40,6 +57,10 @@ if(window.Motion&&document.documentElement.classList.contains('js')){
   const nyit=[...document.querySelectorAll('.kep')].filter(k=>k.offsetParent&&k.getBoundingClientRect().top>innerHeight);
   nyit.forEach(k=>{k.classList.add('zart');inView(k,()=>{k.classList.remove('zart')},{amount:.12})});
   setTimeout(()=>nyit.forEach(k=>k.classList.remove('zart')),7000);
+  // Szövegblokkok finoman beúsznak; ami már látszik, azt nem rejtjük el
+  const be=[...document.querySelectorAll('.elad-sz,.szo-c,.tobb article,.munk-c,.cs,.rolam-f,.rolam-t,.prof,.kerd-r>div,.kapcs-r>*')].filter(x=>x.getBoundingClientRect().top>innerHeight);
+  be.forEach(x=>{x.classList.add('var');inView(x,()=>{x.classList.remove('var')},{amount:.1})});
+  setTimeout(()=>be.forEach(x=>x.classList.remove('var')),9000);
   // Az áram végigfut a három lépésen
   const d=document.querySelector('.drot');
   if(d.getBoundingClientRect().top>innerHeight){d.classList.add('ki');inView(d,()=>{d.classList.remove('ki')},{amount:.35});setTimeout(()=>d.classList.remove('ki'),9000)}
