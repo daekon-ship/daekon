@@ -73,12 +73,7 @@ section{padding-block:76px}
  .also .gomb{padding:0}.also .vonal svg{width:22px;height:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-/* Nyitó függöny */
-.intro{position:fixed;inset:0;z-index:200;background:#081A12;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:fel .8s cubic-bezier(.76,0,.24,1) .95s forwards}
-.intro b{display:block;overflow:hidden;font-size:22.5px;font-weight:600;letter-spacing:-.02em;line-height:1.3}.intro b span{display:block;transform:translateY(110%);animation:nev .6s cubic-bezier(.22,1,.36,1) .05s forwards}
-.intro i{position:relative;width:min(200px,46vw);height:2px;background:#ffffff1f}
-.intro u{position:absolute;inset:0;background:var(--arany);transform-origin:left;transform:scaleX(0);animation:vonal .65s cubic-bezier(.6,0,.2,1) .2s forwards}
-@keyframes fel{to{clip-path:inset(0 0 100% 0);visibility:hidden}}@keyframes nev{to{transform:none}}@keyframes vonal{to{transform:scaleX(1)}}
+@keyframes vonal{to{transform:scaleX(1)}}
 @keyframes jon{from{opacity:0;transform:translateY(26px)}}
 
 /* Nyitó: lakás villanyrajza */
@@ -92,13 +87,13 @@ section{padding-block:76px}
 .lampa path,.lampa .bura{stroke:var(--arany);stroke-width:2}.lampa .bura{fill:var(--mely)}
 .dugalj{stroke:var(--arany);stroke-width:2;fill:var(--mely)}
 .doboz rect{fill:var(--arany)}.doboz path{stroke:#1C1503;stroke-width:2.2;stroke-linejoin:round}
-.js .fal path,.js .ajto path,.js .drotok path{stroke-dasharray:1;stroke-dashoffset:1;animation:rajzol 1.3s cubic-bezier(.5,0,.2,1) 1s forwards}
-.js .ajto path{animation-delay:1.5s}.js .drotok path{animation-duration:.8s;animation-delay:calc(2s + var(--d))}
-.js .lampa .feny{opacity:0;animation:gyul .7s calc(2.7s + var(--d)) forwards}
-.aram path{opacity:0}.js .aram path{animation:aram 4.4s linear calc(4.4s + var(--d)) infinite}
+.js .fal path,.js .ajto path,.js .drotok path{stroke-dasharray:1;stroke-dashoffset:1;animation:rajzol 1.3s cubic-bezier(.5,0,.2,1) .1s forwards}
+.js .ajto path{animation-delay:.5s}.js .drotok path{animation-duration:.8s;animation-delay:calc(.9s + var(--d))}
+.js .lampa .feny{opacity:0;animation:gyul .7s calc(1.5s + var(--d)) forwards}
+.aram path{opacity:0}.js .aram path{animation:aram 4.4s linear calc(3.2s + var(--d)) infinite}
 @keyframes rajzol{to{stroke-dashoffset:0}}@keyframes gyul{0%{opacity:0}18%{opacity:.9}32%{opacity:.25}100%{opacity:1}}
 @keyframes aram{0%{opacity:0;stroke-dashoffset:.05}4%{opacity:1}30%{opacity:1}36%,100%{opacity:0;stroke-dashoffset:-1}}
-.js .hero-sz>*{animation:jon 1s cubic-bezier(.22,1,.36,1) 1.2s both}.js .hero-sz p{animation-delay:1.3s}.js .hero-sz .gombok{animation-delay:1.4s}
+.js .hero-sz>*{animation:jon 1s cubic-bezier(.22,1,.36,1) 0s both}.js .hero-sz p{animation-delay:.08s}.js .hero-sz .gombok{animation-delay:.16s}
 
 /* Képek kinyílása */
 .kep{overflow:hidden;border-radius:6px}.kep img{width:100%;height:100%;object-fit:cover;clip-path:inset(0);transition:clip-path 1.2s cubic-bezier(.76,0,.24,1),transform 1.7s cubic-bezier(.22,1,.36,1)}
@@ -153,7 +148,6 @@ section{padding-block:76px}
  .munk-r figure{height:300px}
 }
 @media(max-width:760px){
- .intro b{font-size:20.5px}
  .hero>.w{grid-template-columns:1fr;gap:26px;padding-block:28px 30px}.hero p{margin:12px 0 0;font-size:15.5px}.rajz{max-width:430px;margin-inline:auto}.hero .gombok,.elad .gomb{display:none}
  .elad,.szo{padding-top:52px}.elad-r{grid-template-columns:1fr;gap:26px}.elad-sz{order:-1}.elad-sz p.nagyobb{font-size:16.5px;margin-top:12px}
  .elad-k .kep{aspect-ratio:6/5}.lista{padding:20px 22px 18px}.lista ul{columns:2;column-gap:10px}.lista li{font-size:14px;padding-left:25px;break-inside:avoid}
@@ -182,7 +176,7 @@ section{padding-block:76px}
 .hero-e{position:relative;display:block;margin-top:26px;padding:14px 48px 15px 18px;border:1px solid #edb54880;border-left:3px solid var(--arany);border-radius:4px;text-decoration:none;color:#fff;transition:background .2s}
 .hero-e:hover{background:#edb5481f}.hero-e b{display:block;color:var(--arany);font-size:16.5px;font-weight:600}.hero-e span{font-size:15px;color:#D6E2DB}
 .hero-e::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-8px;border:solid var(--arany);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.js .hero-sz .hero-e{animation-delay:1.5s}
+.js .hero-sz .hero-e{animation-delay:.24s}
 @media(max-width:760px){.hero-e{margin-top:20px}}
 /* Áramkapocs-profil és csillagok */
 .cs5{display:inline-flex;gap:2px;flex:none}.cs5 svg{width:17px;height:17px;fill:var(--arany)}
@@ -263,7 +257,7 @@ p,figcaption,.hero-e span{text-wrap:pretty}
 .rajz .lampa .feny{transition:opacity .25s}.rajz .lampa path,.rajz .lampa .bura{transition:stroke .25s}
 .rajz .lampa.le .feny{animation:none;opacity:0}.rajz .lampa.le path,.rajz .lampa.le .bura{stroke:#8FA398}.rajz .lampa.be .feny{animation:gyul .55s forwards}
 .hero .tipp{margin:16px 0 0;text-align:center;font-size:14px;color:#A9BDB2}
-.js .tipp{animation:jon .9s 3.6s both}
+.js .tipp{animation:jon .9s 2.6s both}
 .var{opacity:0;translate:0 26px}.elad-sz,.szo-c,.tobb article,.munk-c,.cs,.rolam-f,.rolam-t,.prof,.kerd-r>div,.kapcs-r>*{transition:opacity .9s cubic-bezier(.22,1,.36,1),translate .9s cubic-bezier(.22,1,.36,1),transform .25s}
 .elad-k::before{content:"";position:absolute;right:-16px;top:-16px;width:46%;height:46%;border:solid var(--arany);border-width:1.5px 1.5px 0 0;pointer-events:none}
 .kerd{interpolate-size:allow-keywords}.kerd details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.22,1,.36,1),content-visibility .4s allow-discrete}.kerd details[open]::details-content{height:auto}

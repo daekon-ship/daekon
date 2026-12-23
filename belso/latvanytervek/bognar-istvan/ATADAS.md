@@ -11,6 +11,7 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 ## 18. kör: kisebb képek, prémium részletek (ez az érvényes állapot)
 - Roland: a képek túl nagyok voltak. Asztalin kb. harmadával kisebbek; telefonon a szolgáltatások képe 104 px-es négyzet a cím mellett, a többi 160–200 px magas. Hossz: 390 px-en kb. 7360 px, asztalin 5790 px.
 - „Előtte és utána”, „Munka közben”: asztalin bal oldalt a cím, jobbra a képek.
+- Betöltőképernyő nincs (Roland kérésére kikerült), az oldal azonnal látszik, a rajz közben készül el.
 - Nyitó rajz: szobánként kapcsolható lámpa (kattintás, koppintás). Fejléc alján a görgetéssel haladó arany vezeték, a menüben az aktuális rész aláhúzva. Finoman beúszó szövegek, nyíló kérdések.
 - Kapcsolat: kiemelt telefonszám, a lábrészben a teljes logó.
 - Istvánnak küldhető logófájlok: PNG 2048 px (átlátszó) és profilkép, a `logo/` SVG-kből.
