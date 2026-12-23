@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-14. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+15. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,7 +8,13 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 14. kör: pontosítás az Áramkapocs-profil alapján (ez az érvényes állapot)
+## 15. kör: csillagok, profilkártya, prémiumabb megjelenés (ez az érvényes állapot)
+- Roland kérésére kikerült az Áramkapocs 5 csillagos értékelése: sor a nyitóban, és kis profilkártya a Rólam részben, linkkel a forrásra. 2026.12.23-án ellenőrizve. Az értékelések száma nem látszik. A változó 95%-os mutató nincs kint. Ha a profil változik, a kártyát is át kell írni (kézi adat, nem élő kapcsolat).
+- Fejléc: „Több mint 40 éve villanyszerelő”. Nyitócím: „Biztonságos villanyszerelés, több mint 40 év tapasztalattal”.
+- Minden munkakép újravágva, egységes színvilággal (`kepek-vagas.py`, `-v2-hd` fájlok; a `-hd` képekből készült). A műhelykocsi-fotó kikerült.
+- Vékonyabb címbetűk, finomabb vonalak, színátmenet a nyitóban és a Rólam mögött. Új megosztási kép: megosztas-2.jpg.
+
+## 14. kör: pontosítás az Áramkapocs-profil alapján
 - Forrás: aramkapocs.hu, a Magyar Elektrotechnikai Egyesület (MEE) szakemberkeresője, Heves / Gyöngyös, Bognár István (a fénykép egyezik). Ott szereplő szakterületek: minősített szerelő (E.ON területén plombabontási jogosultsággal), érintésvédelmi felülvizsgáló, erősáramú berendezések felülvizsgálója, villámvédelmi felülvizsgáló, MVM ajánlott szerelő.
 - Oldalon: bizalmi sáv pontosítva („MVM Émász” helyett „MVM”), Rólam: minősítések listája és link az Áramkapocsra. Nyitó: kiemelt sor az eladás/kiadás részhez. A megismételt első kérdés kikerült, 6 kérdés maradt.
 - NEM került ki: 5 csillagos értékelés (az értékelések száma nem látszik), 95%-os határidő-mutató (változó érték).
