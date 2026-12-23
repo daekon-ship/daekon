@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-11. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+12. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,11 +8,18 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 11. kör: nyitófotó helyett villanyrajz, új Facebook-képek (ez az érvényes állapot)
+## 12. kör: előtte-utána csúszka, kiküldésre kész (ez az érvényes állapot)
+- Két húzható csúszka (egér, ujj, billentyű; függőleges görgetés a képen is megy):
+  1. Elosztó átépítése, 2024. május 5-i bejegyzés, saját „Ilyen volt / Ilyen lett” felirattal. A két kép egymásra van igazítva, az „Ilyen volt” felirat le van retusálva a fotóról; a munka képe nem változott. A H-tarifa és a klíma a kész elosztó saját címkéjéről van.
+  2. Társasház, hálózatbővítés 16 A-ről 32 A-re, 2025. február 9-i bejegyzés (egy bejegyzés, tehát ugyanaz a munka).
+- Mérőhely-szöveg kiegészítve: társasház 16-ról 32 A-re; okosotthon 1 fázisról 3 fázisra (2025. február 3-i bejegyzés).
+- Megosztási előnézet (og:image: img/megosztas.jpg), hogy Messengerben kép is megjelenjen. A noindex marad.
+- Istvánnak még nem ment el semmi; Roland délután küldi vagy küldeti.
+
+## 11. kör: nyitófotó helyett villanyrajz, új Facebook-képek
 - Nyitó: fotó nélkül. Saját SVG-rajz egy lakás villanyhálózatáról: megrajzolódik a fal, az elosztóból kifutnak a vezetékek, szobánként felgyullad a lámpa. JS nélkül és csökkentett mozgásnál kész állapotban látszik.
 - Munka közben: elosztócsere előtte/utána (2025. február 9-i bejegyzés), új mérőhely, földkábeles mérőhely (2024. május 22.), oszlopállítás, műhelykocsi. Az esti szekrény kikerült.
 - Szolgáltatások: + kismegszakítók cseréje, LED a konyhapultba (2024. május 10-i bejegyzés). A „gyors hibaelhárítás” a saját szövege.
-- Istvánnal ellenőrizendő: a két elosztófotó tényleg ugyanaz a munka-e.
 - Hossz: 390 px-en kb. 8140 px, asztalin 7010 px.
 
 ## 10. kör: kisebb betűk, rövidebb betöltés

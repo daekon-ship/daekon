@@ -13,9 +13,23 @@ const valt=()=>{
 };
 addEventListener('scroll',valt,{passive:true});valt();
 
+// Előtte-utána csúszka: húzható egérrel és ujjal, nyíllal is állítható
+document.querySelectorAll('.cs-k').forEach(k=>{
+  const be=k.querySelector('input'),all=v=>{v=Math.max(0,Math.min(100,v));k.style.setProperty('--p',v+'%');be.value=v;k.dataset.p=v};
+  const hol=e=>{const r=k.getBoundingClientRect();all((e.clientX-r.left)/r.width*100)};
+  let fog=false;
+  k.addEventListener('pointerdown',e=>{if(e.button)return;fog=true;k.dataset.volt=1;k.setPointerCapture(e.pointerId);hol(e)});
+  k.addEventListener('pointermove',e=>{if(fog)hol(e)});
+  for(const n of['pointerup','pointercancel','lostpointercapture'])k.addEventListener(n,()=>fog=false);
+  be.addEventListener('input',()=>{k.dataset.volt=1;all(+be.value)});
+  k.all=all;
+});
+
 // Mozgás (Motion, motion.dev)
 if(window.Motion&&document.documentElement.classList.contains('js')){
-  const {inView}=Motion;
+  const {inView,animate}=Motion;
+  // A csúszka egyszer megmozdul, hogy látszódjon: húzható
+  document.querySelectorAll('.cs-k').forEach(k=>inView(k,()=>{animate(50,[50,28,72,50],{duration:2.2,delay:.4,ease:'easeInOut',onUpdate:v=>{if(!k.dataset.volt)k.all(v)}})},{amount:.6}));
   // Képek alulról felfelé nyílnak ki; ami már látszik, azt nem rejtjük el
   const nyit=[...document.querySelectorAll('.kep')].filter(k=>k.offsetParent&&k.getBoundingClientRect().top>innerHeight);
   nyit.forEach(k=>{k.classList.add('zart');inView(k,()=>{k.classList.remove('zart')},{amount:.12})});
