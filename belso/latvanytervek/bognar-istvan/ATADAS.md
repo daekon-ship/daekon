@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-9. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+10. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,7 +8,13 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 9. kör: látványosabb oldal, GT-féle betöltés (ez az érvényes állapot)
+## 10. kör: kisebb betűk, rövidebb betöltés (ez az érvényes állapot)
+- Betűk: H1 36/30/26, H2 27,5/24/22,5, szöveg 15–15,5, legkisebb 14 px. A lentebb írt nagyobb méretek már nem élnek.
+- Betöltés: csak a név és egy rövid arany vonal, kb. 1,7 mp.
+- Az „Ezt nézem át” lista a fotó bal alsó sarkába került, a műszer látszik. A szolgáltatásképek gyors görgetésnél is követik a szöveget. Az esti szekrényfotó világosabb (szekreny-2). Szekciócímek alatt a bevezető.
+- Hossz: 390 px-en kb. 7830 px, asztalin 6660 px.
+
+## 9. kör: látványosabb oldal, GT-féle betöltés
 - Betöltés: sötétzöld függöny, név, végigfutó arany vonal, felhúzódik (kb. 2,5 mp, tiszta CSS). Utána a nyitóképen „felkapcsol a fény”. JS nélkül és csökkentett mozgásnál nincs függöny, minden azonnal látszik.
 - Szolgáltatások: asztalin rögzített kép vált a szöveggel együtt, 1000 px alatt minden szöveg fölött/mellett saját kép.
 - Eladás/kiadás: mérőműszeres fotó + „Ezt nézem át” lista, alatta három lépés, amin végigfut az áram.
