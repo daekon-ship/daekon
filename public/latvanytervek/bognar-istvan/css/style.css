@@ -138,7 +138,7 @@ section{padding-block:76px}
 /* Munka közben */
 .munk{background:var(--mely2);color:#fff}
 .munk-c{margin-bottom:34px}.munk-c p{color:var(--vil)}
-.munk-r{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.munk-r figure{position:relative;margin:0;height:400px;grid-column:span 5}.munk-r figure:nth-child(1),.munk-r figure:nth-child(4){grid-column:span 7}
+.munk-r{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}.munk-r figure{position:relative;margin:0;height:430px}
 .munk-r figure::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(0deg,#08180fd9,#08180f00);pointer-events:none}
 .munk-r figcaption{position:absolute;z-index:1;left:22px;right:22px;bottom:17px;font-weight:600;font-size:15.5px}
 @media(hover:hover){.munk-r figure:hover img{transform:scale(1.04)}}
@@ -160,7 +160,7 @@ section{padding-block:76px}
  .drot{grid-template-columns:1fr;margin-top:40px}.drot li{padding:0 0 30px 38px}.drot li:last-child{padding-bottom:0}.drot li::before{top:3px}.drot li::after{left:8px;right:auto;top:20px;bottom:-4px;width:2px;height:auto;transform-origin:top}.drot.ki li::after{transform:scaleY(0)}.drot h3{line-height:1.25}
  .szo-c{margin-bottom:8px}.szo-l article{display:block;padding-block:26px}.szo-l .kep{aspect-ratio:5/4;margin-bottom:20px}.szo-l h3{font-size:20px}.szo-l p{margin-top:10px}.szo-l ul{columns:2;column-gap:14px;margin-top:14px}.szo-l li{font-size:14px;padding-left:16px}
  .tobb{grid-template-columns:1fr;margin-top:12px}.tobb article,.tobb article+article{padding:18px 0;border-left:0}.tobb article+article{border-top:1px solid var(--vonal)}.tobb article:last-child{padding-bottom:0}
- .munk-c{margin-bottom:24px}.munk-r{grid-template-columns:1fr 1fr;gap:10px}.munk-r figure{height:210px;grid-column:span 1}.munk-r figure:nth-child(1),.munk-r figure:nth-child(4){grid-column:span 2;height:235px}.munk-r figcaption{left:14px;right:12px;bottom:12px;font-size:14px;line-height:1.3}
+ .munk-c{margin-bottom:24px}.munk-r{grid-template-columns:1fr 1fr;gap:10px}.munk-r figure{height:250px}.munk-r figure:first-child{grid-column:span 2;height:270px}.munk-r figcaption{left:14px;right:12px;bottom:12px;font-size:14px;line-height:1.3}
  .rolam p:first-child{font-size:16px}.rolam-r{gap:18px}.kapcs-r{gap:6px}.kapcs .gombok{display:none}
 }
 @media(max-width:760px){.nev{padding-block:3px}}

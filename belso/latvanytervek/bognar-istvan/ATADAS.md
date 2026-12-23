@@ -1,6 +1,6 @@
 # Bognár István – Villanyszerelő (Gyöngyös) – átadás
 
-12. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
+13. kör, 2026.12.23. Ügyfél-jóváhagyás nincs, éles domain nincs.
 Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (noindex)
 
 ## Irányok
@@ -8,7 +8,14 @@ Előnézet: https://daekon-ship.github.io/daekon/latvanytervek/bognar-istvan/ (n
 - B – Végigfutó vezeték az oldalon: látványos, de villanyszerelőnél közhely, és nem a papírról szól.
 - C – Piros műhelykocsi: jó fotók vannak hozzá, de a hibaelhárítást emelné ki, nem a felülvizsgálatot. Az anyag a Rólam és a Munkáim részbe került.
 
-## 12. kör: előtte-utána csúszka, kiküldésre kész (ez az érvényes állapot)
+## 13. kör: képek eredeti részletességgel (ez az érvényes állapot)
+- Minden fotó újra lementve a Facebook teljes méretű képéből (többnyire 2996×1399 px, csempékben), kb. kétszeres részletesség. Nem mesterséges felnagyítás. Kivétel: plomba (931 px széles eredeti) és műhelykocsi (957 px).
+- Finom javítás: zajszűrés, fehéregyensúly, kontraszt, élesítés (`kepek-hd.py`). A tartalmuk nem változott; a villanyórák gyári száma és vonalkódja ki van takarva.
+- Méretek: 1400 px-es és 760 px-es (telefon) változat, késleltetett betöltéssel.
+- Kikerült: oszlopállítás fotója. „Munka közben”: 3 kép.
+- Hossz: 390 px-en kb. 8560 px, asztalin 6780 px.
+
+## 12. kör: előtte-utána csúszka, kiküldésre kész
 - Két húzható csúszka (egér, ujj, billentyű; függőleges görgetés a képen is megy):
   1. Elosztó átépítése, 2024. május 5-i bejegyzés, saját „Ilyen volt / Ilyen lett” felirattal. A két kép egymásra van igazítva, az „Ilyen volt” felirat le van retusálva a fotóról; a munka képe nem változott. A H-tarifa és a klíma a kész elosztó saját címkéjéről van.
   2. Társasház, hálózatbővítés 16 A-ről 32 A-re, 2025. február 9-i bejegyzés (egy bejegyzés, tehát ugyanaz a munka).

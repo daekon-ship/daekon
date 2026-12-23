@@ -13,6 +13,12 @@ const valt=()=>{
 };
 addEventListener('scroll',valt,{passive:true});valt();
 
+// Késleltetett képek: a szekciójuk közeledtével előre betöltjük őket, hogy váltáskor és kinyíláskor már meglegyenek
+if('IntersectionObserver'in window){
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);e.target.querySelectorAll('img[loading]').forEach(i=>{if(i.offsetParent)i.loading='eager'})}}),{rootMargin:'900px 0px'});
+  document.querySelectorAll('.elad-k,.keret,.szo-l article,.cs,.munk-r').forEach(x=>o.observe(x));
+}
+
 // Előtte-utána csúszka: húzható egérrel és ujjal, nyíllal is állítható
 document.querySelectorAll('.cs-k').forEach(k=>{
   const be=k.querySelector('input'),all=v=>{v=Math.max(0,Math.min(100,v));k.style.setProperty('--p',v+'%');be.value=v;k.dataset.p=v};
