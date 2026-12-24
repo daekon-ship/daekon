@@ -139,7 +139,14 @@ class Wall{
     p.save();for(let i=0;i<2;i++)p.drawImage(st,0,20,rw,Math.min(480,h*H),x*W+i*rw*.86,y*H+(i?h*H*.03:0),rw,h*H);p.restore();this.dirty=true;}
   clear(){this.pos=0;this.pc.clearRect(0,0,9999,9999);this.wc.clearRect(0,0,9999,9999);this.dirty=true;}
   render(){const g=this.gl;this.dirty=false;
-    if(!g){const c=this.c2;if(!c)return;c.fillStyle='#D3CBB4';c.fillRect(0,0,this.cv.width,this.cv.height);c.drawImage(this.paint,0,0,this.cv.width,this.cv.height);return;}
+    if(!g){const c=this.c2;if(!c)return;c.fillStyle='#D3CBB4';c.fillRect(0,0,this.cv.width,this.cv.height);
+      const s=this.cv.width/this.w,w=this.w,h=this.h,m=w<700;c.save();c.scale(s,s);
+      this.ghosts.forEach(q=>{const x=q[0]*w,y=q[1]*h,W=q[2]*w,H=q[3]*h;c.save();c.shadowColor='rgba(70,64,46,.55)';c.shadowBlur=16*s;c.fillStyle='#CDB57F';c.fillRect(x,y,W,H);c.restore();
+        c.fillStyle='#3A352A';c.beginPath();c.arc(x+W/2,y+(m?9:14),2.4,0,7);c.fill();});
+      c.drawImage(this.paint,0,0,w,h);
+      if(this.L>0){const p=this.opt.sun||(m?[.62,.5]:[.70,.25]),X=p[0]*w,B=p[1]*w,Y=h*.17,P=(u,v)=>{const y=Y+v*B*1.28-(X+u*B)*.1;return [X+u*B-y*.34,y];};
+        c.globalAlpha=this.L;c.fillStyle='rgba(255,246,205,.3)';[[0,.47],[.53,1]].forEach(u=>[[0,.34],[.38,1]].forEach(v=>{c.beginPath();[[u[0],v[0]],[u[1],v[0]],[u[1],v[1]],[u[0],v[1]]].forEach(q=>c.lineTo(...P(q[0],q[1])));c.fill();}));}
+      c.restore();return;}
     const up=(i,c)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,this.tx[i]);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);};
     up(0,this.paint);up(1,this.wet);if(this.wearDirty){up(2,this.wear);this.wearDirty=false;}
     g.viewport(0,0,this.cv.width,this.cv.height);g.uniform2f(this.u.R,this.w,this.h);g.uniform1f(this.u.S,this.sun);
